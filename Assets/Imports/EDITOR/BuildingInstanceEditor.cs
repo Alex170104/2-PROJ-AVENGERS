@@ -1,0 +1,69 @@
+using UnityEditor;
+using Imports.Scripts.PRODUCTION_Buildings;
+using UnityEngine;
+
+namespace Imports.Scripts
+{
+    [CustomEditor(typeof(BuildingInstance))]
+    public class BuildingInstanceEditor : Editor
+    {
+        public override void OnInspectorGUI()
+        {
+            BuildingInstance buildingInstance = (BuildingInstance)target;
+            
+            // Affichage du type de bâtiment
+            buildingInstance.building.Type = (BuildingType)EditorGUILayout.EnumPopup("Building Type", buildingInstance.building.Type);
+            
+            EditorGUILayout.LabelField("Leveling Settings", EditorStyles.boldLabel);
+            EditorGUILayout.IntField("Level", buildingInstance.level);
+            EditorGUILayout.IntField("Current XP", buildingInstance.currentXP);
+            EditorGUILayout.IntField("XP to Next Level", buildingInstance.xpToNextLevel);
+            EditorGUILayout.IntField("Required Wood", buildingInstance.requiredWood);
+            EditorGUILayout.IntField("Required Stone", buildingInstance.requiredStone);
+            
+            // Afficher uniquement les variables liées au type sélectionné
+            switch (buildingInstance.building.Type)
+            {
+                case BuildingType.WoodCutter:
+                    EditorGUILayout.LabelField("Wood Cutter Storage", EditorStyles.boldLabel);
+                    buildingInstance.woodStorage = EditorGUILayout.IntField("Wood Storage", buildingInstance.woodStorage);
+                    buildingInstance.maxWoodStorage = EditorGUILayout.IntField("Max Wood Storage", buildingInstance.maxWoodStorage);
+                    break;
+            
+                case BuildingType.StoneQuarry:
+                    EditorGUILayout.LabelField("Quarry Storage", EditorStyles.boldLabel);
+                    buildingInstance.stoneStorage = EditorGUILayout.IntField("Stone Storage", buildingInstance.stoneStorage);
+                    buildingInstance.maxStoneStorage = EditorGUILayout.IntField("Max Stone Storage", buildingInstance.maxStoneStorage);
+                    break;
+            
+                case BuildingType.Inventory:
+                    EditorGUILayout.LabelField("Inventory Storage", EditorStyles.boldLabel);
+                    buildingInstance.inventoryStorageWOOD = EditorGUILayout.IntField("Inventory Wood", buildingInstance.inventoryStorageWOOD);
+                    buildingInstance.inventoryStorageSTONE = EditorGUILayout.IntField("Inventory Stone", buildingInstance.inventoryStorageSTONE);
+                    buildingInstance.maxInventoryStorage = EditorGUILayout.IntField("Max Inventory Storage", buildingInstance.maxInventoryStorage);
+                    break;
+                
+                case BuildingType.House:
+                    EditorGUILayout.LabelField("House Settings", EditorStyles.boldLabel);
+                    buildingInstance.population = EditorGUILayout.IntField("Population", buildingInstance.population);
+                    buildingInstance.maxPopulation = EditorGUILayout.IntField("Max Population", buildingInstance.maxPopulation);
+                    break;
+            
+                case BuildingType.Farm:
+                    EditorGUILayout.LabelField("Farm Settings", EditorStyles.boldLabel);
+                    EditorGUILayout.LabelField("No specific resources for the farm yet.");
+                    break;
+
+                default:
+                    EditorGUILayout.LabelField("⚠️ Select a Building Type to see resource settings.", EditorStyles.helpBox);
+                    break;
+            }
+            
+            // Appliquer les changements
+            if (GUI.changed)
+            {
+                EditorUtility.SetDirty(buildingInstance);
+            }
+        }
+    }
+}
