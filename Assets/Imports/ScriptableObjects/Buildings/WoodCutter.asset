@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9ca87eaf72052f4481a9b3e6a0d1250, type: 3}
+  m_Name: WoodCutter
+  m_EditorClassIdentifier: 
+  name: Wood Cutter
+  description: Bois
+  age: 1
+  Type: 0
+  workerWoodCutter: 0
+  workerWoodCutterRequired: 2
+  woodPerSecond: 1
+  woodStorage: 0
+  maxWoodStorage: 50
+  woodCutterSprite:
+  - {fileID: 11400000, guid: 94cd00c2d948ce4488d0d619d47b00b7, type: 2}
+  workerStoneQuarry: 0
+  workerStoneQuarryRequired: 0
+  stonePerSecond: 0
+  stoneStorage: 0
+  maxStoneStorage: 0
+  stoneQuarrySprite: []
+  workerInventory: 0
+  workerInventoryRequired: 0
+  totalWood: 0
+  totalStone: 0
+  maxStorage: 0
+  inventorySprite: []
+  population: 0
+  maxPopulation: 0
+  houseSprite: []

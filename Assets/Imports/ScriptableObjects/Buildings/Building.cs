@@ -1,0 +1,43 @@
+using System.Net.Mime;
+using Imports.Scripts;
+using Imports.Scripts.PRODUCTION_Buildings;
+using UnityEngine;
+using UnityEngine.Tilemaps;
+
+[CreateAssetMenu(menuName = "Building")]
+public class Building : ScriptableObject
+{
+    public string name;
+    public string description;
+    public int age;
+    public BuildingType Type;
+    
+    [Header("Wood Production Settings")]
+    [SerializeField, HideInInspector] public int workerWoodCutter;
+    [SerializeField, HideInInspector] public int workerWoodCutterRequired;
+    [SerializeField, HideInInspector] public int woodPerSecond;
+    [SerializeField, HideInInspector] public int woodStorage;
+    [SerializeField, HideInInspector] public int maxWoodStorage;
+    [SerializeField, HideInInspector] public TileBase[] woodCutterSprite;
+    
+    [Header("Stone Production Settings")]
+    [SerializeField, HideInInspector] public int workerStoneQuarry;
+    [SerializeField, HideInInspector] public int workerStoneQuarryRequired;
+    [SerializeField, HideInInspector] public int stonePerSecond;
+    [SerializeField, HideInInspector] public int stoneStorage;
+    [SerializeField, HideInInspector] public int maxStoneStorage;
+    [SerializeField, HideInInspector] public TileBase[] stoneQuarrySprite;
+    
+    [Header("Inventory Settings")]
+    [SerializeField, HideInInspector] public int workerInventory;
+    [SerializeField, HideInInspector] public int workerInventoryRequired;
+    [SerializeField, HideInInspector] public int totalWood;
+    [SerializeField, HideInInspector] public int totalStone;
+    [SerializeField, HideInInspector] public int maxStorage;
+    [SerializeField, HideInInspector] public TileBase[] inventorySprite;
+    
+    [Header("House Settings")]
+    [SerializeField, HideInInspector] public int population;
+    [SerializeField, HideInInspector] public int maxPopulation;
+    [SerializeField, HideInInspector] public TileBase[] houseSprite;
+}
