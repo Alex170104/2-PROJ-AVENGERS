@@ -8,29 +8,22 @@ using UnityEngine;
 public class BuildingManager : MonoBehaviour
 {
     // private Building building;
-    private MapManager mapManager;
+    [SerializeField] private MapManager mapManager;
     public List<BuildingInstance> buildings = new List<BuildingInstance>();
     private bool isGeneratingResources = false;
     private BuildingInstance inventoryBuildingInstance;
     private Building building;
 
-    public void StartGeneratingResources(MapManager mapManager)
+    public void StartGeneratingResources()
     {
-        this.mapManager = mapManager;
         CheckIncreaseHousePopulation();
         foreach (var buildingInstance in buildings)
         {
-            if (hasEnoughtWorkers(buildingInstance))
+            if (!isGeneratingResources)
             {
-                Debug.Log("🏗️ Building has enough workers!");
-                if (!isGeneratingResources)
-                {
-                    Debug.Log("🏗️ Starting to generate resources...");
-                    GenerateResources();
-                    InvokeRepeating(nameof(GenerateResources), 1f, 1f);
-                    isGeneratingResources = true;
-                }
-                
+                GenerateResources();
+                InvokeRepeating(nameof(GenerateResources), 1f, 1f);
+                isGeneratingResources = true;
             }
         }
     }
@@ -52,7 +45,6 @@ public class BuildingManager : MonoBehaviour
                 return false;
         }
     }
-
     public void CheckIncreaseHousePopulation()
     {
         Debug.Log("🏠 Checking if we can increase population...");

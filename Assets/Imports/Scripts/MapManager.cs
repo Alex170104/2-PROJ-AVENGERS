@@ -17,6 +17,7 @@ public class MapManager : MonoBehaviour
     private Building selectedBuildingData;
     private BuildingManager buildingManager;
     private BuildingInstance buildingInstance;
+    [SerializeField] private RessourceManager ressourceManager;
     
     private bool editMod; 
     [SerializeField] private informationsTiles informationFromTiles;
@@ -41,90 +42,77 @@ public class MapManager : MonoBehaviour
         {
             buildingManager = gameObject.AddComponent<BuildingManager>();
         }
-        buildingManager.StartGeneratingResources(this);
+        buildingManager.StartGeneratingResources();
     }
 
     
     //Premièrement récupére une touche du clavier pour choisir le type de bâtiment à placer
     // Ensuite lorsque l'utilisateur clique sur la map, on récupère la position de la souris et on place le bâtiment
-    private void Update()
-{
-    if (Input.GetKeyDown(KeyCode.Alpha1))
-    {
-        woodCutterData.woodPerSecond = 1;
-        woodCutterData.woodStorage = 0;
-        woodCutterData.maxWoodStorage = 50;
-        woodCutterData.workerWoodCutter = 0;
-        woodCutterData.workerWoodCutterRequired = 2;
-        selectedBuildingData = woodCutterData;
+    private void Update() {
+        informationFromTiles.displayRessources(ressourceManager.getTotalWood(), ressourceManager.getTotalStone(), ressourceManager.getTotalWoodStorage(), ressourceManager.getTotalStoneStore());
 
-        editMod = true;
-        Debug.Log("🔨 Mode placement: WoodCutter");
-    }
-
-    if (Input.GetKeyDown(KeyCode.Alpha2))
-    {
-        stoneQuarryData.stonePerSecond = 1;
-        stoneQuarryData.stoneStorage = 0;
-        stoneQuarryData.maxStoneStorage = 50;
-        stoneQuarryData.workerStoneQuarry = 0;
-        stoneQuarryData.workerStoneQuarryRequired = 2;
-        selectedBuildingData = stoneQuarryData;
-        editMod = true;
-        Debug.Log("🪨 Mode placement: StoneQuarry");
-    }
-
-    if (Input.GetKeyDown(KeyCode.Alpha3))
-    {
-        inventoryData.totalWood = 0;
-        inventoryData.totalStone = 0;
-        inventoryData.maxStorage = 1000;
-        inventoryData.workerInventory = 0;
-        inventoryData.workerInventoryRequired = 1;
-        selectedBuildingData = inventoryData;
-        editMod = true;
-        Debug.Log("📦 Mode placement: Inventory");
-    }
-    if (Input.GetKeyDown(KeyCode.Alpha4))
-    {
-        houseData.population = 1;
-        houseData.maxPopulation = 4;
-        selectedBuildingData = houseData;
-        editMod = true;
-        Debug.Log("🏠 Mode placement: House");
-    }
-
-    if (Input.GetKeyDown(KeyCode.Alpha5))
-    {
-        editMod = false;
-        Debug.Log("🚫 Mode Information");
-    }
-
-    
-    if (!editMod && Input.GetMouseButtonDown(0))
-    {
-        Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        Vector3Int gridPos = grid.WorldToCell(mousePos);
-
-        BuildingInstance buildingInstance = GetBuildingInstanceAtPosition(gridPos);
-        if (buildingInstance != null)
+        if (Input.GetKeyDown(KeyCode.Alpha1))
         {
-            informationFromTiles.displayInformations(buildingInstance.name,buildingInstance.building.description,buildingInstance.building.woodPerSecond,buildingInstance.stoneStorage,buildingInstance.building.Type.ToString());
+            selectedBuildingData = woodCutterData;
+            editMod = true;
+            Debug.Log("🔨 Mode placement: WoodCutter");
         }
-        else
+
+        if (Input.GetKeyDown(KeyCode.Alpha2))
         {
-            Debug.Log("Aucun bâtiment sélectionné !");
+            selectedBuildingData = stoneQuarryData;
+            editMod = true;
+            Debug.Log("🪨 Mode placement: StoneQuarry");
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            selectedBuildingData = inventoryData;
+            editMod = true;
+            Debug.Log("📦 Mode placement: Inventory");
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha4))
+        {
+            selectedBuildingData = houseData;
+            editMod = true;
+            Debug.Log("🏠 Mode placement: House");
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha5))
+        {
+            editMod = false;
+            Debug.Log("🚫 Mode Information");
+        }
+
+        if (!editMod && Input.GetMouseButtonDown(0))
+        {
+            Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            Vector3Int gridPos = grid.WorldToCell(mousePos);
+
+            BuildingInstance buildingInstance = GetBuildingInstanceAtPosition(gridPos);
+            if (buildingInstance != null)
+            {
+                informationFromTiles.displayInformations(buildingInstance.name, buildingInstance.building.description, buildingInstance.building.woodPerSecond, buildingInstance.stoneStorage, buildingInstance.building.Type.ToString());
+            }
+            else
+            {
+                Debug.Log("Aucun bâtiment sélectionné !");
+            }
+        }
+
+        if (editMod && Input.GetMouseButtonDown(0))
+        {
+            Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            Vector3Int gridPos = grid.WorldToCell(mousePos);
+            
+            if (selectedBuildingData.Type == BuildingType.Inventory || ressourceManager.getNbInventory() > 0)
+            {
+                PlaceBuilding(gridPos, selectedBuildingData);
+            }else { Debug.Log("Vous devriez placé d'abord un inventaire avant de placere un batiment"); }
+            
         }
     }
-
-    if (editMod && Input.GetMouseButtonDown(0))
-    {
-        Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        Vector3Int gridPos = grid.WorldToCell(mousePos);
-
-        PlaceBuilding(gridPos, selectedBuildingData);
-    }
-}
     
     private BuildingInstance GetBuildingInstanceAtPosition(Vector3Int position)
     {
@@ -137,12 +125,33 @@ public class MapManager : MonoBehaviour
         }
         return null;
     }
+    private bool IsBuildingAtPosition(Vector3Int position)
+    {
+        foreach (var building in buildingManager.buildings)
+        {
+            if (building.position == position)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+    
+    
+    
+    
     
     public void PlaceBuilding(Vector3Int gridPosition, Building buildingData)
 {
     if (buildingPrefab == null)
     {
         Debug.LogError("Aucun prefab assigné à 'buildingPrefab' !");
+        return;
+    }
+    
+    if (IsBuildingAtPosition(gridPosition))
+    {
+        Debug.LogError("Un bâtiment existe déjà à cette position !");
         return;
     }
 
@@ -156,12 +165,44 @@ public class MapManager : MonoBehaviour
     BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
     if (instance != null)
     {
-        Debug.Log("🏗️ Placement du bâtiment... with sprite: " + buildingData.houseSprite); // OK
+        Debug.Log("🏗️ Placement du bâtiment... with sprite: " + buildingData.houseSprite);
         instance.Init(buildingData, gridPosition);
         buildingManager.AddBuilding(instance);
         InitializeResources();
 
-        // Update the Tilemap with the new TileBase
+        // Ajoutez le GameObject à la liste dans RessourceManager
+        switch (buildingData.Type)
+        {
+            case BuildingType.WoodCutter:
+                if (ressourceManager != null)
+                {
+                    Array.Resize(ref ressourceManager.woodCutter, ressourceManager.woodCutter.Length + 1);
+                    ressourceManager.woodCutter[ressourceManager.woodCutter.Length - 1] = newBuilding;
+                }
+                break;
+            case BuildingType.StoneQuarry:
+                if (ressourceManager != null)
+                {
+                    Array.Resize(ref ressourceManager.stoneQuarry, ressourceManager.stoneQuarry.Length + 1);
+                    ressourceManager.stoneQuarry[ressourceManager.stoneQuarry.Length - 1] = newBuilding;
+                }
+                break;
+            case BuildingType.Inventory:
+                if (ressourceManager != null)
+                {
+                    Array.Resize(ref ressourceManager.inventory, ressourceManager.inventory.Length + 1);
+                    ressourceManager.inventory[ressourceManager.inventory.Length - 1] = newBuilding;
+                }
+                break;
+            case BuildingType.House:
+                if (ressourceManager != null)
+                {
+                    Array.Resize(ref ressourceManager.house, ressourceManager.house.Length + 1);
+                    ressourceManager.house[ressourceManager.house.Length - 1] = newBuilding;
+                }
+                break;
+        }
+        // Ajoute à la tilemap le sprite du bâtiment
         switch (buildingData.Type)
         {
             case BuildingType.WoodCutter:
