@@ -12,5 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15260e9c980d4ac8b9321becd7e26137, type: 3}
   m_Name: Water
   m_EditorClassIdentifier: 
-  Type: 0
-  sprite: {fileID: 0}
+  Type: 2
+  treeSprite: []
+  rockSprite: []
+  waterSprite:
+  - {fileID: 11400000, guid: 8a3219da909c62f4680ecce54eae99b0, type: 2}
