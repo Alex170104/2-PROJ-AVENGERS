@@ -7,6 +7,7 @@ namespace Imports.Scripts.PRODUCTION_Buildings
         StoneQuarry,
         Inventory,
         Farm,
-        House
+        House,
+        Campfire
     }
 }

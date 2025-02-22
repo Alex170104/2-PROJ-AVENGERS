@@ -40,4 +40,7 @@ public class Building : ScriptableObject
     [SerializeField, HideInInspector] public int population;
     [SerializeField, HideInInspector] public int maxPopulation;
     [SerializeField, HideInInspector] public TileBase[] houseSprite;
+    
+    [Header("Campfire Settings")] 
+    [SerializeField, HideInInspector] public TileBase[] campfireSprite;
 }

@@ -27,6 +27,7 @@ public class MapManager : MonoBehaviour
     [SerializeField] private Building stoneQuarryData;
     [SerializeField] private Building inventoryData;
     [SerializeField] private Building houseData;
+    [SerializeField] private Building campfireData;
     
     private int buildingCounter = 0;
 
@@ -95,6 +96,13 @@ public class MapManager : MonoBehaviour
     }
 
     if (Input.GetKeyDown(KeyCode.Alpha5))
+    {
+        selectedBuildingData = campfireData;
+        editMod = true;
+        Debug.Log("🔥 Mode placement: Campfire");
+    }
+    
+    if (Input.GetKeyDown(KeyCode.Alpha6))
     {
         editMod = false;
         Debug.Log("🚫 Mode Information");
@@ -188,6 +196,12 @@ public class MapManager : MonoBehaviour
                     grid.SetTile(gridPosition, buildingData.houseSprite[0]);
                 }
                 break;
+            case BuildingType.Campfire:
+                if (buildingData.campfireSprite != null && buildingData.campfireSprite.Length > 0)
+                {
+                    grid.SetTile(gridPosition, buildingData.campfireSprite[0]);
+                }
+                break;
         }
     }
     else
@@ -208,6 +222,8 @@ public class MapManager : MonoBehaviour
                 return "📦 ";
             case "House":
                 return "🏠 ";
+            case "Campfire":
+                return "🔥 ";
             default:
                 return string.Empty;
         }
