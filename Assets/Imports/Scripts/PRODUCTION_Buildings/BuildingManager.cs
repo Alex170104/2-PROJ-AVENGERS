@@ -207,7 +207,11 @@ public class BuildingManager : MonoBehaviour
                     break;
             }
         }
-        TransferResourcesToInventory();
+
+        if (inventoryBuildingInstance != null)
+        {
+            TransferResourcesToInventory();
+        }
     }
     
     private void TransferResourcesToInventory()
@@ -225,7 +229,7 @@ public class BuildingManager : MonoBehaviour
                 case BuildingType.WoodCutter:
                     if (buildingInstance.woodStorage > 0)
                     {
-                        int woodToTransfer = Mathf.Min(buildingInstance.woodStorage, 10); // Transférer 10 unités de bois par seconde
+                        int woodToTransfer = Mathf.Min(buildingInstance.woodStorage, 10);
                         buildingInstance.woodStorage -= woodToTransfer;
                         inventoryBuildingInstance.inventoryStorageWOOD += woodToTransfer;
                     }
@@ -234,7 +238,7 @@ public class BuildingManager : MonoBehaviour
                 case BuildingType.StoneQuarry:
                     if (buildingInstance.stoneStorage > 0)
                     {
-                        int stoneToTransfer = Mathf.Min(buildingInstance.stoneStorage, 10); // Transférer 10 unités de pierre par seconde
+                        int stoneToTransfer = Mathf.Min(buildingInstance.stoneStorage, 10);
                         buildingInstance.stoneStorage -= stoneToTransfer;
                         inventoryBuildingInstance.inventoryStorageSTONE += stoneToTransfer;
                     }
@@ -255,17 +259,36 @@ public class BuildingManager : MonoBehaviour
     
     private bool CanLevelUp(BuildingInstance buildingInstance)
     {
-        return buildingInstance.currentXP >= buildingInstance.xpToNextLevel &&
-               inventoryBuildingInstance.inventoryStorageWOOD >= buildingInstance.requiredWood &&
-               inventoryBuildingInstance.inventoryStorageSTONE >= buildingInstance.requiredStone;
+        if (inventoryBuildingInstance != null)
+        {
+            return buildingInstance.currentXP >= buildingInstance.xpToNextLevel &&
+                   inventoryBuildingInstance.inventoryStorageWOOD >= buildingInstance.requiredWood &&
+                   inventoryBuildingInstance.inventoryStorageSTONE >= buildingInstance.requiredStone;
+        }
+        else
+        {
+            return buildingInstance.currentXP >= buildingInstance.xpToNextLevel &&
+                   buildingInstance.woodStorage >= buildingInstance.requiredWood &&
+                   buildingInstance.stoneStorage >= buildingInstance.requiredStone;
+        }
     }
     
     private void LevelUp(BuildingInstance buildingInstance)
     {
         buildingInstance.level++;
         buildingInstance.currentXP -= buildingInstance.xpToNextLevel;
-        inventoryBuildingInstance.inventoryStorageWOOD = Mathf.Max(0, inventoryBuildingInstance.inventoryStorageWOOD - buildingInstance.requiredWood);
-        inventoryBuildingInstance.inventoryStorageSTONE = Mathf.Max(0, inventoryBuildingInstance.inventoryStorageSTONE - buildingInstance.requiredStone);
+        
+        if (inventoryBuildingInstance != null)
+        {
+            inventoryBuildingInstance.inventoryStorageWOOD = Mathf.Max(0, inventoryBuildingInstance.inventoryStorageWOOD - buildingInstance.requiredWood);
+            inventoryBuildingInstance.inventoryStorageSTONE = Mathf.Max(0, inventoryBuildingInstance.inventoryStorageSTONE - buildingInstance.requiredStone);
+        }
+        else
+        {
+            buildingInstance.woodStorage = Mathf.Max(0, buildingInstance.woodStorage - buildingInstance.requiredWood);
+            buildingInstance.stoneStorage = Mathf.Max(0, buildingInstance.stoneStorage - buildingInstance.requiredStone);
+        }
+        
         buildingInstance.xpToNextLevel = Mathf.RoundToInt(buildingInstance.xpToNextLevel * 1.5f);
         
         buildingInstance.building.woodPerSecond += 1;
