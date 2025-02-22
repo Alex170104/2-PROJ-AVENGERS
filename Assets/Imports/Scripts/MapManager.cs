@@ -95,7 +95,7 @@ public class MapManager : MonoBehaviour
         Debug.Log("🏠 Mode placement: House");
     }
 
-    if (Input.GetKeyDown(KeyCode.Alpha5))
+    if (Input.GetKeyDown(KeyCode.Alpha0))
     {
         selectedBuildingData = campfireData;
         editMod = true;
