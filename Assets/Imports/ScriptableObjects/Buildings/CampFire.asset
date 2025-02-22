@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9ca87eaf72052f4481a9b3e6a0d1250, type: 3}
   m_Name: CampFire
   m_EditorClassIdentifier: 
-  name: House
-  description: Maison
+  name: CampFire
+  description: Feu de camp
   age: 1
-  Type: 4
+  Type: 5
   workerWoodCutter: 0
   workerWoodCutterRequired: 0
   woodPerSecond: 0
@@ -41,3 +41,5 @@ MonoBehaviour:
   maxPopulation: 4
   houseSprite:
   - {fileID: 11400000, guid: c2d53070e622af04789195a4c6f4af9e, type: 2}
+  campfireSprite:
+  - {fileID: 11400000, guid: 55ed1e292370e424bb77e7c1c30e90eb, type: 2}
