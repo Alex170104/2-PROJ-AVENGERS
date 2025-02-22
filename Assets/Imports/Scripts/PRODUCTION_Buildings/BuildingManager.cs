@@ -1,8 +1,10 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Imports.Scripts;
 using Imports.Scripts.PRODUCTION_Buildings;
 using UnityEngine;
+
 
     
 public class BuildingManager : MonoBehaviour
@@ -17,20 +19,61 @@ public class BuildingManager : MonoBehaviour
     public void StartGeneratingResources(MapManager mapManager)
     {
         this.mapManager = mapManager;
-        CheckIncreaseHousePopulation();
-        foreach (var buildingInstance in buildings)
+        (int totalRequiredPopulation, int currentPopulation) checkPopulation = CheckPopulation();
+        Debug.Log($"🏠 Total required population: {checkPopulation.totalRequiredPopulation}");
+        Debug.Log($"🏠 Current population: {checkPopulation.currentPopulation}");
+        if (checkPopulation.totalRequiredPopulation > 0)
         {
-            if (hasEnoughtWorkers(buildingInstance))
+            Debug.Log("🏗️ Checking if we have enough workers...");
+            
+            foreach (var buildingInstance in buildings)
             {
-                Debug.Log("🏗️ Building has enough workers!");
-                if (!isGeneratingResources)
+                int requiredWorkers = GetRequiredWorkers(buildingInstance);
+
+                Debug.Log($"🏗️ Required workers: {requiredWorkers} | Current building: {buildingInstance.building.Type}");
+
+                for (int i = 0; i < requiredWorkers; i++)
                 {
-                    Debug.Log("🏗️ Starting to generate resources...");
-                    GenerateResources();
-                    InvokeRepeating(nameof(GenerateResources), 1f, 1f);
-                    isGeneratingResources = true;
+                    if (!hasEnoughtWorkers(buildingInstance) && checkPopulation.currentPopulation > 0)
+                    {
+                        Debug.Log("🏗️ Building does NOT have enough workers!");
+                        AddWorkers(buildingInstance, ref checkPopulation.currentPopulation);
+                        
+                        Debug.Log("🏗️ Workers added!");
+                        Debug.Log($"🏗️ Worker In Building: {buildingInstance.workerWoodCutter} / {buildingInstance.workerWoodCutterRequired}");
+                    }
                 }
-                
+                StartGeneration(buildingInstance);
+            }
+            Debug.Log($"🏗️ CurrentPopulation: {checkPopulation.currentPopulation}");
+        }
+    }
+
+    private int GetRequiredWorkers(BuildingInstance buildingInstance)
+    {
+        switch (buildingInstance.building.Type)
+        {
+            case BuildingType.WoodCutter:
+                return buildingInstance.workerWoodCutterRequired;
+            case BuildingType.StoneQuarry:
+                return buildingInstance.workerStoneQuarryRequired;
+            case BuildingType.Inventory:
+                return buildingInstance.workerInventoryRequired;
+            default:
+                return 0;
+        }
+    }
+
+    private void StartGeneration(BuildingInstance buildingInstance)
+    {
+        if (hasEnoughtWorkers(buildingInstance))
+        {
+            if (!isGeneratingResources)
+            {
+                Debug.Log("🏗️ Starting to generate resources...");
+                GenerateResources();
+                InvokeRepeating(nameof(GenerateResources), 1f, 1f);
+                isGeneratingResources = true;
             }
         }
     }
@@ -40,9 +83,6 @@ public class BuildingManager : MonoBehaviour
         switch (buildingInstance.building.Type)
         {
             case BuildingType.WoodCutter:
-                Debug.Log("🪓 Checking if we have enough woodcutters...");
-                Debug.Log($"🪓 Woodcutters: {buildingInstance.workerWoodCutter} / {buildingInstance.workerWoodCutterRequired}");
-                Debug.Log($"🪓 Woodcutters: {buildingInstance.workerWoodCutter >= buildingInstance.workerWoodCutterRequired}");
                 return buildingInstance.workerWoodCutter >= buildingInstance.workerWoodCutterRequired;
             case BuildingType.StoneQuarry:
                 return buildingInstance.workerStoneQuarry >= buildingInstance.workerStoneQuarryRequired;
@@ -52,16 +92,62 @@ public class BuildingManager : MonoBehaviour
                 return false;
         }
     }
-
-    public void CheckIncreaseHousePopulation()
+    
+    private void UpdateHousePopulation(int workersAdded)
     {
-        Debug.Log("🏠 Checking if we can increase population...");
+        foreach (var buildingInstance in buildings)
+        {
+            if (buildingInstance.building.Type == BuildingType.House)
+            {
+                int populationToDeduct = Math.Min(buildingInstance.population, workersAdded);
+                buildingInstance.population -= populationToDeduct;
+                workersAdded -= populationToDeduct;
+
+                if (workersAdded <= 0)
+                {
+                    break;
+                }
+            }
+        }
+    }
+    
+    private void AddWorkers(BuildingInstance buildingInstance, ref int currentPopulation)
+    {
+        if (currentPopulation <= 0)
+        {
+            Debug.Log("❌ No population available!");
+            return;
+        }
+
+        int workersAdded = 0;
+        switch (buildingInstance.building.Type)
+        {
+            case BuildingType.WoodCutter:
+                buildingInstance.workerWoodCutter++;
+                workersAdded = 1;
+                break;
+            case BuildingType.StoneQuarry:
+                buildingInstance.workerStoneQuarry++;
+                workersAdded = 1;
+                break;
+            case BuildingType.Inventory:
+                buildingInstance.workerInventory++;
+                workersAdded = 1;
+                break;
+        }
+
+        currentPopulation -= workersAdded;
+        UpdateHousePopulation(workersAdded);
+    }
+
+    public (int totalRequiredPopulation, int currentPopulation) CheckPopulation()
+    {
         int totalRequiredPopulation = 0;
         foreach (var buildingInstance in buildings)
         {
-            totalRequiredPopulation += buildingInstance.workerWoodCutterRequired;
-            totalRequiredPopulation += buildingInstance.workerStoneQuarryRequired;
-            totalRequiredPopulation += buildingInstance.workerInventoryRequired;
+            totalRequiredPopulation += buildingInstance.workerWoodCutterRequired - buildingInstance.workerWoodCutter;
+            totalRequiredPopulation += buildingInstance.workerStoneQuarryRequired - buildingInstance.workerStoneQuarry;
+            totalRequiredPopulation += buildingInstance.workerInventoryRequired - buildingInstance.workerInventory;
         }
         
         int currentPopulation = 0;
@@ -76,10 +162,7 @@ public class BuildingManager : MonoBehaviour
         Debug.Log($"🏠 Total required population: {totalRequiredPopulation}");
         Debug.Log($"🏠 Current population: {currentPopulation}");
         
-        if (totalRequiredPopulation > currentPopulation)
-        {
-            Debug.Log("🏠 Not enough houses to increase population!");
-        }
+        return (totalRequiredPopulation, currentPopulation);
     }
     
     public void AddBuilding(BuildingInstance buildingInstance)
