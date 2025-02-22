@@ -67,6 +67,7 @@ public class MapManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Alpha0))
         {
+            editNaturalElementMode = false;
             selectedBuildingData = campfireData;
             editMod = true;
             Debug.Log("🔥 Mode placement: Campfire");
