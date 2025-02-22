@@ -1,5 +1,4 @@
 namespace Imports.Scripts.PRODUCTION_Buildings
-
 {
     public enum BuildingType
     {
