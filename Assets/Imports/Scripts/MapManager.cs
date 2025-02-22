@@ -6,6 +6,9 @@ using Imports.Scripts.PRODUCTION_Buildings;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using Imports.Scripts.Natural_Element;
+using Imports.ScriptableObjects.Natural_Elements;
+
 
 
 public class MapManager : MonoBehaviour
@@ -18,7 +21,10 @@ public class MapManager : MonoBehaviour
     private BuildingManager buildingManager;
     private BuildingInstance buildingInstance;
     
-    private bool editMod; 
+    private NaturalElement selectedNaturalElementData;
+    
+    private bool editMod;
+    private bool editNaturalElementMode; 
     [SerializeField] private informationsTiles informationFromTiles;
     
     public GameObject buildingPrefab;
@@ -30,6 +36,15 @@ public class MapManager : MonoBehaviour
     [SerializeField] private Building campfireData;
     
     private int buildingCounter = 0;
+    
+    public GameObject naturalElementPrefab;
+    
+    [SerializeField] private NaturalElement treeData;
+    [SerializeField] private NaturalElement rockData;
+    [SerializeField] private NaturalElement waterData;
+    
+    
+    
 
     //Permet de créer le GO qui va contenir les buildings 
     private void Start()
@@ -49,90 +64,126 @@ public class MapManager : MonoBehaviour
     //Premièrement récupére une touche du clavier pour choisir le type de bâtiment à placer
     // Ensuite lorsque l'utilisateur clique sur la map, on récupère la position de la souris et on place le bâtiment
     private void Update()
-{
-    if (Input.GetKeyDown(KeyCode.Alpha1))
     {
-        woodCutterData.woodPerSecond = 1;
-        woodCutterData.woodStorage = 0;
-        woodCutterData.maxWoodStorage = 50;
-        woodCutterData.workerWoodCutter = 0;
-        woodCutterData.workerWoodCutterRequired = 2;
-        selectedBuildingData = woodCutterData;
-
-        editMod = true;
-        Debug.Log("🔨 Mode placement: WoodCutter");
-    }
-
-    if (Input.GetKeyDown(KeyCode.Alpha2))
-    {
-        stoneQuarryData.stonePerSecond = 1;
-        stoneQuarryData.stoneStorage = 0;
-        stoneQuarryData.maxStoneStorage = 50;
-        stoneQuarryData.workerStoneQuarry = 0;
-        stoneQuarryData.workerStoneQuarryRequired = 2;
-        selectedBuildingData = stoneQuarryData;
-        editMod = true;
-        Debug.Log("🪨 Mode placement: StoneQuarry");
-    }
-
-    if (Input.GetKeyDown(KeyCode.Alpha3))
-    {
-        inventoryData.totalWood = 0;
-        inventoryData.totalStone = 0;
-        inventoryData.maxStorage = 1000;
-        inventoryData.workerInventory = 0;
-        inventoryData.workerInventoryRequired = 1;
-        selectedBuildingData = inventoryData;
-        editMod = true;
-        Debug.Log("📦 Mode placement: Inventory");
-    }
-    if (Input.GetKeyDown(KeyCode.Alpha4))
-    {
-        houseData.population = 1;
-        houseData.maxPopulation = 4;
-        selectedBuildingData = houseData;
-        editMod = true;
-        Debug.Log("🏠 Mode placement: House");
-    }
-
-    if (Input.GetKeyDown(KeyCode.Alpha0))
-    {
-        selectedBuildingData = campfireData;
-        editMod = true;
-        Debug.Log("🔥 Mode placement: Campfire");
-    }
-    
-    if (Input.GetKeyDown(KeyCode.Alpha6))
-    {
-        editMod = false;
-        Debug.Log("🚫 Mode Information");
-    }
-
-    
-    if (!editMod && Input.GetMouseButtonDown(0))
-    {
-        Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        Vector3Int gridPos = grid.WorldToCell(mousePos);
-
-        BuildingInstance buildingInstance = GetBuildingInstanceAtPosition(gridPos);
-        if (buildingInstance != null)
+        if (Input.GetKeyDown(KeyCode.Alpha0))
         {
-            informationFromTiles.displayInformations(buildingInstance.name,buildingInstance.building.description,buildingInstance.building.woodPerSecond,buildingInstance.stoneStorage,buildingInstance.building.Type.ToString());
+            selectedBuildingData = campfireData;
+            editMod = true;
+            Debug.Log("🔥 Mode placement: Campfire");
         }
-        else
+        if (Input.GetKeyDown(KeyCode.Alpha1))
         {
-            Debug.Log("Aucun bâtiment sélectionné !");
+            editNaturalElementMode = false;
+            woodCutterData.woodPerSecond = 1;
+            woodCutterData.woodStorage = 0;
+            woodCutterData.maxWoodStorage = 50;
+            woodCutterData.workerWoodCutter = 0;
+            woodCutterData.workerWoodCutterRequired = 2;
+            selectedBuildingData = woodCutterData;
+
+            editMod = true;
+            Debug.Log("🔨 Mode placement: WoodCutter");
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha2))
+        {
+            editNaturalElementMode = false;
+            stoneQuarryData.stonePerSecond = 1;
+            stoneQuarryData.stoneStorage = 0;
+            stoneQuarryData.maxStoneStorage = 50;
+            stoneQuarryData.workerStoneQuarry = 0;
+            stoneQuarryData.workerStoneQuarryRequired = 2;
+            selectedBuildingData = stoneQuarryData;
+            editMod = true;
+            Debug.Log("🪨 Mode placement: StoneQuarry");
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            editNaturalElementMode = false;
+            inventoryData.totalWood = 0;
+            inventoryData.totalStone = 0;
+            inventoryData.maxStorage = 1000;
+            inventoryData.workerInventory = 0;
+            inventoryData.workerInventoryRequired = 1;
+            selectedBuildingData = inventoryData;
+            editMod = true;
+            Debug.Log("📦 Mode placement: Inventory");
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha4))
+        {
+            editNaturalElementMode = false;
+            houseData.population = 1;
+            houseData.maxPopulation = 4;
+            selectedBuildingData = houseData;
+            editMod = true;
+            Debug.Log("🏠 Mode placement: House");
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha5))
+        {
+            editMod = false;
+            Debug.Log("🚫 Mode Information");
+        }
+        
+        if (Input.GetKeyDown(KeyCode.Alpha6))
+        {
+            editMod = false;
+            selectedNaturalElementData = treeData;
+            editNaturalElementMode = true;
+            Debug.Log("🌳 Mode placement: Tree");
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha7))
+        {
+            editMod = false;
+            selectedNaturalElementData = rockData;
+            editNaturalElementMode = true;
+            Debug.Log("🪨 Mode placement: Rock");
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha8))
+        {
+            editMod = false;
+            selectedNaturalElementData = waterData;
+            editNaturalElementMode = true;
+            Debug.Log("💧 Mode placement: Water");
+        }
+
+        
+        if ((!editMod && Input.GetMouseButtonDown(0)) || (!editNaturalElementMode && Input.GetMouseButtonDown(0)))
+        {
+            Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            Vector3Int gridPos = grid.WorldToCell(mousePos);
+
+            BuildingInstance buildingInstance = GetBuildingInstanceAtPosition(gridPos);
+            if (buildingInstance != null)
+            {
+                informationFromTiles.displayInformations(buildingInstance.name,buildingInstance.building.description,buildingInstance.building.woodPerSecond,buildingInstance.stoneStorage,buildingInstance.building.Type.ToString());
+            }
+            else
+            {
+                Debug.Log("Aucun bâtiment sélectionné !");
+            }
+        }
+
+        if ((editMod && Input.GetMouseButtonDown(0)) || (editNaturalElementMode && Input.GetMouseButtonDown(0)))
+        {
+            Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            Vector3Int gridPos = grid.WorldToCell(mousePos);
+
+            if (editNaturalElementMode)
+            {
+                PlaceNaturalElement(gridPos, selectedNaturalElementData);
+                // editNaturalElementMode = false;
+            }
+            else if (editMod)
+            {
+                PlaceBuilding(gridPos, selectedBuildingData);
+                // editMod = false;
+            }
         }
     }
-
-    if (editMod && Input.GetMouseButtonDown(0))
-    {
-        Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-        Vector3Int gridPos = grid.WorldToCell(mousePos);
-
-        PlaceBuilding(gridPos, selectedBuildingData);
-    }
-}
     
     private BuildingInstance GetBuildingInstanceAtPosition(Vector3Int position)
     {
@@ -147,27 +198,36 @@ public class MapManager : MonoBehaviour
     }
     
     public void PlaceBuilding(Vector3Int gridPosition, Building buildingData)
-{
-    if (buildingPrefab == null)
     {
-        Debug.LogError("Aucun prefab assigné à 'buildingPrefab' !");
-        return;
-    }
+        if (buildingPrefab == null)
+        {
+            Debug.LogError("Aucun prefab assigné à 'buildingPrefab' !");
+            return;
+        }
 
-    grid.SetTile(gridPosition, null);
+        // Check if there is enough population to place the building
+        var checkPopulation = buildingManager.CheckPopulation();
+        int requiredWorkers = GetRequiredWorkersForBuildingType(buildingData.Type);
+        if (checkPopulation.currentPopulation < requiredWorkers)
+        {
+            Debug.LogError("❌ Pas assez de population pour placer ce bâtiment !");
+            return;
+        }
+        
+        grid.SetTile(gridPosition, null);
 
-    Vector2 worldPosition = grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
-    GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
+        Vector2 worldPosition = grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
+        GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
 
-    newBuilding.name = $"{GetBuildingIcon(buildingData.name)}{buildingData.name}_{buildingCounter++}";
+        newBuilding.name = $"{GetBuildingIcon(buildingData.name)}{buildingData.name}_{buildingCounter++}";
 
-    BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
-    if (instance != null)
-    {
-        Debug.Log("🏗️ Placement du bâtiment... with sprite: " + buildingData.houseSprite); // OK
-        instance.Init(buildingData, gridPosition);
-        buildingManager.AddBuilding(instance);
-        InitializeResources();
+        BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
+        if (instance != null)
+        {
+            Debug.Log("🏗️ Placement du bâtiment... with sprite: " + buildingData.houseSprite); // OK
+            instance.Init(buildingData, gridPosition);
+            buildingManager.AddBuilding(instance);
+            InitializeResources();
 
         // Update the Tilemap with the new TileBase
         switch (buildingData.Type)
@@ -228,5 +288,91 @@ public class MapManager : MonoBehaviour
                 return string.Empty;
         }
     }
+    
+    private string GetElementIcon(string elementName)
+    {
+        switch (elementName)
+        {
+            case "Tree":
+                return "🌳 ";
+            case "Rock":
+                return "🪨 ";
+            case "Water":
+                return "💧 ";
+            default:
+                return string.Empty;
+        }
+    }
+    
+    public int GetRequiredWorkersForBuildingType(BuildingType buildingType)
+    {
+        switch (buildingType)
+        {
+            case BuildingType.WoodCutter:
+                return 2; // Adjust based on your requirements
+            case BuildingType.StoneQuarry:
+                return 2; // Adjust based on your requirements
+            case BuildingType.Inventory:
+                return 1; // Adjust based on your requirements
+            case BuildingType.House:
+                return 0; // Houses do not require workers
+            default:
+                return 0;
+        }
+    }
+
+    public void PlaceNaturalElement(Vector3Int gridPosition, NaturalElement elementData)
+    {
+        if (naturalElementPrefab == null)
+        {
+            Debug.LogError("Aucun prefab assigné à 'naturalElementPrefab' !");
+            return;
+        }
+
+        grid.SetTile(gridPosition, null);
+
+        Vector2 worldPosition =
+            grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
+        GameObject newElement = Instantiate(naturalElementPrefab, worldPosition, Quaternion.identity);
+
+        newElement.name = $"{GetBuildingIcon(elementData.Type.ToString())}{elementData.Type}_{buildingCounter++}";
+
+        NaturalElementInstance instance = newElement.GetComponent<NaturalElementInstance>();
+        if (instance != null)
+        {
+            instance.Init(elementData, gridPosition);
+
+            switch (elementData.Type)
+            {
+                case NaturalElementType.Tree:
+                    if (elementData.treeSprite != null && elementData.treeSprite.Length > 0)
+                    {
+                        grid.SetTile(gridPosition, elementData.treeSprite[0]);
+                    }
+
+                    break;
+                case NaturalElementType.Rock:
+                    if (elementData.rockSprite != null && elementData.rockSprite.Length > 0)
+                    {
+                        grid.SetTile(gridPosition, elementData.rockSprite[0]);
+                    }
+
+                    break;
+                case NaturalElementType.Water:
+                    if (elementData.waterSprite != null && elementData.waterSprite.Length > 0)
+                    {
+                        grid.SetTile(gridPosition, elementData.waterSprite[0]);
+                    }
+
+                    break;
+            }
+        }
+        else
+        {
+            Debug.LogError("Le prefab n'a pas de composant NaturalElementInstance !");
+        }
+    }
+
+
 
 }
