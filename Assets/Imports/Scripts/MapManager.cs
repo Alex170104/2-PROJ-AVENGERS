@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using Imports.Scripts.Natural_Element;
 using Imports.ScriptableObjects.Natural_Elements;
-
+using Random = UnityEngine.Random;
 
 
 public class MapManager : MonoBehaviour
@@ -325,6 +325,23 @@ public class MapManager : MonoBehaviour
         NaturalElementInstance instance = newElement.GetComponent<NaturalElementInstance>();
         if (instance != null)
         {
+            if (elementData.Type == NaturalElementType.Tree)
+            {
+                int randomValue = Random.Range(1, 101);
+                if (randomValue <= 60)
+                {
+                    elementData.woodYield = 1; // 60% chance to yield 1 wood
+                }
+                else if(randomValue <= 90)
+                {
+                    elementData.woodYield = 2; // 30% chance to yield 2 wood
+                }
+                else
+                {
+                    elementData.woodYield = 3; // 10% chance to yield 3 wood
+                }
+            }
+            
             instance.Init(elementData, gridPosition);
 
             switch (elementData.Type)

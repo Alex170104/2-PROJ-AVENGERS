@@ -8,6 +8,7 @@ namespace Imports.ScriptableObjects.Natural_Elements
     public class NaturalElement : ScriptableObject
     {
         public NaturalElementType Type;
+        public int woodYield;
         
         [Header("Tree Settings")]
         [SerializeField, HideInInspector] public TileBase[] treeSprite;

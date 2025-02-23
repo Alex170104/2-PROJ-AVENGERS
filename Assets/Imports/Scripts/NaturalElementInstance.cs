@@ -22,6 +22,7 @@ namespace Imports.Scripts
         {
             this.naturalElement = ScriptableObject.CreateInstance<NaturalElement>();
             this.naturalElement.Type = elementData.Type;
+            this.naturalElement.woodYield = elementData.woodYield;
             
             this.naturalElement.treeSprite = elementData.treeSprite;
             this.naturalElement.rockSprite = elementData.rockSprite;
