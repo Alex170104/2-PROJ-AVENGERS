@@ -164,7 +164,15 @@ public class MapManager : MonoBehaviour
             }
             else
             {
-                Debug.Log("Aucun bâtiment sélectionné !");
+                TileBase tile = grid.GetTile(gridPos);
+                if (tile != null)
+                {
+                    Debug.Log("Sprite name: " + tile.name);
+                }
+                else
+                {
+                    Debug.Log("No sprite found at this position.");
+                }
             }
         }
 
@@ -373,7 +381,4 @@ public class MapManager : MonoBehaviour
             Debug.LogError("Le prefab n'a pas de composant NaturalElementInstance !");
         }
     }
-
-
-
 }
