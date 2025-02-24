@@ -4,8 +4,6 @@ using System.Collections.Generic;
 using Imports.Scripts;
 using Imports.Scripts.PRODUCTION_Buildings;
 using UnityEngine;
-
-
     
 public class BuildingManager : MonoBehaviour
 {

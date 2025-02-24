@@ -24,7 +24,7 @@ public class MapManager : MonoBehaviour
     private NaturalElement selectedNaturalElementData;
     
     private bool editMod;
-    private bool editNaturalElementMode; 
+    private bool editNaturalElementMode;
     [SerializeField] private informationsTiles informationFromTiles;
     
     public GameObject buildingPrefab;
@@ -42,6 +42,7 @@ public class MapManager : MonoBehaviour
     [SerializeField] private NaturalElement rockData;
     [SerializeField] private NaturalElement waterData;
     
+    private int availableWood = 100;
     
     
 
@@ -168,12 +169,10 @@ public class MapManager : MonoBehaviour
             if (editNaturalElementMode)
             {
                 PlaceNaturalElement(gridPos, selectedNaturalElementData);
-                // editNaturalElementMode = false;
             }
             else if (editMod)
             {
                 PlaceBuilding(gridPos, selectedBuildingData);
-                // editMod = false;
             }
         }
     }
@@ -197,10 +196,18 @@ public class MapManager : MonoBehaviour
             Debug.LogError("Aucun prefab assigné à 'buildingPrefab' !");
             return;
         }
+        
+        // Check if the required resources are available
+        if (!HasRequiredResources(buildingData))
+        {
+            Debug.LogError("❌ Pas assez de ressources pour placer ce bâtiment !");
+            return;
+        }
 
         // Check if there is enough population to place the building
         var checkPopulation = buildingManager.CheckPopulation();
-        int requiredWorkers = GetRequiredWorkersForBuildingType(buildingData.Type);
+        int requiredWorkers = GetRequiredWorkersForBuildingType(buildingData);
+        int requiredWood = GetRequiredWoodForBuildingType(buildingData);
         if (checkPopulation.currentPopulation < requiredWorkers)
         {
             Debug.LogError("❌ Pas assez de population pour placer ce bâtiment !");
@@ -217,10 +224,12 @@ public class MapManager : MonoBehaviour
         BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
         if (instance != null)
         {
-            Debug.Log("🏗️ Placement du bâtiment... with sprite: " + buildingData.houseSprite); // OK
             instance.Init(buildingData, gridPosition);
             buildingManager.AddBuilding(instance);
             InitializeResources();
+            
+            // Pour déduire les ressources nécessaires
+            // DeductResources(buildingData);
 
             // Update the Tilemap with the new TileBase
             switch (buildingData.Type)
@@ -250,10 +259,33 @@ public class MapManager : MonoBehaviour
                     }
                     break;
             }
+            
+            // Start construction process
+            StartCoroutine(CompleteBuildingConstruction(instance));
+            
         }
         else
         {
             Debug.LogError("Le prefab n'a pas de composant BuildingInstance !");
+        }
+    }
+    
+    private IEnumerator CompleteBuildingConstruction(BuildingInstance instance)
+    {
+        yield return new WaitForSeconds(5f);
+        instance.isUnderConstruction = false;
+    }
+    
+    private bool HasRequiredResources(Building buildingData)
+    {
+        switch (buildingData.Type)
+        {
+            case BuildingType.WoodCutter:
+                return availableWood >= buildingData.requiredWoodWoodCutter;
+            case BuildingType.House:
+                return availableWood >= buildingData.requiredWoodHouse;
+            default:
+                return true;
         }
     }
     
@@ -289,18 +321,29 @@ public class MapManager : MonoBehaviour
         }
     }
     
-    public int GetRequiredWorkersForBuildingType(BuildingType buildingType)
+    public int GetRequiredWorkersForBuildingType(Building buildingData)
     {
-        switch (buildingType)
+        switch (buildingData.Type)
         {
             case BuildingType.WoodCutter:
-                return 2; // Adjust based on your requirements
+                return buildingData.workerWoodCutterRequired;
             case BuildingType.StoneQuarry:
-                return 2; // Adjust based on your requirements
+                return buildingData.workerStoneQuarryRequired;
             case BuildingType.Inventory:
-                return 1; // Adjust based on your requirements
+                return buildingData.workerInventoryRequired;
+            default:
+                return 0;
+        }
+    }
+    
+    public int GetRequiredWoodForBuildingType(Building buildingData)
+    {
+        switch (buildingData.Type)
+        {
+            case BuildingType.WoodCutter:
+                return buildingData.requiredWoodWoodCutter;
             case BuildingType.House:
-                return 0; // Houses do not require workers
+                return buildingData.requiredWoodHouse;
             default:
                 return 0;
         }
@@ -320,7 +363,7 @@ public class MapManager : MonoBehaviour
             grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
         GameObject newElement = Instantiate(naturalElementPrefab, worldPosition, Quaternion.identity);
 
-        newElement.name = $"{GetBuildingIcon(elementData.Type.ToString())}{elementData.Type}_{buildingCounter++}";
+        newElement.name = $"{GetElementIcon(elementData.Type.ToString())}{elementData.Type}_{buildingCounter++}";
 
         NaturalElementInstance instance = newElement.GetComponent<NaturalElementInstance>();
         if (instance != null)

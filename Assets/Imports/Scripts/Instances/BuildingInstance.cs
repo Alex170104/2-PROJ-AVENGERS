@@ -9,6 +9,7 @@ namespace Imports.Scripts
         public Building building;
         public BuildingManager buildingManager;
         public Vector3Int position;
+        public bool isUnderConstruction;
         public bool isActive;
         private SpriteRenderer spriteRenderer;
         
@@ -58,6 +59,8 @@ namespace Imports.Scripts
         {
             this.building = ScriptableObject.CreateInstance<Building>();
             this.building.Type = buildingData.Type;
+            
+            isUnderConstruction = true;
             
             this.building.woodCutterSprite = buildingData.woodCutterSprite;
             this.building.stoneQuarrySprite = buildingData.stoneQuarrySprite;
@@ -116,5 +119,11 @@ namespace Imports.Scripts
                     break;
             }
         }
+        
+        public void Construct()
+        {
+            isUnderConstruction = false;
+        }
+        
     }
 }
