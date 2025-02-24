@@ -3,20 +3,24 @@ using System.Collections.ObjectModel;
 
 namespace Imports.Scripts.Map
 {
-    public class DicoSpriteToType
+    public static class DicoSpriteToType
     {
-        private Dictionary<string, string> dico;
+        private static Dictionary<string, string> dico;
 
-        public DicoSpriteToType()
+        static DicoSpriteToType()
         {
             var dictionary = new Dictionary<string, string>
             {
-                { "Apple", "Grass" },
-                { "Banana", "Water" }
+                {"Overworld_353", "Grass"},
+                {"Overworld_354", "Grass"},
+                {"Overworld_384", "Grass"},
+                {"Overworld_386", "Grass"},
+                {"Overworld_387", "Grass"},
+                {"Overworld_119", "Water"}
             };
         }
 
-        public string GetTypeFromSprite(string spriteName)
+        public static string GetTypeFromSprite(string spriteName)
         {
             if (dico.TryGetValue(spriteName, out string type))
             {

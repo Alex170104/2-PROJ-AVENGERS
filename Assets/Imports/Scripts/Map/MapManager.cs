@@ -1,15 +1,10 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using Imports.Scripts;
 using Imports.Scripts.PRODUCTION_Buildings;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using Imports.Scripts.Map;
 using Imports.Scripts.Natural_Element;
 using Imports.ScriptableObjects.Natural_Elements;
-
-
 
 public class MapManager : MonoBehaviour
 {
@@ -168,6 +163,7 @@ public class MapManager : MonoBehaviour
                 if (tile != null)
                 {
                     Debug.Log("Sprite name: " + tile.name);
+                    Debug.Log("Type: " + DicoSpriteToType.GetTypeFromSprite(tile.name));
                 }
                 else
                 {
