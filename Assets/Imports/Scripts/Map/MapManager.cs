@@ -2,7 +2,6 @@ using Imports.Scripts;
 using Imports.Scripts.PRODUCTION_Buildings;
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using Imports.Scripts.Map;
 using Imports.Scripts.Natural_Element;
 using Imports.ScriptableObjects.Natural_Elements;
 
@@ -162,8 +161,7 @@ public class MapManager : MonoBehaviour
                 TileBase tile = grid.GetTile(gridPos);
                 if (tile != null)
                 {
-                    Debug.Log("Sprite name: " + tile.name);
-                    Debug.Log("Type: " + DicoSpriteToType.GetTypeFromSprite(tile.name));
+                    Debug.Log("Sprite name: " + tile.name + "  Type: " + GetTypeFromSprite(tile.name));
                 }
                 else
                 {
@@ -188,6 +186,27 @@ public class MapManager : MonoBehaviour
                 // editMod = false;
             }
         }
+    }
+    
+    private string GetTypeFromSprite(string spriteName)
+    {
+        if (spriteName.ToLower().Contains("grass"))
+        {
+            return "grass";
+        }
+        if (spriteName.ToLower().Contains("sand"))
+        {
+            return "sand";
+        }
+        if (spriteName.ToLower().Contains("water"))
+        {
+            return "water";
+        }
+        if (spriteName.ToLower().Contains("road"))
+        {
+            return "road";
+        }
+        return string.Empty;
     }
     
     private BuildingInstance GetBuildingInstanceAtPosition(Vector3Int position)
