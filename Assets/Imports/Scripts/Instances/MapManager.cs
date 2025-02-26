@@ -31,6 +31,7 @@ public class MapManager : MonoBehaviour
     
     [SerializeField] private Building woodCutterData;
     [SerializeField] private Building stoneQuarryData;
+    [SerializeField] private Building farmBerryData;
     [SerializeField] private Building inventoryData;
     [SerializeField] private Building houseData;
     
@@ -42,10 +43,9 @@ public class MapManager : MonoBehaviour
     [SerializeField] private NaturalElement rockData;
     [SerializeField] private NaturalElement waterData;
     
+    // Ressources qui seront dans le Resources Manager
     private int availableWood = 100;
     
-    
-
     //Permet de créer le GO qui va contenir les buildings 
     private void Start()
     {
@@ -143,6 +143,14 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = true;
             Debug.Log("💧 Mode placement: Water");
         }
+        
+        if (Input.GetKeyDown(KeyCode.Alpha9))
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = farmBerryData;
+            editMod = true;
+            Debug.Log("🍓 Mode placement: FarmBerry");
+        }
 
         
         if ((!editMod && Input.GetMouseButtonDown(0)) || (!editNaturalElementMode && Input.GetMouseButtonDown(0)))
@@ -207,7 +215,6 @@ public class MapManager : MonoBehaviour
         // Check if there is enough population to place the building
         var checkPopulation = buildingManager.CheckPopulation();
         int requiredWorkers = GetRequiredWorkersForBuildingType(buildingData);
-        int requiredWood = GetRequiredWoodForBuildingType(buildingData);
         if (checkPopulation.currentPopulation < requiredWorkers)
         {
             Debug.LogError("❌ Pas assez de population pour placer ce bâtiment !");
@@ -258,6 +265,13 @@ public class MapManager : MonoBehaviour
                         grid.SetTile(gridPosition, buildingData.houseSprite[0]);
                     }
                     break;
+                
+                case BuildingType.FarmBerry:
+                    if (buildingData.berryFarmSprite != null && buildingData.berryFarmSprite.Length > 0)
+                    {
+                        grid.SetTile(gridPosition, buildingData.berryFarmSprite[0]);
+                    }
+                    break;
             }
             
             // Start construction process
@@ -301,6 +315,8 @@ public class MapManager : MonoBehaviour
                 return "📦 ";
             case "House":
                 return "🏠 ";
+            case "FarmBerry":
+                return "🍓 ";
             default:
                 return string.Empty;
         }
@@ -331,6 +347,8 @@ public class MapManager : MonoBehaviour
                 return buildingData.workerStoneQuarryRequired;
             case BuildingType.Inventory:
                 return buildingData.workerInventoryRequired;
+            case BuildingType.FarmBerry:
+                return buildingData.workerFarmBerryRequired;
             default:
                 return 0;
         }

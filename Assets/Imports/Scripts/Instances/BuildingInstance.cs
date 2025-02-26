@@ -37,11 +37,18 @@ namespace Imports.Scripts
         public int workerInventoryRequired;
         public int inventoryStorageWOOD;
         public int inventoryStorageSTONE;
+        public int inventoryStorageBERRY;
         public int maxInventoryStorage;
         
         [Header("House")]
         public int population;
         public int maxPopulation;
+        
+        [Header("Farm Berry")]
+        public int workerFarmBerry;
+        public int workerFarmBerryRequired;
+        public int berryStorage;
+        public int maxBerryStorage;
 
         private void Awake()
         {
@@ -66,14 +73,17 @@ namespace Imports.Scripts
             this.building.stoneQuarrySprite = buildingData.stoneQuarrySprite;
             this.building.inventorySprite = buildingData.inventorySprite;
             this.building.houseSprite = buildingData.houseSprite;
+            this.building.berryFarmSprite = buildingData.berryFarmSprite;
             
             this.building.woodPerSecond = buildingData.woodPerSecond;
             this.building.stonePerSecond = buildingData.stonePerSecond;
+            this.building.berryPerSecond = buildingData.berryPerSecond;
             
             this.building.maxStorage = buildingData.maxStorage;
             
             this.building.maxWoodStorage = buildingData.maxWoodStorage;
             this.building.maxStoneStorage = buildingData.maxStoneStorage;
+            this.building.maxBerryStorage = buildingData.maxBerryStorage;
             
             this.position = gridPosition;
             this.level = 1;
@@ -88,6 +98,8 @@ namespace Imports.Scripts
             this.workerStoneQuarryRequired = buildingData.workerStoneQuarryRequired;
             this.workerInventory = buildingData.workerInventory;
             this.workerInventoryRequired = buildingData.workerInventoryRequired;
+            this.workerFarmBerry = buildingData.workerFarmBerry;
+            this.workerFarmBerryRequired = buildingData.workerFarmBerryRequired;
 
             switch (building.Type)
             {
@@ -112,6 +124,12 @@ namespace Imports.Scripts
                 case BuildingType.House:
                     requiredWood = 10;
                     requiredStone = 10;
+                    break;
+                
+                case BuildingType.FarmBerry:
+                    requiredWood = 10;
+                    requiredStone = 0;
+                    maxBerryStorage = building.maxBerryStorage;
                     break;
 
                 default:

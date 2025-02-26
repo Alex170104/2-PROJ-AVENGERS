@@ -15,12 +15,13 @@ MonoBehaviour:
   name: House
   description: Maison
   age: 1
-  Type: 4
+  Type: 5
   workerWoodCutter: 0
   workerWoodCutterRequired: 0
   woodPerSecond: 0
   woodStorage: 0
   maxWoodStorage: 0
+  requiredWoodWoodCutter: 0
   woodCutterSprite:
   - {fileID: 0}
   workerStoneQuarry: 0
@@ -39,5 +40,12 @@ MonoBehaviour:
   - {fileID: 0}
   population: 1
   maxPopulation: 4
+  requiredWoodHouse: 0
   houseSprite:
   - {fileID: 11400000, guid: c2d53070e622af04789195a4c6f4af9e, type: 2}
+  workerFarmBerry: 0
+  workerFarmBerryRequired: 0
+  berryPerSecond: 0
+  berryStorage: 0
+  maxBerryStorage: 0
+  berryFarmSprite: []

@@ -7,7 +7,6 @@ using UnityEngine;
     
 public class BuildingManager : MonoBehaviour
 {
-    // private Building building;
     private MapManager mapManager;
     public List<BuildingInstance> buildings = new List<BuildingInstance>();
     private bool isGeneratingResources = false;
@@ -57,6 +56,8 @@ public class BuildingManager : MonoBehaviour
                 return buildingInstance.workerStoneQuarryRequired;
             case BuildingType.Inventory:
                 return buildingInstance.workerInventoryRequired;
+            case BuildingType.FarmBerry:
+                return buildingInstance.workerFarmBerryRequired;
             default:
                 return 0;
         }
@@ -86,6 +87,8 @@ public class BuildingManager : MonoBehaviour
                 return buildingInstance.workerStoneQuarry >= buildingInstance.workerStoneQuarryRequired;
             case BuildingType.Inventory:
                 return buildingInstance.workerInventory >= buildingInstance.workerInventoryRequired;
+            case BuildingType.FarmBerry:
+                return buildingInstance.workerFarmBerry >= buildingInstance.workerFarmBerryRequired;
             default:
                 return false;
         }
@@ -132,6 +135,10 @@ public class BuildingManager : MonoBehaviour
                 buildingInstance.workerInventory++;
                 workersAdded = 1;
                 break;
+            case BuildingType.FarmBerry:
+                buildingInstance.workerFarmBerry++;
+                workersAdded = 1;
+                break;
         }
 
         currentPopulation -= workersAdded;
@@ -146,6 +153,7 @@ public class BuildingManager : MonoBehaviour
             totalRequiredPopulation += buildingInstance.workerWoodCutterRequired - buildingInstance.workerWoodCutter;
             totalRequiredPopulation += buildingInstance.workerStoneQuarryRequired - buildingInstance.workerStoneQuarry;
             totalRequiredPopulation += buildingInstance.workerInventoryRequired - buildingInstance.workerInventory;
+            totalRequiredPopulation += buildingInstance.workerFarmBerryRequired - buildingInstance.workerFarmBerry;
         }
         
         int currentPopulation = 0;
@@ -203,6 +211,16 @@ public class BuildingManager : MonoBehaviour
                         AddXP(buildingInstance, stoneGenerated);
                     }
                     break;
+                
+                case BuildingType.FarmBerry:
+                    if (buildingInstance.berryStorage < buildingInstance.maxBerryStorage)
+                    {
+                        int berryGenerated = buildingInstance.building.berryPerSecond;
+                        buildingInstance.berryStorage += berryGenerated;
+                        buildingInstance.berryStorage = Mathf.Min(buildingInstance.berryStorage, buildingInstance.maxBerryStorage);
+                        AddXP(buildingInstance, berryGenerated);
+                    }
+                    break;
             }
         }
 
@@ -241,6 +259,15 @@ public class BuildingManager : MonoBehaviour
                         inventoryBuildingInstance.inventoryStorageSTONE += stoneToTransfer;
                     }
                     break;
+                
+                case BuildingType.FarmBerry:
+                    if (buildingInstance.berryStorage > 0)
+                    {
+                        int berryToTransfer = Mathf.Min(buildingInstance.berryStorage, 10);
+                        buildingInstance.berryStorage -= berryToTransfer;
+                        inventoryBuildingInstance.inventoryStorageBERRY += berryToTransfer;
+                    }
+                    break;
             }
         }
     }
@@ -262,6 +289,7 @@ public class BuildingManager : MonoBehaviour
             return buildingInstance.currentXP >= buildingInstance.xpToNextLevel &&
                    inventoryBuildingInstance.inventoryStorageWOOD >= buildingInstance.requiredWood &&
                    inventoryBuildingInstance.inventoryStorageSTONE >= buildingInstance.requiredStone;
+
         }
         else
         {
@@ -293,6 +321,8 @@ public class BuildingManager : MonoBehaviour
         buildingInstance.building.maxWoodStorage += 10;
         buildingInstance.building.stonePerSecond += 1;
         buildingInstance.building.maxStoneStorage += 10;
+        buildingInstance.building.berryPerSecond += 1;
+        buildingInstance.building.maxBerryStorage += 10;
         buildingInstance.building.maxStorage += 20;
         buildingInstance.requiredWood = Mathf.RoundToInt(Mathf.Max(1, buildingInstance.requiredWood) * 1.5f);
         buildingInstance.requiredStone = Mathf.RoundToInt(Mathf.Max(1, buildingInstance.requiredStone) * 1.5f);

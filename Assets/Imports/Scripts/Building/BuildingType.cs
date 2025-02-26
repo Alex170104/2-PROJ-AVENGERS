@@ -5,7 +5,8 @@ namespace Imports.Scripts.PRODUCTION_Buildings
         WoodCutter,
         StoneQuarry,
         Inventory,
-        Farm,
+        FarmBerry,
+        FarmWheat,
         House
     }
 }
