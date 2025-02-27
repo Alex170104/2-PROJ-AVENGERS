@@ -19,6 +19,12 @@ namespace Imports.Scripts
                     EditorGUILayout.LabelField("🌳 Tree Settings", EditorStyles.boldLabel);
                     EditorGUILayout.IntField("woodYield", naturalElementInstance.naturalElement.woodYield);
                     break;
+                
+                case NaturalElementType.BerryBush:
+                    EditorGUILayout.Space();
+                    EditorGUILayout.LabelField("🍓 Berry Settings", EditorStyles.boldLabel);
+                    EditorGUILayout.IntField("berryYield", naturalElementInstance.naturalElement.berryYield);
+                    break;
             }
         }
     }

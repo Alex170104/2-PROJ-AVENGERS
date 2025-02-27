@@ -27,6 +27,7 @@ namespace Imports.Scripts
             this.naturalElement.treeSprite = elementData.treeSprite;
             this.naturalElement.rockSprite = elementData.rockSprite;
             this.naturalElement.waterSprite = elementData.waterSprite;
+            this.naturalElement.berrySprite = elementData.berrySprite;
             
             this.position = gridPosition;
 

@@ -116,6 +116,7 @@ namespace Imports.Scripts
                     EditorGUILayout.LabelField("🏠 House Settings", EditorStyles.boldLabel);
                     building.population = EditorGUILayout.IntField("Population", building.population);
                     building.maxPopulation = EditorGUILayout.IntField("Max Population", building.maxPopulation);
+                    building.berryStorageHouse = EditorGUILayout.IntField("Berry Storage", building.berryStorageHouse);
                     // Display and edit the TileBase array
                     EditorGUILayout.LabelField("Sprite House");
                     if (building.houseSprite != null)

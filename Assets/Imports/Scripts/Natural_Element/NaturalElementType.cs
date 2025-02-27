@@ -4,6 +4,7 @@ namespace Imports.Scripts.Natural_Element
     {
         Tree,
         Rock,
-        Water
+        Water,
+        BerryBush
     }
 }

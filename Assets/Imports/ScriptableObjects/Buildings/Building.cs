@@ -41,6 +41,7 @@ public class Building : ScriptableObject
     [SerializeField, HideInInspector] public int population;
     [SerializeField, HideInInspector] public int maxPopulation;
     [SerializeField, HideInInspector] public int requiredWoodHouse;
+    [SerializeField, HideInInspector] public int berryStorageHouse;
     [SerializeField, HideInInspector] public TileBase[] houseSprite;
     
     [Header("Farm Berry Settings")]

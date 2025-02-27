@@ -268,6 +268,16 @@ public class BuildingManager : MonoBehaviour
                         inventoryBuildingInstance.inventoryStorageBERRY += berryToTransfer;
                     }
                     break;
+                
+                case BuildingType.House:
+                    if (buildingInstance.population > 0 && inventoryBuildingInstance.inventoryStorageBERRY > 0 && buildingInstance.berryStorageHouse < buildingInstance.population * 5)
+                    {
+                        int berriesNeeded = buildingInstance.population * 5;
+                        int berriesToTransfer = Mathf.Min(inventoryBuildingInstance.inventoryStorageBERRY, berriesNeeded);
+                        inventoryBuildingInstance.inventoryStorageBERRY -= berriesToTransfer;
+                        buildingInstance.berryStorageHouse += berriesToTransfer;
+                    }
+                    break;
             }
         }
     }
@@ -327,4 +337,6 @@ public class BuildingManager : MonoBehaviour
         buildingInstance.requiredWood = Mathf.RoundToInt(Mathf.Max(1, buildingInstance.requiredWood) * 1.5f);
         buildingInstance.requiredStone = Mathf.RoundToInt(Mathf.Max(1, buildingInstance.requiredStone) * 1.5f);
     }
+    
+    
 }

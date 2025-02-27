@@ -43,6 +43,7 @@ namespace Imports.Scripts
         [Header("House")]
         public int population;
         public int maxPopulation;
+        public int berryStorageHouse;
         
         [Header("Farm Berry")]
         public int workerFarmBerry;
@@ -124,6 +125,7 @@ namespace Imports.Scripts
                 case BuildingType.House:
                     requiredWood = 10;
                     requiredStone = 10;
+                    berryStorageHouse = building.berryStorageHouse;
                     break;
                 
                 case BuildingType.FarmBerry:

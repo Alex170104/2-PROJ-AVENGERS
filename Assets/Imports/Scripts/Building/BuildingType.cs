@@ -6,7 +6,6 @@ namespace Imports.Scripts.PRODUCTION_Buildings
         StoneQuarry,
         Inventory,
         FarmBerry,
-        FarmWheat,
         House
     }
 }

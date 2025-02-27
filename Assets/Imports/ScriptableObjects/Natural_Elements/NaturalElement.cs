@@ -9,6 +9,7 @@ namespace Imports.ScriptableObjects.Natural_Elements
     {
         public NaturalElementType Type;
         public int woodYield;
+        public int berryYield;
         
         [Header("Tree Settings")]
         [SerializeField, HideInInspector] public TileBase[] treeSprite;
@@ -18,5 +19,8 @@ namespace Imports.ScriptableObjects.Natural_Elements
         
         [Header("Water Settings")]
         [SerializeField, HideInInspector] public TileBase[] waterSprite;
+        
+        [Header("Berry Settings")]
+        [SerializeField, HideInInspector] public TileBase[] berrySprite;
     }
 }

@@ -48,6 +48,7 @@ namespace Imports.Scripts
                     EditorGUILayout.LabelField("House Settings", EditorStyles.boldLabel);
                     buildingInstance.population = EditorGUILayout.IntField("Population", buildingInstance.population);
                     buildingInstance.maxPopulation = EditorGUILayout.IntField("Max Population", buildingInstance.maxPopulation);
+                    buildingInstance.berryStorageHouse = EditorGUILayout.IntField("Berry Storage", buildingInstance.berryStorageHouse);
                     break;
             
                 case BuildingType.FarmBerry:

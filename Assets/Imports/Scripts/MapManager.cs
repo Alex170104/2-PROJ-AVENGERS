@@ -42,6 +42,7 @@ public class MapManager : MonoBehaviour
     [SerializeField] private NaturalElement treeData;
     [SerializeField] private NaturalElement rockData;
     [SerializeField] private NaturalElement waterData;
+    [SerializeField] private NaturalElement berryData;
     
     // Ressources qui seront dans le Resources Manager
     private int availableWood = 100;
@@ -131,9 +132,9 @@ public class MapManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha7))
         {
             editMod = false;
-            selectedNaturalElementData = rockData;
+            selectedNaturalElementData = berryData;
             editNaturalElementMode = true;
-            Debug.Log("🪨 Mode placement: Rock");
+            Debug.Log("🍓 Mode placement: BerryBush");
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha8))
@@ -332,6 +333,8 @@ public class MapManager : MonoBehaviour
                 return "🪨 ";
             case "Water":
                 return "💧 ";
+            case "BerryBush":
+                return "🍓 ";
             default:
                 return string.Empty;
         }
@@ -354,18 +357,18 @@ public class MapManager : MonoBehaviour
         }
     }
     
-    public int GetRequiredWoodForBuildingType(Building buildingData)
-    {
-        switch (buildingData.Type)
-        {
-            case BuildingType.WoodCutter:
-                return buildingData.requiredWoodWoodCutter;
-            case BuildingType.House:
-                return buildingData.requiredWoodHouse;
-            default:
-                return 0;
-        }
-    }
+    // public int GetRequiredWoodForBuildingType(Building buildingData)
+    // {
+    //     switch (buildingData.Type)
+    //     {
+    //         case BuildingType.WoodCutter:
+    //             return buildingData.requiredWoodWoodCutter;
+    //         case BuildingType.House:
+    //             return buildingData.requiredWoodHouse;
+    //         default:
+    //             return 0;
+    //     }
+    // }
 
     public void PlaceNaturalElement(Vector3Int gridPosition, NaturalElement elementData)
     {
@@ -403,6 +406,23 @@ public class MapManager : MonoBehaviour
                 }
             }
             
+            if (elementData.Type == NaturalElementType.BerryBush)
+            {
+                int randomValue = Random.Range(1, 101);
+                if (randomValue <= 60)
+                {
+                    elementData.berryYield = 1; // 60% chance to yield 1 berry
+                }
+                else if(randomValue <= 90)
+                {
+                    elementData.berryYield = 2; // 30% chance to yield 2 berry
+                }
+                else
+                {
+                    elementData.berryYield = 3; // 10% chance to yield 3 berry
+                }
+            }
+            
             instance.Init(elementData, gridPosition);
 
             switch (elementData.Type)
@@ -425,6 +445,14 @@ public class MapManager : MonoBehaviour
                     if (elementData.waterSprite != null && elementData.waterSprite.Length > 0)
                     {
                         grid.SetTile(gridPosition, elementData.waterSprite[0]);
+                    }
+
+                    break;
+                
+                case NaturalElementType.BerryBush:
+                    if (elementData.berrySprite != null && elementData.berrySprite.Length > 0)
+                    {
+                        grid.SetTile(gridPosition, elementData.berrySprite[0]);
                     }
 
                     break;

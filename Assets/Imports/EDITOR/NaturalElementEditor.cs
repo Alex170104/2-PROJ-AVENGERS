@@ -106,6 +106,35 @@ namespace Imports.Scripts
                     }
 
                     break;
+                
+                case NaturalElementType.BerryBush:
+                    EditorGUILayout.Space();
+                    EditorGUILayout.LabelField("🍓 Berry Settings", EditorStyles.boldLabel);
+                    // Display and edit the TileBase array
+                    EditorGUILayout.LabelField("Sprite Berry");
+                    if (naturalElement.berrySprite != null)
+                    {
+                        for (int i = 0; i < naturalElement.berrySprite.Length; i++)
+                        {
+                            naturalElement.berrySprite[i] = (TileBase)EditorGUILayout.ObjectField($"Element {i}",
+                                naturalElement.berrySprite[i], typeof(TileBase), false);
+                        }
+                    }
+
+                    if (GUILayout.Button("Add TileBase"))
+                    {
+                        Array.Resize(ref naturalElement.berrySprite, naturalElement.berrySprite.Length + 1);
+                    }
+
+                    if (GUILayout.Button("Remove Last TileBase"))
+                    {
+                        if (naturalElement.berrySprite.Length > 0)
+                        {
+                            Array.Resize(ref naturalElement.berrySprite, naturalElement.berrySprite.Length - 1);
+                        }
+                    }
+
+                    break;
             }
         }
     }
