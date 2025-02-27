@@ -218,8 +218,16 @@ public class MapManager : MonoBehaviour
         int requiredWorkers = GetRequiredWorkersForBuildingType(buildingData);
         if (checkPopulation.currentPopulation < requiredWorkers)
         {
-            Debug.LogError("❌ Pas assez de population pour placer ce bâtiment !");
-            return;
+            // Ajoute de la population aux maison tant qu'il y a des places disponibles
+            AddPopulationToHouse(checkPopulation.currentPopulation, requiredWorkers);
+            
+            checkPopulation = buildingManager.CheckPopulation();
+            
+            if (checkPopulation.currentPopulation < requiredWorkers)
+            {
+                Debug.LogError("❌ Pas assez de population pour placer ce bâtiment !");
+                return;
+            }
         }
         
         grid.SetTile(gridPosition, null);
@@ -282,6 +290,27 @@ public class MapManager : MonoBehaviour
         else
         {
             Debug.LogError("Le prefab n'a pas de composant BuildingInstance !");
+        }
+    }
+    
+    private void AddPopulationToHouse(int currentPopulation, int requiredWorkers)
+    {
+        int populationToAdd = requiredWorkers - currentPopulation;
+        
+        foreach (var building in buildingManager.buildings)
+        {
+            if (building.building.Type == BuildingType.House)
+            {
+                if (populationToAdd > 0 && building.populationWorkerHouse < building.maxPopulation)
+                {
+                    building.population += populationToAdd;
+                    populationToAdd = 0;
+                }
+                else if (populationToAdd == 0)
+                {
+                    break;
+                }
+            }
         }
     }
     

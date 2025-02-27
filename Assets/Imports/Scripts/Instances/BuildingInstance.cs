@@ -42,6 +42,7 @@ namespace Imports.Scripts
         
         [Header("House")]
         public int population;
+        public int populationWorkerHouse;
         public int maxPopulation;
         public int berryStorageHouse;
         
@@ -92,6 +93,7 @@ namespace Imports.Scripts
             this.xpToNextLevel = 10;
             
             this.population = buildingData.population;
+            this.populationWorkerHouse = buildingData.populationWorkerHouse;
             this.maxPopulation = buildingData.maxPopulation;
             this.workerWoodCutter = buildingData.workerWoodCutter;
             this.workerWoodCutterRequired = buildingData.workerWoodCutterRequired;

@@ -102,6 +102,7 @@ public class BuildingManager : MonoBehaviour
             {
                 int populationToDeduct = Math.Min(buildingInstance.population, workersAdded);
                 buildingInstance.population -= populationToDeduct;
+                buildingInstance.populationWorkerHouse += populationToDeduct;
                 workersAdded -= populationToDeduct;
 
                 if (workersAdded <= 0)
