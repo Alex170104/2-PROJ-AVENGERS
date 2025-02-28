@@ -61,9 +61,6 @@ namespace Imports.Scripts
             }
         }
         
-        
-        
-        
         public void Init(Building buildingData, Vector3Int gridPosition)
         {
             this.building = ScriptableObject.CreateInstance<Building>();

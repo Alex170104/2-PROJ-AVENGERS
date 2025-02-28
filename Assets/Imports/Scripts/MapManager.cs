@@ -8,6 +8,7 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 using Imports.Scripts.Natural_Element;
 using Imports.ScriptableObjects.Natural_Elements;
+using Imports.ScriptableObjects.Workers;
 using Random = UnityEngine.Random;
 
 
@@ -44,6 +45,12 @@ public class MapManager : MonoBehaviour
     [SerializeField] private NaturalElement waterData;
     [SerializeField] private NaturalElement berryData;
     
+    public GameObject workerPrefab;
+    
+    private Worker worker;
+    [SerializeField] private Worker workerData;
+    private WorkerManager workerManager;
+    
     // Ressources qui seront dans le Resources Manager
     private int availableWood = 100;
     
@@ -52,6 +59,7 @@ public class MapManager : MonoBehaviour
     {
         InitializeResources();
     }
+    
     private void InitializeResources()
     {
         if (buildingManager == null)
@@ -218,7 +226,7 @@ public class MapManager : MonoBehaviour
         int requiredWorkers = GetRequiredWorkersForBuildingType(buildingData);
         if (checkPopulation.currentPopulation < requiredWorkers)
         {
-            // Ajoute de la population aux maison tant qu'il y a des places disponibles
+            // Ajoute de la population aux maisons tant qu'il y a des places disponibles
             AddPopulationToHouse(checkPopulation.currentPopulation, requiredWorkers);
             
             checkPopulation = buildingManager.CheckPopulation();
@@ -272,6 +280,7 @@ public class MapManager : MonoBehaviour
                     if (buildingData.houseSprite != null && buildingData.houseSprite.Length > 0)
                     {
                         grid.SetTile(gridPosition, buildingData.houseSprite[0]);
+                        SpawnWorkers(buildingData, gridPosition);
                     }
                     break;
                 
@@ -291,6 +300,34 @@ public class MapManager : MonoBehaviour
         {
             Debug.LogError("Le prefab n'a pas de composant BuildingInstance !");
         }
+    }
+    
+    private void SpawnWorkers(Building buildingdata, Vector3Int gridPosition)
+    {
+        Debug.Log("👷 Spawning workers...");
+
+        Vector2 worldPosition = grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
+
+        for (int i = 0; i < buildingdata.population; i++)
+        {
+            GameObject newWorker = Instantiate(workerPrefab, worldPosition, Quaternion.identity);
+            WorkerInstance instance = newWorker.GetComponent<WorkerInstance>();
+            
+            newWorker.name = $"{GetWorkerIcon(workerData.name)}{workerData.name}_{buildingCounter++}";
+            
+            if (instance != null)
+            {
+                instance.Init(workerData, gridPosition);
+                workerManager.AddWorker(instance);
+            }
+        }
+    }
+    
+    private Vector3Int GetRandomPositionOnMap()
+    {
+        int randomX = Random.Range(0, grid.size.x);
+        int randomY = Random.Range(0, grid.size.y);
+        return new Vector3Int(randomX, randomY, 0);
     }
     
     private void AddPopulationToHouse(int currentPopulation, int requiredWorkers)
@@ -347,6 +384,17 @@ public class MapManager : MonoBehaviour
                 return "🏠 ";
             case "FarmBerry":
                 return "🍓 ";
+            default:
+                return string.Empty;
+        }
+    }
+    
+    private string GetWorkerIcon(string workerName)
+    {
+        switch (workerName)
+        {
+            case "Worker":
+                return "👷 ";
             default:
                 return string.Empty;
         }
