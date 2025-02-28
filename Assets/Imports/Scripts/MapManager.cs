@@ -280,7 +280,7 @@ public class MapManager : MonoBehaviour
                     if (buildingData.houseSprite != null && buildingData.houseSprite.Length > 0)
                     {
                         grid.SetTile(gridPosition, buildingData.houseSprite[0]);
-                        SpawnWorkers(buildingData, gridPosition);
+                        SpawnWorkers(buildingData, gridPosition, instance);
                     }
                     break;
                 
@@ -302,7 +302,7 @@ public class MapManager : MonoBehaviour
         }
     }
     
-    private void SpawnWorkers(Building buildingdata, Vector3Int gridPosition)
+    private void SpawnWorkers(Building buildingdata, Vector3Int gridPosition, BuildingInstance buildingInstance)
     {
         Debug.Log("👷 Spawning workers...");
 
@@ -317,7 +317,7 @@ public class MapManager : MonoBehaviour
             
             if (instance != null)
             {
-                instance.Init(workerData, gridPosition);
+                instance.Init(workerData, gridPosition, buildingInstance);
                 workerManager.AddWorker(instance);
             }
         }

@@ -16,6 +16,7 @@ namespace Imports.Scripts
         public int thirst;
         public int age;
         public int speed;
+        public BuildingInstance assignedHouse;
         
         private void Awake()
         {
@@ -25,8 +26,16 @@ namespace Imports.Scripts
                 Debug.LogError("No SpriteRenderer found on the WorkerInstance!");
             }
         }
+        
+        private void Start()
+        {
+            if (workerManager != null)
+            {
+                // workerManager.MoveWorkerToPosition(this);
+            }
+        }
 
-        public void Init(Worker workerdata, Vector3Int gridPosition)
+        public void Init(Worker workerdata, Vector3Int gridPosition, BuildingInstance house)
         {
             worker = ScriptableObject.CreateInstance<Worker>();
             
@@ -39,6 +48,14 @@ namespace Imports.Scripts
             worker.speed = workerdata.speed;
             
             position = gridPosition;
+            assignedHouse = house;
+            
+            workerManager.MoveWorkerToPosition(gridPosition);
+        }
+        
+        public BuildingInstance GetAssignedHouse()
+        {
+            return assignedHouse;
         }
     }
 }

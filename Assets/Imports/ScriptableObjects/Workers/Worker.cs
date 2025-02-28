@@ -1,3 +1,4 @@
+using Imports.Scripts;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -12,6 +13,6 @@ namespace Imports.ScriptableObjects.Workers
         public int thirst;
         public int age;
         public int speed;
-        [SerializeField, HideInInspector] public TileBase[] workerSprite;
+        public TileBase[] workerSprite;
     }
 }

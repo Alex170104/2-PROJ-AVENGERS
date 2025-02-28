@@ -12,21 +12,21 @@ namespace Imports.Scripts
         
         public GameObject workerPrefab;
         private List<WorkerInstance> workers = new List<WorkerInstance>();
+        private WorkerManager workerManager;
         
         private void Update()
         {
             MoveTowardsTarget();
         }
-
-        private void MoveTowardsTarget()
+        
+        public void MoveTowardsTarget()
         {
-            Vector3 targetWorldPosition = new Vector3(targetPosition.x, transform.position.y, -1);
-            transform.position = Vector3.MoveTowards(transform.position, targetWorldPosition, speed * Time.deltaTime);
-            
-            if (transform.position == targetWorldPosition)
+            if (Time.time % 3 < Time.deltaTime)
             {
-                Debug.Log("Worker arrived at target position!");
+                targetPosition = new Vector3Int(UnityEngine.Random.Range(0, 10), UnityEngine.Random.Range(0, 10), 0);
             }
+            Vector3 targetWorldPosition = new Vector3(targetPosition.x, targetPosition.y, -1);
+            transform.position = Vector3.MoveTowards(transform.position, targetWorldPosition, speed * Time.deltaTime);
         }
         
         public void SetTargetPosition(Vector3Int newPosition)
@@ -38,10 +38,11 @@ namespace Imports.Scripts
         {
             workers.Add(workerInstance);
         }
-
-        public void MoveWorkerToPosition(WorkerManager workerManager, Vector3Int targetPosition)
+        
+        public void MoveWorkerToPosition(Vector3Int targetPosition)
         {
             workerManager.SetTargetPosition(targetPosition);
         }
+        
     }
 }
