@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using Imports.Scripts;
 using Imports.Scripts.PRODUCTION_Buildings;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Imports.Scripts.Natural_Element;
@@ -21,7 +20,6 @@ public class MapManager : MonoBehaviour
     private Building selectedBuildingData;
     private BuildingManager buildingManager;
     private BuildingInstance buildingInstance;
-    [SerializeField] private RessourceManager ressourceManager;
     
     private NaturalElement selectedNaturalElementData;
     
@@ -36,7 +34,6 @@ public class MapManager : MonoBehaviour
     [SerializeField] private Building farmBerryData;
     [SerializeField] private Building inventoryData;
     [SerializeField] private Building houseData;
-    [SerializeField] private Building campfireData;
     
     private int buildingCounter = 0;
     
@@ -83,15 +80,7 @@ public class MapManager : MonoBehaviour
     //Premièrement récupére une touche du clavier pour choisir le type de bâtiment à placer
     // Ensuite lorsque l'utilisateur clique sur la map, on récupère la position de la souris et on place le bâtiment
     private void Update()
-{
-    //informationFromTiles.displayRessources(ressourceManager.getTotalWood(), ressourceManager.getTotalStone(), ressourceManager.getTotalWoodStorage(), ressourceManager.getTotalStoneStore());
-        if (Input.GetKeyDown(KeyCode.Alpha0))
-        {
-            editNaturalElementMode = false;
-            selectedBuildingData = campfireData;
-            editMod = true;
-            Debug.Log("🔥 Mode placement: Campfire");
-        }
+    {
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
             editNaturalElementMode = false;
@@ -212,27 +201,6 @@ public class MapManager : MonoBehaviour
         }
     }
     
-    private string GetTypeFromSprite(string spriteName)
-    {
-        if (spriteName.ToLower().Contains("grass"))
-        {
-            return "grass";
-        }
-        if (spriteName.ToLower().Contains("sand"))
-        {
-            return "sand";
-        }
-        if (spriteName.ToLower().Contains("water"))
-        {
-            return "water";
-        }
-        if (spriteName.ToLower().Contains("road"))
-        {
-            return "road";
-        }
-        return string.Empty;
-    }
-    
     private BuildingInstance GetBuildingInstanceAtPosition(Vector3Int position)
     {
         foreach (var building in buildingManager.buildings)
@@ -244,41 +212,21 @@ public class MapManager : MonoBehaviour
         }
         return null;
     }
-    private bool IsBuildingAtPosition(Vector3Int position)
-    {
-        foreach (var building in buildingManager.buildings)
-        {
-            if (building.position == position)
-            {
-                return true;
-            }
-        }
-        return false;
-    }
-    
-    
-    
-    
     
     public void PlaceBuilding(Vector3Int gridPosition, Building buildingData)
-{
-    if (buildingPrefab == null)
     {
-        Debug.LogError("Aucun prefab assigné à 'buildingPrefab' !");
-        return;
-    }
-    
-    if (IsBuildingAtPosition(gridPosition))
-    {
-        Debug.LogError("Un bâtiment existe déjà à cette position !");
-        return;
-    }
-    // Check if the required resources are available
-    if (!HasRequiredResources(buildingData))
-    {
-        Debug.LogError("❌ Pas assez de ressources pour placer ce bâtiment !");
-        return;
-    }
+        if (buildingPrefab == null)
+        {
+            Debug.LogError("Aucun prefab assigné à 'buildingPrefab' !");
+            return;
+        }
+        
+        // Check if the required resources are available
+        if (!HasRequiredResources(buildingData))
+        {
+            Debug.LogError("❌ Pas assez de ressources pour placer ce bâtiment !");
+            return;
+        }
 
         // Check if there is enough population to place the building
         var checkPopulation = buildingManager.CheckPopulation();
@@ -314,90 +262,53 @@ public class MapManager : MonoBehaviour
             // Pour déduire les ressources nécessaires
             // DeductResources(buildingData);
 
-        // Ajoutez le GameObject à la liste dans RessourceManager
-        switch (buildingData.Type)
-        {
-            case BuildingType.WoodCutter:
-                if (ressourceManager != null)
-                {
-                    Array.Resize(ref ressourceManager.woodCutter, ressourceManager.woodCutter.Length + 1);
-                    ressourceManager.woodCutter[ressourceManager.woodCutter.Length - 1] = newBuilding;
-                }
-                break;
-            case BuildingType.StoneQuarry:
-                if (ressourceManager != null)
-                {
-                    Array.Resize(ref ressourceManager.stoneQuarry, ressourceManager.stoneQuarry.Length + 1);
-                    ressourceManager.stoneQuarry[ressourceManager.stoneQuarry.Length - 1] = newBuilding;
-                }
-                break;
-            case BuildingType.Inventory:
-                if (ressourceManager != null)
-                {
-                    Array.Resize(ref ressourceManager.inventory, ressourceManager.inventory.Length + 1);
-                    ressourceManager.inventory[ressourceManager.inventory.Length - 1] = newBuilding;
-                }
-                break;
-            case BuildingType.House:
-                if (ressourceManager != null)
-                {
-                    Array.Resize(ref ressourceManager.house, ressourceManager.house.Length + 1);
-                    ressourceManager.house[ressourceManager.house.Length - 1] = newBuilding;
-                    
-                }
-                break;
+            // Update the Tilemap with the new TileBase
+            switch (buildingData.Type)
+            {
+                case BuildingType.WoodCutter:
+                    if (buildingData.woodCutterSprite != null && buildingData.woodCutterSprite.Length > 0)
+                    {
+                        grid.SetTile(gridPosition, buildingData.woodCutterSprite[0]);
+                    }
+                    break;
+                case BuildingType.StoneQuarry:
+                    if (buildingData.stoneQuarrySprite != null && buildingData.stoneQuarrySprite.Length > 0)
+                    {
+                        grid.SetTile(gridPosition, buildingData.stoneQuarrySprite[0]);
+                    }
+                    break;
+                case BuildingType.Inventory:
+                    if (buildingData.inventorySprite != null && buildingData.inventorySprite.Length > 0)
+                    {
+                        grid.SetTile(gridPosition, buildingData.inventorySprite[0]);
+                    }
+                    break;
+                case BuildingType.House:
+                    if (buildingData.houseSprite != null && buildingData.houseSprite.Length > 0)
+                    {
+                        grid.SetTile(gridPosition, buildingData.houseSprite[0]);
+                        SpawnWorkers(buildingData, gridPosition, instance);
+                    }
+                    break;
+                
+                case BuildingType.FarmBerry:
+                    if (buildingData.berryFarmSprite != null && buildingData.berryFarmSprite.Length > 0)
+                    {
+                        grid.SetTile(gridPosition, buildingData.berryFarmSprite[0]);
+                    }
+                    break;
+            }
+            
+            // Start construction process
+            StartCoroutine(CompleteBuildingConstruction(instance));
             
         }
-        // Ajoute à la tilemap le sprite du bâtiment
-        switch (buildingData.Type)
+        else
         {
-            case BuildingType.WoodCutter:
-                if (buildingData.woodCutterSprite != null && buildingData.woodCutterSprite.Length > 0)
-                {
-                    grid.SetTile(gridPosition, buildingData.woodCutterSprite[0]);
-                }
-                break;
-            case BuildingType.StoneQuarry:
-                if (buildingData.stoneQuarrySprite != null && buildingData.stoneQuarrySprite.Length > 0)
-                {
-                    grid.SetTile(gridPosition, buildingData.stoneQuarrySprite[0]);
-                }
-                break;
-            case BuildingType.Inventory:
-                if (buildingData.inventorySprite != null && buildingData.inventorySprite.Length > 0)
-                {
-                    grid.SetTile(gridPosition, buildingData.inventorySprite[0]);
-                }
-                break;
-            case BuildingType.House:
-                if (buildingData.houseSprite != null && buildingData.houseSprite.Length > 0)
-                {
-                    grid.SetTile(gridPosition, buildingData.houseSprite[0]);
-                    SpawnWorkers(buildingData, gridPosition, instance);
-                }
-                break;
-            case BuildingType.FarmBerry:
-                if (buildingData.berryFarmSprite != null && buildingData.berryFarmSprite.Length > 0)
-                {
-                    grid.SetTile(gridPosition, buildingData.berryFarmSprite[0]);
-                }
-                break;
-            case BuildingType.Campfire:
-                if (buildingData.campfireSprite != null && buildingData.campfireSprite.Length > 0)
-                {
-                    grid.SetTile(gridPosition, buildingData.campfireSprite[0]);
-                }
-                break;
+            Debug.LogError("Le prefab n'a pas de composant BuildingInstance !");
         }
-        StartCoroutine(CompleteBuildingConstruction(instance));
+    }
 
-    }
-    else
-    {
-        Debug.LogError("Le prefab n'a pas de composant BuildingInstance !");
-    }
-}
-    
     private void SpawnWorkers(Building buildingdata, Vector3Int gridPosition, BuildingInstance buildingInstance)
     {
         Debug.Log("👷 Spawning workers...");
@@ -472,8 +383,6 @@ public class MapManager : MonoBehaviour
                 return "📦 ";
             case "House":
                 return "🏠 ";
-            case "Campfire":
-                return "🔥 ";
             case "FarmBerry":
                 return "🍓 ";
             default:
@@ -632,4 +541,7 @@ public class MapManager : MonoBehaviour
             Debug.LogError("Le prefab n'a pas de composant NaturalElementInstance !");
         }
     }
+
+
+
 }
