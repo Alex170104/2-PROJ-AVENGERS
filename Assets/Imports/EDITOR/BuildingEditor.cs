@@ -116,6 +116,7 @@ namespace Imports.Scripts
                     EditorGUILayout.LabelField("🏠 House Settings", EditorStyles.boldLabel);
                     building.population = EditorGUILayout.IntField("Population", building.population);
                     building.maxPopulation = EditorGUILayout.IntField("Max Population", building.maxPopulation);
+                    building.berryStorageHouse = EditorGUILayout.IntField("Berry Storage", building.berryStorageHouse);
                     // Display and edit the TileBase array
                     EditorGUILayout.LabelField("Sprite House");
                     if (building.houseSprite != null)
@@ -140,11 +141,37 @@ namespace Imports.Scripts
                     }
                     break;
 
-                case BuildingType.Farm:
+                case BuildingType.FarmBerry:
                     EditorGUILayout.Space();
-                    EditorGUILayout.LabelField("🌾 Farm Settings", EditorStyles.boldLabel);
-                    EditorGUILayout.LabelField("No specific resources for the farm yet.");
+                    EditorGUILayout.LabelField("🍓 Farm Berry Settings", EditorStyles.boldLabel);
+                    building.berryPerSecond = EditorGUILayout.IntField("Berry Per Second", building.berryPerSecond);
+                    building.berryStorage = EditorGUILayout.IntField("Berry Storage", building.berryStorage);
+                    building.maxBerryStorage = EditorGUILayout.IntField("Max Berry Storage", building.maxBerryStorage);
+                    // Display and edit the TileBase array
+                    EditorGUILayout.LabelField("Sprite Berry Farm");
+                    if (building.berryFarmSprite != null)
+                    {
+                        for (int i = 0; i < building.berryFarmSprite.Length; i++)
+                        {
+                            building.berryFarmSprite[i] = (TileBase) EditorGUILayout.ObjectField($"Element {i}", building.berryFarmSprite[i], typeof(TileBase), false);
+                        }
+                    }
+
+                    if (GUILayout.Button("Add TileBase"))
+                    {
+                        Array.Resize(ref building.berryFarmSprite, building.berryFarmSprite.Length + 1);
+                    }
+
+                    if (GUILayout.Button("Remove Last TileBase"))
+                    {
+                        if (building.berryFarmSprite.Length > 0)
+                        {
+                            Array.Resize(ref building.berryFarmSprite, building.berryFarmSprite.Length - 1);
+                        }
+                    }
+                    building.workerFarmBerryRequired = EditorGUILayout.IntField("Worker Farm Berry Required", building.workerFarmBerryRequired);
                     break;
+
 
                 default:
                     EditorGUILayout.Space();

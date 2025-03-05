@@ -18,6 +18,7 @@ public class Building : ScriptableObject
     [SerializeField, HideInInspector] public int woodPerSecond;
     [SerializeField, HideInInspector] public int woodStorage;
     [SerializeField, HideInInspector] public int maxWoodStorage;
+    [SerializeField, HideInInspector] public int requiredWoodWoodCutter;
     [SerializeField, HideInInspector] public TileBase[] woodCutterSprite;
     
     [Header("Stone Production Settings")]
@@ -38,6 +39,17 @@ public class Building : ScriptableObject
     
     [Header("House Settings")]
     [SerializeField, HideInInspector] public int population;
+    [SerializeField, HideInInspector] public int populationWorkerHouse;
     [SerializeField, HideInInspector] public int maxPopulation;
+    [SerializeField, HideInInspector] public int requiredWoodHouse;
+    [SerializeField, HideInInspector] public int berryStorageHouse;
     [SerializeField, HideInInspector] public TileBase[] houseSprite;
+    
+    [Header("Farm Berry Settings")]
+    [SerializeField, HideInInspector] public int workerFarmBerry;
+    [SerializeField, HideInInspector] public int workerFarmBerryRequired;
+    [SerializeField, HideInInspector] public int berryPerSecond;
+    [SerializeField, HideInInspector] public int berryStorage;
+    [SerializeField, HideInInspector] public int maxBerryStorage;
+    [SerializeField, HideInInspector] public TileBase[] berryFarmSprite;
 }

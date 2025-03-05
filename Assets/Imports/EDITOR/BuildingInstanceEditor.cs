@@ -40,18 +40,22 @@ namespace Imports.Scripts
                     EditorGUILayout.LabelField("Inventory Storage", EditorStyles.boldLabel);
                     buildingInstance.inventoryStorageWOOD = EditorGUILayout.IntField("Inventory Wood", buildingInstance.inventoryStorageWOOD);
                     buildingInstance.inventoryStorageSTONE = EditorGUILayout.IntField("Inventory Stone", buildingInstance.inventoryStorageSTONE);
+                    buildingInstance.inventoryStorageBERRY = EditorGUILayout.IntField("Inventory Berry", buildingInstance.inventoryStorageBERRY);
                     buildingInstance.maxInventoryStorage = EditorGUILayout.IntField("Max Inventory Storage", buildingInstance.maxInventoryStorage);
                     break;
                 
                 case BuildingType.House:
                     EditorGUILayout.LabelField("House Settings", EditorStyles.boldLabel);
                     buildingInstance.population = EditorGUILayout.IntField("Population", buildingInstance.population);
+                    buildingInstance.populationWorkerHouse = EditorGUILayout.IntField("Population Worker House", buildingInstance.populationWorkerHouse);
                     buildingInstance.maxPopulation = EditorGUILayout.IntField("Max Population", buildingInstance.maxPopulation);
+                    buildingInstance.berryStorageHouse = EditorGUILayout.IntField("Berry Storage", buildingInstance.berryStorageHouse);
                     break;
             
-                case BuildingType.Farm:
-                    EditorGUILayout.LabelField("Farm Settings", EditorStyles.boldLabel);
-                    EditorGUILayout.LabelField("No specific resources for the farm yet.");
+                case BuildingType.FarmBerry:
+                    EditorGUILayout.LabelField("FarmBerry Settings", EditorStyles.boldLabel);
+                    buildingInstance.berryStorage = EditorGUILayout.IntField("Berry Storage", buildingInstance.berryStorage);
+                    buildingInstance.maxBerryStorage = EditorGUILayout.IntField("Max Berry Storage", buildingInstance.maxBerryStorage);
                     break;
 
                 default:
