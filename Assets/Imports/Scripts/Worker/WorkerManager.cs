@@ -7,42 +7,40 @@ namespace Imports.Scripts
 {
     public class WorkerManager : MonoBehaviour
     {
-        public Vector3Int targetPosition;
-        public float speed = 2.0f;
-        
         public GameObject workerPrefab;
         private List<WorkerInstance> workers = new List<WorkerInstance>();
         private WorkerManager workerManager;
-        
+
         private void Update()
         {
-            MoveTowardsTarget();
-        }
-        
-        public void MoveTowardsTarget()
-        {
-            if (Time.time % 3 < Time.deltaTime)
+            foreach (var worker in workers)
             {
-                targetPosition = new Vector3Int(UnityEngine.Random.Range(0, 10), UnityEngine.Random.Range(0, 10), 0);
+                Debug.Log(worker.name);
+                MoveWorkerTowardsTarget(worker);
             }
-            Vector3 targetWorldPosition = new Vector3(targetPosition.x, targetPosition.y, -1);
-            transform.position = Vector3.MoveTowards(transform.position, targetWorldPosition, speed * Time.deltaTime);
         }
-        
-        public void SetTargetPosition(Vector3Int newPosition)
+
+        private void SetRandomTargetPosition(WorkerInstance worker)
         {
-            targetPosition = newPosition;
+            float randomX = UnityEngine.Random.Range(-5, 5);
+            float randomY = UnityEngine.Random.Range(-5, 5);
+            worker.targetPosition = new Vector3(randomX, randomY, 0);
         }
         
+        private void MoveWorkerTowardsTarget(WorkerInstance worker)
+        {
+            worker.transform.position = Vector3.MoveTowards(worker.transform.position, worker.targetPosition, worker.moveSpeed * Time.deltaTime);
+
+            if (Vector3.Distance(worker.transform.position, worker.targetPosition) < 0.1f)
+            {
+                SetRandomTargetPosition(worker);
+            }
+        }
+
         public void AddWorker(WorkerInstance workerInstance)
         {
             workers.Add(workerInstance);
+            SetRandomTargetPosition(workerInstance);
         }
-        
-        public void MoveWorkerToPosition(Vector3Int targetPosition)
-        {
-            workerManager.SetTargetPosition(targetPosition);
-        }
-        
     }
 }

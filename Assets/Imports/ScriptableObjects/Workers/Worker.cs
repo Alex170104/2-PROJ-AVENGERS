@@ -13,6 +13,6 @@ namespace Imports.ScriptableObjects.Workers
         public int thirst;
         public int age;
         public int speed;
-        public TileBase[] workerSprite;
+        public Sprite[] workerSprite;
     }
 }

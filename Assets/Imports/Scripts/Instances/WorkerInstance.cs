@@ -1,3 +1,4 @@
+using System;
 using Imports.ScriptableObjects.Workers;
 using UnityEngine;
 
@@ -18,6 +19,9 @@ namespace Imports.Scripts
         public int speed;
         public BuildingInstance assignedHouse;
         
+        public Vector3 targetPosition;
+        public float moveSpeed;
+        
         private void Awake()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
@@ -25,13 +29,9 @@ namespace Imports.Scripts
             {
                 Debug.LogError("No SpriteRenderer found on the WorkerInstance!");
             }
-        }
-        
-        private void Start()
-        {
-            if (workerManager != null)
+            else
             {
-                // workerManager.MoveWorkerToPosition(this);
+                spriteRenderer.sortingOrder = 10;
             }
         }
 
@@ -40,17 +40,17 @@ namespace Imports.Scripts
             worker = ScriptableObject.CreateInstance<Worker>();
             
             worker.workerSprite = workerdata.workerSprite;
-            
-            worker.health = workerdata.health;
-            worker.hunger = workerdata.hunger;
-            worker.thirst = workerdata.thirst;
-            worker.age = workerdata.age;
-            worker.speed = workerdata.speed;
+            health = workerdata.health;
+            hunger = workerdata.hunger;
+            thirst = workerdata.thirst;
+            age = workerdata.age;
+            speed = workerdata.speed;
+            moveSpeed = speed * 2;
             
             position = gridPosition;
             assignedHouse = house;
             
-            workerManager.MoveWorkerToPosition(gridPosition);
+            spriteRenderer.sprite = worker.workerSprite[0];
         }
         
         public BuildingInstance GetAssignedHouse()

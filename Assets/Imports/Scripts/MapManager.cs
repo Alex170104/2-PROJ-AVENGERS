@@ -58,6 +58,7 @@ public class MapManager : MonoBehaviour
     private void Start()
     {
         InitializeResources();
+        InitializeWorkers();
     }
     
     private void InitializeResources()
@@ -68,8 +69,15 @@ public class MapManager : MonoBehaviour
         }
         buildingManager.StartGeneratingResources(this);
     }
-
     
+    private void InitializeWorkers()
+    {
+        if (workerManager == null)
+        {
+            workerManager = gameObject.AddComponent<WorkerManager>();
+        }
+    }
+
     //Premièrement récupére une touche du clavier pour choisir le type de bâtiment à placer
     // Ensuite lorsque l'utilisateur clique sur la map, on récupère la position de la souris et on place le bâtiment
     private void Update()
@@ -301,20 +309,21 @@ public class MapManager : MonoBehaviour
             Debug.LogError("Le prefab n'a pas de composant BuildingInstance !");
         }
     }
-    
+
     private void SpawnWorkers(Building buildingdata, Vector3Int gridPosition, BuildingInstance buildingInstance)
     {
         Debug.Log("👷 Spawning workers...");
 
-        Vector2 worldPosition = grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
+        Vector2 worldPosition =
+            grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
 
         for (int i = 0; i < buildingdata.population; i++)
         {
             GameObject newWorker = Instantiate(workerPrefab, worldPosition, Quaternion.identity);
             WorkerInstance instance = newWorker.GetComponent<WorkerInstance>();
-            
+
             newWorker.name = $"{GetWorkerIcon(workerData.name)}{workerData.name}_{buildingCounter++}";
-            
+
             if (instance != null)
             {
                 instance.Init(workerData, gridPosition, buildingInstance);
@@ -322,14 +331,7 @@ public class MapManager : MonoBehaviour
             }
         }
     }
-    
-    private Vector3Int GetRandomPositionOnMap()
-    {
-        int randomX = Random.Range(0, grid.size.x);
-        int randomY = Random.Range(0, grid.size.y);
-        return new Vector3Int(randomX, randomY, 0);
-    }
-    
+
     private void AddPopulationToHouse(int currentPopulation, int requiredWorkers)
     {
         int populationToAdd = requiredWorkers - currentPopulation;

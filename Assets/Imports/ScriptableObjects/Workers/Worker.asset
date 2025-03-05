@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 502bf973e4444a33828c67c2edc5ee4b, type: 3}
   m_Name: Worker
   m_EditorClassIdentifier: 
-  workerName: 
-  health: 0
-  hunger: 0
-  thirst: 0
-  age: 0
-  speed: 0
-  workerSprite: []
+  workerName: worker
+  health: 10
+  hunger: 10
+  thirst: 10
+  age: 10
+  speed: 2
+  workerSprite:
+  - {fileID: 4620578802948863353, guid: 27793e23e492ee5419387d2ea6319658, type: 3}
