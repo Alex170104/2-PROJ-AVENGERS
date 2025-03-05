@@ -12,6 +12,10 @@ public class BuildingManager : MonoBehaviour
     private bool isGeneratingResources = false;
     private BuildingInstance inventoryBuildingInstance;
     private Building building;
+    
+    private WorkerManager workerManager;
+    
+    public List<WorkerInstance> availableWorkers = new List<WorkerInstance>();
 
     public void StartGeneratingResources(MapManager mapManager)
     {
@@ -125,18 +129,22 @@ public class BuildingManager : MonoBehaviour
         switch (buildingInstance.building.Type)
         {
             case BuildingType.WoodCutter:
+                buildingInstance.workerWoodCutterList.Add(new WorkerInstance());
                 buildingInstance.workerWoodCutter++;
                 workersAdded = 1;
                 break;
             case BuildingType.StoneQuarry:
+                buildingInstance.workerStoneQuarryList.Add(new WorkerInstance());
                 buildingInstance.workerStoneQuarry++;
                 workersAdded = 1;
                 break;
             case BuildingType.Inventory:
+                buildingInstance.workerInventoryList.Add(new WorkerInstance());
                 buildingInstance.workerInventory++;
                 workersAdded = 1;
                 break;
             case BuildingType.FarmBerry:
+                buildingInstance.workerFarmBerryList.Add(new WorkerInstance());
                 buildingInstance.workerFarmBerry++;
                 workersAdded = 1;
                 break;
@@ -338,6 +346,56 @@ public class BuildingManager : MonoBehaviour
         buildingInstance.requiredWood = Mathf.RoundToInt(Mathf.Max(1, buildingInstance.requiredWood) * 1.5f);
         buildingInstance.requiredStone = Mathf.RoundToInt(Mathf.Max(1, buildingInstance.requiredStone) * 1.5f);
     }
-    
-    
+
+
+    // public void AssignWorker(WorkerInstance workerInstance)
+    // {
+    //     if (workerInstance != null && workerInstance.assignedHouse != null)
+    //     {
+    //         Vector3 housePosition = workerInstance.assignedHouse.transform.position;
+    //         Vector3 buildingPosition = transform.position;
+    //
+    //         // Déplacer le travailleur vers le bâtiment de production
+    //         workerManager.MoveTo(buildingPosition);
+    //
+    //         // Simuler le travailleur travaillant au bâtiment de production
+    //         StartCoroutine(WorkerWorkCycle(workerInstance, housePosition, buildingPosition));
+    //     }
+    // }
+    //
+    // private IEnumerator WorkerWorkCycle(WorkerInstance worker, Vector3 housePosition, Vector3 buildingPosition)
+    // {
+    //     while (true)
+    //     {
+    //         // Simuler le travailleur travaillant au bâtiment de production
+    //         yield return new WaitForSeconds(5f);
+    //
+    //         // Déplacer le travailleur vers sa maison
+    //         workerManager.MoveTo(housePosition);
+    //
+    //         // Simuler le travailleur se reposant à la maison
+    //         yield return new WaitForSeconds(5f);
+    //
+    //         // Déplacer le travailleur vers le bâtiment de production
+    //         workerManager.MoveTo(buildingPosition);
+    //     }
+    // }
+    //
+    // public void AssignWorkerToBuildings()
+    // {
+    //     foreach (var building in buildings)
+    //     {
+    //         if (building.building.Type == BuildingType.WoodCutter || building.building.Type == BuildingType.StoneQuarry || building.building.Type == BuildingType.Inventory || building.building.Type == BuildingType.FarmBerry)
+    //         {
+    //             for (int i = 0; i < building.workerWoodCutterRequired; i++)
+    //             {
+    //                 WorkerInstance worker = GetAvailableWorker();
+    //                 if (worker != null)
+    //                 {
+    //                     AssignWorker(worker);
+    //                 }
+    //             }
+    //         }
+    //     }
+    // }
 }

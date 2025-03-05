@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEditor;
 using Imports.Scripts.PRODUCTION_Buildings;
 using UnityEngine;
@@ -7,8 +8,24 @@ namespace Imports.Scripts
     [CustomEditor(typeof(BuildingInstance))]
     public class BuildingInstanceEditor : Editor
     {
+        private SerializedProperty workerWoodCutterList;
+        private SerializedProperty workerStoneQuarryList;
+        private SerializedProperty workerInventoryList;
+        private SerializedProperty workerFarmBerryList;
+        
+        
+        private void OnEnable()
+        {
+            workerWoodCutterList = serializedObject.FindProperty("workerWoodCutterList");
+            workerStoneQuarryList = serializedObject.FindProperty("workerStoneQuarryList");
+            workerInventoryList = serializedObject.FindProperty("workerInventoryList");
+            workerFarmBerryList = serializedObject.FindProperty("workerFarmBerryList");
+        }
+        
         public override void OnInspectorGUI()
         {
+            serializedObject.Update();
+            
             BuildingInstance buildingInstance = (BuildingInstance)target;
             
             // Affichage du type de bâtiment
@@ -26,18 +43,21 @@ namespace Imports.Scripts
             {
                 case BuildingType.WoodCutter:
                     EditorGUILayout.LabelField("Wood Cutter Storage", EditorStyles.boldLabel);
+                    EditorGUILayout.PropertyField(workerWoodCutterList, new GUIContent("Worker List"), true);
                     buildingInstance.woodStorage = EditorGUILayout.IntField("Wood Storage", buildingInstance.woodStorage);
                     buildingInstance.maxWoodStorage = EditorGUILayout.IntField("Max Wood Storage", buildingInstance.maxWoodStorage);
                     break;
             
                 case BuildingType.StoneQuarry:
                     EditorGUILayout.LabelField("Quarry Storage", EditorStyles.boldLabel);
+                    EditorGUILayout.PropertyField(workerStoneQuarryList, new GUIContent("Worker List"), true);
                     buildingInstance.stoneStorage = EditorGUILayout.IntField("Stone Storage", buildingInstance.stoneStorage);
                     buildingInstance.maxStoneStorage = EditorGUILayout.IntField("Max Stone Storage", buildingInstance.maxStoneStorage);
                     break;
             
                 case BuildingType.Inventory:
                     EditorGUILayout.LabelField("Inventory Storage", EditorStyles.boldLabel);
+                    EditorGUILayout.PropertyField(workerInventoryList, new GUIContent("Worker List"), true);
                     buildingInstance.inventoryStorageWOOD = EditorGUILayout.IntField("Inventory Wood", buildingInstance.inventoryStorageWOOD);
                     buildingInstance.inventoryStorageSTONE = EditorGUILayout.IntField("Inventory Stone", buildingInstance.inventoryStorageSTONE);
                     buildingInstance.inventoryStorageBERRY = EditorGUILayout.IntField("Inventory Berry", buildingInstance.inventoryStorageBERRY);
@@ -54,6 +74,7 @@ namespace Imports.Scripts
             
                 case BuildingType.FarmBerry:
                     EditorGUILayout.LabelField("FarmBerry Settings", EditorStyles.boldLabel);
+                    EditorGUILayout.PropertyField(workerFarmBerryList, new GUIContent("Worker List"), true);
                     buildingInstance.berryStorage = EditorGUILayout.IntField("Berry Storage", buildingInstance.berryStorage);
                     buildingInstance.maxBerryStorage = EditorGUILayout.IntField("Max Berry Storage", buildingInstance.maxBerryStorage);
                     break;
@@ -67,6 +88,7 @@ namespace Imports.Scripts
             {
                 EditorUtility.SetDirty(buildingInstance);
             }
+            serializedObject.ApplyModifiedProperties();
         }
     }
 }

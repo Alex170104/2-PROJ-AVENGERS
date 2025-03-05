@@ -17,6 +17,7 @@ namespace Imports.Scripts
         public int thirst;
         public int age;
         public int speed;
+        public WorkerType workerType;
         public BuildingInstance assignedHouse;
         
         public Vector3 targetPosition;
@@ -40,6 +41,7 @@ namespace Imports.Scripts
             worker = ScriptableObject.CreateInstance<Worker>();
             
             worker.workerSprite = workerdata.workerSprite;
+            worker.workerType = workerdata.workerType;
             health = workerdata.health;
             hunger = workerdata.hunger;
             thirst = workerdata.thirst;

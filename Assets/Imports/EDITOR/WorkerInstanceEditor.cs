@@ -8,6 +8,8 @@ namespace Imports.Scripts
         public override void OnInspectorGUI()
         {
             WorkerInstance workerInstance = (WorkerInstance)target;
+                
+            // workerInstance.worker.Type = (BuildingType)EditorGUILayout.EnumPopup("Building Type", buildingInstance.building.Type);
             
             EditorGUILayout.LabelField("Worker Settings", EditorStyles.boldLabel);
             EditorGUILayout.IntField("Health", workerInstance.health);

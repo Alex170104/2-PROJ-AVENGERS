@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Imports.Scripts.PRODUCTION_Buildings;
 using UnityEngine;
 
@@ -7,6 +8,7 @@ namespace Imports.Scripts
     public class BuildingInstance : MonoBehaviour
     {
         public Building building;
+        public WorkerManager workerManager;
         public BuildingManager buildingManager;
         public Vector3Int position;
         public bool isUnderConstruction;
@@ -22,18 +24,21 @@ namespace Imports.Scripts
         
         [Header("Wood Cutter")]
         public int workerWoodCutter;
+        public List<WorkerInstance> workerWoodCutterList = new List<WorkerInstance>();
         public int workerWoodCutterRequired;
         public int woodStorage;
         public int maxWoodStorage;
         
         [Header("Stone Quarry")]
         public int workerStoneQuarry;
+        public List<WorkerInstance> workerStoneQuarryList = new List<WorkerInstance>();
         public int workerStoneQuarryRequired;
         public int stoneStorage;
         public int maxStoneStorage;
         
         [Header("Inventory")]
         public int workerInventory;
+        public List<WorkerInstance> workerInventoryList = new List<WorkerInstance>();
         public int workerInventoryRequired;
         public int inventoryStorageWOOD;
         public int inventoryStorageSTONE;
@@ -48,6 +53,7 @@ namespace Imports.Scripts
         
         [Header("Farm Berry")]
         public int workerFarmBerry;
+        public List<WorkerInstance> workerFarmBerryList = new List<WorkerInstance>();
         public int workerFarmBerryRequired;
         public int berryStorage;
         public int maxBerryStorage;
@@ -106,29 +112,23 @@ namespace Imports.Scripts
                 case BuildingType.WoodCutter:
                     requiredWood = 10;
                     requiredStone = 0;
-                    bool loop = true;
                     Debug.Log($"👷‍♂️ {workerWoodCutter} / {workerWoodCutterRequired} workers assigned to the Wood Cutter.");
-                    while (loop)
-                    {
-                        if (workerWoodCutter < workerWoodCutterRequired)
-                        {
-                            if (population > 0)
-                            {
-                                population--;
-                                workerWoodCutter++;
-                                Debug.Log($"👷‍♂️ {workerWoodCutter} / {workerWoodCutterRequired} workers assigned to the Wood Cutter.");
-                            }
-                            else
-                            {
-                                loop = false;
-                            }
-                        }
-                        else
-                        {
-                            loop = false;
-                        }
-                    }
-                    //spriteRenderer.sprite = building.woodCutterSprite;
+                     while (workerWoodCutter < workerWoodCutterRequired && population > 0)
+                     {
+                         population--;
+                         foreach (var worker in workerManager.workers)
+                         {
+                             if (worker.workerType == WorkerType.WoodCutter)
+                             {
+                                 workerManager.workers.Remove(worker);
+                                 break;
+                             }
+                         }
+                         workerWoodCutterList.Add(new WorkerInstance());
+                         workerWoodCutter++;
+                         Debug.Log($"👷‍♂️ {workerWoodCutter} / {workerWoodCutterRequired} workers assigned to the Wood Cutter.");
+                     }
+                    // spriteRenderer.sprite = building.woodCutterSprite;
                     maxWoodStorage = building.maxWoodStorage;
                     woodStorage = building.woodStorage;
                     break;

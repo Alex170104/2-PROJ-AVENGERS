@@ -8,6 +8,7 @@ namespace Imports.ScriptableObjects.Workers
     public class Worker : ScriptableObject
     {
         public string workerName;
+        public string workerType;
         public int health;
         public int hunger;
         public int thirst;
