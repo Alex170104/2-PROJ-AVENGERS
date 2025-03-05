@@ -49172,14 +49172,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 531942010}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 10717bc6662f08f40819ed759f39ea41, type: 3}
+  m_Script: {fileID: 11500000, guid: 39121e0883f14ba4b8a934a4f237b8dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   grid: {fileID: 440339560}
+  ressourceManager: {fileID: 645629816}
   informationFromTiles: {fileID: 1904928341}
   buildingPrefab: {fileID: 2264005936204162021, guid: 0ad150ea8ed23d044bf85c5f7e8ab6a4, type: 3}
   woodCutterData: {fileID: 11400000, guid: 70ce3a7809005c947b44b08c1fb94a2a, type: 2}
   stoneQuarryData: {fileID: 11400000, guid: 55d6e19d97c33c74b9d5e9b1387289c5, type: 2}
+  farmBerryData: {fileID: 11400000, guid: 8d4ef0df31c9eb34a81e1146e15e45ac, type: 2}
   inventoryData: {fileID: 11400000, guid: 19b66aa838e2f4d498265e5d6e72a72e, type: 2}
   houseData: {fileID: 11400000, guid: ae91d2bb921411d44abb00fe5d23a808, type: 2}
   campfireData: {fileID: 11400000, guid: a296bb818153f9441a3d5e8c2a127873, type: 2}
@@ -49187,6 +49189,9 @@ MonoBehaviour:
   treeData: {fileID: 11400000, guid: 31e7d047c62778243a2d8ff9e7bf662d, type: 2}
   rockData: {fileID: 11400000, guid: dad41689d7da77f48ade81615f1e9d4f, type: 2}
   waterData: {fileID: 11400000, guid: 44af2b297ed89fd4aad007145e2cb20c, type: 2}
+  berryData: {fileID: 11400000, guid: ef46b6540acaec34883c0d6dfeeffbc7, type: 2}
+  workerPrefab: {fileID: 7568104266890677599, guid: 70e37594cbc5e804fbb20f2b8606c45a, type: 3}
+  workerData: {fileID: 11400000, guid: 5df8f78bc6e158d4aaea7493a5b46bb9, type: 2}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -49266,6 +49271,54 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &645629815
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 645629817}
+  - component: {fileID: 645629816}
+  m_Layer: 0
+  m_Name: RessourceManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &645629816
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 645629815}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 440928f3aa2c9fe46aaa2d936c4738d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  woodCutter: []
+  stoneQuarry: []
+  inventory: []
+  house: []
+--- !u!4 &645629817
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 645629815}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -10.0684595, y: -1.5265275, z: 0.082641914}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -49566,6 +49619,10 @@ MonoBehaviour:
   tileWood: {fileID: 2124069454}
   tileStone: {fileID: 1404510142}
   type: {fileID: 281022535}
+  wood: {fileID: 0}
+  stone: {fileID: 0}
+  woodStorage: {fileID: 0}
+  stoneStorage: {fileID: 0}
 --- !u!1 &1918650086
 GameObject:
   m_ObjectHideFlags: 0
@@ -49825,3 +49882,4 @@ SceneRoots:
   - {fileID: 1052620475}
   - {fileID: 1372316375991042352}
   - {fileID: 1918650088}
+  - {fileID: 645629817}

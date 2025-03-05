@@ -8,8 +8,6 @@ public class RessourceManager : MonoBehaviour
     public GameObject[] stoneQuarry;
     public GameObject[] inventory;
     public GameObject[] house;
-
-
     public int getNbInventory()
     {
         return inventory.Length;

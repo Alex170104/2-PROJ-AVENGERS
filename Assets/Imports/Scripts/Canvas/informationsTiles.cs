@@ -41,12 +41,6 @@ public class informationsTiles : MonoBehaviour
         type.text = "Type: " + typeTile;
     }
     
-    public void displayRessources(int wood, int stone, int woodStorage, int stoneStorage)
-    {
-        this.wood.text = "Wood: " + wood;
-        this.stone.text = "Stone: " + stone;
-        this.woodStorage.text = "Wood Storage: " + woodStorage;
-        this.stoneStorage.text = "Stone Storage: " + stoneStorage;
-    }
+   
     
 }

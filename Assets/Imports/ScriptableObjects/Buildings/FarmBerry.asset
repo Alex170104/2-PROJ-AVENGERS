@@ -15,7 +15,7 @@ MonoBehaviour:
   name: FarmBerry
   description: 
   age: 0
-  Type: 3
+  Type: 5
   workerWoodCutter: 0
   workerWoodCutterRequired: 0
   woodPerSecond: 0
@@ -36,9 +36,13 @@ MonoBehaviour:
   maxStorage: 0
   inventorySprite: []
   population: 0
+  populationWorkerHouse: 0
   maxPopulation: 0
   requiredWoodHouse: 0
-  houseSprite: []
+  berryStorageHouse: 0
+  houseSprite:
+  - {fileID: 11400000, guid: 2a192e960475f8040a8bf19c8459e554, type: 2}
+  campfireSprite: []
   workerFarmBerry: 0
   workerFarmBerryRequired: 2
   berryPerSecond: 1

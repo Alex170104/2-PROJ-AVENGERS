@@ -75,7 +75,7 @@ public class MapManager : MonoBehaviour
     // Ensuite lorsque l'utilisateur clique sur la map, on récupère la position de la souris et on place le bâtiment
     private void Update()
 {
-    informationFromTiles.displayRessources(ressourceManager.getTotalWood(), ressourceManager.getTotalStone(), ressourceManager.getTotalWoodStorage(), ressourceManager.getTotalStoneStore());
+    //informationFromTiles.displayRessources(ressourceManager.getTotalWood(), ressourceManager.getTotalStone(), ressourceManager.getTotalWoodStorage(), ressourceManager.getTotalStoneStore());
     if (Input.GetKeyDown(KeyCode.Alpha0))
     {
         editNaturalElementMode = false;
