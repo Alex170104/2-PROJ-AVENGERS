@@ -45,6 +45,9 @@ public class Building : ScriptableObject
     [SerializeField, HideInInspector] public int berryStorageHouse;
     [SerializeField, HideInInspector] public TileBase[] houseSprite;
     
+    [Header("Campfire Settings")] 
+    [SerializeField, HideInInspector] public TileBase[] campfireSprite;
+    
     [Header("Farm Berry Settings")]
     [SerializeField, HideInInspector] public int workerFarmBerry;
     [SerializeField, HideInInspector] public int workerFarmBerryRequired;

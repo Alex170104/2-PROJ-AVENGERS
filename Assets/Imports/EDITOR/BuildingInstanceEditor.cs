@@ -62,7 +62,6 @@ namespace Imports.Scripts
                     EditorGUILayout.LabelField("⚠️ Select a Building Type to see resource settings.", EditorStyles.helpBox);
                     break;
             }
-            
             // Appliquer les changements
             if (GUI.changed)
             {

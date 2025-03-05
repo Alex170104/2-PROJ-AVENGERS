@@ -140,6 +140,31 @@ namespace Imports.Scripts
                         }
                     }
                     break;
+                
+                case BuildingType.Campfire:
+                    EditorGUILayout.Space();
+                    EditorGUILayout.LabelField("🔥 Campfire Settings", EditorStyles.boldLabel);
+                    EditorGUILayout.LabelField("Sprite Campfire");
+                    if (building.campfireSprite != null)
+                    {
+                        for (int i = 0; i < building.campfireSprite.Length; i++)
+                        {
+                            building.campfireSprite[i] = (TileBase) EditorGUILayout.ObjectField($"Element {i}", building.campfireSprite[i], typeof(TileBase), false);
+                        }
+                    }
+                    if (GUILayout.Button("Add TileBase"))
+                    {
+                        Array.Resize(ref building.campfireSprite, building.campfireSprite.Length + 1);
+                    }
+
+                    if (GUILayout.Button("Remove Last TileBase"))
+                    {
+                        if (building.campfireSprite.Length > 0)
+                        {
+                            Array.Resize(ref building.campfireSprite, building.campfireSprite.Length - 1);
+                        }
+                    }
+                    break;
 
                 case BuildingType.FarmBerry:
                     EditorGUILayout.Space();

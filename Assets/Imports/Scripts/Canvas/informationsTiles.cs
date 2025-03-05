@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,6 +9,24 @@ public class informationsTiles : MonoBehaviour
     public Text tileWood;
     public Text tileStone;
     public Text type;
+
+    public Text wood;
+    public Text stone;
+    public Text woodStorage;
+    public Text stoneStorage;
+
+    public void Start()
+    {
+        tileName.text = "";
+        tileDescription.text = "";
+        tileWood.text = "";
+        tileStone.text = "";
+        type.text = "";
+        wood.text = "";
+        stone.text = "";
+        woodStorage.text = "";
+        stoneStorage.text = "";
+    }
 
     public void displayName(string name)
     {
@@ -21,4 +40,7 @@ public class informationsTiles : MonoBehaviour
         tileStone.text = "Stone: " + stone;
         type.text = "Type: " + typeTile;
     }
+    
+   
+    
 }

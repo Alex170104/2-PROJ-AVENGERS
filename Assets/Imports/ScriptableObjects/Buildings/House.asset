@@ -15,7 +15,7 @@ MonoBehaviour:
   name: House
   description: Maison
   age: 1
-  Type: 4
+  Type: 3
   workerWoodCutter: 0
   workerWoodCutterRequired: 0
   woodPerSecond: 0
@@ -44,7 +44,9 @@ MonoBehaviour:
   requiredWoodHouse: 0
   berryStorageHouse: 0
   houseSprite:
-  - {fileID: 11400000, guid: c2d53070e622af04789195a4c6f4af9e, type: 2}
+  - {fileID: 11400000, guid: fd9ec6013f9498d4aadda3a2cf965072, type: 2}
+  campfireSprite:
+  - {fileID: 11400000, guid: 4035447e824b92945a0c9146e9be10da, type: 2}
   workerFarmBerry: 0
   workerFarmBerryRequired: 0
   berryPerSecond: 0

@@ -106,24 +106,51 @@ namespace Imports.Scripts
                 case BuildingType.WoodCutter:
                     requiredWood = 10;
                     requiredStone = 0;
+                    bool loop = true;
+                    Debug.Log($"👷‍♂️ {workerWoodCutter} / {workerWoodCutterRequired} workers assigned to the Wood Cutter.");
+                    while (loop)
+                    {
+                        if (workerWoodCutter < workerWoodCutterRequired)
+                        {
+                            if (population > 0)
+                            {
+                                population--;
+                                workerWoodCutter++;
+                                Debug.Log($"👷‍♂️ {workerWoodCutter} / {workerWoodCutterRequired} workers assigned to the Wood Cutter.");
+                            }
+                            else
+                            {
+                                loop = false;
+                            }
+                        }
+                        else
+                        {
+                            loop = false;
+                        }
+                    }
+                    //spriteRenderer.sprite = building.woodCutterSprite;
                     maxWoodStorage = building.maxWoodStorage;
+                    woodStorage = building.woodStorage;
                     break;
 
                 case BuildingType.StoneQuarry:
                     requiredWood = 0;
                     requiredStone = 10;
                     maxStoneStorage = building.maxStoneStorage;
+                    stoneStorage = building.stoneStorage;
                     break;
-                
+
                 case BuildingType.Inventory:
                     requiredWood = 10;
                     requiredStone = 10;
                     maxInventoryStorage = building.maxStorage;
+                    inventoryStorageWOOD = building.totalWood;
                     break;
                 
                 case BuildingType.House:
                     requiredWood = 10;
                     requiredStone = 10;
+                    maxPopulation = building.maxPopulation;
                     berryStorageHouse = building.berryStorageHouse;
                     break;
                 
