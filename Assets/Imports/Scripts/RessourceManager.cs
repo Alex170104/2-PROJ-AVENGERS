@@ -14,7 +14,7 @@ public class RessourceManager : MonoBehaviour
     {
         return inventory.Length;
     }
-    public int getTotalWood()
+    public int getTotalWood(){
         int totalWood = 0;
         foreach (GameObject building in woodCutter)
         {
