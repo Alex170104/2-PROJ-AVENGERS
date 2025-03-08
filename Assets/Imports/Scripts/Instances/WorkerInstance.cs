@@ -18,6 +18,7 @@ namespace Imports.Scripts
         public int age;
         public int speed;
         public WorkerType workerType;
+        public BuildingInstance assignedBuilding;
         public BuildingInstance assignedHouse;
         
         public Vector3 targetPosition;

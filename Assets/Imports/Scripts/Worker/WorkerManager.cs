@@ -27,11 +27,23 @@ namespace Imports.Scripts
         
         private void MoveWorkerTowardsTarget(WorkerInstance worker)
         {
+            if (worker.assignedBuilding != null)
+            {
+                worker.targetPosition = new Vector3 (worker.assignedBuilding.position.x, worker.assignedBuilding.position.y + 0.5f, 0);
+            }
+            
             worker.transform.position = Vector3.MoveTowards(worker.transform.position, worker.targetPosition, worker.moveSpeed * Time.deltaTime);
 
             if (Vector3.Distance(worker.transform.position, worker.targetPosition) < 0.1f)
             {
-                SetRandomTargetPosition(worker);
+                if (worker.assignedBuilding != null)
+                {
+                    EntranceBuilding(worker);
+                }
+                else
+                {
+                    SetRandomTargetPosition(worker);
+                }
             }
         }
 
@@ -41,24 +53,13 @@ namespace Imports.Scripts
             SetRandomTargetPosition(workerInstance);
         }
         
-        public void MoveTo(Vector3 targetPosition)
+        public void EntranceBuilding(WorkerInstance worker)
         {
-            foreach (var worker in workers)
+            worker.gameObject.SetActive(false);
+            if (worker.assignedBuilding != null)
             {
-                StartCoroutine(MoveToCoroutine(targetPosition, worker));
-            }
-            
-        }
-        
-        private IEnumerator<WaitForSeconds> MoveToCoroutine(Vector3 targetPosition, WorkerInstance workerInstance)
-        {
-            while (Vector3.Distance(transform.position, targetPosition) > 0.1f)
-            {
-                transform.position = Vector3.MoveTowards(transform.position, targetPosition, workerInstance.moveSpeed * Time.deltaTime);
-                yield return new WaitForSeconds(0.1f);
+                worker.assignedBuilding.workersArrived = true;
             }
         }
-        
-        
     }
 }

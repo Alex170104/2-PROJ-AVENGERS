@@ -38,6 +38,11 @@ namespace Imports.Scripts
             EditorGUILayout.IntField("Required Wood", buildingInstance.requiredWood);
             EditorGUILayout.IntField("Required Stone", buildingInstance.requiredStone);
             
+            EditorGUILayout.Vector3Field("POSITION", buildingInstance.position);
+            
+            EditorGUILayout.LabelField("Assigned Workers", EditorStyles.boldLabel);
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("assignedWorkers"), new GUIContent("Assigned Workers"), true);
+            
             // Afficher uniquement les variables liées au type sélectionné
             switch (buildingInstance.building.Type)
             {

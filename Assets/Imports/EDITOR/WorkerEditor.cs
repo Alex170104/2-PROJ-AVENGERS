@@ -11,7 +11,6 @@ namespace Imports.Scripts
             DrawDefaultInspector();
 
             Worker worker = (Worker)target;
-            worker.workerName = EditorGUILayout.TextField("Worker Name", worker.workerName);
         }
     }
 }

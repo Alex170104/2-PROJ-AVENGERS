@@ -13,7 +13,6 @@ using Random = UnityEngine.Random;
 
 public class MapManager : MonoBehaviour
 {
-
     [SerializeField] public Tilemap grid;
 
     private Building building;
@@ -120,6 +119,7 @@ public class MapManager : MonoBehaviour
             editMod = true;
             Debug.Log("📦 Mode placement: Inventory");
         }
+        
         if (Input.GetKeyDown(KeyCode.Alpha4))
         {
             editNaturalElementMode = false;
@@ -167,7 +167,6 @@ public class MapManager : MonoBehaviour
             editMod = true;
             Debug.Log("🍓 Mode placement: FarmBerry");
         }
-
         
         if ((!editMod && Input.GetMouseButtonDown(0)) || (!editNaturalElementMode && Input.GetMouseButtonDown(0)))
         {
@@ -247,7 +246,7 @@ public class MapManager : MonoBehaviour
         
         grid.SetTile(gridPosition, null);
 
-        Vector2 worldPosition = grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
+        Vector3 worldPosition = grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y, 0);
         GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
 
         newBuilding.name = $"{GetBuildingIcon(buildingData.name)}{buildingData.name}_{buildingCounter++}";
@@ -256,6 +255,12 @@ public class MapManager : MonoBehaviour
         if (instance != null)
         {
             instance.Init(buildingData, gridPosition);
+            Debug.Log($"Building placed at grid position: {gridPosition}, world position: {worldPosition}");
+            if (buildingData.Type != BuildingType.House && buildingData.Type != BuildingType.Campfire)
+            {
+                int requiredWorkersForBuildingType = GetRequiredWorkersForBuildingType(buildingData);
+                AssignWorkersToBuilding(instance, buildingData.Type, requiredWorkersForBuildingType);
+            }
             buildingManager.AddBuilding(instance);
             InitializeResources();
             
@@ -314,7 +319,7 @@ public class MapManager : MonoBehaviour
         Debug.Log("👷 Spawning workers...");
 
         Vector2 worldPosition =
-            grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
+            grid != null ? grid.CellToWorld(gridPosition) : new Vector3Int(gridPosition.x, gridPosition.y);
 
         for (int i = 0; i < buildingdata.population; i++)
         {
@@ -328,6 +333,49 @@ public class MapManager : MonoBehaviour
                 instance.Init(workerData, gridPosition, buildingInstance);
                 workerManager.AddWorker(instance);
             }
+        }
+    }
+    
+    private void AssignWorkersToBuilding(BuildingInstance buildingInstance, BuildingType buildingType, int requiredWorkers)
+    {
+        WorkerType workerType = GetWorkerTypeForBuilding(buildingType);
+        int assignedWorkers = 0;
+
+        foreach (var worker in workerManager.workers)
+        {
+            if (worker.workerType == workerType && worker.assignedBuilding == null)
+            {
+                worker.assignedBuilding = buildingInstance;
+                worker.targetPosition = buildingInstance.position;
+                Debug.Log($"Assigning worker to building at position: {buildingInstance.position}");
+                buildingInstance.assignedWorkers.Add(worker);
+                assignedWorkers++;
+                if (assignedWorkers >= requiredWorkers)
+                {
+                    break;
+                }
+            }
+        }
+        if (assignedWorkers < requiredWorkers)
+        {
+            Debug.LogWarning($"❌ Not enough available workers of type {workerType} to assign to the building. Assigned {assignedWorkers} out of {requiredWorkers}.");
+        }
+    }
+    
+    private WorkerType GetWorkerTypeForBuilding(BuildingType buildingType)
+    {
+        switch (buildingType)
+        {
+            case BuildingType.WoodCutter:
+                return WorkerType.WoodCutter;
+            case BuildingType.StoneQuarry:
+                return WorkerType.StoneQuarry;
+            case BuildingType.Inventory:
+                return WorkerType.Inventory;
+            case BuildingType.FarmBerry:
+                return WorkerType.FarmBerry;
+            default:
+                throw new ArgumentOutOfRangeException();
         }
     }
 

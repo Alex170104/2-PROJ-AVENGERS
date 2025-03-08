@@ -20,6 +20,9 @@ namespace Imports.Scripts
             
             EditorGUILayout.LabelField("Assigned House", EditorStyles.boldLabel);
             workerInstance.assignedHouse = (BuildingInstance)EditorGUILayout.ObjectField("Assigned House", workerInstance.assignedHouse, typeof(BuildingInstance), true);
+            
+            EditorGUILayout.LabelField("Assigned Building Job", EditorStyles.boldLabel);
+            workerInstance.assignedBuilding = (BuildingInstance)EditorGUILayout.ObjectField("Assigned Building Job", workerInstance.assignedBuilding, typeof(BuildingInstance), true);
         }
     }
 }
