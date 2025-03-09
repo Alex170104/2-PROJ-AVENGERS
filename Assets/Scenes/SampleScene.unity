@@ -11189,7 +11189,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10717bc6662f08f40819ed759f39ea41, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  grid: {fileID: 440339560}
+  WaterTilemap: {fileID: 2087810140}
+  GroundTilemap: {fileID: 440339560}
   informationFromTiles: {fileID: 1904928341}
   buildingPrefab: {fileID: 2264005936204162021, guid: 0ad150ea8ed23d044bf85c5f7e8ab6a4, type: 3}
   woodCutterData: {fileID: 11400000, guid: 70ce3a7809005c947b44b08c1fb94a2a, type: 2}

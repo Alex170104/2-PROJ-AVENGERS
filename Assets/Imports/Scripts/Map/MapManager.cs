@@ -8,7 +8,8 @@ using Imports.ScriptableObjects.Natural_Elements;
 public class MapManager : MonoBehaviour
 {
 
-    [SerializeField] public Tilemap grid;
+    [SerializeField] public Tilemap WaterTilemap;
+    [SerializeField] public Tilemap GroundTilemap;
 
     private Building building;
     private Building selectedBuildingData;
@@ -149,7 +150,7 @@ public class MapManager : MonoBehaviour
         if ((!editMod && Input.GetMouseButtonDown(0)) || (!editNaturalElementMode && Input.GetMouseButtonDown(0)))
         {
             Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-            Vector3Int gridPos = grid.WorldToCell(mousePos);
+            Vector3Int gridPos = GroundTilemap.WorldToCell(mousePos);
 
             BuildingInstance buildingInstance = GetBuildingInstanceAtPosition(gridPos);
             if (buildingInstance != null)
@@ -158,7 +159,7 @@ public class MapManager : MonoBehaviour
             }
             else
             {
-                TileBase tile = grid.GetTile(gridPos);
+                TileBase tile = GroundTilemap.GetTile(gridPos);
                 if (tile != null)
                 {
                     Debug.Log("Sprite name: " + tile.name + "  Type: " + GetTypeFromSprite(tile.name));
@@ -168,12 +169,13 @@ public class MapManager : MonoBehaviour
                     Debug.Log("No sprite found at this position.");
                 }
             }
+            
         }
 
         if ((editMod && Input.GetMouseButtonDown(0)) || (editNaturalElementMode && Input.GetMouseButtonDown(0)))
         {
             Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-            Vector3Int gridPos = grid.WorldToCell(mousePos);
+            Vector3Int gridPos = GroundTilemap.WorldToCell(mousePos);
 
             if (editNaturalElementMode)
             {
@@ -238,9 +240,9 @@ public class MapManager : MonoBehaviour
             return;
         }
         
-        grid.SetTile(gridPosition, null);
+        GroundTilemap.SetTile(gridPosition, null);
 
-        Vector2 worldPosition = grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
+        Vector2 worldPosition = GroundTilemap != null ? GroundTilemap.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
         GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
 
         newBuilding.name = $"{GetBuildingIcon(buildingData.name)}{buildingData.name}_{buildingCounter++}";
@@ -259,31 +261,31 @@ public class MapManager : MonoBehaviour
             case BuildingType.WoodCutter:
                 if (buildingData.woodCutterSprite != null && buildingData.woodCutterSprite.Length > 0)
                 {
-                    grid.SetTile(gridPosition, buildingData.woodCutterSprite[0]);
+                    GroundTilemap.SetTile(gridPosition, buildingData.woodCutterSprite[0]);
                 }
                 break;
             case BuildingType.StoneQuarry:
                 if (buildingData.stoneQuarrySprite != null && buildingData.stoneQuarrySprite.Length > 0)
                 {
-                    grid.SetTile(gridPosition, buildingData.stoneQuarrySprite[0]);
+                    GroundTilemap.SetTile(gridPosition, buildingData.stoneQuarrySprite[0]);
                 }
                 break;
             case BuildingType.Inventory:
                 if (buildingData.inventorySprite != null && buildingData.inventorySprite.Length > 0)
                 {
-                    grid.SetTile(gridPosition, buildingData.inventorySprite[0]);
+                    GroundTilemap.SetTile(gridPosition, buildingData.inventorySprite[0]);
                 }
                 break;
             case BuildingType.House:
                 if (buildingData.houseSprite != null && buildingData.houseSprite.Length > 0)
                 {
-                    grid.SetTile(gridPosition, buildingData.houseSprite[0]);
+                    GroundTilemap.SetTile(gridPosition, buildingData.houseSprite[0]);
                 }
                 break;
             case BuildingType.Campfire:
                 if (buildingData.campfireSprite != null && buildingData.campfireSprite.Length > 0)
                 {
-                    grid.SetTile(gridPosition, buildingData.campfireSprite[0]);
+                    GroundTilemap.SetTile(gridPosition, buildingData.campfireSprite[0]);
                 }
                 break;
         }
@@ -353,10 +355,10 @@ public class MapManager : MonoBehaviour
             return;
         }
 
-        grid.SetTile(gridPosition, null);
+        GroundTilemap.SetTile(gridPosition, null);
 
         Vector2 worldPosition =
-            grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
+            GroundTilemap != null ? GroundTilemap.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
         GameObject newElement = Instantiate(naturalElementPrefab, worldPosition, Quaternion.identity);
 
         newElement.name = $"{GetBuildingIcon(elementData.Type.ToString())}{elementData.Type}_{buildingCounter++}";
@@ -371,21 +373,21 @@ public class MapManager : MonoBehaviour
                 case NaturalElementType.Tree:
                     if (elementData.treeSprite != null && elementData.treeSprite.Length > 0)
                     {
-                        grid.SetTile(gridPosition, elementData.treeSprite[0]);
+                        GroundTilemap.SetTile(gridPosition, elementData.treeSprite[0]);
                     }
 
                     break;
                 case NaturalElementType.Rock:
                     if (elementData.rockSprite != null && elementData.rockSprite.Length > 0)
                     {
-                        grid.SetTile(gridPosition, elementData.rockSprite[0]);
+                        GroundTilemap.SetTile(gridPosition, elementData.rockSprite[0]);
                     }
 
                     break;
                 case NaturalElementType.Water:
                     if (elementData.waterSprite != null && elementData.waterSprite.Length > 0)
                     {
-                        grid.SetTile(gridPosition, elementData.waterSprite[0]);
+                        GroundTilemap.SetTile(gridPosition, elementData.waterSprite[0]);
                     }
 
                     break;
