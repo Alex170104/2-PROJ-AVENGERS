@@ -116,23 +116,6 @@ namespace Imports.Scripts
                 case BuildingType.WoodCutter:
                     requiredWood = 10;
                     requiredStone = 0;
-                    Debug.Log($"👷‍♂️ {workerWoodCutter} / {workerWoodCutterRequired} workers assigned to the Wood Cutter.");
-                    //  while (workerWoodCutter < workerWoodCutterRequired && population > 0)
-                    //  {
-                    //      population--;
-                    //      foreach (var worker in workerManager.workers)
-                    //      {
-                    //          if (worker.workerType == WorkerType.WoodCutter)
-                    //          {
-                    //              workerManager.workers.Remove(worker);
-                    //              break;
-                    //          }
-                    //      }
-                    //      workerWoodCutterList.Add(new WorkerInstance());
-                    //      workerWoodCutter++;
-                    //      Debug.Log($"👷‍♂️ {workerWoodCutter} / {workerWoodCutterRequired} workers assigned to the Wood Cutter.");
-                    //  }
-                    // // spriteRenderer.sprite = building.woodCutterSprite;
                     maxWoodStorage = building.maxWoodStorage;
                     woodStorage = building.woodStorage;
                     break;

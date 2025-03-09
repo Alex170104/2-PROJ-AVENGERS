@@ -74,8 +74,7 @@ public class BuildingManager : MonoBehaviour
             if (!isGeneratingResources)
             {
                 Debug.Log("🏗️ Starting to generate resources...");
-                GenerateResources();
-                InvokeRepeating(nameof(GenerateResources), 1f, 1f);
+                InvokeRepeating(nameof(GenerateResources), 0f, 1f);
                 isGeneratingResources = true;
             }
         }
@@ -191,6 +190,7 @@ public class BuildingManager : MonoBehaviour
         {
             if (buildingInstance.workersArrived)
             {
+                Debug.Log("✅ Workers arrived!");
                 switch (buildingInstance.building.Type)
                 {
                     case BuildingType.WoodCutter:
@@ -248,44 +248,59 @@ public class BuildingManager : MonoBehaviour
                 continue;
             }
 
-            switch (buildingInstance.building.Type)
+            foreach (var worker in buildingInstance.assignedWorkers)
             {
-                case BuildingType.WoodCutter:
-                    if (buildingInstance.woodStorage > 0)
-                    {
-                        int woodToTransfer = Mathf.Min(buildingInstance.woodStorage, 10);
-                        buildingInstance.woodStorage -= woodToTransfer;
-                        inventoryBuildingInstance.inventoryStorageWOOD += woodToTransfer;
-                    }
-                    break;
+                switch (buildingInstance.building.Type)
+                {
+                    case BuildingType.WoodCutter:
+                        if (buildingInstance.woodStorage > 0)
+                        {
+                            if (worker.capacityResource < worker.maxCapacityResource)
+                            {
+                                int woodToTransfer = Mathf.Min(buildingInstance.woodStorage, worker.maxCapacityResource);
+                                buildingInstance.woodStorage -= woodToTransfer;
+                                worker.capacityResource += woodToTransfer;
+                            }
+                            else
+                            {
+                                worker.assignedBuilding = inventoryBuildingInstance;
+                                worker.targetPosition = new Vector3(inventoryBuildingInstance.position.x + 0.5f, inventoryBuildingInstance.position.y + 0.5f, 0);
+                                Debug.Log($"🚶 Worker is exiting {buildingInstance.building.Type} and heading to inventory.");
+                                // workerManager.ExitBuilding(worker);
+                                // workerManager.MoveWorkerTowardsTarget(worker);
+                                
+                            }
+                        }
+                        break;
 
-                case BuildingType.StoneQuarry:
-                    if (buildingInstance.stoneStorage > 0)
-                    {
-                        int stoneToTransfer = Mathf.Min(buildingInstance.stoneStorage, 10);
-                        buildingInstance.stoneStorage -= stoneToTransfer;
-                        inventoryBuildingInstance.inventoryStorageSTONE += stoneToTransfer;
-                    }
-                    break;
-                
-                case BuildingType.FarmBerry:
-                    if (buildingInstance.berryStorage > 0)
-                    {
-                        int berryToTransfer = Mathf.Min(buildingInstance.berryStorage, 10);
-                        buildingInstance.berryStorage -= berryToTransfer;
-                        inventoryBuildingInstance.inventoryStorageBERRY += berryToTransfer;
-                    }
-                    break;
-                
-                case BuildingType.House:
-                    if (buildingInstance.population > 0 && inventoryBuildingInstance.inventoryStorageBERRY > 0 && buildingInstance.berryStorageHouse < buildingInstance.population * 5)
-                    {
-                        int berriesNeeded = buildingInstance.population * 5;
-                        int berriesToTransfer = Mathf.Min(inventoryBuildingInstance.inventoryStorageBERRY, berriesNeeded);
-                        inventoryBuildingInstance.inventoryStorageBERRY -= berriesToTransfer;
-                        buildingInstance.berryStorageHouse += berriesToTransfer;
-                    }
-                    break;
+                    case BuildingType.StoneQuarry:
+                        if (buildingInstance.stoneStorage > 0)
+                        {
+                            int stoneToTransfer = Mathf.Min(buildingInstance.stoneStorage, 10);
+                            buildingInstance.stoneStorage -= stoneToTransfer;
+                            inventoryBuildingInstance.inventoryStorageSTONE += stoneToTransfer;
+                        }
+                        break;
+                    
+                    case BuildingType.FarmBerry:
+                        if (buildingInstance.berryStorage > 0)
+                        {
+                            int berryToTransfer = Mathf.Min(buildingInstance.berryStorage, 10);
+                            buildingInstance.berryStorage -= berryToTransfer;
+                            inventoryBuildingInstance.inventoryStorageBERRY += berryToTransfer;
+                        }
+                        break;
+                    
+                    case BuildingType.House:
+                        if (buildingInstance.population > 0 && inventoryBuildingInstance.inventoryStorageBERRY > 0 && buildingInstance.berryStorageHouse < buildingInstance.population * 5)
+                        {
+                            int berriesNeeded = buildingInstance.population * 5;
+                            int berriesToTransfer = Mathf.Min(inventoryBuildingInstance.inventoryStorageBERRY, berriesNeeded);
+                            inventoryBuildingInstance.inventoryStorageBERRY -= berriesToTransfer;
+                            buildingInstance.berryStorageHouse += berriesToTransfer;
+                        }
+                        break;
+                }
             }
         }
     }

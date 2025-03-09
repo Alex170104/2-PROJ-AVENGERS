@@ -17,9 +17,12 @@ namespace Imports.Scripts
         public int thirst;
         public int age;
         public int speed;
+        public int capacityResource;
+        public int maxCapacityResource;
         public WorkerType workerType;
         public BuildingInstance assignedBuilding;
         public BuildingInstance assignedHouse;
+        public BuildingInstance job;
         
         public Vector3 targetPosition;
         public float moveSpeed;
@@ -46,6 +49,7 @@ namespace Imports.Scripts
             health = workerdata.health;
             hunger = workerdata.hunger;
             thirst = workerdata.thirst;
+            maxCapacityResource = workerdata.maxCapacityResource;
             age = workerdata.age;
             speed = workerdata.speed;
             moveSpeed = speed * 2;

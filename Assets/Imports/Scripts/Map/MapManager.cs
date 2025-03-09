@@ -338,16 +338,17 @@ public class MapManager : MonoBehaviour
     
     private void AssignWorkersToBuilding(BuildingInstance buildingInstance, BuildingType buildingType, int requiredWorkers)
     {
-        WorkerType workerType = GetWorkerTypeForBuilding(buildingType);
+        // WorkerType workerType = GetWorkerTypeForBuilding(buildingType);
         int assignedWorkers = 0;
 
         foreach (var worker in workerManager.workers)
         {
-            if (worker.workerType == workerType && worker.assignedBuilding == null)
+            // if (worker.workerType == workerType && worker.assignedBuilding == null)
+            if (worker.assignedBuilding == null)
             {
-                worker.assignedBuilding = buildingInstance;
+                worker.job = buildingInstance;
+                worker.assignedBuilding = worker.job;
                 worker.targetPosition = buildingInstance.position;
-                Debug.Log($"Assigning worker to building at position: {buildingInstance.position}");
                 buildingInstance.assignedWorkers.Add(worker);
                 assignedWorkers++;
                 if (assignedWorkers >= requiredWorkers)
@@ -358,7 +359,7 @@ public class MapManager : MonoBehaviour
         }
         if (assignedWorkers < requiredWorkers)
         {
-            Debug.LogWarning($"❌ Not enough available workers of type {workerType} to assign to the building. Assigned {assignedWorkers} out of {requiredWorkers}.");
+            Debug.LogWarning($"❌ Not enough available workers to assign to the building. Assigned {assignedWorkers} out of {requiredWorkers}.");
         }
     }
     

@@ -17,12 +17,18 @@ namespace Imports.Scripts
             EditorGUILayout.IntField("Thirst", workerInstance.thirst);
             EditorGUILayout.IntField("Age", workerInstance.age);
             EditorGUILayout.IntField("Speed", workerInstance.speed);
+            EditorGUILayout.IntField("Resources", workerInstance.capacityResource);
+            EditorGUILayout.IntField("Arrived?", workerInstance.assignedBuilding.workersArrived ? 1 : 0);
             
             EditorGUILayout.LabelField("Assigned House", EditorStyles.boldLabel);
             workerInstance.assignedHouse = (BuildingInstance)EditorGUILayout.ObjectField("Assigned House", workerInstance.assignedHouse, typeof(BuildingInstance), true);
             
-            EditorGUILayout.LabelField("Assigned Building Job", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("Assigned Building", EditorStyles.boldLabel);
             workerInstance.assignedBuilding = (BuildingInstance)EditorGUILayout.ObjectField("Assigned Building Job", workerInstance.assignedBuilding, typeof(BuildingInstance), true);
+            workerInstance.targetPosition = EditorGUILayout.Vector3Field("Target Position", workerInstance.targetPosition);
+            
+            EditorGUILayout.LabelField("Job", EditorStyles.boldLabel);
+            workerInstance.job = (BuildingInstance)EditorGUILayout.ObjectField("Job", workerInstance.job, typeof(BuildingInstance), true);
         }
     }
 }
