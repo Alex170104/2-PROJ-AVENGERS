@@ -64,6 +64,7 @@ namespace Imports.Scripts
                     buildingInstance.inventoryStorageSTONE = EditorGUILayout.IntField("Inventory Stone", buildingInstance.inventoryStorageSTONE);
                     buildingInstance.inventoryStorageBERRY = EditorGUILayout.IntField("Inventory Berry", buildingInstance.inventoryStorageBERRY);
                     buildingInstance.maxInventoryStorage = EditorGUILayout.IntField("Max Inventory Storage", buildingInstance.maxInventoryStorage);
+                    EditorGUILayout.IntField("Production Workers", buildingInstance.productionWorkersArrived ? 1 : 0);
                     break;
                 
                 case BuildingType.House:

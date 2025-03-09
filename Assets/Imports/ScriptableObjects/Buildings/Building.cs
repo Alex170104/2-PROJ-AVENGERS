@@ -35,6 +35,7 @@ public class Building : ScriptableObject
     [SerializeField, HideInInspector] public int totalWood;
     [SerializeField, HideInInspector] public int totalStone;
     [SerializeField, HideInInspector] public int maxStorage;
+    [SerializeField, HideInInspector] public bool productionWorkerArrived;
     [SerializeField, HideInInspector] public TileBase[] inventorySprite;
     
     [Header("House Settings")]

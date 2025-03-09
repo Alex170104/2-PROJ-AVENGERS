@@ -43,6 +43,7 @@ namespace Imports.Scripts
         [Header("Inventory")]
         public int workerInventory;
         public int workerInventoryRequired;
+        public bool productionWorkersArrived;
         public int inventoryStorageWOOD;
         public int inventoryStorageSTONE;
         public int inventoryStorageBERRY;
@@ -132,6 +133,7 @@ namespace Imports.Scripts
                     requiredStone = 10;
                     maxInventoryStorage = building.maxStorage;
                     inventoryStorageWOOD = building.totalWood;
+                    productionWorkersArrived = false;
                     break;
                 
                 case BuildingType.House:

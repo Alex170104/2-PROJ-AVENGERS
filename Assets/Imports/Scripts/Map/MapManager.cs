@@ -115,6 +115,7 @@ public class MapManager : MonoBehaviour
             inventoryData.maxStorage = 1000;
             inventoryData.workerInventory = 0;
             inventoryData.workerInventoryRequired = 1;
+            inventoryData.productionWorkerArrived = false;
             selectedBuildingData = inventoryData;
             editMod = true;
             Debug.Log("📦 Mode placement: Inventory");
@@ -360,23 +361,6 @@ public class MapManager : MonoBehaviour
         if (assignedWorkers < requiredWorkers)
         {
             Debug.LogWarning($"❌ Not enough available workers to assign to the building. Assigned {assignedWorkers} out of {requiredWorkers}.");
-        }
-    }
-    
-    private WorkerType GetWorkerTypeForBuilding(BuildingType buildingType)
-    {
-        switch (buildingType)
-        {
-            case BuildingType.WoodCutter:
-                return WorkerType.WoodCutter;
-            case BuildingType.StoneQuarry:
-                return WorkerType.StoneQuarry;
-            case BuildingType.Inventory:
-                return WorkerType.Inventory;
-            case BuildingType.FarmBerry:
-                return WorkerType.FarmBerry;
-            default:
-                throw new ArgumentOutOfRangeException();
         }
     }
 

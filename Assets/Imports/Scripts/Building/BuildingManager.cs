@@ -16,6 +16,7 @@ public class BuildingManager : MonoBehaviour
     private WorkerManager workerManager;
     
     public List<WorkerInstance> availableWorkers = new List<WorkerInstance>();
+    public bool isProductionStarted = false;
 
     public void StartGeneratingResources(MapManager mapManager)
     {
@@ -73,7 +74,7 @@ public class BuildingManager : MonoBehaviour
         {
             if (!isGeneratingResources)
             {
-                Debug.Log("🏗️ Starting to generate resources...");
+                bool generateRessources;
                 InvokeRepeating(nameof(GenerateResources), 0f, 1f);
                 isGeneratingResources = true;
             }
@@ -263,12 +264,13 @@ public class BuildingManager : MonoBehaviour
                             }
                             else
                             {
+                                //DEPLACEMENT VERS L'INVENTAIRE
                                 worker.assignedBuilding = inventoryBuildingInstance;
                                 worker.targetPosition = new Vector3(inventoryBuildingInstance.position.x + 0.5f, inventoryBuildingInstance.position.y + 0.5f, 0);
                                 Debug.Log($"🚶 Worker is exiting {buildingInstance.building.Type} and heading to inventory.");
-                                // workerManager.ExitBuilding(worker);
-                                // workerManager.MoveWorkerTowardsTarget(worker);
                                 
+                                //TRANSFERT DES RESSOURCES
+                                StartCoroutine(WaitAndTransferResources(worker));
                             }
                         }
                         break;
@@ -303,6 +305,21 @@ public class BuildingManager : MonoBehaviour
                 }
             }
         }
+    }
+    
+    private IEnumerator WaitAndTransferResources(WorkerInstance worker)
+    {
+        while (Vector3.Distance(worker.transform.position, worker.targetPosition) > 0.1f)
+        {
+            yield return null;
+        }
+
+        int woodToTransfer = Mathf.Min(worker.capacityResource, worker.assignedBuilding.maxInventoryStorage - worker.assignedBuilding.inventoryStorageWOOD);
+        worker.assignedBuilding.inventoryStorageWOOD += woodToTransfer;
+        worker.capacityResource -= woodToTransfer;
+        yield return new WaitForSeconds(2f);
+        worker.assignedBuilding = worker.job;
+        worker.targetPosition = new Vector3(worker.job.position.x + 0.5f, worker.job.position.y + 0.5f, 0);
     }
     
     public void AddXP(BuildingInstance buildingInstance, int amount)
@@ -359,5 +376,10 @@ public class BuildingManager : MonoBehaviour
         buildingInstance.building.maxStorage += 20;
         buildingInstance.requiredWood = Mathf.RoundToInt(Mathf.Max(1, buildingInstance.requiredWood) * 1.5f);
         buildingInstance.requiredStone = Mathf.RoundToInt(Mathf.Max(1, buildingInstance.requiredStone) * 1.5f);
+    }
+    
+    private IEnumerator WaitAndProceed(float seconds)
+    {
+        yield return new WaitForSeconds(seconds);
     }
 }
