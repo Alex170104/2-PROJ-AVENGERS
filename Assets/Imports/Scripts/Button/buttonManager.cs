@@ -28,6 +28,6 @@ public class ButtonManager : MonoBehaviour
     public void OnButtonClicked()
     {
         Debug.Log(newButtonText + " a été cliqué !");
-        ChangeTextOnClick(); // Exécute automatiquement la méthode quand on clique
+        ChangeTextOnClick(); 
     }
 }

@@ -13,6 +13,15 @@ using Random = UnityEngine.Random;
 
 public class MapManager : MonoBehaviour
 {
+    public string test;
+    public void Initialize(string name)
+    {
+        test = name;
+        Debug.Log("test : " + test);
+    }
+
+    
+
 
     [SerializeField] public Tilemap grid;
 
@@ -27,6 +36,9 @@ public class MapManager : MonoBehaviour
     private bool editMod;
     private bool editNaturalElementMode;
     [SerializeField] private informationsTiles informationFromTiles;
+    
+    public void setEditMod(bool mod){ editMod= mod; }
+    public bool getEditMod( ){return editMod;}
     
     public GameObject buildingPrefab;
     
@@ -76,7 +88,7 @@ public class MapManager : MonoBehaviour
     private void Update()
 {
     //informationFromTiles.displayRessources(ressourceManager.getTotalWood(), ressourceManager.getTotalStone(), ressourceManager.getTotalWoodStorage(), ressourceManager.getTotalStoneStore());
-    if (Input.GetKeyDown(KeyCode.Alpha0))
+    if (Input.GetKeyDown(KeyCode.Alpha0) || test=="fireCamp")
     {
         editNaturalElementMode = false;
         selectedBuildingData = campfireData;
@@ -180,6 +192,7 @@ public class MapManager : MonoBehaviour
             if (buildingInstance != null)
             {
                 informationFromTiles.displayInformations(buildingInstance.name,buildingInstance.building.description,buildingInstance.building.woodPerSecond,buildingInstance.stoneStorage,buildingInstance.building.Type.ToString());
+                
             }
             else
             {
@@ -198,9 +211,16 @@ public class MapManager : MonoBehaviour
             }
             else if (editMod)
             {
+                editMod = false;
                 PlaceBuilding(gridPos, selectedBuildingData);
+                editMod = false;
+                test="null";
+               
+
             }
+
         }
+        
     }
     
     private string GetTypeFromSprite(string spriteName)
@@ -346,6 +366,7 @@ public class MapManager : MonoBehaviour
                 if (buildingData.woodCutterSprite != null && buildingData.woodCutterSprite.Length > 0)
                 {
                     grid.SetTile(gridPosition, buildingData.woodCutterSprite[0]);
+                    
                 }
                 break;
             case BuildingType.StoneQuarry:
@@ -381,11 +402,13 @@ public class MapManager : MonoBehaviour
                 break;
         }
         StartCoroutine(CompleteBuildingConstruction(instance));
+        
 
     }
     else
     {
         Debug.LogError("Le prefab n'a pas de composant BuildingInstance !");
+        
     }
 }
     
