@@ -1,3 +1,4 @@
+using System.IO;
 using Imports.Scripts;
 using Imports.Scripts.PRODUCTION_Buildings;
 using UnityEngine;
@@ -159,15 +160,9 @@ public class MapManager : MonoBehaviour
             }
             else
             {
-                TileBase tile = GroundTilemap.GetTile(gridPos);
-                if (tile != null)
-                {
-                    Debug.Log("Sprite name: " + tile.name + "  Type: " + GetTypeFromSprite(tile.name));
-                }
-                else
-                {
-                    Debug.Log("No sprite found at this position.");
-                }
+                string type = GetType(GroundTilemap, mousePos);
+                Debug.Log(type);
+                
             }
             
         }
@@ -188,6 +183,13 @@ public class MapManager : MonoBehaviour
                 // editMod = false;
             }
         }
+    }
+
+    private string GetType(Tilemap tilemap, Vector2 mousePos)
+    {
+        Vector3Int gridPos = tilemap.WorldToCell(mousePos);
+        TileBase tile = tilemap.GetTile(gridPos);
+        return GetTypeFromSprite(tile.name);
     }
     
     private string GetTypeFromSprite(string spriteName)
