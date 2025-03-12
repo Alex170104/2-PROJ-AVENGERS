@@ -8,6 +8,7 @@ using UnityEngine.Tilemaps;
 using Imports.Scripts.Natural_Element;
 using Imports.ScriptableObjects.Natural_Elements;
 using Imports.ScriptableObjects.Workers;
+using Imports.Scripts.GameTime;
 using Random = UnityEngine.Random;
 
 
@@ -57,6 +58,7 @@ public class MapManager : MonoBehaviour
     {
         InitializeResources();
         InitializeWorkers();
+        PlaceInitialHouses();
     }
     
     private void InitializeResources()
@@ -75,6 +77,25 @@ public class MapManager : MonoBehaviour
             workerManager = gameObject.AddComponent<WorkerManager>();
         }
     }
+    
+    private void PlaceInitialHouses()
+    {
+        int numberOfHouses = 2;
+        Vector3Int[] initialHousePositions = new Vector3Int[numberOfHouses];
+
+        for (int i = 0; i < numberOfHouses; i++)
+        {
+            int randomX = Random.Range(-10, 10);
+            int randomY = Random.Range(-10, 10);
+            initialHousePositions[i] = new Vector3Int(randomX, randomY, 0);
+        }
+
+        foreach (var position in initialHousePositions)
+        {
+            PlaceBuilding(position, houseData);
+        }
+    }
+
 
     //Premièrement récupére une touche du clavier pour choisir le type de bâtiment à placer
     // Ensuite lorsque l'utilisateur clique sur la map, on récupère la position de la souris et on place le bâtiment

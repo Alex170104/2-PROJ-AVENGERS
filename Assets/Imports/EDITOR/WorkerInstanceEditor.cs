@@ -1,4 +1,5 @@
 using UnityEditor;
+using UnityEngine;
 
 namespace Imports.Scripts
 {
@@ -15,7 +16,13 @@ namespace Imports.Scripts
             EditorGUILayout.IntField("Health", workerInstance.health);
             EditorGUILayout.IntField("Hunger", workerInstance.hunger);
             EditorGUILayout.IntField("Thirst", workerInstance.thirst);
-            EditorGUILayout.IntField("Age", workerInstance.age);
+            
+            EditorGUILayout.LabelField("BirthDay", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("Day", EditorStyles.boldLabel);
+            EditorGUILayout.IntField(workerInstance.birthDay);
+            EditorGUILayout.LabelField("at Hour", EditorStyles.boldLabel);
+            EditorGUILayout.IntField(workerInstance.birthHour);
+            
             EditorGUILayout.IntField("Speed", workerInstance.speed);
             EditorGUILayout.IntField("Resources", workerInstance.capacityResource);
             EditorGUILayout.IntField("Arrived?", workerInstance.assignedBuilding.workersArrived ? 1 : 0);
