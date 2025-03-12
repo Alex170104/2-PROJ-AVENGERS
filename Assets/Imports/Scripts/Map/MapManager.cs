@@ -65,7 +65,7 @@ public class MapManager : MonoBehaviour
         {
             buildingManager = gameObject.AddComponent<BuildingManager>();
         }
-        buildingManager.StartGeneratingResources(this);
+        buildingManager.StartGeneratingResources();
     }
     
     private void InitializeWorkers()
@@ -124,8 +124,8 @@ public class MapManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha4))
         {
             editNaturalElementMode = false;
-            houseData.population = 1;
             houseData.maxPopulation = 4;
+            houseData.currentPopulation = houseData.maxPopulation;
             selectedBuildingData = houseData;
             editMod = true;
             Debug.Log("🏠 Mode placement: House");
@@ -227,22 +227,13 @@ public class MapManager : MonoBehaviour
             Debug.LogError("❌ Pas assez de ressources pour placer ce bâtiment !");
             return;
         }
-
-        // Check if there is enough population to place the building
-        var checkPopulation = buildingManager.CheckPopulation();
+        
+        int totalCurrentPopulation = buildingManager.CheckPopulation();
         int requiredWorkers = GetRequiredWorkersForBuildingType(buildingData);
-        if (checkPopulation.currentPopulation < requiredWorkers)
+        if (totalCurrentPopulation < requiredWorkers)
         {
-            // Ajoute de la population aux maisons tant qu'il y a des places disponibles
-            AddPopulationToHouse(checkPopulation.currentPopulation, requiredWorkers);
-            
-            checkPopulation = buildingManager.CheckPopulation();
-            
-            if (checkPopulation.currentPopulation < requiredWorkers)
-            {
-                Debug.LogError("❌ Pas assez de population pour placer ce bâtiment !");
-                return;
-            }
+            Debug.LogError("❌ Pas assez de population pour placer ce bâtiment !");
+            return;
         }
         
         grid.SetTile(gridPosition, null);
@@ -260,7 +251,7 @@ public class MapManager : MonoBehaviour
             if (buildingData.Type != BuildingType.House && buildingData.Type != BuildingType.Campfire)
             {
                 int requiredWorkersForBuildingType = GetRequiredWorkersForBuildingType(buildingData);
-                AssignWorkersToBuilding(instance, buildingData.Type, requiredWorkersForBuildingType);
+                AssignWorkersToBuilding(instance, requiredWorkersForBuildingType);
             }
             buildingManager.AddBuilding(instance);
             InitializeResources();
@@ -322,7 +313,7 @@ public class MapManager : MonoBehaviour
         Vector2 worldPosition =
             grid != null ? grid.CellToWorld(gridPosition) : new Vector3Int(gridPosition.x, gridPosition.y);
 
-        for (int i = 0; i < buildingdata.population; i++)
+        for (int i = 0; i < buildingdata.currentPopulation; i++)
         {
             GameObject newWorker = Instantiate(workerPrefab, worldPosition, Quaternion.identity);
             WorkerInstance instance = newWorker.GetComponent<WorkerInstance>();
@@ -333,13 +324,13 @@ public class MapManager : MonoBehaviour
             {
                 instance.Init(workerData, gridPosition, buildingInstance);
                 workerManager.AddWorker(instance);
+                buildingInstance.houseWorkers.Add(instance);
             }
         }
     }
     
-    private void AssignWorkersToBuilding(BuildingInstance buildingInstance, BuildingType buildingType, int requiredWorkers)
+    private void AssignWorkersToBuilding(BuildingInstance buildingInstance, int requiredWorkers)
     {
-        // WorkerType workerType = GetWorkerTypeForBuilding(buildingType);
         int assignedWorkers = 0;
 
         foreach (var worker in workerManager.workers)
@@ -352,6 +343,7 @@ public class MapManager : MonoBehaviour
                 worker.targetPosition = buildingInstance.position;
                 buildingInstance.assignedWorkers.Add(worker);
                 assignedWorkers++;
+                worker.assignedHouse.currentPopulation -= 1;
                 if (assignedWorkers >= requiredWorkers)
                 {
                     break;
@@ -364,26 +356,26 @@ public class MapManager : MonoBehaviour
         }
     }
 
-    private void AddPopulationToHouse(int currentPopulation, int requiredWorkers)
-    {
-        int populationToAdd = requiredWorkers - currentPopulation;
-        
-        foreach (var building in buildingManager.buildings)
-        {
-            if (building.building.Type == BuildingType.House)
-            {
-                if (populationToAdd > 0 && building.populationWorkerHouse < building.maxPopulation)
-                {
-                    building.population += populationToAdd;
-                    populationToAdd = 0;
-                }
-                else if (populationToAdd == 0)
-                {
-                    break;
-                }
-            }
-        }
-    }
+    // private void AddPopulationToHouse(int currentPopulation, int requiredWorkers)
+    // {
+    //     int populationToAdd = requiredWorkers - currentPopulation;
+    //     
+    //     foreach (var building in buildingManager.buildings)
+    //     {
+    //         if (building.building.Type == BuildingType.House)
+    //         {
+    //             if (populationToAdd > 0 && building.populationWorkerHouse < building.maxPopulation)
+    //             {
+    //                 building.population += populationToAdd;
+    //                 populationToAdd = 0;
+    //             }
+    //             else if (populationToAdd == 0)
+    //             {
+    //                 break;
+    //             }
+    //         }
+    //     }
+    // }
     
     private IEnumerator CompleteBuildingConstruction(BuildingInstance instance)
     {

@@ -50,10 +50,10 @@ namespace Imports.Scripts
         public int maxInventoryStorage;
         
         [Header("House")]
-        public int population;
-        public int populationWorkerHouse;
+        public int currentPopulation;
         public int maxPopulation;
         public int berryStorageHouse;
+        public List<WorkerInstance> houseWorkers;
         
         [Header("Farm Berry")]
         public int workerFarmBerry;
@@ -68,6 +68,8 @@ namespace Imports.Scripts
             {
                 Debug.LogError("No SpriteRenderer found on the BuildingInstance!");
             }
+
+            houseWorkers = new List<WorkerInstance>();
         }
         
         public void Init(Building buildingData, Vector3Int gridPosition)
@@ -100,8 +102,7 @@ namespace Imports.Scripts
             this.currentXP = 0;
             this.xpToNextLevel = 10;
             
-            this.population = buildingData.population;
-            this.populationWorkerHouse = buildingData.populationWorkerHouse;
+            this.currentPopulation = buildingData.currentPopulation;
             this.maxPopulation = buildingData.maxPopulation;
             this.workerWoodCutter = buildingData.workerWoodCutter;
             this.workerWoodCutterRequired = buildingData.workerWoodCutterRequired;
@@ -140,6 +141,7 @@ namespace Imports.Scripts
                     requiredWood = 10;
                     requiredStone = 10;
                     maxPopulation = building.maxPopulation;
+                    houseWorkers = new List<WorkerInstance>();
                     berryStorageHouse = building.berryStorageHouse;
                     break;
                 

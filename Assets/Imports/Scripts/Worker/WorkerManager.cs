@@ -19,7 +19,7 @@ namespace Imports.Scripts
         {
             foreach (var worker in workers)
             {
-                MoveWorkerTowardsTarget(worker);
+                StartCoroutine(MoveWorkerTowardsTarget(worker));
             }
         }
 
@@ -30,7 +30,7 @@ namespace Imports.Scripts
             worker.targetPosition = new Vector3(randomX, randomY, 0);
         }
         
-        public void MoveWorkerTowardsTarget(WorkerInstance worker)
+        public IEnumerator MoveWorkerTowardsTarget(WorkerInstance worker)
         {
             if (worker.assignedBuilding != null)
             {
@@ -39,17 +39,20 @@ namespace Imports.Scripts
             
             worker.transform.position = Vector3.MoveTowards(worker.transform.position, worker.targetPosition, worker.moveSpeed * Time.deltaTime);
 
-            if (Vector3.Distance(worker.transform.position, worker.targetPosition) < 0.1f)
+            while (Vector3.Distance(worker.transform.position, worker.targetPosition) > 0.1f)
             {
-                if (worker.assignedBuilding != null)
-                {
-                    EntranceBuilding(worker);
-                }
-                else
-                {
-                    SetRandomTargetPosition(worker);
-                }
+                yield return null;
             }
+            
+            if (worker.assignedBuilding != null)
+            {
+                EntranceBuilding(worker);
+            }
+            else
+            {
+                SetRandomTargetPosition(worker);
+            }
+            
         }
 
         public void AddWorker(WorkerInstance workerInstance)

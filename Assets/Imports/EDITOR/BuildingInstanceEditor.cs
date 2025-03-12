@@ -69,10 +69,10 @@ namespace Imports.Scripts
                 
                 case BuildingType.House:
                     EditorGUILayout.LabelField("House Settings", EditorStyles.boldLabel);
-                    buildingInstance.population = EditorGUILayout.IntField("Population", buildingInstance.population);
-                    buildingInstance.populationWorkerHouse = EditorGUILayout.IntField("Population Worker House", buildingInstance.populationWorkerHouse);
+                    buildingInstance.currentPopulation = EditorGUILayout.IntField("currentPopulation", buildingInstance.currentPopulation);
                     buildingInstance.maxPopulation = EditorGUILayout.IntField("Max Population", buildingInstance.maxPopulation);
                     buildingInstance.berryStorageHouse = EditorGUILayout.IntField("Berry Storage", buildingInstance.berryStorageHouse);
+                    EditorGUILayout.PropertyField(serializedObject.FindProperty("houseWorkers"), new GUIContent("Workers"), true);
                     break;
             
                 case BuildingType.FarmBerry:

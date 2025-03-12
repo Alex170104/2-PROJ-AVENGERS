@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Imports.Scripts;
 using Imports.Scripts.PRODUCTION_Buildings;
 using UnityEngine;
@@ -14,42 +15,43 @@ public class BuildingManager : MonoBehaviour
     private Building building;
     
     private WorkerManager workerManager;
-    
-    public List<WorkerInstance> availableWorkers = new List<WorkerInstance>();
-    public bool isProductionStarted = false;
 
-    public void StartGeneratingResources(MapManager mapManager)
+
+    public void StartGeneratingResources()
     {
-        this.mapManager = mapManager;
-        (int totalRequiredPopulation, int currentPopulation) checkPopulation = CheckPopulation();
-        Debug.Log($"🏠 Total required population: {checkPopulation.totalRequiredPopulation}");
-        Debug.Log($"🏠 Current population: {checkPopulation.currentPopulation}");
-        if (checkPopulation.totalRequiredPopulation > 0)
+        foreach (var buildingInstance in buildings)
         {
-            Debug.Log("🏗️ Checking if we have enough workers...");
-            
-            foreach (var buildingInstance in buildings)
-            {
-                int requiredWorkers = GetRequiredWorkers(buildingInstance);
-
-                Debug.Log($"🏗️ Required workers: {requiredWorkers} | Current building: {buildingInstance.building.Type}");
-
-                for (int i = 0; i < requiredWorkers; i++)
-                {
-                    if (!hasEnoughtWorkers(buildingInstance) && checkPopulation.currentPopulation > 0)
-                    {
-                        Debug.Log("🏗️ Building does NOT have enough workers!");
-                        AddWorkers(buildingInstance, ref checkPopulation.currentPopulation);
-                        
-                        Debug.Log("🏗️ Workers added!");
-                        Debug.Log($"🏗️ Worker In Building: {buildingInstance.workerWoodCutter} / {buildingInstance.workerWoodCutterRequired}");
-                    }
-                }
-                StartGeneration(buildingInstance);
-            }
-            Debug.Log($"🏗️ CurrentPopulation: {checkPopulation.currentPopulation}");
+            Debug.Log($"Building: {buildingInstance.building.name}, Assigned Workers: {string.Join(", ", buildingInstance.assignedWorkers.Select(w => w.name))}");
+            StartGeneration(buildingInstance);
         }
     }
+    
+    
+    // public void StartGeneratingResources(MapManager mapManager)
+    // {
+    //     this.mapManager = mapManager;
+    //     int totalCurrentPopulation = CheckPopulation();
+    //     if (checkPopulation.totalRequiredPopulation > 0)
+    //     {
+    //         foreach (var buildingInstance in buildings)
+    //         {
+    //             int requiredWorkers = GetRequiredWorkers(buildingInstance);
+    //             for (int i = 0; i < requiredWorkers; i++)
+    //             {
+    //                 if (!hasEnoughtWorkers(buildingInstance) && checkPopulation.currentPopulation > 0)
+    //                 {
+    //                     Debug.Log("🏗️ Building does NOT have enough workers!");
+    //                     AddWorkers(buildingInstance, ref checkPopulation.currentPopulation);
+    //                     
+    //                     Debug.Log("🏗️ Workers added!");
+    //                     Debug.Log($"🏗️ Worker In Building: {buildingInstance.workerWoodCutter} / {buildingInstance.workerWoodCutterRequired}");
+    //                 }
+    //             }
+    //             StartGeneration(buildingInstance);
+    //         }
+    //         Debug.Log($"🏗️ CurrentPopulation: {checkPopulation.currentPopulation}");
+    //     }
+    // }
 
     private int GetRequiredWorkers(BuildingInstance buildingInstance)
     {
@@ -74,7 +76,6 @@ public class BuildingManager : MonoBehaviour
         {
             if (!isGeneratingResources)
             {
-                bool generateRessources;
                 InvokeRepeating(nameof(GenerateResources), 0f, 1f);
                 isGeneratingResources = true;
             }
@@ -86,13 +87,13 @@ public class BuildingManager : MonoBehaviour
         switch (buildingInstance.building.Type)
         {
             case BuildingType.WoodCutter:
-                return buildingInstance.workerWoodCutter >= buildingInstance.workerWoodCutterRequired;
+                return buildingInstance.assignedWorkers.Count >= buildingInstance.workerWoodCutterRequired;
             case BuildingType.StoneQuarry:
-                return buildingInstance.workerStoneQuarry >= buildingInstance.workerStoneQuarryRequired;
+                return buildingInstance.assignedWorkers.Count >= buildingInstance.workerStoneQuarryRequired;
             case BuildingType.Inventory:
-                return buildingInstance.workerInventory >= buildingInstance.workerInventoryRequired;
+                return buildingInstance.assignedWorkers.Count >= buildingInstance.workerInventoryRequired;
             case BuildingType.FarmBerry:
-                return buildingInstance.workerFarmBerry >= buildingInstance.workerFarmBerryRequired;
+                return buildingInstance.assignedWorkers.Count >= buildingInstance.workerFarmBerryRequired;
             default:
                 return false;
         }
@@ -104,11 +105,9 @@ public class BuildingManager : MonoBehaviour
         {
             if (buildingInstance.building.Type == BuildingType.House)
             {
-                int populationToDeduct = Math.Min(buildingInstance.population, workersAdded);
-                buildingInstance.population -= populationToDeduct;
-                buildingInstance.populationWorkerHouse += populationToDeduct;
+                int populationToDeduct = Math.Min(buildingInstance.currentPopulation, workersAdded);
+                buildingInstance.currentPopulation -= populationToDeduct;
                 workersAdded -= populationToDeduct;
-
                 if (workersAdded <= 0)
                 {
                     break;
@@ -150,31 +149,45 @@ public class BuildingManager : MonoBehaviour
         UpdateHousePopulation(workersAdded);
     }
 
-    public (int totalRequiredPopulation, int currentPopulation) CheckPopulation()
+    public int CheckPopulation()
     {
-        int totalRequiredPopulation = 0;
-        foreach (var buildingInstance in buildings)
-        {
-            totalRequiredPopulation += buildingInstance.workerWoodCutterRequired - buildingInstance.workerWoodCutter;
-            totalRequiredPopulation += buildingInstance.workerStoneQuarryRequired - buildingInstance.workerStoneQuarry;
-            totalRequiredPopulation += buildingInstance.workerInventoryRequired - buildingInstance.workerInventory;
-            totalRequiredPopulation += buildingInstance.workerFarmBerryRequired - buildingInstance.workerFarmBerry;
-        }
-        
-        int currentPopulation = 0;
+        int totalCurrentPopulation = 0;
         foreach (var buildingInstance in buildings)
         {
             if (buildingInstance.building.Type == BuildingType.House)
             {
-                currentPopulation += buildingInstance.population;
+                totalCurrentPopulation += buildingInstance.currentPopulation;
             }
         }
-        
-        Debug.Log($"🏠 Total required population: {totalRequiredPopulation}");
-        Debug.Log($"🏠 Current population: {currentPopulation}");
-        
-        return (totalRequiredPopulation, currentPopulation);
+        Debug.Log("🏠 Total current population: " + totalCurrentPopulation);
+        return totalCurrentPopulation;
     }
+
+    // public (int totalRequiredPopulation, int currentPopulation) CheckPopulation()
+    // {
+    //     int totalRequiredPopulation = 0;
+    //     foreach (var buildingInstance in buildings)
+    //     {
+    //         totalRequiredPopulation += buildingInstance.workerWoodCutterRequired - buildingInstance.workerWoodCutter;
+    //         totalRequiredPopulation += buildingInstance.workerStoneQuarryRequired - buildingInstance.workerStoneQuarry;
+    //         totalRequiredPopulation += buildingInstance.workerInventoryRequired - buildingInstance.workerInventory;
+    //         totalRequiredPopulation += buildingInstance.workerFarmBerryRequired - buildingInstance.workerFarmBerry;
+    //     }
+    //     
+    //     int currentPopulation = 0;
+    //     foreach (var buildingInstance in buildings)
+    //     {
+    //         if (buildingInstance.building.Type == BuildingType.House)
+    //         {
+    //             currentPopulation += buildingInstance.population;
+    //         }
+    //     }
+    //     
+    //     Debug.Log($"🏠 Total required population: {totalRequiredPopulation}");
+    //     Debug.Log($"🏠 Current population: {currentPopulation}");
+    //     
+    //     return (totalRequiredPopulation, currentPopulation);
+    // }
     
     public void AddBuilding(BuildingInstance buildingInstance)
     {
@@ -254,24 +267,16 @@ public class BuildingManager : MonoBehaviour
                 switch (buildingInstance.building.Type)
                 {
                     case BuildingType.WoodCutter:
-                        if (buildingInstance.woodStorage > 0)
+                        if (worker.capacityResource < worker.maxCapacityResource)
                         {
-                            if (worker.capacityResource < worker.maxCapacityResource)
-                            {
-                                int woodToTransfer = Mathf.Min(buildingInstance.woodStorage, worker.maxCapacityResource);
-                                buildingInstance.woodStorage -= woodToTransfer;
-                                worker.capacityResource += woodToTransfer;
-                            }
-                            else
-                            {
-                                //DEPLACEMENT VERS L'INVENTAIRE
-                                worker.assignedBuilding = inventoryBuildingInstance;
-                                worker.targetPosition = new Vector3(inventoryBuildingInstance.position.x + 0.5f, inventoryBuildingInstance.position.y + 0.5f, 0);
-                                Debug.Log($"🚶 Worker is exiting {buildingInstance.building.Type} and heading to inventory.");
-                                
-                                //TRANSFERT DES RESSOURCES
-                                StartCoroutine(WaitAndTransferResources(worker));
-                            }
+                            StartCoroutine(LoadResources(worker, buildingInstance));
+                        }
+                        else
+                        {
+                            worker.assignedBuilding = inventoryBuildingInstance;
+                            worker.targetPosition = new Vector3(inventoryBuildingInstance.position.x + 0.5f, inventoryBuildingInstance.position.y + 0.5f, 0);
+                            Debug.Log($"🚶 Worker is exiting {buildingInstance.building.Type} and heading to inventory.");
+                            StartCoroutine(TransferResources(worker, buildingInstance));
                         }
                         break;
 
@@ -294,9 +299,9 @@ public class BuildingManager : MonoBehaviour
                         break;
                     
                     case BuildingType.House:
-                        if (buildingInstance.population > 0 && inventoryBuildingInstance.inventoryStorageBERRY > 0 && buildingInstance.berryStorageHouse < buildingInstance.population * 5)
+                        if (buildingInstance.currentPopulation > 0 && inventoryBuildingInstance.inventoryStorageBERRY > 0 && buildingInstance.berryStorageHouse < buildingInstance.currentPopulation * 5)
                         {
-                            int berriesNeeded = buildingInstance.population * 5;
+                            int berriesNeeded = buildingInstance.currentPopulation * 5;
                             int berriesToTransfer = Mathf.Min(inventoryBuildingInstance.inventoryStorageBERRY, berriesNeeded);
                             inventoryBuildingInstance.inventoryStorageBERRY -= berriesToTransfer;
                             buildingInstance.berryStorageHouse += berriesToTransfer;
@@ -307,17 +312,30 @@ public class BuildingManager : MonoBehaviour
         }
     }
     
-    private IEnumerator WaitAndTransferResources(WorkerInstance worker)
+    private IEnumerator LoadResources(WorkerInstance worker, BuildingInstance buildingInstance)
     {
         while (Vector3.Distance(worker.transform.position, worker.targetPosition) > 0.1f)
         {
             yield return null;
         }
-
+        int woodToTransfer = Mathf.Min(buildingInstance.woodStorage, worker.maxCapacityResource);
+        buildingInstance.woodStorage -= woodToTransfer;
+        worker.capacityResource += woodToTransfer;
+        
+        worker.assignedBuilding = worker.job;
+        worker.targetPosition = new Vector3(worker.job.position.x + 0.5f, worker.job.position.y + 0.5f, 0);
+    }
+    
+    private IEnumerator TransferResources(WorkerInstance worker, BuildingInstance buildingInstance)
+    {
+        while (Vector3.Distance(worker.transform.position, worker.targetPosition) > 0.1f)
+        {
+            yield return null;
+        }
         int woodToTransfer = Mathf.Min(worker.capacityResource, worker.assignedBuilding.maxInventoryStorage - worker.assignedBuilding.inventoryStorageWOOD);
         worker.assignedBuilding.inventoryStorageWOOD += woodToTransfer;
         worker.capacityResource -= woodToTransfer;
-        yield return new WaitForSeconds(2f);
+        
         worker.assignedBuilding = worker.job;
         worker.targetPosition = new Vector3(worker.job.position.x + 0.5f, worker.job.position.y + 0.5f, 0);
     }
