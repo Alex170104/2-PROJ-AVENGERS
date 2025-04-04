@@ -13,11 +13,11 @@ using Random = UnityEngine.Random;
 
 public class MapManager : MonoBehaviour
 {
-    public string test;
+    public string batiment;
     public void Initialize(string name)
     {
-        test = name;
-        Debug.Log("test : " + test);
+        batiment = name;
+        Debug.Log("test : " + batiment);
     }
 
     
@@ -38,7 +38,10 @@ public class MapManager : MonoBehaviour
     [SerializeField] private informationsTiles informationFromTiles;
     
     public void setEditMod(bool mod){ editMod= mod; }
+    public void setEditNaturalElementMode(bool mod){ editNaturalElementMode= mod; }
     public bool getEditMod( ){return editMod;}
+    public bool getEditNaturalElementMode( ){return editNaturalElementMode;}
+    
     
     public GameObject buildingPrefab;
     
@@ -88,14 +91,14 @@ public class MapManager : MonoBehaviour
     private void Update()
 {
     //informationFromTiles.displayRessources(ressourceManager.getTotalWood(), ressourceManager.getTotalStone(), ressourceManager.getTotalWoodStorage(), ressourceManager.getTotalStoneStore());
-    if (Input.GetKeyDown(KeyCode.Alpha0) || test=="fireCamp")
+    if (Input.GetKeyDown(KeyCode.Alpha0) || batiment=="fireCamp")
     {
         editNaturalElementMode = false;
         selectedBuildingData = campfireData;
         editMod = true;
         Debug.Log("🔥 Mode placement: Campfire");
     }
-    if (Input.GetKeyDown(KeyCode.Alpha1))
+    if (Input.GetKeyDown(KeyCode.Alpha1) || batiment=="woodCutter")
     {
         editNaturalElementMode = false;
         woodCutterData.woodPerSecond = 1;
@@ -109,7 +112,7 @@ public class MapManager : MonoBehaviour
         Debug.Log("🔨 Mode placement: WoodCutter");
     }
 
-        if (Input.GetKeyDown(KeyCode.Alpha2))
+        if (Input.GetKeyDown(KeyCode.Alpha2) || batiment=="stoneQuarry")
         {
             editNaturalElementMode = false;
             stoneQuarryData.stonePerSecond = 1;
@@ -122,7 +125,7 @@ public class MapManager : MonoBehaviour
             Debug.Log("🪨 Mode placement: StoneQuarry");
         }
 
-        if (Input.GetKeyDown(KeyCode.Alpha3))
+        if (Input.GetKeyDown(KeyCode.Alpha3) || batiment=="inventory")
         {
             editNaturalElementMode = false;
             inventoryData.totalWood = 0;
@@ -134,7 +137,7 @@ public class MapManager : MonoBehaviour
             editMod = true;
             Debug.Log("📦 Mode placement: Inventory");
         }
-        if (Input.GetKeyDown(KeyCode.Alpha4))
+        if (Input.GetKeyDown(KeyCode.Alpha4) || batiment=="house")
         {
             editNaturalElementMode = false;
             houseData.population = 1;
@@ -144,13 +147,13 @@ public class MapManager : MonoBehaviour
             Debug.Log("🏠 Mode placement: House");
         }
 
-        if (Input.GetKeyDown(KeyCode.Alpha5))
+        if (Input.GetKeyDown(KeyCode.Alpha5) )
         {
             editMod = false;
             Debug.Log("🚫 Mode Information");
         }
         
-        if (Input.GetKeyDown(KeyCode.Alpha6))
+        if (Input.GetKeyDown(KeyCode.Alpha6) || batiment=="tree" )
         {
             editMod = false;
             selectedNaturalElementData = treeData;
@@ -158,7 +161,7 @@ public class MapManager : MonoBehaviour
             Debug.Log("🌳 Mode placement: Tree");
         }
 
-        if (Input.GetKeyDown(KeyCode.Alpha7))
+        if (Input.GetKeyDown(KeyCode.Alpha7) || batiment=="berryBush")
         {
             editMod = false;
             selectedNaturalElementData = berryData;
@@ -166,7 +169,7 @@ public class MapManager : MonoBehaviour
             Debug.Log("🍓 Mode placement: BerryBush");
         }
 
-        if (Input.GetKeyDown(KeyCode.Alpha8))
+        if (Input.GetKeyDown(KeyCode.Alpha8) || batiment=="water")
         {
             editMod = false;
             selectedNaturalElementData = waterData;
@@ -174,7 +177,7 @@ public class MapManager : MonoBehaviour
             Debug.Log("💧 Mode placement: Water");
         }
         
-        if (Input.GetKeyDown(KeyCode.Alpha9))
+        if (Input.GetKeyDown(KeyCode.Alpha9)||batiment=="farmBerry")
         {
             editNaturalElementMode = false;
             selectedBuildingData = farmBerryData;
@@ -214,7 +217,7 @@ public class MapManager : MonoBehaviour
                 editMod = false;
                 PlaceBuilding(gridPos, selectedBuildingData);
                 editMod = false;
-                test="null";
+                batiment="null";
                
 
             }
