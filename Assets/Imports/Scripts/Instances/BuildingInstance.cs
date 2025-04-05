@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Imports.Scripts.PRODUCTION_Buildings;
 using UnityEngine;
 
@@ -7,11 +8,14 @@ namespace Imports.Scripts
     public class BuildingInstance : MonoBehaviour
     {
         public Building building;
+        public WorkerManager workerManager;
         public BuildingManager buildingManager;
-        public Vector3Int position;
+        public Vector3 position;
+        public Vector3Int gridPosition;
         public bool isUnderConstruction;
         public bool isActive;
         private SpriteRenderer spriteRenderer;
+        
         
         [Header("Leveling Settings")]
         public int level;
@@ -19,6 +23,10 @@ namespace Imports.Scripts
         public int xpToNextLevel;
         public int requiredWood;
         public int requiredStone;
+        
+        public bool workersArrived = false;
+        
+        public List<WorkerInstance> assignedWorkers = new List<WorkerInstance>();
         
         [Header("Wood Cutter")]
         public int workerWoodCutter;
@@ -35,16 +43,17 @@ namespace Imports.Scripts
         [Header("Inventory")]
         public int workerInventory;
         public int workerInventoryRequired;
+        public bool productionWorkersArrived;
         public int inventoryStorageWOOD;
         public int inventoryStorageSTONE;
         public int inventoryStorageBERRY;
         public int maxInventoryStorage;
         
         [Header("House")]
-        public int population;
-        public int populationWorkerHouse;
+        public int currentPopulation;
         public int maxPopulation;
         public int berryStorageHouse;
+        public List<WorkerInstance> houseWorkers;
         
         [Header("Farm Berry")]
         public int workerFarmBerry;
@@ -59,6 +68,8 @@ namespace Imports.Scripts
             {
                 Debug.LogError("No SpriteRenderer found on the BuildingInstance!");
             }
+
+            houseWorkers = new List<WorkerInstance>();
         }
         
         public void Init(Building buildingData, Vector3Int gridPosition)
@@ -84,13 +95,14 @@ namespace Imports.Scripts
             this.building.maxStoneStorage = buildingData.maxStoneStorage;
             this.building.maxBerryStorage = buildingData.maxBerryStorage;
             
-            this.position = gridPosition;
+            this.gridPosition = gridPosition;
+            this.position = transform.position;
+            
             this.level = 1;
             this.currentXP = 0;
             this.xpToNextLevel = 10;
             
-            this.population = buildingData.population;
-            this.populationWorkerHouse = buildingData.populationWorkerHouse;
+            this.currentPopulation = buildingData.currentPopulation;
             this.maxPopulation = buildingData.maxPopulation;
             this.workerWoodCutter = buildingData.workerWoodCutter;
             this.workerWoodCutterRequired = buildingData.workerWoodCutterRequired;
@@ -106,29 +118,6 @@ namespace Imports.Scripts
                 case BuildingType.WoodCutter:
                     requiredWood = 10;
                     requiredStone = 0;
-                    bool loop = true;
-                    Debug.Log($"👷‍♂️ {workerWoodCutter} / {workerWoodCutterRequired} workers assigned to the Wood Cutter.");
-                    while (loop)
-                    {
-                        if (workerWoodCutter < workerWoodCutterRequired)
-                        {
-                            if (population > 0)
-                            {
-                                population--;
-                                workerWoodCutter++;
-                                Debug.Log($"👷‍♂️ {workerWoodCutter} / {workerWoodCutterRequired} workers assigned to the Wood Cutter.");
-                            }
-                            else
-                            {
-                                loop = false;
-                            }
-                        }
-                        else
-                        {
-                            loop = false;
-                        }
-                    }
-                    //spriteRenderer.sprite = building.woodCutterSprite;
                     maxWoodStorage = building.maxWoodStorage;
                     woodStorage = building.woodStorage;
                     break;
@@ -145,12 +134,14 @@ namespace Imports.Scripts
                     requiredStone = 10;
                     maxInventoryStorage = building.maxStorage;
                     inventoryStorageWOOD = building.totalWood;
+                    productionWorkersArrived = false;
                     break;
                 
                 case BuildingType.House:
                     requiredWood = 10;
                     requiredStone = 10;
                     maxPopulation = building.maxPopulation;
+                    houseWorkers = new List<WorkerInstance>();
                     berryStorageHouse = building.berryStorageHouse;
                     break;
                 

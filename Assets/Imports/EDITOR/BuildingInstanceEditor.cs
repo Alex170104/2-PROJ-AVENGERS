@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEditor;
 using Imports.Scripts.PRODUCTION_Buildings;
 using UnityEngine;
@@ -7,8 +8,24 @@ namespace Imports.Scripts
     [CustomEditor(typeof(BuildingInstance))]
     public class BuildingInstanceEditor : Editor
     {
+        private SerializedProperty workerWoodCutterList;
+        private SerializedProperty workerStoneQuarryList;
+        private SerializedProperty workerInventoryList;
+        private SerializedProperty workerFarmBerryList;
+        
+        
+        private void OnEnable()
+        {
+            workerWoodCutterList = serializedObject.FindProperty("workerWoodCutterList");
+            workerStoneQuarryList = serializedObject.FindProperty("workerStoneQuarryList");
+            workerInventoryList = serializedObject.FindProperty("workerInventoryList");
+            workerFarmBerryList = serializedObject.FindProperty("workerFarmBerryList");
+        }
+        
         public override void OnInspectorGUI()
         {
+            serializedObject.Update();
+            
             BuildingInstance buildingInstance = (BuildingInstance)target;
             
             // Affichage du type de bâtiment
@@ -20,6 +37,11 @@ namespace Imports.Scripts
             EditorGUILayout.IntField("XP to Next Level", buildingInstance.xpToNextLevel);
             EditorGUILayout.IntField("Required Wood", buildingInstance.requiredWood);
             EditorGUILayout.IntField("Required Stone", buildingInstance.requiredStone);
+            
+            EditorGUILayout.Vector3Field("POSITION", buildingInstance.position);
+            
+            EditorGUILayout.LabelField("Assigned Workers", EditorStyles.boldLabel);
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("assignedWorkers"), new GUIContent("Assigned Workers"), true);
             
             // Afficher uniquement les variables liées au type sélectionné
             switch (buildingInstance.building.Type)
@@ -42,14 +64,15 @@ namespace Imports.Scripts
                     buildingInstance.inventoryStorageSTONE = EditorGUILayout.IntField("Inventory Stone", buildingInstance.inventoryStorageSTONE);
                     buildingInstance.inventoryStorageBERRY = EditorGUILayout.IntField("Inventory Berry", buildingInstance.inventoryStorageBERRY);
                     buildingInstance.maxInventoryStorage = EditorGUILayout.IntField("Max Inventory Storage", buildingInstance.maxInventoryStorage);
+                    EditorGUILayout.IntField("Production Workers", buildingInstance.productionWorkersArrived ? 1 : 0);
                     break;
                 
                 case BuildingType.House:
                     EditorGUILayout.LabelField("House Settings", EditorStyles.boldLabel);
-                    buildingInstance.population = EditorGUILayout.IntField("Population", buildingInstance.population);
-                    buildingInstance.populationWorkerHouse = EditorGUILayout.IntField("Population Worker House", buildingInstance.populationWorkerHouse);
+                    buildingInstance.currentPopulation = EditorGUILayout.IntField("currentPopulation", buildingInstance.currentPopulation);
                     buildingInstance.maxPopulation = EditorGUILayout.IntField("Max Population", buildingInstance.maxPopulation);
                     buildingInstance.berryStorageHouse = EditorGUILayout.IntField("Berry Storage", buildingInstance.berryStorageHouse);
+                    EditorGUILayout.PropertyField(serializedObject.FindProperty("houseWorkers"), new GUIContent("Workers"), true);
                     break;
             
                 case BuildingType.FarmBerry:
@@ -67,6 +90,7 @@ namespace Imports.Scripts
             {
                 EditorUtility.SetDirty(buildingInstance);
             }
+            serializedObject.ApplyModifiedProperties();
         }
     }
 }

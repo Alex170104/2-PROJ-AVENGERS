@@ -1176,7 +1176,7 @@ Transform:
   m_GameObject: {fileID: 440339557}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 3.13, y: -1.09, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -50021,12 +50021,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 531942010}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 39121e0883f14ba4b8a934a4f237b8dd, type: 3}
+  m_Script: {fileID: 11500000, guid: 03866aa36d8b4fd38af084d0517c9079, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   batiment: 
   grid: {fileID: 440339560}
-  ressourceManager: {fileID: 645629816}
   informationFromTiles: {fileID: 1904928341}
   buildingPrefab: {fileID: 2264005936204162021, guid: 0ad150ea8ed23d044bf85c5f7e8ab6a4, type: 3}
   woodCutterData: {fileID: 11400000, guid: 70ce3a7809005c947b44b08c1fb94a2a, type: 2}
@@ -50034,13 +50033,12 @@ MonoBehaviour:
   farmBerryData: {fileID: 11400000, guid: 8d4ef0df31c9eb34a81e1146e15e45ac, type: 2}
   inventoryData: {fileID: 11400000, guid: 19b66aa838e2f4d498265e5d6e72a72e, type: 2}
   houseData: {fileID: 11400000, guid: ae91d2bb921411d44abb00fe5d23a808, type: 2}
-  campfireData: {fileID: 11400000, guid: a296bb818153f9441a3d5e8c2a127873, type: 2}
   naturalElementPrefab: {fileID: 566453334010159534, guid: d2856bb88f34a45419578f21a676ac54, type: 3}
   treeData: {fileID: 11400000, guid: 31e7d047c62778243a2d8ff9e7bf662d, type: 2}
   rockData: {fileID: 11400000, guid: dad41689d7da77f48ade81615f1e9d4f, type: 2}
   waterData: {fileID: 11400000, guid: 44af2b297ed89fd4aad007145e2cb20c, type: 2}
   berryData: {fileID: 11400000, guid: ef46b6540acaec34883c0d6dfeeffbc7, type: 2}
-  workerPrefab: {fileID: 7568104266890677599, guid: 70e37594cbc5e804fbb20f2b8606c45a, type: 3}
+  workerPrefab: {fileID: 214317852132278018, guid: 70e37594cbc5e804fbb20f2b8606c45a, type: 3}
   workerData: {fileID: 11400000, guid: 5df8f78bc6e158d4aaea7493a5b46bb9, type: 2}
 --- !u!1 &619394800
 GameObject:
@@ -52593,6 +52591,53 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1814779554}
   m_CullTransparentMesh: 1
+--- !u!1 &1884784344
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1884784346}
+  - component: {fileID: 1884784345}
+  m_Layer: 0
+  m_Name: GameTimeManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1884784345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1884784344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a4c66fe14944a8d96e90a0d3aa57b7b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hours: 10
+  minutes: 0
+  days: 1
+--- !u!4 &1884784346
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1884784344}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -6.6063037, y: 1.0937325, z: 4.742796}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1904928339
 GameObject:
   m_ObjectHideFlags: 0
@@ -53383,3 +53428,4 @@ SceneRoots:
   - {fileID: 1372316375991042352}
   - {fileID: 1918650088}
   - {fileID: 645629817}
+  - {fileID: 1884784346}

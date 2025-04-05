@@ -1,48 +1,83 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using Imports.Scripts.PRODUCTION_Buildings;
+using Mono.Cecil;
 using UnityEngine;
-
 
 namespace Imports.Scripts
 {
     public class WorkerManager : MonoBehaviour
     {
-        public Vector3Int targetPosition;
-        public float speed = 2.0f;
-        
         public GameObject workerPrefab;
-        private List<WorkerInstance> workers = new List<WorkerInstance>();
+        public List<WorkerInstance> workers = new List<WorkerInstance>();
         private WorkerManager workerManager;
+        private BuildingManager buildingManager;
         
         private void Update()
         {
-            MoveTowardsTarget();
-        }
-        
-        public void MoveTowardsTarget()
-        {
-            if (Time.time % 3 < Time.deltaTime)
+            foreach (var worker in workers)
             {
-                targetPosition = new Vector3Int(UnityEngine.Random.Range(0, 10), UnityEngine.Random.Range(0, 10), 0);
+                StartCoroutine(MoveWorkerTowardsTarget(worker));
             }
-            Vector3 targetWorldPosition = new Vector3(targetPosition.x, targetPosition.y, -1);
-            transform.position = Vector3.MoveTowards(transform.position, targetWorldPosition, speed * Time.deltaTime);
         }
-        
-        public void SetTargetPosition(Vector3Int newPosition)
+
+        private void SetRandomTargetPosition(WorkerInstance worker)
         {
-            targetPosition = newPosition;
+            float randomX = UnityEngine.Random.Range(-5, 5);
+            float randomY = UnityEngine.Random.Range(-5, 5);
+            worker.targetPosition = new Vector3(randomX, randomY, 0);
         }
         
+        public IEnumerator MoveWorkerTowardsTarget(WorkerInstance worker)
+        {
+            if (worker.assignedBuilding != null)
+            {
+                worker.targetPosition = new Vector3 (worker.assignedBuilding.position.x + 0.5f, worker.assignedBuilding.position.y + 0.5f, 0);
+            }
+            
+            worker.transform.position = Vector3.MoveTowards(worker.transform.position, worker.targetPosition, worker.moveSpeed * Time.deltaTime);
+
+            while (Vector3.Distance(worker.transform.position, worker.targetPosition) > 0.1f)
+            {
+                yield return null;
+            }
+            
+            if (worker.assignedBuilding != null)
+            {
+                EntranceBuilding(worker);
+            }
+            else
+            {
+                SetRandomTargetPosition(worker);
+            }
+            
+        }
+
         public void AddWorker(WorkerInstance workerInstance)
         {
             workers.Add(workerInstance);
+            SetRandomTargetPosition(workerInstance);
         }
         
-        public void MoveWorkerToPosition(Vector3Int targetPosition)
+        public void EntranceBuilding(WorkerInstance worker)
         {
-            workerManager.SetTargetPosition(targetPosition);
+            worker.assignedBuilding.workersArrived = true;
+            if (worker.assignedBuilding.building.Type == BuildingType.Inventory)
+            {
+                worker.assignedBuilding.productionWorkersArrived = true;
+            }
         }
         
+        public void ExitBuilding(WorkerInstance worker)
+        {
+            worker.assignedBuilding.workersArrived = false;
+        }
+        
+        private IEnumerator WaitAndProceed(float waitTime)
+        {
+            yield return new WaitForSeconds(waitTime);
+        }
     }
 }
