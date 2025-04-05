@@ -42,6 +42,7 @@ public class MapManager : MonoBehaviour
     
     public GameObject buildingPrefab;
     
+    [SerializeField] private Building campfireData;
     [SerializeField] private Building woodCutterData;
     [SerializeField] private Building stoneQuarryData;
     [SerializeField] private Building farmBerryData;
@@ -85,10 +86,9 @@ public class MapManager : MonoBehaviour
     
     //Premièrement récupére une touche du clavier pour choisir le type de bâtiment à placer
     // Ensuite lorsque l'utilisateur clique sur la map, on récupère la position de la souris et on place le bâtiment
-    private void Update()
-{
+
     //informationFromTiles.displayRessources(ressourceManager.getTotalWood(), ressourceManager.getTotalStone(), ressourceManager.getTotalWoodStorage(), ressourceManager.getTotalStoneStore());
-    private void InitializeWorkers()
+    void InitializeWorkers()
     {
         if (workerManager == null)
         {
@@ -96,7 +96,7 @@ public class MapManager : MonoBehaviour
         }
     }
     
-    private void PlaceInitialHouses()
+    void PlaceInitialHouses()
     {
         int numberOfHouses = 2;
         Vector3Int[] initialHousePositions = new Vector3Int[numberOfHouses];
@@ -113,7 +113,8 @@ public class MapManager : MonoBehaviour
             PlaceBuilding(position, houseData);
         }
     }
-
+    private void Update()
+    {
     //Premièrement récupére une touche du clavier pour choisir le type de bâtiment à placer
     // Ensuite lorsque l'utilisateur clique sur la map, on récupère la position de la souris et on place le bâtiment
     
