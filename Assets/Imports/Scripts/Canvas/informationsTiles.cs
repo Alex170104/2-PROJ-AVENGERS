@@ -1,4 +1,5 @@
 using System;
+using System.Net.Mime;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,12 +10,12 @@ public class informationsTiles : MonoBehaviour
     public Text tileWood;
     public Text tileStone;
     public Text type;
-
+    
     public Text wood;
     public Text stone;
     public Text woodStorage;
     public Text stoneStorage;
-
+    
     public void Start()
     {
         tileName.text = "";
@@ -27,7 +28,7 @@ public class informationsTiles : MonoBehaviour
         woodStorage.text = "";
         stoneStorage.text = "";
     }
-
+    
     public void displayName(string name)
     {
         tileName.text = name;

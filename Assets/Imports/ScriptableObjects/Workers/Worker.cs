@@ -8,11 +8,15 @@ namespace Imports.ScriptableObjects.Workers
     public class Worker : ScriptableObject
     {
         public string workerName;
+        public string workerType;
         public int health;
         public int hunger;
         public int thirst;
         public int age;
         public int speed;
-        public TileBase[] workerSprite;
+        public Sprite[] workerSprite;
+        public int capacityResource;
+        public int maxCapacityResource;
+        public BuildingInstance job;
     }
 }

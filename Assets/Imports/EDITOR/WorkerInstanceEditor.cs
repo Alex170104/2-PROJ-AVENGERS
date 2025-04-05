@@ -1,4 +1,5 @@
 using UnityEditor;
+using UnityEngine;
 
 namespace Imports.Scripts
 {
@@ -8,16 +9,33 @@ namespace Imports.Scripts
         public override void OnInspectorGUI()
         {
             WorkerInstance workerInstance = (WorkerInstance)target;
+                
+            // workerInstance.worker.Type = (BuildingType)EditorGUILayout.EnumPopup("Building Type", buildingInstance.building.Type);
             
             EditorGUILayout.LabelField("Worker Settings", EditorStyles.boldLabel);
             EditorGUILayout.IntField("Health", workerInstance.health);
             EditorGUILayout.IntField("Hunger", workerInstance.hunger);
             EditorGUILayout.IntField("Thirst", workerInstance.thirst);
-            EditorGUILayout.IntField("Age", workerInstance.age);
+            
+            EditorGUILayout.LabelField("BirthDay", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField("Day", EditorStyles.boldLabel);
+            EditorGUILayout.IntField(workerInstance.birthDay);
+            EditorGUILayout.LabelField("at Hour", EditorStyles.boldLabel);
+            EditorGUILayout.IntField(workerInstance.birthHour);
+            
             EditorGUILayout.IntField("Speed", workerInstance.speed);
+            EditorGUILayout.IntField("Resources", workerInstance.capacityResource);
+            EditorGUILayout.IntField("Arrived?", workerInstance.assignedBuilding.workersArrived ? 1 : 0);
             
             EditorGUILayout.LabelField("Assigned House", EditorStyles.boldLabel);
             workerInstance.assignedHouse = (BuildingInstance)EditorGUILayout.ObjectField("Assigned House", workerInstance.assignedHouse, typeof(BuildingInstance), true);
+            
+            EditorGUILayout.LabelField("Assigned Building", EditorStyles.boldLabel);
+            workerInstance.assignedBuilding = (BuildingInstance)EditorGUILayout.ObjectField("Assigned Building Job", workerInstance.assignedBuilding, typeof(BuildingInstance), true);
+            workerInstance.targetPosition = EditorGUILayout.Vector3Field("Target Position", workerInstance.targetPosition);
+            
+            EditorGUILayout.LabelField("Job", EditorStyles.boldLabel);
+            workerInstance.job = (BuildingInstance)EditorGUILayout.ObjectField("Job", workerInstance.job, typeof(BuildingInstance), true);
         }
     }
 }

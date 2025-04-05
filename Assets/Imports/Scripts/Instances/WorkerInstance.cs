@@ -1,4 +1,6 @@
+using System;
 using Imports.ScriptableObjects.Workers;
+using Imports.Scripts.GameTime;
 using UnityEngine;
 
 namespace Imports.Scripts
@@ -10,13 +12,24 @@ namespace Imports.Scripts
         public Vector3Int position;
         private SpriteRenderer spriteRenderer;
         
+        private GameTimeManager gameTimeManager;
+        
         [Header("Worker Settings")]
         public int health;
         public int hunger;
         public int thirst;
-        public int age;
+        public int birthDay;
+        public int birthHour;
         public int speed;
+        public int capacityResource;
+        public int maxCapacityResource;
+        public BuildingInstance assignedBuilding;
         public BuildingInstance assignedHouse;
+        public BuildingInstance job;
+        
+        
+        public Vector3 targetPosition;
+        public float moveSpeed;
         
         private void Awake()
         {
@@ -25,32 +38,31 @@ namespace Imports.Scripts
             {
                 Debug.LogError("No SpriteRenderer found on the WorkerInstance!");
             }
-        }
-        
-        private void Start()
-        {
-            if (workerManager != null)
+            else
             {
-                // workerManager.MoveWorkerToPosition(this);
+                spriteRenderer.sortingOrder = 10;
             }
         }
 
         public void Init(Worker workerdata, Vector3Int gridPosition, BuildingInstance house)
         {
             worker = ScriptableObject.CreateInstance<Worker>();
-            
+            gameTimeManager = FindObjectOfType<GameTimeManager>();
             worker.workerSprite = workerdata.workerSprite;
-            
-            worker.health = workerdata.health;
-            worker.hunger = workerdata.hunger;
-            worker.thirst = workerdata.thirst;
-            worker.age = workerdata.age;
-            worker.speed = workerdata.speed;
+            health = workerdata.health;
+            hunger = workerdata.hunger;
+            thirst = workerdata.thirst;
+            birthDay = gameTimeManager.days;
+            birthHour = gameTimeManager.hours;
+            Debug.Log("DAY " + birthDay + ": HOUR " + birthHour);
+            maxCapacityResource = workerdata.maxCapacityResource;
+            speed = workerdata.speed;
+            moveSpeed = speed * 2;
             
             position = gridPosition;
             assignedHouse = house;
             
-            workerManager.MoveWorkerToPosition(gridPosition);
+            spriteRenderer.sprite = worker.workerSprite[0];
         }
         
         public BuildingInstance GetAssignedHouse()

@@ -1,6 +1,5 @@
 using System;
 using Imports.Scripts.PRODUCTION_Buildings;
-using Unity.VisualScripting.FullSerializer;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -114,7 +113,7 @@ namespace Imports.Scripts
                 case BuildingType.House:
                     EditorGUILayout.Space();
                     EditorGUILayout.LabelField("🏠 House Settings", EditorStyles.boldLabel);
-                    building.population = EditorGUILayout.IntField("Population", building.population);
+                    building.currentPopulation = EditorGUILayout.IntField("Population", building.currentPopulation);
                     building.maxPopulation = EditorGUILayout.IntField("Max Population", building.maxPopulation);
                     building.berryStorageHouse = EditorGUILayout.IntField("Berry Storage", building.berryStorageHouse);
                     // Display and edit the TileBase array
