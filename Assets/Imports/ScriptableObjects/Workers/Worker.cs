@@ -16,6 +16,8 @@ namespace Imports.ScriptableObjects.Workers
         public int speed;
         public Sprite[] workerSprite;
         public int capacityResource;
+        public int berryResource;
+        public int woodResource;
         public int maxCapacityResource;
         public BuildingInstance job;
     }

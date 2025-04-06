@@ -72,6 +72,7 @@ namespace Imports.Scripts
                     buildingInstance.currentPopulation = EditorGUILayout.IntField("currentPopulation", buildingInstance.currentPopulation);
                     buildingInstance.maxPopulation = EditorGUILayout.IntField("Max Population", buildingInstance.maxPopulation);
                     buildingInstance.berryStorageHouse = EditorGUILayout.IntField("Berry Storage", buildingInstance.berryStorageHouse);
+                    buildingInstance.woodStorageHouse = EditorGUILayout.IntField("Wood Storage", buildingInstance.woodStorageHouse);
                     EditorGUILayout.PropertyField(serializedObject.FindProperty("houseWorkers"), new GUIContent("Workers"), true);
                     break;
             

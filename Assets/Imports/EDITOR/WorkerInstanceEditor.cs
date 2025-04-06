@@ -25,7 +25,8 @@ namespace Imports.Scripts
             
             EditorGUILayout.IntField("Speed", workerInstance.speed);
             EditorGUILayout.IntField("Resources", workerInstance.capacityResource);
-            EditorGUILayout.IntField("Arrived?", workerInstance.assignedBuilding.workersArrived ? 1 : 0);
+            EditorGUILayout.IntField("Berry Resource", workerInstance.berryResource);
+            EditorGUILayout.IntField("Wood Resource", workerInstance.woodResource);
             
             EditorGUILayout.LabelField("Assigned House", EditorStyles.boldLabel);
             workerInstance.assignedHouse = (BuildingInstance)EditorGUILayout.ObjectField("Assigned House", workerInstance.assignedHouse, typeof(BuildingInstance), true);
