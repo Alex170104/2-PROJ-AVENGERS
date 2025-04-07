@@ -12,6 +12,7 @@ namespace Imports.Scripts.Population
         private WorkerManager workerManager;
         public GameObject workerPrefab;
         public Worker workerData;
+        private Happiness happiness;
 
         private void Awake()
         {
@@ -55,7 +56,19 @@ namespace Imports.Scripts.Population
             while (true)
             {
                 AdjustPopulation();
-                yield return new WaitForSeconds(1f);
+                if (happiness.GetGlobalHappiness() <= 50)
+                {
+                    yield return new WaitForSeconds(1f); //a changer
+                }
+                else if (happiness.GetGlobalHappiness() <= 70)
+                {
+                    yield return new WaitForSeconds(1f); //a changer
+                }
+                else if (happiness.GetGlobalHappiness() <= 100)
+                {
+                    yield return new WaitForSeconds(1f); //a changer
+                }
+                
             }
         }
         
