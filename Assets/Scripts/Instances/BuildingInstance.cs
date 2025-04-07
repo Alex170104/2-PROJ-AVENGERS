@@ -159,6 +159,7 @@ namespace Scripts
                     Debug.LogError($"❌ Aucun sprite défini pour le type {building.Type} !");
                     break;
             }
+            // spriteRenderer.sortingLayerName = "Building";
         }
         
         public void Construct()
