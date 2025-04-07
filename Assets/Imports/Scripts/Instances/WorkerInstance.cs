@@ -22,11 +22,12 @@ namespace Imports.Scripts
         public int birthHour;
         public int speed;
         public int capacityResource;
+        public int berryResource;
+        public int woodResource;
         public int maxCapacityResource;
         public BuildingInstance assignedBuilding;
         public BuildingInstance assignedHouse;
         public BuildingInstance job;
-        
         
         public Vector3 targetPosition;
         public float moveSpeed;

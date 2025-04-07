@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Imports.Scripts;
+using Imports.Scripts.Population;
 using Imports.Scripts.PRODUCTION_Buildings;
 using UnityEngine;
     
@@ -13,8 +14,14 @@ public class BuildingManager : MonoBehaviour
     private bool isGeneratingResources = false;
     private BuildingInstance inventoryBuildingInstance;
     private Building building;
+    private PopulationManager populationManager;
     
     private WorkerManager workerManager;
+    
+    private void Start()
+    {
+        populationManager = GetComponent<PopulationManager>();
+    }
 
 
     public void StartGeneratingResources()
@@ -149,19 +156,7 @@ public class BuildingManager : MonoBehaviour
         UpdateHousePopulation(workersAdded);
     }
 
-    public int CheckPopulation()
-    {
-        int totalCurrentPopulation = 0;
-        foreach (var buildingInstance in buildings)
-        {
-            if (buildingInstance.building.Type == BuildingType.House)
-            {
-                totalCurrentPopulation += buildingInstance.currentPopulation;
-            }
-        }
-        Debug.Log("🏠 Total current population: " + totalCurrentPopulation);
-        return totalCurrentPopulation;
-    }
+    
 
     // public (int totalRequiredPopulation, int currentPopulation) CheckPopulation()
     // {
@@ -400,4 +395,7 @@ public class BuildingManager : MonoBehaviour
     {
         yield return new WaitForSeconds(seconds);
     }
+    
+    
+    
 }

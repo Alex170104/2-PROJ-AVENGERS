@@ -36,10 +36,10 @@ MonoBehaviour:
   totalWood: 0
   totalStone: 0
   maxStorage: 0
+  productionWorkerArrived: 0
   inventorySprite:
   - {fileID: 0}
-  population: 1
-  populationWorkerHouse: 0
+  currentPopulation: 4
   maxPopulation: 4
   requiredWoodHouse: 0
   berryStorageHouse: 0

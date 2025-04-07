@@ -53,6 +53,7 @@ namespace Imports.Scripts
         public int currentPopulation;
         public int maxPopulation;
         public int berryStorageHouse;
+        public int woodStorageHouse;
         public List<WorkerInstance> houseWorkers;
         
         [Header("Farm Berry")]
@@ -95,6 +96,9 @@ namespace Imports.Scripts
             this.building.maxStoneStorage = buildingData.maxStoneStorage;
             this.building.maxBerryStorage = buildingData.maxBerryStorage;
             
+            this.building.currentPopulation = buildingData.currentPopulation;
+            this.building.maxPopulation = buildingData.maxPopulation;
+            
             this.gridPosition = gridPosition;
             this.position = transform.position;
             
@@ -102,7 +106,7 @@ namespace Imports.Scripts
             this.currentXP = 0;
             this.xpToNextLevel = 10;
             
-            this.currentPopulation = buildingData.currentPopulation;
+            this.currentPopulation = 0;
             this.maxPopulation = buildingData.maxPopulation;
             this.workerWoodCutter = buildingData.workerWoodCutter;
             this.workerWoodCutterRequired = buildingData.workerWoodCutterRequired;
