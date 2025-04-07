@@ -738,6 +738,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 276096276}
   m_CullTransparentMesh: 1
+--- !u!1 &277124495
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 277124497}
+  - component: {fileID: 277124496}
+  m_Layer: 0
+  m_Name: WorkerManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &277124496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 277124495}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a17ae90d0ae9459da9f4f790ab517c3a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  workerPrefab: {fileID: 214317852132278018, guid: 70e37594cbc5e804fbb20f2b8606c45a, type: 3}
+  workers: []
+--- !u!4 &277124497
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 277124495}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.0572166, y: -0.037307467, z: 0.037535727}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &281022533
 GameObject:
   m_ObjectHideFlags: 0
@@ -50028,7 +50074,7 @@ MonoBehaviour:
   grid: {fileID: 440339560}
   informationFromTiles: {fileID: 1904928341}
   buildingPrefab: {fileID: 2264005936204162021, guid: 0ad150ea8ed23d044bf85c5f7e8ab6a4, type: 3}
-  campfireData: {fileID: 0}
+  campfireData: {fileID: 11400000, guid: a296bb818153f9441a3d5e8c2a127873, type: 2}
   woodCutterData: {fileID: 11400000, guid: 70ce3a7809005c947b44b08c1fb94a2a, type: 2}
   stoneQuarryData: {fileID: 11400000, guid: 55d6e19d97c33c74b9d5e9b1387289c5, type: 2}
   farmBerryData: {fileID: 11400000, guid: 8d4ef0df31c9eb34a81e1146e15e45ac, type: 2}
@@ -51483,6 +51529,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1404510140}
   m_CullTransparentMesh: 1
+--- !u!1 &1413001194
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1413001196}
+  - component: {fileID: 1413001195}
+  m_Layer: 0
+  m_Name: PopulationManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1413001195
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1413001194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14bd703894434473acaf2f278979525b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  workerPrefab: {fileID: 214317852132278018, guid: 70e37594cbc5e804fbb20f2b8606c45a, type: 3}
+  workerData: {fileID: 11400000, guid: 5df8f78bc6e158d4aaea7493a5b46bb9, type: 2}
+--- !u!4 &1413001196
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1413001194}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2.0572166, y: -0.037307467, z: 0.037535727}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1418151958
 GameObject:
   m_ObjectHideFlags: 0
@@ -53423,10 +53515,12 @@ SceneRoots:
   m_Roots:
   - {fileID: 519420032}
   - {fileID: 619394802}
-  - {fileID: 531942012}
   - {fileID: 283741823}
   - {fileID: 1052620475}
-  - {fileID: 1372316375991042352}
   - {fileID: 1918650088}
+  - {fileID: 1372316375991042352}
+  - {fileID: 531942012}
   - {fileID: 645629817}
   - {fileID: 1884784346}
+  - {fileID: 1413001196}
+  - {fileID: 277124497}
