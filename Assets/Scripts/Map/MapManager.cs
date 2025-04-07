@@ -24,6 +24,7 @@ public class MapManager : MonoBehaviour
 
     [SerializeField] public Tilemap WaterTilemap;
     [SerializeField] public Tilemap GroundTilemap;
+    [SerializeField] public Tilemap PlayerTilemap;
 
     private Building building;
     private Building selectedBuildingData;

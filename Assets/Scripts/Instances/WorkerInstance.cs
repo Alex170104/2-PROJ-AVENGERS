@@ -64,6 +64,7 @@ namespace Scripts
             assignedHouse = house;
             
             spriteRenderer.sprite = worker.workerSprite[0];
+            spriteRenderer.sortingLayerName = "Player";
         }
         
         public BuildingInstance GetAssignedHouse()

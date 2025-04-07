@@ -51,9 +51,16 @@ MonoBehaviour:
   health: 0
   hunger: 0
   thirst: 0
-  age: 0
+  birthDay: 0
+  birthHour: 0
   speed: 0
+  capacityResource: 0
+  berryResource: 0
+  woodResource: 0
+  maxCapacityResource: 0
+  assignedBuilding: {fileID: 0}
   assignedHouse: {fileID: 0}
+  job: {fileID: 0}
   targetPosition: {x: 0, y: 0, z: 0}
   moveSpeed: 0
 --- !u!212 &3088940291366124053
@@ -100,14 +107,14 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 4774605761260637296, guid: 4d67a2c526acd074ea58e9f356c28b80, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 1, y: 1.125}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
