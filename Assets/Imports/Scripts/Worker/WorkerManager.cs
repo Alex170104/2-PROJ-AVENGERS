@@ -19,7 +19,6 @@ namespace Imports.Scripts
         private BuildingManager buildingManager;
         private PopulationManager populationManager;
         
-        
         private void Update()
         {
             foreach (var worker in workers)
@@ -45,7 +44,6 @@ namespace Imports.Scripts
             if (worker.assignedBuilding != null)
             {
                 worker.targetPosition = new Vector3(worker.assignedBuilding.position.x + 0.5f, worker.assignedBuilding.position.y + 0.5f, 0);
-
             }
             
             worker.transform.position = Vector3.MoveTowards(worker.transform.position, worker.targetPosition, worker.moveSpeed * Time.deltaTime);

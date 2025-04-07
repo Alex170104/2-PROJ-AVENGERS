@@ -29,7 +29,6 @@ namespace Imports.Scripts
         public BuildingInstance assignedHouse;
         public BuildingInstance job;
         
-        
         public Vector3 targetPosition;
         public float moveSpeed;
         
