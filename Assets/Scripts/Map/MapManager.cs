@@ -1,7 +1,4 @@
-using System;
 using System.Collections;
-using System.Collections.Generic;
-using System.IO;
 using Scripts;
 using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
@@ -9,7 +6,6 @@ using UnityEngine.Tilemaps;
 using Scripts.Natural_Element;
 using ScriptableObjects.Natural_Elements;
 using ScriptableObjects.Workers;
-using Scripts.GameTime;
 using Scripts.Population;
 using Random = UnityEngine.Random;
 
@@ -25,6 +21,7 @@ public class MapManager : MonoBehaviour
     [SerializeField] public Tilemap WaterTilemap;
     [SerializeField] public Tilemap GroundTilemap;
     [SerializeField] public Tilemap PlayerTilemap;
+    [SerializeField] public Tilemap SurfaceTilemap;
 
     private Building building;
     private Building selectedBuildingData;
@@ -107,12 +104,14 @@ public class MapManager : MonoBehaviour
         }
     }
     
+    //Provisoire
     private void PlaceCampfire()
     {
         Vector3Int campfirePosition = new Vector3Int(0, 0, 0);
         PlaceBuilding(campfirePosition, campfireData);
     }
     
+    //Provisoire
     void PlaceInitialHouses()
     {
         int numberOfHouses = 2;
@@ -289,24 +288,19 @@ public class MapManager : MonoBehaviour
         if ((!editMod && Input.GetMouseButtonDown(0)) || (!editNaturalElementMode && Input.GetMouseButtonDown(0)))
         {
             Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-            Vector3Int gridPos = GroundTilemap.WorldToCell(mousePos);
+            Vector3Int gridPos = SurfaceTilemap.WorldToCell(mousePos);
 
             BuildingInstance buildingInstance = GetBuildingInstanceAtPosition(gridPos);
             if (buildingInstance != null)
             {
                 informationFromTiles.displayInformations(buildingInstance.name,buildingInstance.building.description,buildingInstance.building.woodPerSecond,buildingInstance.stoneStorage,buildingInstance.building.Type.ToString());
             }
-            else
-            {
-                string type = GetType(GroundTilemap, mousePos);
-                Debug.Log(type);
-            }
         }
 
         if ((editMod && Input.GetMouseButtonDown(0)) || (editNaturalElementMode && Input.GetMouseButtonDown(0)))
         {
             Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-            Vector3Int gridPos = GroundTilemap.WorldToCell(mousePos);
+            Vector3Int gridPos = SurfaceTilemap.WorldToCell(mousePos);
 
             if (editNaturalElementMode)
             {
@@ -385,9 +379,9 @@ public class MapManager : MonoBehaviour
         //     return;
         // }
         
-        GroundTilemap.SetTile(gridPosition, null);
+        SurfaceTilemap.SetTile(gridPosition, null);
 
-        Vector3 worldPosition = GroundTilemap != null ? GroundTilemap.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y, 0);
+        Vector3 worldPosition = SurfaceTilemap != null ? SurfaceTilemap.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y, 0);
         GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
 
         newBuilding.name = $"{GetBuildingIcon(buildingData.name)}{buildingData.name}_{buildingCounter++}";
@@ -414,37 +408,37 @@ public class MapManager : MonoBehaviour
                 case BuildingType.Campfire:
                     if (buildingData.campfireSprite != null && buildingData.campfireSprite.Length > 0)
                     {
-                        GroundTilemap.SetTile(gridPosition, buildingData.campfireSprite[0]);
+                        SurfaceTilemap.SetTile(gridPosition, buildingData.campfireSprite[0]);
                     }
                     break;
                 case BuildingType.WoodCutter:
                     if (buildingData.woodCutterSprite != null && buildingData.woodCutterSprite.Length > 0)
-                    {
-                        GroundTilemap.SetTile(gridPosition, buildingData.woodCutterSprite[0]);
+                    { 
+                        SurfaceTilemap.SetTile(gridPosition, buildingData.woodCutterSprite[0]);
                     }
                     break;
                 case BuildingType.StoneQuarry:
                     if (buildingData.stoneQuarrySprite != null && buildingData.stoneQuarrySprite.Length > 0)
                     {
-                        GroundTilemap.SetTile(gridPosition, buildingData.stoneQuarrySprite[0]);
+                        SurfaceTilemap.SetTile(gridPosition, buildingData.stoneQuarrySprite[0]);
                     }
                     break;
                 case BuildingType.Inventory:
                     if (buildingData.inventorySprite != null && buildingData.inventorySprite.Length > 0)
                     {
-                        GroundTilemap.SetTile(gridPosition, buildingData.inventorySprite[0]);
+                        SurfaceTilemap.SetTile(gridPosition, buildingData.inventorySprite[0]);
                     }
                     break;
                 case BuildingType.House:
                     if (buildingData.houseSprite != null && buildingData.houseSprite.Length > 0)
                     {
-                        GroundTilemap.SetTile(gridPosition, buildingData.houseSprite[0]);
+                        SurfaceTilemap.SetTile(gridPosition, buildingData.houseSprite[0]);
                     }
                     break;
                 case BuildingType.FarmBerry:
                     if (buildingData.berryFarmSprite != null && buildingData.berryFarmSprite.Length > 0)
                     {
-                        GroundTilemap.SetTile(gridPosition, buildingData.berryFarmSprite[0]);
+                        SurfaceTilemap.SetTile(gridPosition, buildingData.berryFarmSprite[0]);
                     }
                     break;
             }
@@ -636,10 +630,10 @@ public class MapManager : MonoBehaviour
             return;
         }
 
-        GroundTilemap.SetTile(gridPosition, null);
+        SurfaceTilemap.SetTile(gridPosition, null);
 
         Vector2 worldPosition =
-            GroundTilemap != null ? GroundTilemap.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
+            SurfaceTilemap != null ? SurfaceTilemap.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
         GameObject newElement = Instantiate(naturalElementPrefab, worldPosition, Quaternion.identity);
 
         newElement.name = $"{GetElementIcon(elementData.Type.ToString())}{elementData.Type}_{buildingCounter++}";
@@ -688,21 +682,21 @@ public class MapManager : MonoBehaviour
                 case NaturalElementType.Tree:
                     if (elementData.treeSprite != null && elementData.treeSprite.Length > 0)
                     {
-                        GroundTilemap.SetTile(gridPosition, elementData.treeSprite[0]);
+                        SurfaceTilemap.SetTile(gridPosition, elementData.treeSprite[0]);
                     }
 
                     break;
                 case NaturalElementType.Rock:
                     if (elementData.rockSprite != null && elementData.rockSprite.Length > 0)
                     {
-                        GroundTilemap.SetTile(gridPosition, elementData.rockSprite[0]);
+                        SurfaceTilemap.SetTile(gridPosition, elementData.rockSprite[0]);
                     }
 
                     break;
                 case NaturalElementType.Water:
                     if (elementData.waterSprite != null && elementData.waterSprite.Length > 0)
                     {
-                        GroundTilemap.SetTile(gridPosition, elementData.waterSprite[0]);
+                        SurfaceTilemap.SetTile(gridPosition, elementData.waterSprite[0]);
                     }
 
                     break;
@@ -710,7 +704,7 @@ public class MapManager : MonoBehaviour
                 case NaturalElementType.BerryBush:
                     if (elementData.berrySprite != null && elementData.berrySprite.Length > 0)
                     {
-                        GroundTilemap.SetTile(gridPosition, elementData.berrySprite[0]);
+                        SurfaceTilemap.SetTile(gridPosition, elementData.berrySprite[0]);
                     }
 
                     break;

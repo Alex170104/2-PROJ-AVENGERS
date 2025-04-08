@@ -395,7 +395,4 @@ public class BuildingManager : MonoBehaviour
     {
         yield return new WaitForSeconds(seconds);
     }
-    
-    
-    
 }

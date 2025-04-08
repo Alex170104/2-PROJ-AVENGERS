@@ -154,7 +154,10 @@ namespace Scripts
                     requiredStone = 0;
                     maxBerryStorage = building.maxBerryStorage;
                     break;
-
+                case BuildingType.Campfire:
+                    requiredWood = 0;
+                    requiredStone = 0;
+                    break;
                 default:
                     Debug.LogError($"❌ Aucun sprite défini pour le type {building.Type} !");
                     break;
