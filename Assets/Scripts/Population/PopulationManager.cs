@@ -1,5 +1,6 @@
 using System.Collections;
 using ScriptableObjects.Workers;
+using Scripts.GameTime;
 using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
 
@@ -9,15 +10,17 @@ namespace Scripts.Population
     public class PopulationManager : MonoBehaviour
     {
         private BuildingManager buildingManager;
-        private WorkerManager workerManager;
-        public GameObject workerPrefab;
-        public Worker workerData;
+        private Worker.WorkerManager workerManager;
         private Happiness happiness;
+        public GameObject workerPrefab;
+        public ScriptableObjects.Workers.Worker workerData;
+        
 
         private void Awake()
         {
             buildingManager = FindObjectOfType<BuildingManager>();
-            workerManager = FindObjectOfType<WorkerManager>();
+            workerManager = FindObjectOfType<Worker.WorkerManager>();
+            happiness = FindObjectOfType<Happiness>();
         }
         
         private void Start()
@@ -27,19 +30,28 @@ namespace Scripts.Population
                 StartCoroutine(AdjustPopulationOverTime());
             }
         }
+
+        private void Update()
+        {
+            GameTimeManager gameTimeManager = FindObjectOfType<GameTimeManager>();
+            if (gameTimeManager != null && gameTimeManager.hours == 12 && gameTimeManager.minutes == 0)
+            {
+                SendWorkersHomeToEat();
+            }
+            else if (gameTimeManager != null && gameTimeManager.hours == 20 && gameTimeManager.minutes == 0)
+            {
+                SendWorkersHomeToSleep();
+            }
+        }
         
         public int CheckPopulation()
         {
-            // if (buildingManager == null) return 0;
-            
             int totalCurrentPopulation = workerManager.GetTotalWorkers();
             return totalCurrentPopulation;
         }
     
         public int CheckTotalAvailableHouseSpace()
         {
-            // if (buildingManager == null) return 0;
-            
             int totalAvailableSpace = 0;
             foreach (var buildingInstance in buildingManager.buildings)
             {
@@ -56,29 +68,20 @@ namespace Scripts.Population
             while (true)
             {
                 AdjustPopulation();
-                if (happiness.GetGlobalHappiness() <= 50)
-                {
-                    yield return new WaitForSeconds(1f); //a changer
-                }
-                else if (happiness.GetGlobalHappiness() <= 70)
-                {
-                    yield return new WaitForSeconds(1f); //a changer
-                }
-                else if (happiness.GetGlobalHappiness() <= 100)
-                {
-                    yield return new WaitForSeconds(1f); //a changer
-                }
-                
+                happiness?.UpdateHappiness();
+                yield return new WaitForSeconds(1f);
             }
         }
         
         private void AdjustPopulation()
         {
-            int totalPopulation = CheckPopulation();
             int totalHouseSpace = CheckTotalAvailableHouseSpace();
             
-            Debug.Log("Total Population: " + totalPopulation);
-            Debug.Log("Total House Space: " + totalHouseSpace);
+            if (happiness != null && happiness.CurrentHappiness < 40) // Par exemple, seuil de 80
+            {
+                Debug.Log("Le bonheur est trop élevé, aucun worker ne sera ajouté.");
+                return;
+            }
             
             if (0 < totalHouseSpace)
             {
@@ -97,7 +100,7 @@ namespace Scripts.Population
         {
             if (workerManager == null) return;
 
-            Vector3 randomPosition = new Vector3(Random.Range(-10, 10), Random.Range(-10, 10), 0);
+            Vector3 randomPosition = house.transform.position + new Vector3(Random.Range(-1f, 1f), Random.Range(-1f, 1f), 0);
             GameObject newWorker = Instantiate(workerPrefab, randomPosition, Quaternion.identity);
             WorkerInstance instance = newWorker.GetComponent<WorkerInstance>();
 
@@ -107,7 +110,7 @@ namespace Scripts.Population
             {
                 instance.Init(workerData, Vector3Int.zero, null);
                 workerManager.AddWorker(instance);
-                
+
                 house.currentPopulation++;
                 house.houseWorkers.Add(instance);
                 instance.assignedHouse = house;
@@ -130,6 +133,46 @@ namespace Scripts.Population
                     return "👷 ";
                 default:
                     return string.Empty;
+            }
+        }
+        
+        private void SendWorkersHomeToEat()
+        {
+            GameTimeManager gameTimeManager = FindObjectOfType<GameTimeManager>();
+            
+            foreach (var worker in workerManager.workers)
+            {
+                if (worker.assignedHouse != null)
+                {
+                    worker.targetPosition = worker.assignedHouse.transform.position;
+                    worker.isOnPurpose = true;
+                    worker.stayDuration = 6f; // Durée de séjour à la maison pour manger
+                    Debug.Log($"Worker {worker.name} retourne à la maison pour manger.");
+
+                    if (worker.assignedHouse.berryStorageHouse > 0)
+                    {
+                        int berriesToEat = Mathf.Min(1, worker.assignedHouse.berryStorageHouse); // 1 baie par worker
+                        worker.assignedHouse.berryStorageHouse -= berriesToEat;
+                        worker.hunger = Mathf.Max(0, worker.hunger - berriesToEat); // Réduit la faim
+                        Debug.Log($"Worker {worker.name} a mangé {berriesToEat} baies. Faim restante : {worker.hunger}");
+                    }
+                    else
+                    {
+                        Debug.Log($"Worker {worker.name} n'a pas trouvé de baies à manger.");
+                    }
+                }
+            }
+        }
+        
+        private void SendWorkersHomeToSleep()
+        {
+            foreach (var worker in workerManager.workers)
+            {
+                if (worker.assignedHouse != null)
+                {
+                    worker.targetPosition = worker.assignedHouse.transform.position;
+                    Debug.Log($"Worker {worker.name} retourne à la maison pour sleep.");
+                }
             }
         }
     }

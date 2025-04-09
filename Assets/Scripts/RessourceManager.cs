@@ -8,10 +8,12 @@ public class RessourceManager : MonoBehaviour
     public GameObject[] stoneQuarry;
     public GameObject[] inventory;
     public GameObject[] house;
+    
     public int getNbInventory()
     {
         return inventory.Length;
     }
+    
     public int getTotalWood(){
         int totalWood = 0;
         foreach (GameObject building in woodCutter)
@@ -24,7 +26,6 @@ public class RessourceManager : MonoBehaviour
 
     public int getTotalWoodStorage()
     {
-        
         int totalWood = 0;
         foreach (GameObject building in woodCutter)
         {

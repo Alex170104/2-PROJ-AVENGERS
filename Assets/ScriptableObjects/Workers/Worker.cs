@@ -20,5 +20,6 @@ namespace ScriptableObjects.Workers
         public int woodResource;
         public int maxCapacityResource;
         public BuildingInstance job;
+        public float stayDuration;
     }
 }

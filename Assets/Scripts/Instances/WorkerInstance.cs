@@ -2,13 +2,15 @@ using System;
 using ScriptableObjects.Workers;
 using Scripts.GameTime;
 using UnityEngine;
+using UnityEngine.Serialization;
+using Worker;
 
 namespace Scripts
 {
     public class WorkerInstance : MonoBehaviour
     {
-        public Worker worker;
-        public WorkerManager workerManager;
+        public ScriptableObjects.Workers.Worker worker;
+        [FormerlySerializedAs("workerMove")] public WorkerManager workerManager;
         public Vector3Int position;
         private SpriteRenderer spriteRenderer;
         
@@ -28,6 +30,8 @@ namespace Scripts
         public BuildingInstance assignedBuilding;
         public BuildingInstance assignedHouse;
         public BuildingInstance job;
+        public float stayDuration;
+        public bool isOnPurpose;
         
         public Vector3 targetPosition;
         public float moveSpeed;
@@ -45,14 +49,15 @@ namespace Scripts
             }
         }
 
-        public void Init(Worker workerdata, Vector3Int gridPosition, BuildingInstance house)
+        public void Init(ScriptableObjects.Workers.Worker workerdata, Vector3Int gridPosition, BuildingInstance house)
         {
-            worker = ScriptableObject.CreateInstance<Worker>();
+            worker = ScriptableObject.CreateInstance<ScriptableObjects.Workers.Worker>();
             gameTimeManager = FindObjectOfType<GameTimeManager>();
             worker.workerSprite = workerdata.workerSprite;
             health = workerdata.health;
             hunger = workerdata.hunger;
             thirst = workerdata.thirst;
+            stayDuration = workerdata.stayDuration;
             birthDay = gameTimeManager.days;
             birthHour = gameTimeManager.hours;
             Debug.Log("DAY " + birthDay + ": HOUR " + birthHour);
@@ -60,8 +65,10 @@ namespace Scripts
             speed = workerdata.speed;
             moveSpeed = speed * 2;
             
+            
             position = gridPosition;
             assignedHouse = house;
+            
             
             spriteRenderer.sprite = worker.workerSprite[0];
             spriteRenderer.sortingLayerName = "Player";

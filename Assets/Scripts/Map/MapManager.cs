@@ -64,9 +64,9 @@ public class MapManager : MonoBehaviour
     
     public GameObject workerPrefab;
     
-    private Worker worker;
-    [SerializeField] private Worker workerData;
-    private WorkerManager workerManager;
+    private ScriptableObjects.Workers.Worker worker;
+    [SerializeField] private ScriptableObjects.Workers.Worker workerData;
+    private Worker.WorkerManager workerManager;
     
     // Ressources qui seront dans le Resources Manager
     private int availableWood = 100;
@@ -75,7 +75,7 @@ public class MapManager : MonoBehaviour
     private void Start()
     {
         populationManager = FindObjectOfType<PopulationManager>();
-        workerManager = FindObjectOfType<WorkerManager>();
+        workerManager = FindObjectOfType<Worker.WorkerManager>();
         buildingManager = FindObjectOfType<BuildingManager>();
         InitializeResources();
         InitializeWorkers();
@@ -103,7 +103,7 @@ public class MapManager : MonoBehaviour
     {
         if (workerManager == null)
         {
-            workerManager = gameObject.AddComponent<WorkerManager>();
+            workerManager = gameObject.AddComponent<Worker.WorkerManager>();
         }
     }
     

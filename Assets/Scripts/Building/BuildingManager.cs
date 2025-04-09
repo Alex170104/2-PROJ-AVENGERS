@@ -16,7 +16,7 @@ public class BuildingManager : MonoBehaviour
     private Building building;
     private PopulationManager populationManager;
     
-    private WorkerManager workerManager;
+    private Worker.WorkerManager workerManager;
     
     private void Start()
     {
