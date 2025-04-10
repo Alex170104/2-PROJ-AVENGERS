@@ -36,7 +36,6 @@ namespace Scripts.GameTime
                     hours = 0;
                     days += 1;
                 }
-                Debug.Log($"[TIME] Current Time: Day {days}, {hours:D2}:{minutes:D2}");
             }
         }
     }

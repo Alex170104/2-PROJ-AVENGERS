@@ -45,25 +45,37 @@ namespace Scripts
             }
         }
 
-        public void Init(Worker workerdata, Vector3Int gridPosition, BuildingInstance house)
+        public void Init(Worker workerdata, Vector3Int gridPosition, BuildingInstance house, GameTimeManager cachedGameTimeManager)
         {
-            worker = ScriptableObject.CreateInstance<Worker>();
-            gameTimeManager = FindObjectOfType<GameTimeManager>();
-            worker.workerSprite = workerdata.workerSprite;
+            worker = workerdata;
+
+            // Use the cached GameTimeManager instead of FindObjectOfType
+            gameTimeManager = cachedGameTimeManager;
+
+            // Assign sprite only if it exists
+            if (worker.workerSprite?.Length > 0)
+            {
+                spriteRenderer.sprite = worker.workerSprite[0];
+            }
+
+            // Assign only necessary properties
             health = workerdata.health;
             hunger = workerdata.hunger;
             thirst = workerdata.thirst;
-            birthDay = gameTimeManager.days;
-            birthHour = gameTimeManager.hours;
-            Debug.Log("DAY " + birthDay + ": HOUR " + birthHour);
             maxCapacityResource = workerdata.maxCapacityResource;
             speed = workerdata.speed;
             moveSpeed = speed * 2;
-            
+
+            // Use cached game time manager for birth details
+            if (gameTimeManager)
+            {
+                birthDay = gameTimeManager.days;
+                birthHour = gameTimeManager.hours;
+            }
+
             position = gridPosition;
             assignedHouse = house;
-            
-            spriteRenderer.sprite = worker.workerSprite[0];
+
             spriteRenderer.sortingLayerName = "Player";
         }
         

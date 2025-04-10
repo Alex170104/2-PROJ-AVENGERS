@@ -32,34 +32,6 @@ public class BuildingManager : MonoBehaviour
             StartGeneration(buildingInstance);
         }
     }
-    
-    
-    // public void StartGeneratingResources(MapManager mapManager)
-    // {
-    //     this.mapManager = mapManager;
-    //     int totalCurrentPopulation = CheckPopulation();
-    //     if (checkPopulation.totalRequiredPopulation > 0)
-    //     {
-    //         foreach (var buildingInstance in buildings)
-    //         {
-    //             int requiredWorkers = GetRequiredWorkers(buildingInstance);
-    //             for (int i = 0; i < requiredWorkers; i++)
-    //             {
-    //                 if (!hasEnoughtWorkers(buildingInstance) && checkPopulation.currentPopulation > 0)
-    //                 {
-    //                     Debug.Log("🏗️ Building does NOT have enough workers!");
-    //                     AddWorkers(buildingInstance, ref checkPopulation.currentPopulation);
-    //                     
-    //                     Debug.Log("🏗️ Workers added!");
-    //                     Debug.Log($"🏗️ Worker In Building: {buildingInstance.workerWoodCutter} / {buildingInstance.workerWoodCutterRequired}");
-    //                 }
-    //             }
-    //             StartGeneration(buildingInstance);
-    //         }
-    //         Debug.Log($"🏗️ CurrentPopulation: {checkPopulation.currentPopulation}");
-    //     }
-    // }
-
     private int GetRequiredWorkers(BuildingInstance buildingInstance)
     {
         switch (buildingInstance.building.Type)
@@ -158,31 +130,45 @@ public class BuildingManager : MonoBehaviour
 
     
 
-    // public (int totalRequiredPopulation, int currentPopulation) CheckPopulation()
-    // {
-    //     int totalRequiredPopulation = 0;
-    //     foreach (var buildingInstance in buildings)
-    //     {
-    //         totalRequiredPopulation += buildingInstance.workerWoodCutterRequired - buildingInstance.workerWoodCutter;
-    //         totalRequiredPopulation += buildingInstance.workerStoneQuarryRequired - buildingInstance.workerStoneQuarry;
-    //         totalRequiredPopulation += buildingInstance.workerInventoryRequired - buildingInstance.workerInventory;
-    //         totalRequiredPopulation += buildingInstance.workerFarmBerryRequired - buildingInstance.workerFarmBerry;
-    //     }
-    //     
-    //     int currentPopulation = 0;
-    //     foreach (var buildingInstance in buildings)
-    //     {
-    //         if (buildingInstance.building.Type == BuildingType.House)
-    //         {
-    //             currentPopulation += buildingInstance.population;
-    //         }
-    //     }
-    //     
-    //     Debug.Log($"🏠 Total required population: {totalRequiredPopulation}");
-    //     Debug.Log($"🏠 Current population: {currentPopulation}");
-    //     
-    //     return (totalRequiredPopulation, currentPopulation);
-    // }
+    private (int totalRequiredPopulation, int currentPopulation) cachedPopulation;
+    private bool isPopulationCacheValid = false;
+
+    public (int totalRequiredPopulation, int currentPopulation) CheckPopulation()
+    {
+        if (isPopulationCacheValid)
+        {
+            return cachedPopulation;
+        }
+
+        int totalRequiredPopulation = 0;
+        int currentPopulation = 0;
+
+        foreach (var buildingInstance in buildings)
+        {
+            if (buildingInstance.building.Type == BuildingType.House)
+            {
+                currentPopulation += buildingInstance.currentPopulation;
+            }
+            else
+            {
+                totalRequiredPopulation += buildingInstance.workerWoodCutterRequired - buildingInstance.workerWoodCutter;
+                totalRequiredPopulation += buildingInstance.workerStoneQuarryRequired - buildingInstance.workerStoneQuarry;
+                totalRequiredPopulation += buildingInstance.workerInventoryRequired - buildingInstance.workerInventory;
+                totalRequiredPopulation += buildingInstance.workerFarmBerryRequired - buildingInstance.workerFarmBerry;
+            }
+        }
+
+        cachedPopulation = (totalRequiredPopulation, currentPopulation);
+        isPopulationCacheValid = true;
+
+        return cachedPopulation;
+    }
+
+// Invalidate the cache when buildings or population change
+    public void InvalidatePopulationCache()
+    {
+        isPopulationCacheValid = false;
+    }
     
     public void AddBuilding(BuildingInstance buildingInstance)
     {

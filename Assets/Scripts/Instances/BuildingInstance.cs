@@ -74,92 +74,75 @@ namespace Scripts
         }
         
         public void Init(Building buildingData, Vector3Int gridPosition)
-        {
-            this.building = ScriptableObject.CreateInstance<Building>();
-            this.building.Type = buildingData.Type;
-            
-            isUnderConstruction = true;
-            
-            this.building.woodCutterSprite = buildingData.woodCutterSprite;
-            this.building.stoneQuarrySprite = buildingData.stoneQuarrySprite;
-            this.building.inventorySprite = buildingData.inventorySprite;
-            this.building.houseSprite = buildingData.houseSprite;
-            this.building.berryFarmSprite = buildingData.berryFarmSprite;
-            
-            this.building.woodPerSecond = buildingData.woodPerSecond;
-            this.building.stonePerSecond = buildingData.stonePerSecond;
-            this.building.berryPerSecond = buildingData.berryPerSecond;
-            
-            this.building.maxStorage = buildingData.maxStorage;
-            
-            this.building.maxWoodStorage = buildingData.maxWoodStorage;
-            this.building.maxStoneStorage = buildingData.maxStoneStorage;
-            this.building.maxBerryStorage = buildingData.maxBerryStorage;
-            
-            this.building.currentPopulation = buildingData.currentPopulation;
-            this.building.maxPopulation = buildingData.maxPopulation;
-            
-            this.gridPosition = gridPosition;
-            this.position = transform.position;
-            
-            this.level = 1;
-            this.currentXP = 0;
-            this.xpToNextLevel = 10;
-            
-            this.currentPopulation = 0;
-            this.maxPopulation = buildingData.maxPopulation;
-            this.workerWoodCutter = buildingData.workerWoodCutter;
-            this.workerWoodCutterRequired = buildingData.workerWoodCutterRequired;
-            this.workerStoneQuarry = buildingData.workerStoneQuarry;
-            this.workerStoneQuarryRequired = buildingData.workerStoneQuarryRequired;
-            this.workerInventory = buildingData.workerInventory;
-            this.workerInventoryRequired = buildingData.workerInventoryRequired;
-            this.workerFarmBerry = buildingData.workerFarmBerry;
-            this.workerFarmBerryRequired = buildingData.workerFarmBerryRequired;
+{
+    // Référencer directement buildingData au lieu de créer une nouvelle instance
+    this.building = buildingData;
 
-            switch (building.Type)
-            {
-                case BuildingType.WoodCutter:
-                    requiredWood = 10;
-                    requiredStone = 0;
-                    maxWoodStorage = building.maxWoodStorage;
-                    woodStorage = building.woodStorage;
-                    break;
+    isUnderConstruction = true;
 
-                case BuildingType.StoneQuarry:
-                    requiredWood = 0;
-                    requiredStone = 10;
-                    maxStoneStorage = building.maxStoneStorage;
-                    stoneStorage = building.stoneStorage;
-                    break;
+    // Initialisation des propriétés nécessaires
+    this.gridPosition = gridPosition;
+    this.position = transform.position;
 
-                case BuildingType.Inventory:
-                    requiredWood = 10;
-                    requiredStone = 10;
-                    maxInventoryStorage = building.maxStorage;
-                    inventoryStorageWOOD = building.totalWood;
-                    productionWorkersArrived = false;
-                    break;
-                
-                case BuildingType.House:
-                    requiredWood = 10;
-                    requiredStone = 10;
-                    maxPopulation = building.maxPopulation;
-                    houseWorkers = new List<WorkerInstance>();
-                    berryStorageHouse = building.berryStorageHouse;
-                    break;
-                
-                case BuildingType.FarmBerry:
-                    requiredWood = 10;
-                    requiredStone = 0;
-                    maxBerryStorage = building.maxBerryStorage;
-                    break;
+    this.level = 1;
+    this.currentXP = 0;
+    this.xpToNextLevel = 10;
 
-                default:
-                    Debug.LogError($"❌ Aucun sprite défini pour le type {building.Type} !");
-                    break;
-            }
-        }
+    this.currentPopulation = 0;
+    this.maxPopulation = buildingData.maxPopulation;
+    this.workerWoodCutter = buildingData.workerWoodCutter;
+    this.workerWoodCutterRequired = buildingData.workerWoodCutterRequired;
+    this.workerStoneQuarry = buildingData.workerStoneQuarry;
+    this.workerStoneQuarryRequired = buildingData.workerStoneQuarryRequired;
+    this.workerInventory = buildingData.workerInventory;
+    this.workerInventoryRequired = buildingData.workerInventoryRequired;
+    this.workerFarmBerry = buildingData.workerFarmBerry;
+    this.workerFarmBerryRequired = buildingData.workerFarmBerryRequired;
+
+    // Initialisation spécifique au type de bâtiment
+    switch (buildingData.Type)
+    {
+        case BuildingType.WoodCutter:
+            requiredWood = 10;
+            requiredStone = 0;
+            maxWoodStorage = buildingData.maxWoodStorage;
+            woodStorage = buildingData.woodStorage;
+            break;
+
+        case BuildingType.StoneQuarry:
+            requiredWood = 0;
+            requiredStone = 10;
+            maxStoneStorage = buildingData.maxStoneStorage;
+            stoneStorage = buildingData.stoneStorage;
+            break;
+
+        case BuildingType.Inventory:
+            requiredWood = 10;
+            requiredStone = 10;
+            maxInventoryStorage = buildingData.maxStorage;
+            inventoryStorageWOOD = buildingData.totalWood;
+            productionWorkersArrived = false;
+            break;
+
+        case BuildingType.House:
+            requiredWood = 10;
+            requiredStone = 10;
+            maxPopulation = buildingData.maxPopulation;
+            houseWorkers = new List<WorkerInstance>();
+            berryStorageHouse = buildingData.berryStorageHouse;
+            break;
+
+        case BuildingType.FarmBerry:
+            requiredWood = 10;
+            requiredStone = 0;
+            maxBerryStorage = buildingData.maxBerryStorage;
+            break;
+
+        default:
+            // Debug.LogError($"❌ Aucun sprite défini pour le type {buildingData.Type} !");
+            break;
+    }
+}
         
         public void Construct()
         {

@@ -1,20 +1,33 @@
+using System;
 using Scripts;
 using UnityEngine;
 
 public class RessourceManager : MonoBehaviour
 {
 
-    public GameObject[] woodCutter;
-    public GameObject[] stoneQuarry;
-    public GameObject[] inventory;
-    public GameObject[] house;
+    public GameObject[] woodCuttersList;
+    public GameObject[] stoneQuarriesList;
+    public GameObject[] inventoriesList;
+    public GameObject[] housesList;
+    public GameObject[] berryFarmsList; 
+    public int wood;
+    public int stone;
+    public int berry;
+
+    public void Update()
+    {
+        wood = getTotalWood();
+        stone = getTotalStone();
+
+    }
+
     public int getNbInventory()
     {
-        return inventory.Length;
+        return inventoriesList.Length;
     }
     public int getTotalWood(){
         int totalWood = 0;
-        foreach (GameObject building in woodCutter)
+        foreach (GameObject building in woodCuttersList)
         {
             BuildingInstance buildingInstance = building.GetComponent<BuildingInstance>();
             totalWood += buildingInstance.woodStorage;
@@ -26,7 +39,7 @@ public class RessourceManager : MonoBehaviour
     {
         
         int totalWood = 0;
-        foreach (GameObject building in woodCutter)
+        foreach (GameObject building in woodCuttersList)
         {
             BuildingInstance buildingInstance = building.GetComponent<BuildingInstance>();
             totalWood += buildingInstance.maxWoodStorage;
@@ -39,7 +52,7 @@ public class RessourceManager : MonoBehaviour
     {
         
         int totalStone = 0;
-        foreach (GameObject building in stoneQuarry)
+        foreach (GameObject building in stoneQuarriesList)
         {
             BuildingInstance buildingInstance = building.GetComponent<BuildingInstance>();
             totalStone += buildingInstance.stoneStorage;
@@ -50,7 +63,7 @@ public class RessourceManager : MonoBehaviour
     {
         
         int totalStone = 0;
-        foreach (GameObject building in stoneQuarry)
+        foreach (GameObject building in stoneQuarriesList)
         {
             BuildingInstance buildingInstance = building.GetComponent<BuildingInstance>();
             totalStone += buildingInstance.maxStoneStorage;

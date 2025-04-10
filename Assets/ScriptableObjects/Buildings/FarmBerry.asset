@@ -34,9 +34,9 @@ MonoBehaviour:
   totalWood: 0
   totalStone: 0
   maxStorage: 0
+  productionWorkerArrived: 0
   inventorySprite: []
-  population: 0
-  populationWorkerHouse: 0
+  currentPopulation: 0
   maxPopulation: 0
   requiredWoodHouse: 0
   berryStorageHouse: 0
@@ -49,4 +49,4 @@ MonoBehaviour:
   berryStorage: 0
   maxBerryStorage: 50
   berryFarmSprite:
-  - {fileID: 11400000, guid: c7211fef025f0de469303e6e9e11e2d0, type: 2}
+  - {fileID: 11400000, guid: ea8d82cc1e3ea8148a0dce3c36361dc9, type: 2}
