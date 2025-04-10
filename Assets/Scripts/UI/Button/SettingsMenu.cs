@@ -32,7 +32,7 @@ public class SettingsMenu : MonoBehaviour
         resolutionDropdown.AddOptions(options);
         resolutionDropdown.value = currentResolutionIndex;
         resolutionDropdown.RefreshShownValue();
-        
+        Screen.fullScreen = true;
     }
 
     public void setVolumeSon(float volume)

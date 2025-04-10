@@ -8,7 +8,7 @@ public class buttonActionnerMenu :MonoBehaviour
     void Start()
     {
         optionsWindow.SetActive(false);
-        
+        Screen.fullScreen = true;
     }
     public void startGame()
     {
