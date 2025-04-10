@@ -22,8 +22,7 @@ public class BuildingManager : MonoBehaviour
     {
         populationManager = GetComponent<PopulationManager>();
     }
-
-
+    
     public void StartGeneratingResources()
     {
         foreach (var buildingInstance in buildings)

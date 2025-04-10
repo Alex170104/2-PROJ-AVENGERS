@@ -32,6 +32,8 @@ namespace Scripts
         public BuildingInstance job;
         public float stayDuration;
         public bool isOnPurpose;
+        public bool isTransporter;
+        public bool isCutter;
         
         public Vector3 targetPosition;
         public float moveSpeed;

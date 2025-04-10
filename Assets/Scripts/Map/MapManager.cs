@@ -11,6 +11,7 @@ using ScriptableObjects.Natural_Elements;
 using ScriptableObjects.Workers;
 using Scripts.GameTime;
 using Scripts.Population;
+using Worker;
 using Random = UnityEngine.Random;
 
 
@@ -31,6 +32,7 @@ public class MapManager : MonoBehaviour
     private BuildingManager buildingManager;
     private BuildingInstance buildingInstance;
     private PopulationManager populationManager;
+    private WorkerJob workerJob;
     
     private NaturalElement selectedNaturalElementData;
     
@@ -66,7 +68,7 @@ public class MapManager : MonoBehaviour
     
     private ScriptableObjects.Workers.Worker worker;
     [SerializeField] private ScriptableObjects.Workers.Worker workerData;
-    private Worker.WorkerManager workerManager;
+    private WorkerManager workerManager;
     
     // Ressources qui seront dans le Resources Manager
     private int availableWood = 100;
@@ -75,7 +77,7 @@ public class MapManager : MonoBehaviour
     private void Start()
     {
         populationManager = FindObjectOfType<PopulationManager>();
-        workerManager = FindObjectOfType<Worker.WorkerManager>();
+        workerManager = FindObjectOfType<WorkerManager>();
         buildingManager = FindObjectOfType<BuildingManager>();
         InitializeResources();
         InitializeWorkers();
@@ -400,7 +402,7 @@ public class MapManager : MonoBehaviour
             if (buildingData.Type != BuildingType.House && buildingData.Type != BuildingType.Campfire)
             {
                 int requiredWorkersForBuildingType = GetRequiredWorkersForBuildingType(buildingData);
-                AssignWorkersToBuilding(instance, requiredWorkersForBuildingType);
+                workerJob.AssignWorkersToBuilding(instance, requiredWorkersForBuildingType);
             }
             buildingManager.AddBuilding(instance);
             InitializeResources();
@@ -481,33 +483,6 @@ public class MapManager : MonoBehaviour
     //         }
     //     }
     // }
-    
-    private void AssignWorkersToBuilding(BuildingInstance buildingInstance, int requiredWorkers)
-    {
-        int assignedWorkers = 0;
-
-        foreach (var worker in workerManager.workers)
-        {
-            // if (worker.workerType == workerType && worker.assignedBuilding == null)
-            if (worker.assignedBuilding == null)
-            {
-                worker.job = buildingInstance;
-                worker.assignedBuilding = worker.job;
-                worker.targetPosition = buildingInstance.position;
-                buildingInstance.assignedWorkers.Add(worker);
-                assignedWorkers++;
-                worker.assignedHouse.currentPopulation -= 1;
-                if (assignedWorkers >= requiredWorkers)
-                {
-                    break;
-                }
-            }
-        }
-        if (assignedWorkers < requiredWorkers)
-        {
-            Debug.LogWarning($"❌ Not enough available workers to assign to the building. Assigned {assignedWorkers} out of {requiredWorkers}.");
-        }
-    }
 
     // private void AddPopulationToHouse(int currentPopulation, int requiredWorkers)
     // {

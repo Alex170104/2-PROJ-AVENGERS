@@ -138,22 +138,20 @@ namespace Scripts.Population
         
         private void SendWorkersHomeToEat()
         {
-            GameTimeManager gameTimeManager = FindObjectOfType<GameTimeManager>();
-            
             foreach (var worker in workerManager.workers)
             {
                 if (worker.assignedHouse != null)
                 {
                     worker.targetPosition = worker.assignedHouse.transform.position;
                     worker.isOnPurpose = true;
-                    worker.stayDuration = 6f; // Durée de séjour à la maison pour manger
+                    worker.stayDuration = 6f;
                     Debug.Log($"Worker {worker.name} retourne à la maison pour manger.");
 
                     if (worker.assignedHouse.berryStorageHouse > 0)
                     {
-                        int berriesToEat = Mathf.Min(1, worker.assignedHouse.berryStorageHouse); // 1 baie par worker
+                        int berriesToEat = Mathf.Min(1, worker.assignedHouse.berryStorageHouse);
                         worker.assignedHouse.berryStorageHouse -= berriesToEat;
-                        worker.hunger = Mathf.Max(0, worker.hunger - berriesToEat); // Réduit la faim
+                        worker.hunger = Mathf.Max(0, worker.hunger - berriesToEat);
                         Debug.Log($"Worker {worker.name} a mangé {berriesToEat} baies. Faim restante : {worker.hunger}");
                     }
                     else
