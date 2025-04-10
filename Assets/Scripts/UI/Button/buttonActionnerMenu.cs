@@ -4,11 +4,21 @@ using UnityEngine.SceneManagement;
 public class buttonActionnerMenu :MonoBehaviour
 {
     public GameObject optionsWindow;
+    public GameObject screenBegin;
     
     void Start()
     {
+        screenBegin.SetActive(true);
         optionsWindow.SetActive(false);
         Screen.fullScreen = true;
+    }
+    void Update()
+    {
+        if (Input.GetMouseButtonDown(0))
+        {
+            screenBegin.SetActive(false);
+            Debug.Log("Clic gauche détecté !");
+        }
     }
     public void startGame()
     {
@@ -31,4 +41,5 @@ public class buttonActionnerMenu :MonoBehaviour
         Debug.Log("Le jeu va se fermer");
         Application.Quit();
     }
+    
 }
