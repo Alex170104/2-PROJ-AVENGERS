@@ -1,22 +1,17 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using Scripts;
-
 using UnityEngine;
 using UnityEngine.Tilemaps;
-
 using ScriptableObjects.Natural_Elements;
-using ScriptableObjects.Workers;
 using Scripts.PRODUCTION_Buildings;
-using Scripts.GameTime;
-using Scripts.Population;
 using Worker;
 using Random = UnityEngine.Random;
 
 public class MapManager : MonoBehaviour
 {
-    [SerializeField] public Tilemap grid;
+    [SerializeField] public Tilemap waterTilemap;
+    [SerializeField] public Tilemap groundTilemap;
+    [SerializeField] public Tilemap surfaceTilemap;
+    [SerializeField] public Tilemap playerTilemap;
 
     private Building building;
     private Building selectedBuildingData;
@@ -154,26 +149,26 @@ public class MapManager : MonoBehaviour
     if ((editMod && Input.GetMouseButtonDown(0)) || (editNaturalElementMode && Input.GetMouseButtonDown(0)))
     {
         Vector2 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
-        Vector3Int gridPos = grid.WorldToCell(mousePos);
+        Vector3Int gridPos = surfaceTilemap.WorldToCell(mousePos);
 
         if (editNaturalElementMode)
         {
             Debug.Log("Placement d'un élément naturel");
-            _placementNaturalElements.PlaceNaturalElement(gridPos, selectedNaturalElementData, grid);
+            _placementNaturalElements.PlaceNaturalElement(gridPos, selectedNaturalElementData, surfaceTilemap);
         }
         else if (editMod)
         {
 
             Debug.Log("Placement d'un bâtiment");
-            buildingsPlacement.PlaceBuilding(gridPos, selectedBuildingData, grid);
+            buildingsPlacement.PlaceBuilding(gridPos, selectedBuildingData, surfaceTilemap);
         }
     }
 }
     
     private Vector3Int GetRandomPositionOnMap()
     {
-        int randomX = Random.Range(0, grid.size.x);
-        int randomY = Random.Range(0, grid.size.y);
+        int randomX = Random.Range(0, surfaceTilemap.size.x);
+        int randomY = Random.Range(0, surfaceTilemap.size.y);
         return new Vector3Int(randomX, randomY, 0);
     }
 

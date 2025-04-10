@@ -11236,9 +11236,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cam: {fileID: 519420031}
-  zoomSpeed: 15
+  zoomSpeed: 12
   minCamSize: 3
-  maxCamSize: 25
+  maxCamSize: 30
 --- !u!1 &531942010
 GameObject:
   m_ObjectHideFlags: 0
@@ -11287,7 +11287,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03866aa36d8b4fd38af084d0517c9079, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  grid: {fileID: 440339560}
+  waterTilemap: {fileID: 2087810140}
+  groundTilemap: {fileID: 440339560}
+  surfaceTilemap: {fileID: 930443864}
+  playerTilemap: {fileID: 2041927508}
   ressourceManager: {fileID: 1567662710}
   buildingPrefab: {fileID: 2264005936204162021, guid: 0ad150ea8ed23d044bf85c5f7e8ab6a4, type: 3}
   woodCutterData: {fileID: 11400000, guid: 70ce3a7809005c947b44b08c1fb94a2a, type: 2}
@@ -11375,6 +11378,7 @@ GameObject:
   - component: {fileID: 583116004}
   - component: {fileID: 583116007}
   - component: {fileID: 583116008}
+  - component: {fileID: 583116009}
   m_Layer: 0
   m_Name: PlayerTest
   m_TagString: Untagged
@@ -11525,6 +11529,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1.125}
   m_EdgeRadius: 0
+--- !u!114 &583116009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 583116003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5543988f641045268d50525a2f6c770d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moveSpeed: 5
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
