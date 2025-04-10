@@ -1,4 +1,4 @@
-namespace Imports.Scripts
+namespace Worker
 {
     public enum WorkerType
     {

@@ -119,6 +119,50 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &223702378
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 223702380}
+  - component: {fileID: 223702379}
+  m_Layer: 0
+  m_Name: WorkerMove
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &223702379
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 223702378}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4b8120507d748719e8c438c83dfc1aa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &223702380
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 223702378}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.4097142, y: -0.3493442, z: -0.26682007}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &281022533
 GameObject:
   m_ObjectHideFlags: 0
@@ -331,6 +375,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   workerPrefab: {fileID: 214317852132278018, guid: 70e37594cbc5e804fbb20f2b8606c45a, type: 3}
   workers: []
+  minX: -5
+  maxX: 5
+  minY: -5
+  maxY: 5
 --- !u!4 &420664480
 Transform:
   m_ObjectHideFlags: 0
@@ -11201,6 +11249,10 @@ GameObject:
   m_Component:
   - component: {fileID: 531942012}
   - component: {fileID: 531942013}
+  - component: {fileID: 531942017}
+  - component: {fileID: 531942016}
+  - component: {fileID: 531942015}
+  - component: {fileID: 531942014}
   m_Layer: 0
   m_Name: MapManager
   m_TagString: Untagged
@@ -11235,26 +11287,82 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03866aa36d8b4fd38af084d0517c9079, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  batiment: 
-  WaterTilemap: {fileID: 2087810140}
-  GroundTilemap: {fileID: 440339560}
-  PlayerTilemap: {fileID: 2041927508}
-  SurfaceTilemap: {fileID: 930443864}
-  informationFromTiles: {fileID: 1904928341}
+  grid: {fileID: 440339560}
+  ressourceManager: {fileID: 1567662710}
   buildingPrefab: {fileID: 2264005936204162021, guid: 0ad150ea8ed23d044bf85c5f7e8ab6a4, type: 3}
-  campfireData: {fileID: 11400000, guid: a296bb818153f9441a3d5e8c2a127873, type: 2}
   woodCutterData: {fileID: 11400000, guid: 70ce3a7809005c947b44b08c1fb94a2a, type: 2}
   stoneQuarryData: {fileID: 11400000, guid: 55d6e19d97c33c74b9d5e9b1387289c5, type: 2}
   farmBerryData: {fileID: 11400000, guid: 8d4ef0df31c9eb34a81e1146e15e45ac, type: 2}
   inventoryData: {fileID: 11400000, guid: 19b66aa838e2f4d498265e5d6e72a72e, type: 2}
   houseData: {fileID: 11400000, guid: ae91d2bb921411d44abb00fe5d23a808, type: 2}
+  campfireData: {fileID: 11400000, guid: a296bb818153f9441a3d5e8c2a127873, type: 2}
   naturalElementPrefab: {fileID: 566453334010159534, guid: d2856bb88f34a45419578f21a676ac54, type: 3}
   treeData: {fileID: 11400000, guid: 31e7d047c62778243a2d8ff9e7bf662d, type: 2}
   rockData: {fileID: 11400000, guid: dad41689d7da77f48ade81615f1e9d4f, type: 2}
   waterData: {fileID: 11400000, guid: 44af2b297ed89fd4aad007145e2cb20c, type: 2}
   berryData: {fileID: 11400000, guid: ef46b6540acaec34883c0d6dfeeffbc7, type: 2}
+  _placementNaturalElements: {fileID: 531942015}
+  buildingsPlacement: {fileID: 531942017}
+  tileType: {fileID: 531942016}
   workerPrefab: {fileID: 214317852132278018, guid: 70e37594cbc5e804fbb20f2b8606c45a, type: 3}
   workerData: {fileID: 11400000, guid: 5df8f78bc6e158d4aaea7493a5b46bb9, type: 2}
+--- !u!114 &531942014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 531942010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4092fc10809641adb3fca050416d1de6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &531942015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 531942010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 824bb2537d1a4a41a4f96bb0efed60b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _naturalElementInstance: {fileID: 0}
+  naturalElementPrefab: {fileID: 566453334010159534, guid: d2856bb88f34a45419578f21a676ac54, type: 3}
+  _icones: {fileID: 531942014}
+--- !u!114 &531942016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 531942010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57f49b4ffe6c428cb38edb9b492dd14e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &531942017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 531942010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 307f45f7ab8945dbb8763c184b165557, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  buildingPrefab: {fileID: 2264005936204162021, guid: 0ad150ea8ed23d044bf85c5f7e8ab6a4, type: 3}
+  buildingManager: {fileID: 4261979431035070662}
+  _ressourceManager: {fileID: 1567662710}
+  tilesType: {fileID: 531942016}
+  placementNaturalElement: {fileID: 531942015}
+  _icones: {fileID: 531942014}
 --- !u!1 &583116003
 GameObject:
   m_ObjectHideFlags: 0
@@ -11918,10 +12026,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 440928f3aa2c9fe46aaa2d936c4738d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  woodCutter: []
-  stoneQuarry: []
-  inventory: []
-  house: []
+  woodCuttersList: []
+  stoneQuarriesList: []
+  inventoriesList: []
+  housesList: []
+  berryFarmsList: []
+  wood: 0
+  stone: 0
+  berry: 0
 --- !u!4 &1567662711
 Transform:
   m_ObjectHideFlags: 0
@@ -11932,6 +12044,50 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -6.2800093, y: 4.4842763, z: -0.060620707}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1800399027
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1800399029}
+  - component: {fileID: 1800399028}
+  m_Layer: 0
+  m_Name: WorkerJob
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1800399028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1800399027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff4e503987da40c4ba51d6fcc610ccd5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &1800399029
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1800399027}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.4097142, y: -0.3493442, z: -0.26682007}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -78250,3 +78406,5 @@ SceneRoots:
   - {fileID: 768383599}
   - {fileID: 1253186800}
   - {fileID: 420664480}
+  - {fileID: 1800399029}
+  - {fileID: 223702380}

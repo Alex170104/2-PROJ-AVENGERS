@@ -1,15 +1,17 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Imports.Scripts;
+using Scripts;
 
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
 using ScriptableObjects.Natural_Elements;
 using ScriptableObjects.Workers;
-using Scripts;
 using Scripts.PRODUCTION_Buildings;
+using Scripts.GameTime;
+using Scripts.Population;
+using Worker;
 using Random = UnityEngine.Random;
 
 public class MapManager : MonoBehaviour
@@ -48,8 +50,8 @@ public class MapManager : MonoBehaviour
 
     public GameObject workerPrefab;
 
-    private Worker worker;
-    [SerializeField] private Worker workerData;
+    private ScriptableObjects.Workers.Worker worker;
+    [SerializeField] private ScriptableObjects.Workers.Worker workerData;
     private WorkerManager workerManager;
     
     private Camera mainCamera;

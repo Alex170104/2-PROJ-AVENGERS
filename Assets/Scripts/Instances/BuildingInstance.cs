@@ -2,13 +2,14 @@ using System;
 using System.Collections.Generic;
 using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Scripts
 {
     public class BuildingInstance : MonoBehaviour
     {
         public Building building;
-        public WorkerManager workerManager;
+        [FormerlySerializedAs("workerMove")] public Worker.WorkerManager workerManager;
         public BuildingManager buildingManager;
         public Vector3 position;
         public Vector3Int gridPosition;
