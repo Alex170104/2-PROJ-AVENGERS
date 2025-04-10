@@ -12,7 +12,6 @@ using Scripts;
 using Scripts.PRODUCTION_Buildings;
 using Random = UnityEngine.Random;
 
-
 public class MapManager : MonoBehaviour
 {
     [SerializeField] public Tilemap grid;
@@ -46,8 +45,6 @@ public class MapManager : MonoBehaviour
     [SerializeField] private placementNaturalElement _placementNaturalElements;
     [SerializeField] private buildingPlacement buildingsPlacement;
     [SerializeField] private tilesType tileType;
-    
-    
 
     public GameObject workerPrefab;
 
