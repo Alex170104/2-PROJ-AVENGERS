@@ -27,8 +27,7 @@ public class MapManager : MonoBehaviour
 
     private bool editMod;
     private bool editNaturalElementMode;
-    // [SerializeField] private informationsTiles informationFromTiles;
-
+    
     public GameObject buildingPrefab;
     [SerializeField] private Building woodCutterData;
     [SerializeField] private Building stoneQuarryData;
@@ -47,6 +46,8 @@ public class MapManager : MonoBehaviour
     [SerializeField] private placementNaturalElement _placementNaturalElements;
     [SerializeField] private buildingPlacement buildingsPlacement;
     [SerializeField] private tilesType tileType;
+    
+    
 
     public GameObject workerPrefab;
 
