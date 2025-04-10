@@ -47,7 +47,7 @@ namespace Scripts
             }
             else
             {
-                spriteRenderer.sortingOrder = 10;
+                spriteRenderer.sortingOrder = 0;
             }
         }
 

@@ -40,36 +40,6 @@ namespace Worker
             Destroy(workerInstance.gameObject);
         }
 
-        // public void EntranceBuilding(WorkerInstance worker)
-        // {
-        //     worker.assignedBuilding.workersArrived = true;
-        //     if (worker.assignedBuilding.building.Type == BuildingType.Inventory)
-        //     {
-        //         worker.assignedBuilding.productionWorkersArrived = true;
-        //     }
-        // }
-        
-        
-        // public void CollectBerries()
-        // {
-        //     foreach (var buildingInstance in buildingManager.buildings)
-        //     {
-        //         if (buildingInstance.building.Type == BuildingType.House)
-        //         {
-        //             foreach (var naturalElementInstance in FindObjectsOfType<NaturalElementInstance>())
-        //             {
-        //                 if (naturalElementInstance.naturalElement.Type == NaturalElementType.BerryBush)
-        //                 {
-        //                     int berriesCollected = naturalElementInstance.naturalElement.berryYield;
-        //                     naturalElementInstance.naturalElement.berryYield = 0;
-        //                     buildingInstance.berryStorage += berriesCollected;
-        //                     Debug.Log($"Collected {berriesCollected} berries and stored in house: {buildingInstance.name}");
-        //                 }
-        //             }
-        //         }
-        //     }
-        // }
-
         public void AddWorker(WorkerInstance worker)
         {
             workers.Add(worker);
