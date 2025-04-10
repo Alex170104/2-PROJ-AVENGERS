@@ -11237,7 +11237,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cam: {fileID: 519420031}
   zoomSpeed: 15
-  minCamSize: 8
+  minCamSize: 3
   maxCamSize: 25
 --- !u!1 &531942010
 GameObject:
@@ -11373,7 +11373,6 @@ GameObject:
   m_Component:
   - component: {fileID: 583116005}
   - component: {fileID: 583116004}
-  - component: {fileID: 583116006}
   - component: {fileID: 583116007}
   - component: {fileID: 583116008}
   m_Layer: 0
@@ -11453,19 +11452,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &583116006
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 583116003}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 66043992729d37b49be22b8412b0db77, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  moveSpeed: 5
 --- !u!50 &583116007
 Rigidbody2D:
   serializedVersion: 5
