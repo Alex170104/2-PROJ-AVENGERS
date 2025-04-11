@@ -32,17 +32,18 @@ public class SettingsMenu : MonoBehaviour
         resolutionDropdown.AddOptions(options);
         resolutionDropdown.value = currentResolutionIndex;
         resolutionDropdown.RefreshShownValue();
-        Screen.fullScreen = true;
+        // Screen.fullScreen = true;
     }
 
-    public void setVolumeSon(float volume)
+    public void setVolumeSon(float volume)  
     {
-        audioMixerSon.SetFloat("audioMixerSon", volume);
+        audioMixerSon.SetFloat("MixersSon", volume);
         Debug.Log("Volume réglé à : " + volume);
     }
     public void setVolumeMusic(float volume)
     {
-        audioMixerMusique.SetFloat("audioMixerMusique", volume);
+        
+        audioMixerMusique.SetFloat("volumeMuisque", volume);
         Debug.Log("Volume réglé à : " + volume);
     }
     

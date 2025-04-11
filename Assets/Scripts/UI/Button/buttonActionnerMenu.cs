@@ -10,7 +10,7 @@ public class buttonActionnerMenu :MonoBehaviour
     {
         screenBegin.SetActive(true);
         optionsWindow.SetActive(false);
-        Screen.fullScreen = true;
+        // Screen.fullScreen = true;
     }
     void Update()
     {
