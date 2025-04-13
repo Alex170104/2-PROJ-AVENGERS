@@ -42,8 +42,7 @@ public class MapManager : MonoBehaviour
     [SerializeField] private placementNaturalElement _placementNaturalElements;
     [SerializeField] private SpawnNaturalElements spawnNaturalElements;
     [SerializeField] private buildingPlacement buildingsPlacement;
-    [SerializeField] private tilesType tileType;
-
+    
     public GameObject workerPrefab;
 
     private ScriptableObjects.Workers.Worker worker;

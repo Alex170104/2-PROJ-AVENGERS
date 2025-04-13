@@ -17,4 +17,16 @@ public class NaturalElementManager : MonoBehaviour
     {
         return naturalElements.FindAll(e => e.naturalElement.Type == type).ConvertAll(e => e.naturalElement);
     }
+    
+    public NaturalElementInstance IsNaturalElementAtPosition(Vector3Int position)
+    {
+        foreach (var element in naturalElements)
+        {
+            if (element.position == position)
+            {
+                return element;
+            }
+        }
+        return null;
+    }
 }

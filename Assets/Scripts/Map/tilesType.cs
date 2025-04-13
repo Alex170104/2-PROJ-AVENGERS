@@ -1,19 +1,26 @@
-using UnityEngine;
+﻿using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public class tilesType : MonoBehaviour
 {
-    private string GetTypeFromSprite(string spriteName)
+    private MapManager mapManager;
+    public TileBase getWaterTile(Vector3Int position)
     {
-        if (spriteName.ToLower().Contains("grass"))
-        { return "grass";}
-        if (spriteName.ToLower().Contains("sand"))
-        {return "sand";}
-        if (spriteName.ToLower().Contains("water"))
+        TileBase tile = mapManager.waterTilemap.GetTile(position);
+        if (tile != null)
         {
-            return "water";
+            return tile;
         }
-        if (spriteName.ToLower().Contains("road"))
-        { return "road";}
-        return string.Empty;
+        return null;
+    }
+    
+    public TileBase getGroundTile(Vector3Int position)
+    {
+        TileBase tile = mapManager.groundTilemap.GetTile(position);
+        if (tile != null)
+        {
+            return tile;
+        }
+        return null;
     }
 }

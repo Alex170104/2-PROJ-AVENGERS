@@ -11169,12 +11169,12 @@ GameObject:
   m_Component:
   - component: {fileID: 531942012}
   - component: {fileID: 531942013}
-  - component: {fileID: 531942018}
   - component: {fileID: 531942017}
   - component: {fileID: 531942016}
   - component: {fileID: 531942015}
   - component: {fileID: 531942019}
   - component: {fileID: 531942020}
+  - component: {fileID: 531942021}
   m_Layer: 0
   m_Name: MapManager
   m_TagString: Untagged
@@ -11229,7 +11229,6 @@ MonoBehaviour:
   _placementNaturalElements: {fileID: 531942017}
   spawnNaturalElements: {fileID: 531942020}
   buildingsPlacement: {fileID: 531942015}
-  tileType: {fileID: 531942018}
   workerPrefab: {fileID: 214317852132278018, guid: 70e37594cbc5e804fbb20f2b8606c45a, type: 3}
   workerData: {fileID: 11400000, guid: 5df8f78bc6e158d4aaea7493a5b46bb9, type: 2}
 --- !u!114 &531942015
@@ -11247,7 +11246,6 @@ MonoBehaviour:
   buildingPrefab: {fileID: 2264005936204162021, guid: 0ad150ea8ed23d044bf85c5f7e8ab6a4, type: 3}
   buildingManager: {fileID: 4261979431035070662}
   _ressourceManager: {fileID: 1567662710}
-  tilesType: {fileID: 531942018}
   _icones: {fileID: 531942016}
   workerJob: {fileID: 531942019}
 --- !u!114 &531942016
@@ -11277,18 +11275,6 @@ MonoBehaviour:
   naturalElementPrefab: {fileID: 566453334010159534, guid: d2856bb88f34a45419578f21a676ac54, type: 3}
   _icones: {fileID: 531942016}
   naturalElementManager: {fileID: 2025070934}
---- !u!114 &531942018
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 531942010}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 60a77603893545c5874a0dbac4675500, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &531942019
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11311,6 +11297,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cc6d436a37c478381e447f763670e45, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &531942021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 531942010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88da204b924f434985578b801ab5fbe4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &583116003
@@ -12010,6 +12008,50 @@ Transform:
   - {fileID: 930443862}
   - {fileID: 440339558}
   - {fileID: 2087810138}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1959397358
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1959397360}
+  - component: {fileID: 1959397359}
+  m_Layer: 0
+  m_Name: tilesType
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1959397359
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1959397358}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88da204b924f434985578b801ab5fbe4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &1959397360
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1959397358}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.1549292, y: 0.5801694, z: -4.4667487}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2025070933
@@ -78026,3 +78068,4 @@ SceneRoots:
   - {fileID: 1800399029}
   - {fileID: 223702380}
   - {fileID: 2025070935}
+  - {fileID: 1959397360}

@@ -13,7 +13,6 @@ public class buildingPlacement : MonoBehaviour
     [SerializeField] private GameObject buildingPrefab;
     [SerializeField] private BuildingManager buildingManager;
     [SerializeField] private RessourceManager _ressourceManager;
-    [SerializeField] private tilesType tilesType;
     [SerializeField] private icones _icones;
     [SerializeField] private WorkerJob workerJob;
     
