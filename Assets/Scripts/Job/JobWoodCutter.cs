@@ -1,6 +1,7 @@
 
 using System.Linq;
 using Scripts;
+using Scripts.Natural_Element;
 using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -75,36 +76,40 @@ public class JobWoodCutter : MonoBehaviour
 
     public void CutTrees(WorkerInstance worker)
     {
-        Vector3Int woodCutterPos = Vector3Int.FloorToInt(worker.assignedBuilding.position);
-        int searchRadius = 5; // Rayon de recherche des arbres
-        var tilemap = FindObjectOfType<Tilemap>(); // Récupère la Tilemap contenant les arbres
-
-        // Recherche des arbres dans le rayon
-        for (int x = -searchRadius; x <= searchRadius; x++)
+        // Récupérer la liste des arbres depuis le NaturalElementManager
+        var naturalElementManager = FindObjectOfType<NaturalElementManager>();
+        if (naturalElementManager == null)
         {
-            for (int y = -searchRadius; y <= searchRadius; y++)
-            {
-                Vector3Int tilePos = new Vector3Int(woodCutterPos.x + x, woodCutterPos.y + y, woodCutterPos.z);
-                TileBase tile = tilemap.GetTile(tilePos);
-
-                if (tile != null && tile.name.Contains("Tree")) // Vérifie si la tuile est un arbre
-                {
-                    Debug.Log($"🌲 Arbre trouvé à la position {tilePos}. Worker {worker.name} va le couper.");
-                    worker.targetPosition = tilePos;
-                    worker.isOnPurpose = true;
-                    worker.stayDuration = 2f; // Temps pour couper l'arbre
-
-                    // Simule la coupe de l'arbre
-                    tilemap.SetTile(tilePos, null); // Supprime l'arbre de la Tilemap
-                    int woodCollected = Random.Range(1, 5); // Bois récolté aléatoire
-                    worker.assignedBuilding.inventoryStorageWOOD += woodCollected;
-
-                    Debug.Log($"✅ Worker {worker.name} a coupé l'arbre et récolté {woodCollected} bois.");
-                    return; // Arrête après avoir trouvé un arbre
-                }
-            }
+            Debug.LogError("❌ NaturalElementManager introuvable !");
+            return;
         }
 
-        Debug.LogWarning($"❌ Aucun arbre trouvé autour du WoodCutter pour le worker {worker.name}.");
+        var trees = naturalElementManager.naturalElements
+            .Where(e => e.naturalElement.Type == NaturalElementType.Tree)
+            .ToList();
+
+        if (trees.Count == 0)
+        {
+            Debug.LogWarning($"❌ Aucun arbre trouvé pour le worker {worker.name}.");
+            return;
+        }
+
+        // Envoyer le worker vers le premier arbre trouvé
+        var tree = trees.First();
+        Debug.Log($"🌲 Arbre trouvé à la position {tree.transform.position}. Worker {worker.name} va le couper.");
+        worker.targetPosition = tree.transform.position;
+        worker.isOnPurpose = true;
+        worker.stayDuration = 2f; // Temps pour couper l'arbre
+
+        // Simule la coupe de l'arbre
+        trees.Remove(tree); // Retirer l'arbre de la liste
+        int woodCollected = tree.naturalElement.woodYield;
+        worker.capacityResource += woodCollected;
+
+        worker.targetPosition = worker.assignedBuilding.transform.position;
+        worker.isOnPurpose = true;
+        worker.stayDuration = 0.5f * woodCollected;
+
+        Debug.Log($"✅ Worker {worker.name} a coupé l'arbre et récolté {woodCollected} bois.");
     }
 }

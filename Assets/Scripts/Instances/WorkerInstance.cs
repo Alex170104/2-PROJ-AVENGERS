@@ -7,6 +7,14 @@ using Worker;
 
 namespace Scripts
 {
+    public enum WorkerState
+    {
+        Idle,
+        Cutting,
+        Returning,
+        Transporting
+    }
+    
     public class WorkerInstance : MonoBehaviour
     {
         public ScriptableObjects.Workers.Worker worker;
@@ -34,6 +42,7 @@ namespace Scripts
         public bool isOnPurpose;
         public bool isTransporter;
         public bool isCutter;
+        public WorkerState state;
         
         public Vector3 targetPosition;
         public float moveSpeed;

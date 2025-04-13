@@ -26,7 +26,6 @@ namespace Worker
 
         private IEnumerator MoveWorker(WorkerInstance worker)
         {
-            isMoving = true;
             worker.transform.position = Vector3.MoveTowards(
                 worker.transform.position,
                 worker.targetPosition,
@@ -36,11 +35,10 @@ namespace Worker
             {
                 yield return null;
             }
-            isMoving = false;
             
-            if (worker.assignedBuilding != null)
+            if (worker.assignedBuilding == null)
             {
-                yield break;
+                workerManager.SetRandomTargetPosition(worker);
             }
 
             if (worker.isOnPurpose)
@@ -48,7 +46,9 @@ namespace Worker
                 yield return new WaitForSeconds(worker.stayDuration);
                 worker.isOnPurpose = false;
             }
-            workerManager.SetRandomTargetPosition(worker);
+            
+            
+            
             
         }
     }

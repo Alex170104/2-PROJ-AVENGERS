@@ -21,6 +21,11 @@ namespace Worker
                 workerManager = FindObjectOfType<WorkerManager>();
             }
         }
+        
+        private void Update()
+        {
+            CheckAllWorkersJobs();
+        }
 
 
         public int requiredWorker(BuildingInstance buildingInstance)
@@ -129,16 +134,39 @@ namespace Worker
 
         private void HandleWoodcutterJob(WorkerInstance worker)
         {
-            Debug.Log($"Worker {worker.name} effectue le job de Woodcutter.");
-            if (worker.isTransporter)
+            switch (worker.state)
             {
-                Debug.Log($"Worker {worker.name} transporte le bois.");
-                jobWoodCutter.TransportWood(worker);
-            }
-            else if (worker.isCutter)
-            {
-                Debug.Log($"Worker {worker.name} coupe du bois.");
-                jobWoodCutter.CutTrees(worker);
+                case WorkerState.Idle:
+                    if (worker.isCutter)
+                    {
+                        Debug.Log($"Worker {worker.name} commence à couper du bois.");
+                        worker.state = WorkerState.Cutting;
+                        jobWoodCutter.CutTrees(worker);
+                    }
+                    break;
+
+                case WorkerState.Cutting:
+                    if (worker.isOnPurpose == false) // Arrivé à l'arbre
+                    {
+                        Debug.Log($"Worker {worker.name} retourne au bâtiment pour décharger le bois.");
+                        worker.state = WorkerState.Returning;
+                        worker.targetPosition = worker.assignedBuilding.position;
+                        worker.isOnPurpose = true;
+                    }
+                    break;
+
+                case WorkerState.Returning:
+                    if (worker.isOnPurpose == false) // Arrivé au bâtiment
+                    {
+                        Debug.Log($"Worker {worker.name} décharge le bois au bâtiment.");
+                        worker.assignedBuilding.inventoryStorageWOOD += worker.capacityResource;
+                        worker.capacityResource = 0;
+
+                        Debug.Log($"Worker {worker.name} repart couper du bois.");
+                        worker.state = WorkerState.Cutting;
+                        jobWoodCutter.CutTrees(worker);
+                    }
+                    break;
             }
         }
         
