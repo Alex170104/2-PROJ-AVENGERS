@@ -10,23 +10,39 @@ public class SpawnNaturalElements : MonoBehaviour
     
     private void Awake()
     {
-        // Initialisation ou récupération des références si nécessaire
         placementNaturalElement = FindObjectOfType<placementNaturalElement>();
         mapManager = FindObjectOfType<MapManager>();
         tilesType = FindObjectOfType<tilesType>();
     }
     
-    public void SpawnTrees(int numberOfTrees)
+    public void SpawnNaturalElement(int xCentre, int yCentre, int rayon, int numberOfTrees, int numberOfBerryBush)
     {
-        for (int i = 0; i < numberOfTrees; i++)
+        List<Vector3Int> possiblePositions = new List<Vector3Int>();
+        for (int x = -rayon; x <= rayon; x++)
         {
-            int randomX = Random.Range(-20, 20);
-            int randomY = Random.Range(-20, 20);
-            Vector3Int treePosition = new Vector3Int(randomX-4, randomY, 0);
-            if (tilesType.GetWaterTile(treePosition) == null && tilesType.GetSurfaceTile(treePosition) == null)
+            for (int y = -rayon; y <= rayon; y++)
             {
-                placementNaturalElement.PlaceNaturalElement(treePosition, mapManager.treeData, mapManager.surfaceTilemap);
+                Vector3Int position = new Vector3Int(x + xCentre, y + yCentre, 0);
+                if (tilesType.GetWaterTile(position) == null && tilesType.GetSurfaceTile(position) == null)
+                {
+                    possiblePositions.Add(position);
+                }
             }
+        }
+
+        for (int i = 0; i < numberOfTrees && possiblePositions.Count > 0; i++)
+        {
+            int randomIndex = Random.Range(0, possiblePositions.Count);
+            Vector3Int treePosition = possiblePositions[randomIndex];
+            placementNaturalElement.PlaceNaturalElement(treePosition, mapManager.treeData, mapManager.surfaceTilemap);
+            possiblePositions.RemoveAt(randomIndex);
+        }
+        for (int i = 0; i < numberOfBerryBush && possiblePositions.Count > 0; i++)
+        {
+            int randomIndex = Random.Range(0, possiblePositions.Count);
+            Vector3Int berryBushPosition = possiblePositions[randomIndex];
+            placementNaturalElement.PlaceNaturalElement(berryBushPosition, mapManager.berryData, mapManager.surfaceTilemap);
+            possiblePositions.RemoveAt(randomIndex);
         }
     }
 }

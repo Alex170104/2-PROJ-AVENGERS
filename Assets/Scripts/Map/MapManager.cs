@@ -56,7 +56,7 @@ public class MapManager : MonoBehaviour
     private void Start()
     {
         mainCamera = Camera.main;
-        spawnNaturalElements.SpawnTrees(30);
+        spawnNaturalElements.SpawnNaturalElement(-4, 0, 20, 30, 15);
     }
     private void Update()
 {
