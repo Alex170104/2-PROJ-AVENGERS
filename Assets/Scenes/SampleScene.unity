@@ -11174,7 +11174,6 @@ GameObject:
   - component: {fileID: 531942015}
   - component: {fileID: 531942019}
   - component: {fileID: 531942020}
-  - component: {fileID: 531942021}
   m_Layer: 0
   m_Name: MapManager
   m_TagString: Untagged
@@ -11297,18 +11296,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cc6d436a37c478381e447f763670e45, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &531942021
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 531942010}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 88da204b924f434985578b801ab5fbe4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &583116003

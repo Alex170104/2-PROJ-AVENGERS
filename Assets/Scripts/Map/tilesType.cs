@@ -4,7 +4,12 @@ using UnityEngine.Tilemaps;
 public class tilesType : MonoBehaviour
 {
     private MapManager mapManager;
-    public TileBase getWaterTile(Vector3Int position)
+    
+    private void Awake()
+    {
+        mapManager = FindObjectOfType<MapManager>();
+    }
+    public TileBase GetWaterTile(Vector3Int position)
     {
         TileBase tile = mapManager.waterTilemap.GetTile(position);
         if (tile != null)
@@ -14,9 +19,19 @@ public class tilesType : MonoBehaviour
         return null;
     }
     
-    public TileBase getGroundTile(Vector3Int position)
+    public TileBase GetGroundTile(Vector3Int position)
     {
         TileBase tile = mapManager.groundTilemap.GetTile(position);
+        if (tile != null)
+        {
+            return tile;
+        }
+        return null;
+    }
+    
+    public TileBase GetSurfaceTile(Vector3Int position)
+    {
+        TileBase tile = mapManager.surfaceTilemap.GetTile(position);
         if (tile != null)
         {
             return tile;
