@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Tilemaps;
 
 public class SpawnNaturalElements : MonoBehaviour
 {
@@ -17,6 +16,7 @@ public class SpawnNaturalElements : MonoBehaviour
     
     public void SpawnNaturalElement(int xCentre, int yCentre, int rayon, int numberOfTrees, int numberOfBerryBush)
     {
+        
         List<Vector3Int> possiblePositions = new List<Vector3Int>();
         for (int x = -rayon; x <= rayon; x++)
         {

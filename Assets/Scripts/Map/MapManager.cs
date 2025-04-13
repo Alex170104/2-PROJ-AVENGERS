@@ -155,7 +155,8 @@ public class MapManager : MonoBehaviour
         if (editNaturalElementMode)
         {
             Debug.Log("Placement d'un élément naturel");
-            _placementNaturalElements.PlaceNaturalElement(gridPos, selectedNaturalElementData, surfaceTilemap);
+            // Flemme de faire fonctionner ça alors que ça sert à rien
+            //_placementNaturalElements.PlaceNaturalElement(gridPos, selectedNaturalElementData, surfaceTilemap);
         }
         else if (editMod)
         {
