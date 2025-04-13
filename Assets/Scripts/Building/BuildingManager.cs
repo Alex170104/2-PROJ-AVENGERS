@@ -31,22 +31,6 @@ public class BuildingManager : MonoBehaviour
             StartGeneration(buildingInstance);
         }
     }
-    private int GetRequiredWorkers(BuildingInstance buildingInstance)
-    {
-        switch (buildingInstance.building.Type)
-        {
-            case BuildingType.WoodCutter:
-                return buildingInstance.workerWoodCutterRequired;
-            case BuildingType.StoneQuarry:
-                return buildingInstance.workerStoneQuarryRequired;
-            case BuildingType.Inventory:
-                return buildingInstance.workerInventoryRequired;
-            case BuildingType.FarmBerry:
-                return buildingInstance.workerFarmBerryRequired;
-            default:
-                return 0;
-        }
-    }
 
     private void StartGeneration(BuildingInstance buildingInstance)
     {

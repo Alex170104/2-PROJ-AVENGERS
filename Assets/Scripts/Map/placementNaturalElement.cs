@@ -1,18 +1,27 @@
+using System;
 using ScriptableObjects.Natural_Elements;
 using Scripts;
 using Scripts.Natural_Element;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using Random = UnityEngine.Random;
 
 public class placementNaturalElement : MonoBehaviour
 {
-
-    [SerializeField] private NaturalElementInstance _naturalElementInstance;
+    // private NaturalElementInstance _naturalElementInstance;
     public GameObject naturalElementPrefab;
     [SerializeField] private icones _icones;
     private int buildingCounter = 0;
-    
-  public void PlaceNaturalElement(Vector3Int gridPosition, NaturalElement elementData, Tilemap grid)
+    [SerializeField] private NaturalElementManager naturalElementManager;
+
+    private void Awake()
+    {
+        naturalElementManager = FindObjectOfType<NaturalElementManager>();
+        
+
+    }
+
+    public void PlaceNaturalElement(Vector3Int gridPosition, NaturalElement elementData, Tilemap grid)
     {
         if (naturalElementPrefab == null)
         {
@@ -66,6 +75,8 @@ public class placementNaturalElement : MonoBehaviour
             }
             
             instance.Init(elementData, gridPosition);
+            naturalElementManager.AddNaturalElement(instance);
+            
             switch (elementData.Type)
             {
                 case NaturalElementType.Tree:

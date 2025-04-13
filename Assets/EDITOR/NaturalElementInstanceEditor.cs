@@ -10,7 +10,7 @@ namespace Scripts
         {
             NaturalElementInstance naturalElementInstance = (NaturalElementInstance)target;
             
-            naturalElementInstance.naturalElement.Type = (NaturalElementType)EditorGUILayout.EnumPopup("Building Type", naturalElementInstance.naturalElement.Type);
+            naturalElementInstance.naturalElement.Type = (NaturalElementType)EditorGUILayout.EnumPopup("Elements Type", naturalElementInstance.naturalElement.Type);
 
             switch (naturalElementInstance.naturalElement.Type)
             {

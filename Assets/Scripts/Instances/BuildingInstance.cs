@@ -75,80 +75,75 @@ namespace Scripts
         }
         
         public void Init(Building buildingData, Vector3Int gridPosition)
-{
-    // Référencer directement buildingData au lieu de créer une nouvelle instance
-    this.building = buildingData;
+        {
+            // Référencer directement buildingData au lieu de créer une nouvelle instance
+            this.building = buildingData;
 
-    isUnderConstruction = true;
+            isUnderConstruction = true;
 
-    // Initialisation des propriétés nécessaires
-    this.gridPosition = gridPosition;
-    this.position = transform.position;
+            // Initialisation des propriétés nécessaires
+            this.gridPosition = gridPosition;
+            this.position = transform.position;
 
-    this.level = 1;
-    this.currentXP = 0;
-    this.xpToNextLevel = 10;
+            this.level = 1;
+            this.currentXP = 0;
+            this.xpToNextLevel = 10;
 
-    this.currentPopulation = 0;
-    this.maxPopulation = buildingData.maxPopulation;
-    this.workerWoodCutter = buildingData.workerWoodCutter;
-    this.workerWoodCutterRequired = buildingData.workerWoodCutterRequired;
-    this.workerStoneQuarry = buildingData.workerStoneQuarry;
-    this.workerStoneQuarryRequired = buildingData.workerStoneQuarryRequired;
-    this.workerInventory = buildingData.workerInventory;
-    this.workerInventoryRequired = buildingData.workerInventoryRequired;
-    this.workerFarmBerry = buildingData.workerFarmBerry;
-    this.workerFarmBerryRequired = buildingData.workerFarmBerryRequired;
+            this.currentPopulation = 0;
+            this.maxPopulation = buildingData.maxPopulation;
+            this.workerWoodCutter = buildingData.workerWoodCutter;
+            this.workerWoodCutterRequired = buildingData.workerWoodCutterRequired;
+            this.workerStoneQuarry = buildingData.workerStoneQuarry;
+            this.workerStoneQuarryRequired = buildingData.workerStoneQuarryRequired;
+            this.workerInventory = buildingData.workerInventory;
+            this.workerInventoryRequired = buildingData.workerInventoryRequired;
+            this.workerFarmBerry = buildingData.workerFarmBerry;
+            this.workerFarmBerryRequired = buildingData.workerFarmBerryRequired;
 
-    // Initialisation spécifique au type de bâtiment
-    switch (buildingData.Type)
-    {
-        case BuildingType.WoodCutter:
-            requiredWood = 10;
-            requiredStone = 0;
-            maxWoodStorage = buildingData.maxWoodStorage;
-            woodStorage = buildingData.woodStorage;
-            break;
+            // Initialisation spécifique au type de bâtiment
+            switch (buildingData.Type)
+            {
+                case BuildingType.WoodCutter:
+                    requiredWood = 10;
+                    requiredStone = 0;
+                    maxWoodStorage = buildingData.maxWoodStorage;
+                    woodStorage = buildingData.woodStorage;
+                    break;
 
-        case BuildingType.StoneQuarry:
-            requiredWood = 0;
-            requiredStone = 10;
-            maxStoneStorage = buildingData.maxStoneStorage;
-            stoneStorage = buildingData.stoneStorage;
-            break;
+                case BuildingType.StoneQuarry:
+                    requiredWood = 0;
+                    requiredStone = 10;
+                    maxStoneStorage = buildingData.maxStoneStorage;
+                    stoneStorage = buildingData.stoneStorage;
+                    break;
 
-        case BuildingType.Inventory:
-            requiredWood = 10;
-            requiredStone = 10;
-            maxInventoryStorage = buildingData.maxStorage;
-            inventoryStorageWOOD = buildingData.totalWood;
-            productionWorkersArrived = false;
-            break;
+                case BuildingType.Inventory:
+                    requiredWood = 10;
+                    requiredStone = 10;
+                    maxInventoryStorage = buildingData.maxStorage;
+                    inventoryStorageWOOD = buildingData.totalWood;
+                    productionWorkersArrived = false;
+                    break;
 
-        case BuildingType.House:
-            requiredWood = 10;
-            requiredStone = 10;
-            maxPopulation = buildingData.maxPopulation;
-            houseWorkers = new List<WorkerInstance>();
-            berryStorageHouse = buildingData.berryStorageHouse;
-            break;
+                case BuildingType.House:
+                    requiredWood = 10;
+                    requiredStone = 10;
+                    maxPopulation = buildingData.maxPopulation;
+                    houseWorkers = new List<WorkerInstance>();
+                    berryStorageHouse = buildingData.berryStorageHouse;
+                    break;
 
-        case BuildingType.FarmBerry:
-            requiredWood = 10;
-            requiredStone = 0;
-            maxBerryStorage = buildingData.maxBerryStorage;
-            break;
-
-        default:
-            // Debug.LogError($"❌ Aucun sprite défini pour le type {buildingData.Type} !");
-            break;
-    }
-}
-        
+                case BuildingType.FarmBerry:
+                    requiredWood = 10;
+                    requiredStone = 0;
+                    maxBerryStorage = buildingData.maxBerryStorage;
+                    break;
+            }
+        }
+                
         public void Construct()
         {
             isUnderConstruction = false;
         }
-        
     }
 }

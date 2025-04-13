@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using Scripts;
 using Scripts.PRODUCTION_Buildings;
@@ -11,45 +12,74 @@ namespace Worker
         private BuildingManager buildingManager;
         private Building building;
         
-        public void AssignWorkersToBuilding(BuildingInstance buildingInstance, int requiredWorkers)
+        private JobWoodCutter jobWoodCutter;
+
+        private void Start()
         {
-            int assignedWorkers = 0;
-            int existingAssigned = buildingInstance.assignedWorkers.Count;
-            var availableWorkers = workerManager.workers.Where(w => w.assignedBuilding == null);
-
-            foreach (var worker in availableWorkers)
+            if (workerManager == null)
             {
-                // Assign the worker to the building
-                worker.job = buildingInstance;
-                worker.assignedBuilding = buildingInstance;
-                worker.targetPosition = buildingInstance.position;
-                worker.isOnPurpose = true;
-                worker.stayDuration = 2f;
-
-                // Role assignment based on building type
-                if (building.Type == BuildingType.WoodCutter)
-                {
-                    bool assignAsCutter = (existingAssigned + assignedWorkers) % 2 == 0;
-                    worker.isCutter = assignAsCutter;
-                    worker.isTransporter = !assignAsCutter;
-
-                    string role = assignAsCutter ? "Cutter" : "Transporter";
-                    Debug.Log($"👷 Worker {worker.name} assigné comme {role} au bâtiment {building.Type}.");
-                }
-                else
-                {
-                    worker.isCutter = false;
-                    worker.isTransporter = false;
-                    Debug.Log($"👷 Worker {worker.name} assigné au bâtiment {building.Type} sans rôle spécifique.");
-                }
-                
-                buildingInstance.assignedWorkers.Add(worker);
-                assignedWorkers++;
-
-                if (assignedWorkers >= requiredWorkers)
-                    break;
+                workerManager = FindObjectOfType<WorkerManager>();
             }
+        }
 
+
+        public int requiredWorker(BuildingInstance buildingInstance)
+        {
+            switch (buildingInstance.building.Type)
+            {
+                case BuildingType.WoodCutter:
+                    return buildingInstance.workerWoodCutterRequired;
+                case BuildingType.StoneQuarry:
+                    return buildingInstance.workerStoneQuarryRequired;
+                case BuildingType.Inventory:
+                    return buildingInstance.workerInventoryRequired;
+                case BuildingType.FarmBerry:
+                    return buildingInstance.workerFarmBerryRequired;
+                case BuildingType.House:
+                    return 0;
+                default:
+                    return 0;
+            }
+        }
+        
+        public void AssignWorkersToBuilding(BuildingInstance buildingInstance)
+        {
+            int requiredWorkers = requiredWorker(buildingInstance);
+            int assignedWorkers = 0;
+            bool assignAsCutter = true; // Variable pour alterner entre Cutter et Transporter
+
+            foreach (var worker in workerManager.workers)
+            {
+                if (worker.job == null)
+                {
+                    // Assign the worker to the building
+                    worker.job = buildingInstance;
+                    worker.assignedBuilding = buildingInstance;
+                    worker.targetPosition = buildingInstance.position;
+                    worker.isOnPurpose = true;
+                    worker.stayDuration = 2f;
+                    
+                    if (buildingInstance.building.Type == BuildingType.WoodCutter)
+                    {
+                        worker.isCutter = assignAsCutter;
+                        worker.isTransporter = !assignAsCutter;
+                        assignAsCutter = !assignAsCutter; // Alterne pour le prochain worker
+                    }
+                    else
+                    {
+                        worker.isCutter = false;
+                        worker.isTransporter = false;
+                    }
+
+                    buildingInstance.assignedWorkers.Add(worker);
+                    assignedWorkers++;
+
+                    if (assignedWorkers >= requiredWorkers)
+                    {
+                        break;
+                    }
+                }
+            }
             if (assignedWorkers < requiredWorkers)
             {
                 Debug.LogWarning($"❌ Pas assez de travailleurs disponibles. Assignés : {assignedWorkers} / {requiredWorkers}.");
@@ -103,79 +133,14 @@ namespace Worker
             if (worker.isTransporter)
             {
                 Debug.Log($"Worker {worker.name} transporte le bois.");
-                TransportWood(worker);
+                jobWoodCutter.TransportWood(worker);
             }
             else if (worker.isCutter)
             {
                 Debug.Log($"Worker {worker.name} coupe du bois.");
-                // CutTrees(worker);
+                jobWoodCutter.CutTrees(worker);
             }
         }
-
-        private void TransportWood(WorkerInstance worker)
-        {
-            // Vérifier si le worker a un bâtiment assigné et s'il s'agit d'un WoodCutter
-            if (worker.assignedBuilding != null && worker.assignedBuilding.building.Type == BuildingType.WoodCutter)
-            {
-                // Trouver l'inventory le plus proche
-                var closestInventory = buildingManager.buildings
-                    .Where(b => b.building.Type == BuildingType.Inventory)
-                    .OrderBy(b => Vector3.Distance(worker.assignedBuilding.position, b.position))
-                    .FirstOrDefault();
-
-                if (closestInventory != null)
-                {
-                    Debug.Log($"Worker {worker.name} transporte le bois vers l'inventory {closestInventory.name}.");
-                    worker.targetPosition = closestInventory.position; // Définir la position cible
-                    DepositWood(worker, closestInventory); // Déposer le bois dans l'inventory
-                }
-                else
-                {
-                    Debug.LogWarning($"❌ Aucun inventory trouvé pour le worker {worker.name}.");
-                }
-            }
-            else
-            {
-                Debug.Log($"Worker {worker.name} n'a pas de bâtiment assigné pour transporter le bois.");
-            }
-        }
-
-        private void DepositWood(WorkerInstance worker, BuildingInstance closestInventory)
-        {
-            if (closestInventory != null)
-            {
-                // Vérifie si le worker transporte du bois
-                if (worker.capacityResource > 0)
-                {
-                    // Ajoute le bois transporté par le worker à l'inventaire
-                    closestInventory.inventoryStorageWOOD += worker.capacityResource;
-
-                    Debug.Log($"✅ Worker {worker.name} a déposé {worker.capacityResource} bois dans l'inventory {closestInventory.name}.");
-
-                    // Réinitialise la quantité de bois transportée par le worker
-                    worker.capacityResource = 0;
-
-                    // Met à jour l'état du worker
-                    worker.isOnPurpose = false;
-                }
-                else
-                {
-                    Debug.LogWarning($"❌ Worker {worker.name} n'a pas de bois à déposer.");
-                }
-            }
-            else
-            {
-                Debug.LogError($"❌ Aucun inventory valide pour déposer le bois.");
-            }
-        }
-        
-        // private void CutTrees(WorkerInstance worker, BuildingInstance woodCutter)
-        // {
-        //     Vector3Int woodCutterPos = woodCutter.position;
-        //     int searchRadius = 3;
-        //     
-        //     
-        // }
         
         
         

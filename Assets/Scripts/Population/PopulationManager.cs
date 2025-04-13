@@ -31,18 +31,18 @@ namespace Scripts.Population
             }
         }
 
-        private void Update()
-        {
-            GameTimeManager gameTimeManager = FindObjectOfType<GameTimeManager>();
-            if (gameTimeManager != null && gameTimeManager.hours == 12 && gameTimeManager.minutes == 0)
-            {
-                SendWorkersHomeToEat();
-            }
-            else if (gameTimeManager != null && gameTimeManager.hours == 20 && gameTimeManager.minutes == 0)
-            {
-                SendWorkersHomeToSleep();
-            }
-        }
+        // private void Update()
+        // {
+        //     GameTimeManager gameTimeManager = FindObjectOfType<GameTimeManager>();
+        //     if (gameTimeManager != null && gameTimeManager.hours == 12 && gameTimeManager.minutes == 0)
+        //     {
+        //         SendWorkersHomeToEat();
+        //     }
+        //     else if (gameTimeManager != null && gameTimeManager.hours == 20 && gameTimeManager.minutes == 0)
+        //     {
+        //         SendWorkersHomeToSleep();
+        //     }
+        // }
         
         public int CheckPopulation()
         {

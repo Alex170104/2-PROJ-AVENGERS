@@ -34,12 +34,13 @@ public class MapManager : MonoBehaviour
     
 
     public GameObject naturalElementPrefab;
-    [SerializeField] private NaturalElement treeData;
-    [SerializeField] private NaturalElement rockData;
-    [SerializeField] private NaturalElement waterData;
-    [SerializeField] private NaturalElement berryData;
+    [SerializeField] public NaturalElement treeData;
+    [SerializeField] public NaturalElement rockData;
+    [SerializeField] public NaturalElement waterData;
+    [SerializeField] public NaturalElement berryData;
 
     [SerializeField] private placementNaturalElement _placementNaturalElements;
+    [SerializeField] private SpawnNaturalElements spawnNaturalElements;
     [SerializeField] private buildingPlacement buildingsPlacement;
     [SerializeField] private tilesType tileType;
 
@@ -56,6 +57,7 @@ public class MapManager : MonoBehaviour
     private void Start()
     {
         mainCamera = Camera.main;
+        spawnNaturalElements.SpawnTrees(30);
     }
     private void Update()
 {

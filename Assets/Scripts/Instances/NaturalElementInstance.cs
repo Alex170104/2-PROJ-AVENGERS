@@ -6,7 +6,7 @@ namespace Scripts
     public class NaturalElementInstance : MonoBehaviour
     {
         public NaturalElement naturalElement;
-        public Vector3Int position;
+        public Vector3 position;
         private SpriteRenderer spriteRenderer;
 
         private void Awake()
@@ -20,8 +20,10 @@ namespace Scripts
 
         public void Init(NaturalElement elementData, Vector3Int gridPosition)
         {
+            position = transform.position;
+            
             this.naturalElement = ScriptableObject.CreateInstance<NaturalElement>();
-            this.naturalElement.Type = elementData.Type;
+            
             this.naturalElement.woodYield = elementData.woodYield;
             this.naturalElement.berryYield = elementData.berryYield;
             
