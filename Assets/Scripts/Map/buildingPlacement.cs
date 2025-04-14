@@ -1,9 +1,7 @@
 using System;
 using System.Collections;
-using System.Resources;
 using Scripts;
 using Scripts.PRODUCTION_Buildings;
-using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Worker;
@@ -16,14 +14,21 @@ public class buildingPlacement : MonoBehaviour
     [SerializeField] private icones _icones;
     [SerializeField] private WorkerJob workerJob;
     
+    private infoTiles infoTiles;
     private int availableWood = 100;
     private int buildingCounter = 0;
 
     private void Start()
     {
+        workerJob = FindObjectOfType<WorkerJob>();
+        infoTiles = FindObjectOfType<infoTiles>();
         if (workerJob == null)
         {
-            workerJob = FindObjectOfType<WorkerJob>();
+            Debug.LogError("WorkerJob not found in the scene.");
+        }
+        if (infoTiles == null)
+        {
+            Debug.LogError("infoTiles not found in the scene.");
         }
     }
 
@@ -51,10 +56,14 @@ public class buildingPlacement : MonoBehaviour
             Debug.LogError("Aucun prefab assigné à 'buildingPrefab' !");
             return;
         }
-        
-        if (IsBuildingAtPosition(gridPosition))
+        if (infoTiles.GetBuildingInstanceAtPosition(gridPosition))
         {
             Debug.LogError("Un bâtiment existe déjà à cette position !");
+            return;
+        }
+        if (infoTiles.GetNaturalElementAtPosition(gridPosition))
+        {
+            Debug.LogError("Un élément naturel existe déjà à cette position !");
             return;
         }
         
@@ -194,33 +203,4 @@ public class buildingPlacement : MonoBehaviour
         yield return new WaitForSeconds(5f);
         instance.isUnderConstruction = false;
     }
-
-
-    private bool IsBuildingAtPosition(Vector3Int position)
-    {
-        foreach (var building in buildingManager.buildings)
-        {
-            if (building.position == position)
-            {
-                return true;
-            }
-        }
-        return false;
-    }
-
-
-    public BuildingInstance GetBuildingInstanceAtPosition(Vector3Int position)
-    {
-        foreach (var building in buildingManager.buildings)
-        {
-            if (building.position == position)
-            {
-                return building;
-            }
-        }
-        return null;
-    }
-    
-    
-    
 }

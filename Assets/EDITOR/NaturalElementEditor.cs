@@ -1,7 +1,6 @@
 using System;
 using ScriptableObjects.Natural_Elements;
 using Scripts.Natural_Element;
-using Scripts.PRODUCTION_Buildings;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -134,6 +133,13 @@ namespace Scripts
                     }
 
                     break;
+            }
+            // Sauvegarder les changements
+            if (GUI.changed)
+            {
+                EditorUtility.SetDirty(naturalElement);
+                EditorUtility.SetDirty(target);
+                AssetDatabase.SaveAssets();
             }
         }
     }

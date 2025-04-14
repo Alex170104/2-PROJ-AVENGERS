@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class SpawnNaturalElements : MonoBehaviour
 {
-    private tilesType tilesType;
+    private infoTiles infoTiles;
     private placementNaturalElement placementNaturalElement;
     private MapManager mapManager;
     
@@ -11,7 +11,7 @@ public class SpawnNaturalElements : MonoBehaviour
     {
         placementNaturalElement = FindObjectOfType<placementNaturalElement>();
         mapManager = FindObjectOfType<MapManager>();
-        tilesType = FindObjectOfType<tilesType>();
+        infoTiles = FindObjectOfType<infoTiles>();
     }
     
     public void SpawnNaturalElement(int xCentre, int yCentre, int rayon, int numberOfTrees, int numberOfBerryBush)
@@ -23,7 +23,7 @@ public class SpawnNaturalElements : MonoBehaviour
             for (int y = -rayon; y <= rayon; y++)
             {
                 Vector3Int position = new Vector3Int(x + xCentre, y + yCentre, 0);
-                if (tilesType.GetWaterTile(position) == null && tilesType.GetSurfaceTile(position) == null)
+                if (infoTiles.GetWaterTile(position) == null && infoTiles.GetSurfaceTile(position) == null)
                 {
                     possiblePositions.Add(position);
                 }

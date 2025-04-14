@@ -155,12 +155,11 @@ public class MapManager : MonoBehaviour
         if (editNaturalElementMode)
         {
             Debug.Log("Placement d'un élément naturel");
-            // Flemme de faire fonctionner ça alors que ça sert à rien
+            // Flemme de faire fonctionner ça alors que ça sert ptet à rien. Signé Gros Lapin
             //_placementNaturalElements.PlaceNaturalElement(gridPos, selectedNaturalElementData, surfaceTilemap);
         }
         else if (editMod)
         {
-
             Debug.Log("Placement d'un bâtiment");
             buildingsPlacement.PlaceBuilding(gridPos, selectedBuildingData, surfaceTilemap);
         }
