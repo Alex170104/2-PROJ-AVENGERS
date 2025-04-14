@@ -98,10 +98,20 @@ namespace Scripts.Population
         
         public void AddWorker(BuildingInstance house)
         {
+            Transform parent = null;
+            {
+                parent = GameObject.Find("Workers")?.transform;
+                if (parent == null)
+                {
+                    Debug.LogError("Le GameObject 'Workers est introuvable dans la scène !");
+                    return;
+                }
+            }
+            
             if (workerManager == null) return;
 
             Vector3 randomPosition = house.transform.position + new Vector3(Random.Range(-1f, 1f), Random.Range(-1f, 1f), 0);
-            GameObject newWorker = Instantiate(workerPrefab, randomPosition, Quaternion.identity);
+            GameObject newWorker = Instantiate(workerPrefab, randomPosition, Quaternion.identity, parent);
             WorkerInstance instance = newWorker.GetComponent<WorkerInstance>();
 
             newWorker.name = $"{GetWorkerIcon(workerData.name)}{workerData.name}_{workerManager.workers.Count}";
