@@ -33,17 +33,17 @@ public class buildingPlacement : MonoBehaviour
         _ressourceManager = FindObjectOfType<RessourceManager>();
         _icones = FindObjectOfType<icones>();
         buildingManager = FindObjectOfType<BuildingManager>();
-        InitializeResources();
+        // InitializeResources();
     }
-    
-    private void InitializeResources()
-    {
-        if (buildingManager == null)
-        {
-            buildingManager = gameObject.AddComponent<BuildingManager>();
-        }
-        buildingManager.StartGeneratingResources();
-    }
+    //
+    // private void InitializeResources()
+    // {
+    //     if (buildingManager == null)
+    //     {
+    //         buildingManager = gameObject.AddComponent<BuildingManager>();
+    //     }
+    //     buildingManager.StartGeneratingResources();
+    // }
     
     public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Tilemap grid)
     {
@@ -83,7 +83,7 @@ public class buildingPlacement : MonoBehaviour
             addTilemap(buildingData, grid, gridPosition, instance);
             workerJob.AssignWorkersToBuilding(instance);
             
-            InitializeResources();
+            // InitializeResources();
         }
         else
         {

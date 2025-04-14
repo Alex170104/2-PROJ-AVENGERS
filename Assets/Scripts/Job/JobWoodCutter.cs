@@ -1,15 +1,62 @@
 
+using System;
+using System.Collections;
 using System.Linq;
 using Scripts;
 using Scripts.Natural_Element;
 using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using Worker;
 
 public class JobWoodCutter : MonoBehaviour
 {
     private BuildingManager buildingManager;
-    
+    private NaturalElementManager naturalElementManager;
+    private MapManager mapManager;
+
+    private void Start()
+    {
+        if (naturalElementManager == null)
+        {
+            naturalElementManager = FindObjectOfType<NaturalElementManager>();
+        }
+
+        if (mapManager == null)
+        {
+            mapManager = FindObjectOfType<MapManager>();
+        }
+    }
+
+
+    public void HandleWoodcutterJob(WorkerInstance worker)
+    {
+        switch (worker.state)
+        {
+            case WorkerState.Cutting:
+                CutTrees(worker);
+                break;
+            
+            case WorkerState.Pending:
+                if (worker.targetPosition == worker.assignedBuilding.transform.position && worker.isCutter)
+                {
+                    worker.state = WorkerState.Cutting;
+                }
+                else if (worker.isTransporter)
+                {
+                    
+                }
+                else
+                {
+                    worker.state = WorkerState.Returning;
+                }
+                break;
+            
+            case WorkerState.Returning:
+                BackToWoodCutter(worker);
+                break;
+        }
+    }
     
     public void TransportWood(WorkerInstance worker)
     {
@@ -77,39 +124,66 @@ public class JobWoodCutter : MonoBehaviour
     public void CutTrees(WorkerInstance worker)
     {
         // Récupérer la liste des arbres depuis le NaturalElementManager
-        var naturalElementManager = FindObjectOfType<NaturalElementManager>();
-        if (naturalElementManager == null)
-        {
-            Debug.LogError("❌ NaturalElementManager introuvable !");
-            return;
-        }
+        
 
         var trees = naturalElementManager.naturalElements
             .Where(e => e.naturalElement.Type == NaturalElementType.Tree)
             .ToList();
 
-        if (trees.Count == 0)
-        {
-            Debug.LogWarning($"❌ Aucun arbre trouvé pour le worker {worker.name}.");
-            return;
-        }
-
         // Envoyer le worker vers le premier arbre trouvé
         var tree = trees.First();
-        Debug.Log($"🌲 Arbre trouvé à la position {tree.transform.position}. Worker {worker.name} va le couper.");
         worker.targetPosition = tree.transform.position;
-        worker.isOnPurpose = true;
-        worker.stayDuration = 2f; // Temps pour couper l'arbre
-
-        // Simule la coupe de l'arbre
-        trees.Remove(tree); // Retirer l'arbre de la liste
-        int woodCollected = tree.naturalElement.woodYield;
-        worker.capacityResource += woodCollected;
-
-        worker.targetPosition = worker.assignedBuilding.transform.position;
-        worker.isOnPurpose = true;
-        worker.stayDuration = 0.5f * woodCollected;
-
-        Debug.Log($"✅ Worker {worker.name} a coupé l'arbre et récolté {woodCollected} bois.");
+        worker.state = WorkerState.Moving;
+        worker.currentNaturalElementTarget = tree;
+        
+        worker.OnArrivalAction = (w) =>
+        {
+            Debug.Log($"🪓 {w.name} coupe l’arbre");
+            WorkerManager.Instance.StartWaitAfterCut(WaitAfterCut(w));
+        };
+        Debug.Log($"🌲 Worker {worker.name} se dirige vers l’arbre à {tree.transform.position}");
     }
+
+    
+    private void BackToWoodCutter(WorkerInstance worker)
+    {
+        worker.targetPosition = worker.assignedBuilding.transform.position;
+        worker.state = WorkerState.Moving;
+        
+        worker.OnArrivalAction = (w) =>
+        {
+            Debug.Log($"📦 {w.name} dépose le bois");
+            WorkerManager.Instance.StartWaitAfterDeposit(WaitAfterDeposit(w));
+        };
+    }
+    
+    private IEnumerator WaitAfterCut(WorkerInstance w)
+    {
+        Debug.Log("Coroutine lancée !");
+        Debug.Log(w.state);
+        w.state = WorkerState.Busy;
+        yield return new WaitForSeconds(2f);
+        w.state = WorkerState.Pending;
+        int woodCollected = w.currentNaturalElementTarget.naturalElement.woodYield;
+        w.capacityResource = woodCollected;
+
+        naturalElementManager.naturalElements.Remove(w.currentNaturalElementTarget);
+        Destroy(w.currentNaturalElementTarget.GetComponentInChildren<SpriteRenderer>());
+        Vector3Int gridPos = Vector3Int.FloorToInt(w.currentNaturalElementTarget.position);
+        mapManager.surfaceTilemap.SetTile(gridPos, null);
+        Destroy(w.currentNaturalElementTarget.gameObject);
+        w.currentNaturalElementTarget = null;
+    }
+    
+    private IEnumerator WaitAfterDeposit(WorkerInstance w)
+    {
+        Debug.Log("Coroutine lancée !");
+        w.state = WorkerState.Busy;
+        yield return new WaitForSeconds(2f);
+        w.state = WorkerState.Pending;
+        w.assignedBuilding.woodStorage += w.capacityResource;
+        w.capacityResource = 0;
+    }
+    
+    
 }

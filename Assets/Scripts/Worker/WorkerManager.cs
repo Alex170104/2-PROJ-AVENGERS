@@ -13,7 +13,7 @@ namespace Worker
 {
     public class WorkerManager : MonoBehaviour
     {
-        // public static event Action<WorkerInstance> OnWorkerAdded;
+        public static WorkerManager Instance;
         
         public GameObject workerPrefab;
         public List<WorkerInstance> workers = new List<WorkerInstance>();
@@ -23,6 +23,11 @@ namespace Worker
         [Header("Zone de déplacement random")]
         public float minX = -5f, maxX = 5f, minY = -5f, maxY = 5f;
 
+        private void Awake()
+        {
+            Instance = this;
+        }
+        
         public List<WorkerInstance> GetWorkers()
         {
             return workers;
@@ -53,14 +58,23 @@ namespace Worker
         public void SetRandomTargetPosition(WorkerInstance worker)
         {
             worker.targetPosition = GetRandomPosition();
-            worker.isOnPurpose = false;
         }
         
         private Vector3 GetRandomPosition()
         {
-            float x = Random.Range(minX, maxX);
+            float x = Random.Range(minX, maxX); 
             float y = Random.Range(minY, maxY);
             return new Vector3(x, y, 0f);
+        }
+
+        public void StartWaitAfterCut(IEnumerator coroutine)
+        {
+            StartCoroutine(coroutine);
+        }
+        
+        public void StartWaitAfterDeposit(IEnumerator coroutine)
+        {
+            StartCoroutine(coroutine);
         }
     }
 }

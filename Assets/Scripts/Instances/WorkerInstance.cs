@@ -10,9 +10,14 @@ namespace Scripts
     public enum WorkerState
     {
         Idle,
+        Moving,
         Cutting,
+        Pending,
         Returning,
-        Transporting
+        Busy,
+        Transporting,
+        MovingToNaturalElement,
+        
     }
     
     public class WorkerInstance : MonoBehaviour
@@ -43,6 +48,8 @@ namespace Scripts
         public bool isTransporter;
         public bool isCutter;
         public WorkerState state;
+        public Action<WorkerInstance> OnArrivalAction;
+        public NaturalElementInstance currentNaturalElementTarget;
         
         public Vector3 targetPosition;
         public float moveSpeed;

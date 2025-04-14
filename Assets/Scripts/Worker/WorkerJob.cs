@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Linq;
 using Scripts;
 using Scripts.PRODUCTION_Buildings;
@@ -19,6 +20,11 @@ namespace Worker
             if (workerManager == null)
             {
                 workerManager = FindObjectOfType<WorkerManager>();
+            }
+
+            if (jobWoodCutter == null)
+            {
+                jobWoodCutter = FindObjectOfType<JobWoodCutter>();
             }
         }
         
@@ -49,6 +55,11 @@ namespace Worker
         
         public void AssignWorkersToBuilding(BuildingInstance buildingInstance)
         {
+            
+            if (buildingInstance.building.Type == BuildingType.House)
+            {
+                return;
+            }
             int requiredWorkers = requiredWorker(buildingInstance);
             int assignedWorkers = 0;
             bool assignAsCutter = true; // Variable pour alterner entre Cutter et Transporter
@@ -61,14 +72,14 @@ namespace Worker
                     worker.job = buildingInstance;
                     worker.assignedBuilding = buildingInstance;
                     worker.targetPosition = buildingInstance.position;
-                    worker.isOnPurpose = true;
-                    worker.stayDuration = 2f;
                     
                     if (buildingInstance.building.Type == BuildingType.WoodCutter)
                     {
                         worker.isCutter = assignAsCutter;
                         worker.isTransporter = !assignAsCutter;
                         assignAsCutter = !assignAsCutter; // Alterne pour le prochain worker
+
+                        worker.state = WorkerState.Moving;
                     }
                     else
                     {
@@ -100,25 +111,15 @@ namespace Worker
                 {
                     HandleWorkerJob(worker);
                 }
-                else
-                {
-                    Debug.Log($"Worker {worker.name} n'a pas de job assigné.");
-                }
             }
         }
         
         public void HandleWorkerJob(WorkerInstance worker)
         {
-            if (worker.job == null)
-            {
-                Debug.Log($"Worker {worker.name} n'a pas de job assigné.");
-                return;
-            }
-
             switch (worker.job.building.Type)
             {
                 case BuildingType.WoodCutter:
-                    HandleWoodcutterJob(worker);
+                    jobWoodCutter.HandleWoodcutterJob(worker);
                     break;
                 case BuildingType.StoneQuarry:
                     HandleMinerJob(worker);
@@ -126,52 +127,8 @@ namespace Worker
                 case BuildingType.FarmBerry:
                     HandleFarmerJob(worker);
                     break;
-                default:
-                    Debug.Log($"Job non reconnu pour le worker {worker.name} : {worker.job.building.Type}");
-                    break;
             }
         }
-
-        private void HandleWoodcutterJob(WorkerInstance worker)
-        {
-            switch (worker.state)
-            {
-                case WorkerState.Idle:
-                    if (worker.isCutter)
-                    {
-                        Debug.Log($"Worker {worker.name} commence à couper du bois.");
-                        worker.state = WorkerState.Cutting;
-                        jobWoodCutter.CutTrees(worker);
-                    }
-                    break;
-
-                case WorkerState.Cutting:
-                    if (worker.isOnPurpose == false) // Arrivé à l'arbre
-                    {
-                        Debug.Log($"Worker {worker.name} retourne au bâtiment pour décharger le bois.");
-                        worker.state = WorkerState.Returning;
-                        worker.targetPosition = worker.assignedBuilding.position;
-                        worker.isOnPurpose = true;
-                    }
-                    break;
-
-                case WorkerState.Returning:
-                    if (worker.isOnPurpose == false) // Arrivé au bâtiment
-                    {
-                        Debug.Log($"Worker {worker.name} décharge le bois au bâtiment.");
-                        worker.assignedBuilding.inventoryStorageWOOD += worker.capacityResource;
-                        worker.capacityResource = 0;
-
-                        Debug.Log($"Worker {worker.name} repart couper du bois.");
-                        worker.state = WorkerState.Cutting;
-                        jobWoodCutter.CutTrees(worker);
-                    }
-                    break;
-            }
-        }
-        
-        
-        
         
         
         private void HandleMinerJob(WorkerInstance worker)
