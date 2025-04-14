@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Resources;
 using Scripts;
 using Scripts.PRODUCTION_Buildings;
@@ -15,16 +16,48 @@ public class buildingPlacement : MonoBehaviour
     [SerializeField] private tilesType tilesType;
     [SerializeField] private placementNaturalElement placementNaturalElement;
     [SerializeField] private icones _icones;
+    private Dictionary<BuildingType, Action<GameObject>> buildingTypeActions;
     
     private int availableWood = 100;
     private int buildingCounter = 0;
     
+
     private void Awake()
     {
         _ressourceManager = FindObjectOfType<RessourceManager>();
         _icones = FindObjectOfType<icones>();
         buildingManager = FindObjectOfType<BuildingManager>();
-        InitializeResources();
+
+        // Initialize the dictionary
+        buildingTypeActions = new Dictionary<BuildingType, Action<GameObject>>
+        {
+            { BuildingType.WoodCutter, building => AddToList(ref _ressourceManager.woodCuttersList, building) },
+            { BuildingType.StoneQuarry, building => AddToList(ref _ressourceManager.stoneQuarriesList, building) },
+            { BuildingType.Inventory, building => AddToList(ref _ressourceManager.inventoriesList, building) },
+            { BuildingType.House, building => AddToList(ref _ressourceManager.housesList, building) },
+            { BuildingType.FarmBerry, building => AddToList(ref _ressourceManager.berryFarmsList, building) }
+        };
+    }
+
+    private void addGameObject(Building buildingData, GameObject newBuilding)
+    {
+        if (buildingTypeActions.TryGetValue(buildingData.Type, out var action))
+        {
+            action.Invoke(newBuilding);
+        }
+        else
+        {
+            Debug.LogError($"Building type '{buildingData.Type}' is not supported!");
+        }
+    }
+
+    private void AddToList(ref GameObject[] list, GameObject newBuilding)
+    {
+        if (_ressourceManager != null)
+        {
+            Array.Resize(ref list, list.Length + 1);
+            list[list.Length - 1] = newBuilding;
+        }
     }
     
     private void InitializeResources()
@@ -35,31 +68,19 @@ public class buildingPlacement : MonoBehaviour
         }
         buildingManager.StartGeneratingResources();
     }
-    
-    public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Tilemap grid)
-{
-    if (buildingPrefab == null)
-    {
-        Debug.LogError("Aucun prefab assigné à 'buildingPrefab' !");
-        return;
-    }
-    
-    if (IsBuildingAtPosition(gridPosition))
-    {
-        Debug.LogError("Un bâtiment existe déjà à cette position !");
-        return;
-    }
-    // Check if the required resources are available
-    if (!HasRequiredResources(buildingData))
-    {
-        Debug.LogError("❌ Pas assez de ressources pour placer ce bâtiment !");
-        return;
-    }
 
+    public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Tilemap grid)
+    {
+        if (isPlacable(gridPosition, buildingData, grid) == false)
+        {
+            Debug.LogError("❌ Impossible de placer le bâtiment !");
+            return;
+        }
         // Check if there is enough population to place the building
         var checkPopulation = buildingManager.CheckPopulation();
         grid.SetTile(gridPosition, null);
-        Vector2 worldPosition = grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
+        Vector2 worldPosition =
+            grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
         GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
 
         newBuilding.name = $"{_icones.GetBuildingIcon(buildingData.name)}{buildingData.name}_{buildingCounter++}";
@@ -69,58 +90,42 @@ public class buildingPlacement : MonoBehaviour
         {
             instance.Init(buildingData, gridPosition);
             buildingManager.AddBuilding(instance);
+
+            // Add the building to the RessourceManager
             addGameObject(buildingData, newBuilding);
+
+            // Add the building to the tilemap
             addTilemap(buildingData, grid, gridPosition, instance);
-            
+
             InitializeResources();
-        
+        }
+        else
+        {
+            Debug.LogError("Le prefab n'a pas de composant BuildingInstance !");
+        }
     }
-    else
+
+    private bool isPlacable(Vector3Int gridPosition, Building buildingData, Tilemap grid)
     {
-        Debug.LogError("Le prefab n'a pas de composant BuildingInstance !");
+        if (buildingPrefab == null)
+        {
+            Debug.LogError("Aucun prefab assigné à 'buildingPrefab' !");
+            return false;
+        }
+        if (IsBuildingAtPosition(gridPosition))
+        {
+            Debug.LogError("Un bâtiment existe déjà à cette position !");
+            return false ;
+        }
+        if (!HasRequiredResources(buildingData))
+        {
+            Debug.LogError("❌ Pas assez de ressources pour placer ce bâtiment !");
+            return false ;
+        }
+
+        return true;
     }
-}
-
-private void addGameObject(Building buildingData, GameObject newBuilding)
-{
-    switch (buildingData.Type)
-    {
-        case BuildingType.WoodCutter:
-            if (_ressourceManager != null)
-            {
-                Array.Resize(ref _ressourceManager.woodCuttersList, _ressourceManager.woodCuttersList.Length + 1);
-                _ressourceManager.woodCuttersList[_ressourceManager.woodCuttersList.Length - 1] = newBuilding;
-            }
-
-            break;
-        case BuildingType.StoneQuarry:
-            if (_ressourceManager != null)
-            {
-                Array.Resize(ref _ressourceManager.stoneQuarriesList, _ressourceManager.stoneQuarriesList.Length + 1);
-                _ressourceManager.stoneQuarriesList[_ressourceManager.stoneQuarriesList.Length - 1] = newBuilding;
-            }
-
-            break;
-        case BuildingType.Inventory:
-            if (_ressourceManager != null)
-            {
-                Array.Resize(ref _ressourceManager.inventoriesList, _ressourceManager.inventoriesList.Length + 1);
-                _ressourceManager.inventoriesList[_ressourceManager.inventoriesList.Length - 1] = newBuilding;
-            }
-
-            break;
-        case BuildingType.House:
-            if (_ressourceManager != null)
-            {
-                Array.Resize(ref _ressourceManager.housesList, _ressourceManager.housesList.Length + 1);
-                _ressourceManager.housesList[_ressourceManager.housesList.Length - 1] = newBuilding;
-
-            }
-            break;
-    }
-}
-
-private void addTilemap(Building buildingData, Tilemap grid, Vector3Int gridPosition, BuildingInstance instance)
+    private void addTilemap(Building buildingData, Tilemap grid, Vector3Int gridPosition, BuildingInstance instance)
     {
         
         switch (buildingData.Type)

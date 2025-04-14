@@ -158,14 +158,12 @@ public class MapManager : MonoBehaviour
 
         if (editNaturalElementMode)
         {
-            Debug.Log("Placement d'un élément naturel");
             _placementNaturalElements.PlaceNaturalElement(gridPos, selectedNaturalElementData, grid);
         }
         else if (editMod)
         {
-
-            Debug.Log("Placement d'un bâtiment");
             buildingsPlacement.PlaceBuilding(gridPos, selectedBuildingData, grid);
+            EventManager.TriggerBuildingPlaced(); // Notifie le placement d'un bâtiment
         }
     }
 }
