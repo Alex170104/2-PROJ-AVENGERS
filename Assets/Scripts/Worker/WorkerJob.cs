@@ -14,6 +14,7 @@ namespace Worker
         private Building building;
         
         private JobWoodCutter jobWoodCutter;
+        private JobStoneQuarry jobStoneQuarry;
 
         private void Start()
         {
@@ -25,6 +26,11 @@ namespace Worker
             if (jobWoodCutter == null)
             {
                 jobWoodCutter = FindObjectOfType<JobWoodCutter>();
+            }
+            
+            if (jobStoneQuarry == null)
+            {
+                jobStoneQuarry = FindObjectOfType<JobStoneQuarry>();
             }
         }
         
@@ -62,7 +68,7 @@ namespace Worker
             }
             int requiredWorkers = requiredWorker(buildingInstance);
             int assignedWorkers = 0;
-            bool assignAsCutter = true; // Variable pour alterner entre Cutter et Transporter
+            bool assignAsWorker = true; // Variable pour alterner entre Cutter et Transporter
 
             foreach (var worker in workerManager.workers)
             {
@@ -73,17 +79,18 @@ namespace Worker
                     worker.assignedBuilding = buildingInstance;
                     worker.targetPosition = buildingInstance.position;
                     
-                    if (buildingInstance.building.Type == BuildingType.WoodCutter)
+                    if (buildingInstance.building.Type == BuildingType.WoodCutter || 
+                        buildingInstance.building.Type == BuildingType.StoneQuarry)
                     {
-                        worker.isCutter = assignAsCutter;
-                        worker.isTransporter = !assignAsCutter;
-                        assignAsCutter = !assignAsCutter; // Alterne pour le prochain worker
+                        worker.isWorker = assignAsWorker;
+                        worker.isTransporter = !assignAsWorker;
+                        assignAsWorker = !assignAsWorker; // Alterne pour le prochain worker
 
                         worker.state = WorkerState.Moving;
                     }
                     else
                     {
-                        worker.isCutter = false;
+                        worker.isWorker = false;
                         worker.isTransporter = false;
                     }
 
@@ -122,21 +129,13 @@ namespace Worker
                     jobWoodCutter.HandleWoodcutterJob(worker);
                     break;
                 case BuildingType.StoneQuarry:
-                    HandleMinerJob(worker);
+                    jobStoneQuarry.HandleStoneQuarryJob(worker);
                     break;
                 case BuildingType.FarmBerry:
                     HandleFarmerJob(worker);
                     break;
             }
         }
-        
-        
-        private void HandleMinerJob(WorkerInstance worker)
-        {
-            Debug.Log($"Worker {worker.name} effectue le job de Miner.");
-            // Logique spécifique au Miner
-        }
-
         private void HandleFarmerJob(WorkerInstance worker)
         {
             Debug.Log($"Worker {worker.name} effectue le job de Farmer.");

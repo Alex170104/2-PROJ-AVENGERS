@@ -36,23 +36,58 @@ public class JobWoodCutter : MonoBehaviour
 
     public void HandleWoodcutterJob(WorkerInstance worker)
     {
+        var inventories = buildingManager.buildings
+            .Where(b => b.building.Type == BuildingType.Inventory)
+            .ToList();
+        
+        var trees = naturalElementManager.naturalElements
+            .Where(e => e.naturalElement.Type == NaturalElementType.Tree)
+            .ToList();
+        
+        if (inventories.Count == 0)
+        {
+            foreach (var assignedWorker in worker.assignedBuilding.assignedWorkers)
+            {
+                assignedWorker.isWorker = true;
+            }
+        }
+        else
+        {
+            foreach (var assignedWorker in worker.assignedBuilding.assignedWorkers)
+            {
+                if (assignedWorker.isTransporter)
+                {
+                    assignedWorker.isWorker = false;
+                    assignedWorker.state = WorkerState.Transporting;
+                }
+            }
+        }
+        
         switch (worker.state)
         {
-            case WorkerState.Cutting:
+            case WorkerState.Working:
                 CutTrees(worker);
                 break;
             
             case WorkerState.Transporting:
-                if (worker.assignedBuilding.woodStorage > 0)
+                if (worker.assignedBuilding.woodStorage > 0 && inventories.Count > 0)
                 {
                     TransportWood(worker);
+                }
+                else if (trees.Count > 0)
+                {
+                    worker.state = WorkerState.Working;
+                }
+                else
+                {
+                    worker.state = WorkerState.Returning;
                 }
                 break;
             
             case WorkerState.Pending:
-                if (worker.targetPosition == worker.assignedBuilding.transform.position && worker.isCutter)
+                if (worker.targetPosition == worker.assignedBuilding.transform.position && worker.isWorker)
                 {
-                    worker.state = WorkerState.Cutting;
+                    worker.state = WorkerState.Working;
                 }
                 else if (worker.targetPosition == worker.assignedBuilding.transform.position && worker.isTransporter)
                 {
@@ -114,14 +149,32 @@ public class JobWoodCutter : MonoBehaviour
         var trees = naturalElementManager.naturalElements
             .Where(e => e.naturalElement.Type == NaturalElementType.Tree)
             .ToList();
+        
+        
 
         if (trees.Count == 0)
         {
             return;
         }
+        
+        var targetedTrees = worker.assignedBuilding.assignedWorkers
+            .Where(w => w.currentNaturalElementTarget != null)
+            .Select(w => w.currentNaturalElementTarget)
+            .ToList();
+
+        var availableTrees = trees
+            .Where(tree => Vector3.Distance(worker.assignedBuilding.transform.position, tree.transform.position) <= 4f)
+            .Except(targetedTrees)
+            .ToList();
+
+        if (availableTrees.Count == 0)
+        {
+            Debug.Log("Tous les arbres sont déjà ciblés.");
+            return;
+        }
 
         // Envoyer le worker vers le premier arbre trouvé
-        var tree = trees.OrderBy(t => Vector3.Distance(worker.assignedBuilding.transform.position, t.transform.position)).First();
+        var tree = availableTrees.OrderBy(t => Vector3.Distance(worker.assignedBuilding.transform.position, t.transform.position)).First();
         worker.targetPosition = tree.transform.position;
         worker.state = WorkerState.Moving;
         worker.currentNaturalElementTarget = tree;
@@ -142,8 +195,7 @@ public class JobWoodCutter : MonoBehaviour
         
         worker.OnArrivalAction = (w) =>
         {
-            Debug.Log($"📦 {w.name} dépose le bois");
-            if (worker.isCutter)
+            if (worker.isWorker)
             {
                 WorkerManager.Instance.StartWait(WaitAfterDepositWoodCutter(w));
             }
@@ -160,7 +212,7 @@ public class JobWoodCutter : MonoBehaviour
         Debug.Log("Coroutine lancée !");
         Debug.Log(w.state);
         w.state = WorkerState.Busy;
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(w.stayDuration);
         w.state = WorkerState.Pending;
         int woodCollected = w.currentNaturalElementTarget.naturalElement.woodYield;
         w.capacityResource = woodCollected;
@@ -177,7 +229,7 @@ public class JobWoodCutter : MonoBehaviour
     {
         Debug.Log("Coroutine lancée !");
         w.state = WorkerState.Busy;
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(w.stayDuration);
         w.state = WorkerState.Pending;
         w.assignedBuilding.woodStorage += w.capacityResource;
         w.capacityResource = 0;
@@ -187,7 +239,7 @@ public class JobWoodCutter : MonoBehaviour
     {
         Debug.Log("Coroutine lancée !");
         w.state = WorkerState.Busy;
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(w.stayDuration);
         w.state = WorkerState.Pending;
         closestInventory.inventoryStorageWOOD += w.capacityResource;
         w.capacityResource = 0;
@@ -196,8 +248,26 @@ public class JobWoodCutter : MonoBehaviour
     private IEnumerator WaitBeforeTransporting(WorkerInstance w)
     {
         w.state = WorkerState.Busy;
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(w.stayDuration);
         w.state = WorkerState.Pending;
+    }
+    
+    private void OnDrawGizmos()
+    {
+        if (buildingManager == null) return;
+
+        // Récupérer tous les bâtiments de type WoodCutter
+        var woodCutterBuildings = buildingManager.buildings
+            .Where(b => b.building.Type == BuildingType.WoodCutter)
+            .ToList();
+
+        Gizmos.color = Color.green;
+
+        foreach (var woodCutter in woodCutterBuildings)
+        {
+            // Dessiner un cercle autour de chaque WoodCutter avec une portée de 4 unités
+            Gizmos.DrawWireSphere(woodCutter.transform.position, 4f);
+        }
     }
     
     

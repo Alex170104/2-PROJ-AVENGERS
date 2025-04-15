@@ -10,6 +10,7 @@ namespace ScriptableObjects.Natural_Elements
         public NaturalElementType Type;
         public int woodYield;
         public int berryYield;
+        public int stoneYield;
         
         [Header("Tree Settings")]
         [SerializeField, HideInInspector] public TileBase[] treeSprite;

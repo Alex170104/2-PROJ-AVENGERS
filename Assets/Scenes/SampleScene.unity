@@ -11931,6 +11931,7 @@ GameObject:
   - component: {fileID: 1800399029}
   - component: {fileID: 1800399028}
   - component: {fileID: 1800399030}
+  - component: {fileID: 1800399031}
   m_Layer: 0
   m_Name: WorkerJob
   m_TagString: Untagged
@@ -11975,6 +11976,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6ff3e81e6d5c425bbb10c7a08029e23f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1800399031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1800399027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bd5c484973342fd9380b789cdf17a16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1918650086

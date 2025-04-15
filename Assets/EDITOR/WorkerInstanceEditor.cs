@@ -40,7 +40,7 @@ namespace Scripts
             
             EditorGUILayout.LabelField("Worker Type", EditorStyles.boldLabel);
             workerInstance.isTransporter = EditorGUILayout.Toggle("Is Transporter", workerInstance.isTransporter);
-            workerInstance.isCutter = EditorGUILayout.Toggle("Is Cutter", workerInstance.isCutter);
+            workerInstance.isWorker = EditorGUILayout.Toggle("Is Cutter", workerInstance.isWorker);
             
             EditorGUILayout.LabelField("State", EditorStyles.boldLabel);
             workerInstance.state = (WorkerState)EditorGUILayout.EnumPopup("State", workerInstance.state);

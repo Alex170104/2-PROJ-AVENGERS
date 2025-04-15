@@ -11,12 +11,11 @@ namespace Scripts
     {
         Idle,
         Moving,
-        Cutting,
+        Working,
         Pending,
         Returning,
         Busy,
-        Transporting,
-        MovingToNaturalElement,
+        Transporting
         
     }
     
@@ -46,7 +45,7 @@ namespace Scripts
         public float stayDuration;
         public bool isOnPurpose;
         public bool isTransporter;
-        public bool isCutter;
+        public bool isWorker;
         public WorkerState state;
         public Action<WorkerInstance> OnArrivalAction;
         public NaturalElementInstance currentNaturalElementTarget;
