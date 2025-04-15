@@ -94,17 +94,17 @@ public class buildingPlacement : MonoBehaviour
     {
         if (buildingPrefab == null)
         {
-            Debug.Log("Aucun prefab assigné à 'buildingPrefab' !");
+            Debug.LogError("Aucun prefab assigné à 'buildingPrefab' !");
             return;
         }
         if (infoTiles.GetBuildingInstanceAtPosition(gridPosition))
         {
-            Debug.Log("Un bâtiment existe déjà à cette position !");
+            Debug.LogError("Un bâtiment existe déjà à cette position !");
             return;
         }
         if (infoTiles.GetNaturalElementAtPosition(gridPosition))
         {
-            Debug.Log("Un élément naturel existe déjà à cette position !");
+            Debug.LogError("Un élément naturel existe déjà à cette position !");
             return;
         }
         
@@ -181,33 +181,4 @@ public class buildingPlacement : MonoBehaviour
         yield return new WaitForSeconds(5f);
         instance.isUnderConstruction = false;
     }
-
-
-    private bool IsBuildingAtPosition(Vector3Int position)
-    {
-        foreach (var building in buildingManager.buildings)
-        {
-            if (building.position == position)
-            {
-                return true;
-            }
-        }
-        return false;
-    }
-
-
-    public BuildingInstance GetBuildingInstanceAtPosition(Vector3Int position)
-    {
-        foreach (var building in buildingManager.buildings)
-        {
-            if (building.position == position)
-            {
-                return building;
-            }
-        }
-        return null;
-    }
-    
-    
-    
 }

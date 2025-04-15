@@ -165,7 +165,6 @@ public class MapManager : MonoBehaviour
         }
         else if (editMod)
         {
-
             Debug.Log("Placement d'un bâtiment");
             buildingsPlacement.PlaceBuilding(gridPos, selectedBuildingData, surfaceTilemap);
         }
