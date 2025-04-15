@@ -16,36 +16,19 @@ public class BuildingManager : MonoBehaviour
     private Building building;
     private PopulationManager populationManager;
     
-    private WorkerManager workerManager;
+    private Worker.WorkerManager workerManager;
     
     private void Start()
     {
         populationManager = GetComponent<PopulationManager>();
     }
-
-
+    
     public void StartGeneratingResources()
     {
         foreach (var buildingInstance in buildings)
         {
             Debug.Log($"Building: {buildingInstance.building.name}, Assigned Workers: {string.Join(", ", buildingInstance.assignedWorkers.Select(w => w.name))}");
             StartGeneration(buildingInstance);
-        }
-    }
-    private int GetRequiredWorkers(BuildingInstance buildingInstance)
-    {
-        switch (buildingInstance.building.Type)
-        {
-            case BuildingType.WoodCutter:
-                return buildingInstance.workerWoodCutterRequired;
-            case BuildingType.StoneQuarry:
-                return buildingInstance.workerStoneQuarryRequired;
-            case BuildingType.Inventory:
-                return buildingInstance.workerInventoryRequired;
-            case BuildingType.FarmBerry:
-                return buildingInstance.workerFarmBerryRequired;
-            default:
-                return 0;
         }
     }
 
@@ -381,7 +364,4 @@ public class BuildingManager : MonoBehaviour
     {
         yield return new WaitForSeconds(seconds);
     }
-    
-    
-    
 }

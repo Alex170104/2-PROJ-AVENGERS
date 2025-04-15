@@ -3,14 +3,14 @@ using UnityEditor;
 
 namespace Scripts
 {
-    [CustomEditor(typeof(Worker))]
+    [CustomEditor(typeof(ScriptableObjects.Workers.Worker))]
     public class WorkerEditor : Editor
     {
         public override void OnInspectorGUI()
         {
             DrawDefaultInspector();
 
-            Worker worker = (Worker)target;
+            ScriptableObjects.Workers.Worker worker = (ScriptableObjects.Workers.Worker)target;
         }
     }
 }

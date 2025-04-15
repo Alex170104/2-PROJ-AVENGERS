@@ -2234,7 +2234,7 @@ TextureImporter:
         width: 16
         height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2256,7 +2256,7 @@ TextureImporter:
         width: 16
         height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2265,6 +2265,28 @@ TextureImporter:
       bones: []
       spriteID: b4f5147f61b78e24ca0553374844914e
       internalID: -976498543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tree_1
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 928
+        width: 14
+        height: 35
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f244947370840f74c95b134252a82f39
+      internalID: -1497418163
       vertices: []
       indices: 
       edges: []
@@ -2283,6 +2305,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      berryBush_1: 250062476
       grass_: 553546387
       grass_1: -1159545577
       grass_10: -283208790
@@ -2654,6 +2677,7 @@ TextureImporter:
       spr_tileset_sunnysideworld_16px_97: 854807238
       spr_tileset_sunnysideworld_16px_98: -2016649044
       spr_tileset_sunnysideworld_16px_99: 34367093
+      tree_1: -1497418163
       water_1: 567111855
       water_10: 269129202
       water_11: 867967868

@@ -3,9 +3,9 @@ using UnityEngine;
 public class CameraMovements : MonoBehaviour
 {
     [SerializeField] private Camera cam;
-    [SerializeField] private float zoomSpeed = 15.0f;
-    [SerializeField] private float minCamSize = 8.0f;
-    [SerializeField] private float maxCamSize = 25.0f;
+    [SerializeField] private float zoomSpeed = 12.0f;
+    [SerializeField] private float minCamSize = 3.0f;
+    [SerializeField] private float maxCamSize = 30.0f;
     
     private Vector3 clickOrigin;
 

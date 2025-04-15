@@ -5,9 +5,11 @@ using Scripts;
 using Scripts.Natural_Element;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using Random = UnityEngine.Random;
 
 public class placementNaturalElement : MonoBehaviour
 {
+
     [SerializeField] private NaturalElementInstance _naturalElementInstance;
     public GameObject naturalElementPrefab;
     [SerializeField] private icones _icones;
@@ -15,8 +17,12 @@ public class placementNaturalElement : MonoBehaviour
 
     private Dictionary<NaturalElementType, Action<Vector3Int, Tilemap, NaturalElement>> elementTypeActions;
 
+    [SerializeField] private NaturalElementManager naturalElementManager;
+
     private void Awake()
     {
+        naturalElementManager = FindObjectOfType<NaturalElementManager>();
+
         // Initialisation du dictionnaire
         elementTypeActions = new Dictionary<NaturalElementType, Action<Vector3Int, Tilemap, NaturalElement>>
         {
@@ -57,6 +63,26 @@ public class placementNaturalElement : MonoBehaviour
 
     public void PlaceNaturalElement(Vector3Int gridPosition, NaturalElement elementData, Tilemap grid)
     {
+        Transform parent = null;
+        if (elementData.name == "Tree")
+        {
+            parent = GameObject.Find("Trees")?.transform;
+            if (parent == null)
+            {
+                Debug.LogError("Le GameObject 'Trees' est introuvable dans la scène !");
+                return;
+            }
+        }
+        else if (elementData.name == "BerryBush")
+        {
+            parent = GameObject.Find("BerryBushes")?.transform;
+            if (parent == null)
+            {
+                Debug.LogError("Le GameObject 'BerryBushTree' est introuvable dans la scène !");
+                return;
+            }
+        }
+        
         if (naturalElementPrefab == null)
         {
             Debug.LogError("Aucun prefab assigné à 'naturalElementPrefab' !");
@@ -65,9 +91,8 @@ public class placementNaturalElement : MonoBehaviour
 
         grid.SetTile(gridPosition, null);
 
-        Vector2 worldPosition =
-            grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
-        GameObject newElement = Instantiate(naturalElementPrefab, worldPosition, Quaternion.identity);
+        Vector2 worldPosition = grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
+        GameObject newElement = Instantiate(naturalElementPrefab, worldPosition, Quaternion.identity, parent);
 
         newElement.name = $"{_icones.GetElementIcon(elementData.Type.ToString())}{elementData.Type}_{buildingCounter++}";
 
@@ -92,3 +117,5 @@ public class placementNaturalElement : MonoBehaviour
         }
     }
 }
+
+

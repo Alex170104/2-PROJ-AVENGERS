@@ -37,6 +37,10 @@ namespace Scripts
             
             EditorGUILayout.LabelField("Job", EditorStyles.boldLabel);
             workerInstance.job = (BuildingInstance)EditorGUILayout.ObjectField("Job", workerInstance.job, typeof(BuildingInstance), true);
+            
+            EditorGUILayout.LabelField("Worker Type", EditorStyles.boldLabel);
+            workerInstance.isTransporter = EditorGUILayout.Toggle("Is Transporter", workerInstance.isTransporter);
+            workerInstance.isCutter = EditorGUILayout.Toggle("Is Cutter", workerInstance.isCutter);
         }
     }
 }

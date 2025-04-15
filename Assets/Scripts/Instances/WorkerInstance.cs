@@ -2,13 +2,15 @@ using System;
 using ScriptableObjects.Workers;
 using Scripts.GameTime;
 using UnityEngine;
+using UnityEngine.Serialization;
+using Worker;
 
 namespace Scripts
 {
     public class WorkerInstance : MonoBehaviour
     {
-        public Worker worker;
-        public WorkerManager workerManager;
+        public ScriptableObjects.Workers.Worker worker;
+        [FormerlySerializedAs("workerMove")] public WorkerManager workerManager;
         public Vector3Int position;
         private SpriteRenderer spriteRenderer;
         
@@ -28,6 +30,10 @@ namespace Scripts
         public BuildingInstance assignedBuilding;
         public BuildingInstance assignedHouse;
         public BuildingInstance job;
+        public float stayDuration;
+        public bool isOnPurpose;
+        public bool isTransporter;
+        public bool isCutter;
         
         public Vector3 targetPosition;
         public float moveSpeed;
@@ -41,41 +47,32 @@ namespace Scripts
             }
             else
             {
-                spriteRenderer.sortingOrder = 10;
+                spriteRenderer.sortingOrder = 0;
             }
         }
 
-        public void Init(Worker workerdata, Vector3Int gridPosition, BuildingInstance house, GameTimeManager cachedGameTimeManager)
+        public void Init(ScriptableObjects.Workers.Worker workerdata, Vector3Int gridPosition, BuildingInstance house)
         {
-            worker = workerdata;
-
-            // Use the cached GameTimeManager instead of FindObjectOfType
-            gameTimeManager = cachedGameTimeManager;
-
-            // Assign sprite only if it exists
-            if (worker.workerSprite?.Length > 0)
-            {
-                spriteRenderer.sprite = worker.workerSprite[0];
-            }
-
-            // Assign only necessary properties
+            worker = ScriptableObject.CreateInstance<ScriptableObjects.Workers.Worker>();
+            gameTimeManager = FindObjectOfType<GameTimeManager>();
+            worker.workerSprite = workerdata.workerSprite;
             health = workerdata.health;
             hunger = workerdata.hunger;
             thirst = workerdata.thirst;
+            stayDuration = workerdata.stayDuration;
+            birthDay = gameTimeManager.days;
+            birthHour = gameTimeManager.hours;
+            Debug.Log("DAY " + birthDay + ": HOUR " + birthHour);
             maxCapacityResource = workerdata.maxCapacityResource;
             speed = workerdata.speed;
             moveSpeed = speed * 2;
-
-            // Use cached game time manager for birth details
-            if (gameTimeManager)
-            {
-                birthDay = gameTimeManager.days;
-                birthHour = gameTimeManager.hours;
-            }
-
+            
+            
             position = gridPosition;
             assignedHouse = house;
-
+            
+            
+            spriteRenderer.sprite = worker.workerSprite[0];
             spriteRenderer.sortingLayerName = "Player";
         }
         

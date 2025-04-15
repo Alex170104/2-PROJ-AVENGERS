@@ -1,8 +1,4 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using Imports.Scripts;
-
+using Scripts;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -47,9 +43,9 @@ public class MapManager : MonoBehaviour
     [SerializeField] public NaturalElement berryData;
 
     [SerializeField] private placementNaturalElement _placementNaturalElements;
-    // [SerializeField] private SpawnNaturalElements spawnNaturalElements;
     [SerializeField] private buildingPlacement buildingsPlacement;
-    
+    [SerializeField] private tilesType tileType;
+
     public GameObject workerPrefab;
 
     private ScriptableObjects.Workers.Worker worker;
@@ -63,7 +59,7 @@ public class MapManager : MonoBehaviour
     private void Start()
     {
         mainCamera = Camera.main;
-        
+        spawnNaturalElements.SpawnNaturalElement(-4, 0, 20, 60, 15);
     }
     private void Update()
 {
@@ -167,6 +163,7 @@ public class MapManager : MonoBehaviour
         }
         else if (editMod)
         {
+
             Debug.Log("Placement d'un bâtiment");
             buildingsPlacement.PlaceBuilding(gridPos, selectedBuildingData, surfaceTilemap);
         }
@@ -179,7 +176,6 @@ public class MapManager : MonoBehaviour
         int randomY = Random.Range(0, surfaceTilemap.size.y);
         return new Vector3Int(randomX, randomY, 0);
     }
-
 
 
     public int GetRequiredWorkersForBuildingType(Building buildingData)

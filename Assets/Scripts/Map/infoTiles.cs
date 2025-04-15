@@ -6,20 +6,20 @@ public class infoTiles : MonoBehaviour
 {
     private MapManager mapManager;
     private BuildingManager buildingManager;
-    //private NaturalElementManager naturalElementManager;
+    private NaturalElementManager naturalElementManager;
     
     private void Start()
     {
         buildingManager = FindObjectOfType<BuildingManager>();
-        // naturalElementManager = FindObjectOfType<NaturalElementManager>();
-        // if (buildingManager == null)
-        // {
-        //     Debug.LogError("BuildingManager not found in the scene.");
-        // }
-        // if (naturalElementManager == null)
-        // {
-        //     Debug.LogError("NaturalElementManager not found in the scene.");
-        // }
+        naturalElementManager = FindObjectOfType<NaturalElementManager>();
+        if (buildingManager == null)
+        {
+            Debug.LogError("BuildingManager not found in the scene.");
+        }
+        if (naturalElementManager == null)
+        {
+            Debug.LogError("NaturalElementManager not found in the scene.");
+        }
     }
     
     private void Awake()
@@ -71,13 +71,13 @@ public class infoTiles : MonoBehaviour
     
     public NaturalElementInstance GetNaturalElementAtPosition(Vector3Int position)
     {
-        // foreach (var element in naturalElementManager.naturalElements)
-        // {
-        //     if (element.position == position)
-        //     {
-        //         return element;
-        //     }
-        // }
+        foreach (var element in naturalElementManager.naturalElements)
+        {
+            if (element.position == position)
+            {
+                return element;
+            }
+        }
         return null;
     }
 }

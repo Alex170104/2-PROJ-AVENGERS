@@ -46,8 +46,43 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   building: {fileID: 0}
+  workerManager: {fileID: 0}
+  buildingManager: {fileID: 0}
   position: {x: 0, y: 0, z: 0}
+  gridPosition: {x: 0, y: 0, z: 0}
+  isUnderConstruction: 0
   isActive: 1
+  level: 0
+  currentXP: 0
+  xpToNextLevel: 0
+  requiredWood: 0
+  requiredStone: 0
+  workersArrived: 0
+  assignedWorkers: []
+  workerWoodCutter: 0
+  workerWoodCutterRequired: 0
+  woodStorage: 0
+  maxWoodStorage: 0
+  workerStoneQuarry: 0
+  workerStoneQuarryRequired: 0
+  stoneStorage: 0
+  maxStoneStorage: 0
+  workerInventory: 0
+  workerInventoryRequired: 0
+  productionWorkersArrived: 0
+  inventoryStorageWOOD: 0
+  inventoryStorageSTONE: 0
+  inventoryStorageBERRY: 0
+  maxInventoryStorage: 0
+  currentPopulation: 0
+  maxPopulation: 0
+  berryStorageHouse: 0
+  woodStorageHouse: 0
+  houseWorkers: []
+  workerFarmBerry: 0
+  workerFarmBerryRequired: 0
+  berryStorage: 0
+  maxBerryStorage: 0
 --- !u!212 &8742247509008570792
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -89,8 +124,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 731664081
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
