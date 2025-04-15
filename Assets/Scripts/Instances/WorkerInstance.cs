@@ -82,7 +82,6 @@ namespace Scripts
             speed = workerdata.speed;
             moveSpeed = speed * 2;
             
-            
             position = gridPosition;
             assignedHouse = house;
             

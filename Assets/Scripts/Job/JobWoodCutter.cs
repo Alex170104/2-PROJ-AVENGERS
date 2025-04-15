@@ -1,6 +1,6 @@
-
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using Scripts;
 using Scripts.Natural_Element;
@@ -18,145 +18,29 @@ public class JobWoodCutter : MonoBehaviour
     private void Start()
     {
         if (naturalElementManager == null)
-        {
             naturalElementManager = FindObjectOfType<NaturalElementManager>();
-        }
 
         if (mapManager == null)
-        {
             mapManager = FindObjectOfType<MapManager>();
-        }
-        
-        if (buildingManager == null)
-        {
-            buildingManager = FindObjectOfType<BuildingManager>();
-        }
-    }
 
+        if (buildingManager == null)
+            buildingManager = FindObjectOfType<BuildingManager>();
+    }
 
     public void HandleWoodcutterJob(WorkerInstance worker)
     {
+        // Ne rien faire si le worker est en déplacement ou occupé
+        if (worker.state == WorkerState.Moving || worker.state == WorkerState.Busy)
+            return;
+
         var inventories = buildingManager.buildings
             .Where(b => b.building.Type == BuildingType.Inventory)
             .ToList();
-        
-        var trees = naturalElementManager.naturalElements
-            .Where(e => e.naturalElement.Type == NaturalElementType.Tree)
-            .ToList();
-        
-        if (inventories.Count == 0)
-        {
-            foreach (var assignedWorker in worker.assignedBuilding.assignedWorkers)
-            {
-                assignedWorker.isWorker = true;
-            }
-        }
-        else
-        {
-            foreach (var assignedWorker in worker.assignedBuilding.assignedWorkers)
-            {
-                if (assignedWorker.isTransporter)
-                {
-                    assignedWorker.isWorker = false;
-                    assignedWorker.state = WorkerState.Transporting;
-                }
-            }
-        }
-        
-        switch (worker.state)
-        {
-            case WorkerState.Working:
-                CutTrees(worker);
-                break;
-            
-            case WorkerState.Transporting:
-                if (worker.assignedBuilding.woodStorage > 0 && inventories.Count > 0)
-                {
-                    TransportWood(worker);
-                }
-                else if (trees.Count > 0)
-                {
-                    worker.state = WorkerState.Working;
-                }
-                else
-                {
-                    worker.state = WorkerState.Returning;
-                }
-                break;
-            
-            case WorkerState.Pending:
-                if (worker.targetPosition == worker.assignedBuilding.transform.position && worker.isWorker)
-                {
-                    worker.state = WorkerState.Working;
-                }
-                else if (worker.targetPosition == worker.assignedBuilding.transform.position && worker.isTransporter)
-                {
-                    worker.state = WorkerState.Transporting;
-                }
-                else
-                {
-                    worker.state = WorkerState.Returning;
-                }
-                break;
-            
-            case WorkerState.Returning:
-                BackToWoodCutter(worker);
-                break;
-        }
-    }
-    
-    public void TransportWood(WorkerInstance worker)
-    {
-        // Vérifier si le worker a un bâtiment assigné et s'il s'agit d'un WoodCutter
-        if (worker.assignedBuilding != null && worker.assignedBuilding.building.Type == BuildingType.WoodCutter)
-        {
-            Debug.Log("Transporter le bois vers l'inventory");
-            // Trouver l'inventory le plus proche
-            var inventories = buildingManager.buildings
-                .Where(b => b.building.Type == BuildingType.Inventory)
-                .ToList();
-
-            if (inventories.Count == 0)
-            {
-                return;
-            }
-            
-            var inventory = inventories.OrderBy(t => Vector3.Distance(worker.assignedBuilding.transform.position, t.transform.position)).First();
-            worker.targetPosition = inventory.position;
-            worker.state = WorkerState.Moving;
-            
-            int woodToTransport = Mathf.Min(worker.maxCapacityResource, worker.assignedBuilding.woodStorage);
-            worker.assignedBuilding.woodStorage -= woodToTransport;
-            worker.capacityResource += woodToTransport;
-            
-            worker.OnArrivalAction = (w) =>
-            {
-                Debug.Log($"📦 {w.name} dépose le bois dans l'inventory {inventory.name}");
-                WorkerManager.Instance.StartWait(WaitAfterDepositInInventory(w, inventory));
-            };
-        }
-        else
-        {
-            Debug.Log($"Worker {worker.name} n'a pas de bâtiment assigné pour transporter le bois.");
-        }
-    }
-
-    public void CutTrees(WorkerInstance worker)
-    {
-        // Récupérer la liste des arbres depuis le NaturalElementManager
-        
 
         var trees = naturalElementManager.naturalElements
             .Where(e => e.naturalElement.Type == NaturalElementType.Tree)
             .ToList();
-        
-        
 
-        if (trees.Count == 0)
-        {
-            return;
-        }
-        
         var targetedTrees = worker.assignedBuilding.assignedWorkers
             .Where(w => w.currentNaturalElementTarget != null)
             .Select(w => w.currentNaturalElementTarget)
@@ -167,32 +51,95 @@ public class JobWoodCutter : MonoBehaviour
             .Except(targetedTrees)
             .ToList();
 
-        if (availableTrees.Count == 0)
+        switch (worker.state)
         {
-            Debug.Log("Tous les arbres sont déjà ciblés.");
-            return;
-        }
+            case WorkerState.Working:
+                CutTrees(worker, trees, availableTrees);
+                break;
 
-        // Envoyer le worker vers le premier arbre trouvé
-        var tree = availableTrees.OrderBy(t => Vector3.Distance(worker.assignedBuilding.transform.position, t.transform.position)).First();
+            case WorkerState.Transporting:
+                if (worker.assignedBuilding.woodStorage > 0 && inventories.Count > 0)
+                {
+                    TransportWood(worker, inventories);
+                }
+                else if (availableTrees.Count > 0)
+                {
+                    worker.state = WorkerState.Working;
+                }
+                else
+                {
+                    worker.state = WorkerState.Returning;
+                }
+                break;
+
+            case WorkerState.Pending:
+                if (worker.isWorker)
+                    worker.state = WorkerState.Working;
+                else if (worker.isTransporter)
+                    worker.state = WorkerState.Transporting;
+                break;
+
+            case WorkerState.Returning:
+                BackToWoodCutter(worker);
+                break;
+        }
+    }
+
+    public void TransportWood(WorkerInstance worker, List<BuildingInstance> inventories)
+    {
+        if (worker.assignedBuilding == null || worker.assignedBuilding.building.Type != BuildingType.WoodCutter)
+            return;
+
+        if (inventories.Count == 0)
+            return;
+
+        var inventory = inventories
+            .OrderBy(t => Vector3.Distance(worker.assignedBuilding.transform.position, t.transform.position))
+            .First();
+
+        int woodToTransport = Mathf.Min(worker.maxCapacityResource, worker.assignedBuilding.woodStorage);
+        worker.assignedBuilding.woodStorage -= woodToTransport;
+        worker.capacityResource += woodToTransport;
+
+        worker.state = WorkerState.Transporting;
+        worker.targetPosition = inventory.position;
+        worker.OnArrivalAction = (w) =>
+        {
+            WorkerManager.Instance.StartWait(WaitAfterDepositInInventory(w, inventory, () =>
+            {
+                w.targetPosition = w.assignedBuilding.transform.position;
+                w.OnArrivalAction = (w2) =>
+                {
+                    w2.state = WorkerState.Pending;
+                };
+            }));
+        };
+    }
+
+    public void CutTrees(WorkerInstance worker, List<NaturalElementInstance> trees, List<NaturalElementInstance> availableTrees)
+    {
+        if (trees.Count == 0 || availableTrees.Count == 0)
+            return;
+
+        var tree = availableTrees
+            .OrderBy(t => Vector3.Distance(worker.assignedBuilding.transform.position, t.transform.position))
+            .First();
+
         worker.targetPosition = tree.transform.position;
         worker.state = WorkerState.Moving;
         worker.currentNaturalElementTarget = tree;
-        
+
         worker.OnArrivalAction = (w) =>
         {
-            Debug.Log($"🪓 {w.name} coupe l’arbre");
             WorkerManager.Instance.StartWait(WaitAfterCut(w));
         };
-        Debug.Log($"🌲 Worker {worker.name} se dirige vers l’arbre à {tree.transform.position}");
     }
 
-    
     private void BackToWoodCutter(WorkerInstance worker)
     {
         worker.targetPosition = worker.assignedBuilding.transform.position;
         worker.state = WorkerState.Moving;
-        
+
         worker.OnArrivalAction = (w) =>
         {
             if (worker.isWorker)
@@ -203,14 +150,11 @@ public class JobWoodCutter : MonoBehaviour
             {
                 WorkerManager.Instance.StartWait(WaitBeforeTransporting(w));
             }
-            
         };
     }
-    
+
     private IEnumerator WaitAfterCut(WorkerInstance w)
     {
-        Debug.Log("Coroutine lancée !");
-        Debug.Log(w.state);
         w.state = WorkerState.Busy;
         yield return new WaitForSeconds(w.stayDuration);
         w.state = WorkerState.Pending;
@@ -224,39 +168,37 @@ public class JobWoodCutter : MonoBehaviour
         Destroy(w.currentNaturalElementTarget.gameObject);
         w.currentNaturalElementTarget = null;
     }
-    
+
     private IEnumerator WaitAfterDepositWoodCutter(WorkerInstance w)
     {
-        Debug.Log("Coroutine lancée !");
         w.state = WorkerState.Busy;
         yield return new WaitForSeconds(w.stayDuration);
-        w.state = WorkerState.Pending;
         w.assignedBuilding.woodStorage += w.capacityResource;
         w.capacityResource = 0;
+        w.state = WorkerState.Pending;
     }
-    
-    private IEnumerator WaitAfterDepositInInventory(WorkerInstance w, BuildingInstance closestInventory)
+
+    private IEnumerator WaitAfterDepositInInventory(WorkerInstance w, BuildingInstance inventory, Action callback)
     {
-        Debug.Log("Coroutine lancée !");
         w.state = WorkerState.Busy;
         yield return new WaitForSeconds(w.stayDuration);
-        w.state = WorkerState.Pending;
-        closestInventory.inventoryStorageWOOD += w.capacityResource;
+        inventory.inventoryStorageWOOD += w.capacityResource;
         w.capacityResource = 0;
+        w.state = WorkerState.Transporting;
+        callback?.Invoke();
     }
-    
+
     private IEnumerator WaitBeforeTransporting(WorkerInstance w)
     {
         w.state = WorkerState.Busy;
         yield return new WaitForSeconds(w.stayDuration);
         w.state = WorkerState.Pending;
     }
-    
+
     private void OnDrawGizmos()
     {
         if (buildingManager == null) return;
 
-        // Récupérer tous les bâtiments de type WoodCutter
         var woodCutterBuildings = buildingManager.buildings
             .Where(b => b.building.Type == BuildingType.WoodCutter)
             .ToList();
@@ -265,10 +207,7 @@ public class JobWoodCutter : MonoBehaviour
 
         foreach (var woodCutter in woodCutterBuildings)
         {
-            // Dessiner un cercle autour de chaque WoodCutter avec une portée de 4 unités
             Gizmos.DrawWireSphere(woodCutter.transform.position, 4f);
         }
     }
-    
-    
 }
