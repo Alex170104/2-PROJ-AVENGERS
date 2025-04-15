@@ -94,24 +94,24 @@ public class buildingPlacement : MonoBehaviour
     {
         if (buildingPrefab == null)
         {
-            Debug.LogError("Aucun prefab assigné à 'buildingPrefab' !");
+            Debug.Log("Aucun prefab assigné à 'buildingPrefab' !");
             return;
         }
         if (infoTiles.GetBuildingInstanceAtPosition(gridPosition))
         {
-            Debug.LogError("Un bâtiment existe déjà à cette position !");
+            Debug.Log("Un bâtiment existe déjà à cette position !");
             return;
         }
         if (infoTiles.GetNaturalElementAtPosition(gridPosition))
         {
-            Debug.LogError("Un élément naturel existe déjà à cette position !");
+            Debug.Log("Un élément naturel existe déjà à cette position !");
             return;
         }
         
         // Check if the required resources are available
         if (!HasRequiredResources(buildingData))
         {
-            Debug.LogError("❌ Pas assez de ressources pour placer ce bâtiment !");
+            Debug.Log("❌ Pas assez de ressources pour placer ce bâtiment !");
             return;
         }
 
@@ -161,8 +161,7 @@ public class buildingPlacement : MonoBehaviour
             grid.SetTile(gridPosition, sprites[0]);
         }
     }
-
-
+    
  private bool HasRequiredResources(Building buildingData)
     {
         // switch (buildingData.Type)

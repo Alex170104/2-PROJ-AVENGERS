@@ -6,6 +6,7 @@ using ScriptableObjects.Natural_Elements;
 using ScriptableObjects.Workers;
 using Scripts;
 using Scripts.PRODUCTION_Buildings;
+using Worker;
 using Random = UnityEngine.Random;
 
 
@@ -45,6 +46,7 @@ public class MapManager : MonoBehaviour
     [SerializeField] private placementNaturalElement _placementNaturalElements;
     [SerializeField] private buildingPlacement buildingsPlacement;
     [SerializeField] private tilesType tileType;
+    [SerializeField] private SpawnNaturalElements spawnNaturalElements;
 
     public GameObject workerPrefab;
 
