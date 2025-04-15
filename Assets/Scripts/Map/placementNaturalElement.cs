@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using ScriptableObjects.Natural_Elements;
 using Scripts;
 using Scripts.Natural_Element;
@@ -8,17 +9,56 @@ using Random = UnityEngine.Random;
 
 public class placementNaturalElement : MonoBehaviour
 {
-    // private NaturalElementInstance _naturalElementInstance;
+
+    [SerializeField] private NaturalElementInstance _naturalElementInstance;
     public GameObject naturalElementPrefab;
     [SerializeField] private icones _icones;
     private int buildingCounter = 0;
+
+    private Dictionary<NaturalElementType, Action<Vector3Int, Tilemap, NaturalElement>> elementTypeActions;
+
     [SerializeField] private NaturalElementManager naturalElementManager;
 
     private void Awake()
     {
         naturalElementManager = FindObjectOfType<NaturalElementManager>();
-        
 
+        // Initialisation du dictionnaire
+        elementTypeActions = new Dictionary<NaturalElementType, Action<Vector3Int, Tilemap, NaturalElement>>
+        {
+            { NaturalElementType.Tree, (gridPosition, grid, elementData) =>
+                {
+                    if (elementData.treeSprite != null && elementData.treeSprite.Length > 0)
+                    {
+                        grid.SetTile(gridPosition, elementData.treeSprite[0]);
+                    }
+                }
+            },
+            { NaturalElementType.Rock, (gridPosition, grid, elementData) =>
+                {
+                    if (elementData.rockSprite != null && elementData.rockSprite.Length > 0)
+                    {
+                        grid.SetTile(gridPosition, elementData.rockSprite[0]);
+                    }
+                }
+            },
+            { NaturalElementType.Water, (gridPosition, grid, elementData) =>
+                {
+                    if (elementData.waterSprite != null && elementData.waterSprite.Length > 0)
+                    {
+                        grid.SetTile(gridPosition, elementData.waterSprite[0]);
+                    }
+                }
+            },
+            { NaturalElementType.BerryBush, (gridPosition, grid, elementData) =>
+                {
+                    if (elementData.berrySprite != null && elementData.berrySprite.Length > 0)
+                    {
+                        grid.SetTile(gridPosition, elementData.berrySprite[0]);
+                    }
+                }
+            }
+        };
     }
 
     public void PlaceNaturalElement(Vector3Int gridPosition, NaturalElement elementData, Tilemap grid)
@@ -59,72 +99,16 @@ public class placementNaturalElement : MonoBehaviour
         NaturalElementInstance instance = newElement.GetComponent<NaturalElementInstance>();
         if (instance != null)
         {
-            if (elementData.Type == NaturalElementType.Tree)
-            {
-                int randomValue = Random.Range(1, 101);
-                if (randomValue <= 60)
-                {
-                    elementData.woodYield = 1; // 60% chance to yield 1 wood
-                }
-                else if(randomValue <= 90)
-                {
-                    elementData.woodYield = 2; // 30% chance to yield 2 wood
-                }
-                else
-                {
-                    elementData.woodYield = 3; // 10% chance to yield 3 wood
-                }
-            }
-            
-            if (elementData.Type == NaturalElementType.BerryBush)
-            {
-                int randomValue = Random.Range(1, 101);
-                if (randomValue <= 60)
-                {
-                    elementData.berryYield = 1; // 60% chance to yield 1 berry
-                }
-                else if(randomValue <= 90)
-                {
-                    elementData.berryYield = 2; // 30% chance to yield 2 berry
-                }
-                else
-                {
-                    elementData.berryYield = 3; // 10% chance to yield 3 berry
-                }
-            }
-            
             instance.Init(elementData, gridPosition);
-            naturalElementManager.AddNaturalElement(instance);
-            
-            switch (elementData.Type)
+
+            // Appel de l'action associée au type d'élément
+            if (elementTypeActions.TryGetValue(elementData.Type, out var action))
             {
-                case NaturalElementType.Tree:
-                    if (elementData.treeSprite != null && elementData.treeSprite.Length > 0)
-                    {
-                        grid.SetTile(gridPosition, elementData.treeSprite[0]);
-                    }
-                    break;
-                case NaturalElementType.Rock:
-                    if (elementData.rockSprite != null && elementData.rockSprite.Length > 0)
-                    {
-                        grid.SetTile(gridPosition, elementData.rockSprite[0]);
-                    }
-
-                    break;
-                case NaturalElementType.Water:
-                    if (elementData.waterSprite != null && elementData.waterSprite.Length > 0)
-                    {
-                        grid.SetTile(gridPosition, elementData.waterSprite[0]);
-                    }
-
-                    break;
-                
-                case NaturalElementType.BerryBush:
-                    if (elementData.berrySprite != null && elementData.berrySprite.Length > 0)
-                    {
-                        grid.SetTile(gridPosition, elementData.berrySprite[0]);
-                    }
-                    break;
+                action.Invoke(gridPosition, grid, elementData);
+            }
+            else
+            {
+                Debug.LogError($"Type d'élément naturel '{elementData.Type}' non pris en charge !");
             }
         }
         else

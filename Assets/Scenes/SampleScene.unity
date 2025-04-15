@@ -11193,7 +11193,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 519420028}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d4e708922a1fbd04f9ffda5ea80a6d87, type: 3}
+  m_Script: {fileID: 11500000, guid: 6d22a5c319cd7ad47b19748153eb7fc3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   cam: {fileID: 519420031}
@@ -11267,8 +11267,9 @@ MonoBehaviour:
   waterData: {fileID: 11400000, guid: 44af2b297ed89fd4aad007145e2cb20c, type: 2}
   berryData: {fileID: 11400000, guid: ef46b6540acaec34883c0d6dfeeffbc7, type: 2}
   _placementNaturalElements: {fileID: 531942017}
-  spawnNaturalElements: {fileID: 531942020}
   buildingsPlacement: {fileID: 531942015}
+  tileType: {fileID: 0}
+  spawnNaturalElements: {fileID: 531942020}
   workerPrefab: {fileID: 214317852132278018, guid: 70e37594cbc5e804fbb20f2b8606c45a, type: 3}
   workerData: {fileID: 11400000, guid: 5df8f78bc6e158d4aaea7493a5b46bb9, type: 2}
 --- !u!114 &531942015
@@ -11312,6 +11313,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d19e0c593544c318184564c294c6b0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _naturalElementInstance: {fileID: 0}
   naturalElementPrefab: {fileID: 566453334010159534, guid: d2856bb88f34a45419578f21a676ac54, type: 3}
   _icones: {fileID: 531942016}
   naturalElementManager: {fileID: 2025070934}

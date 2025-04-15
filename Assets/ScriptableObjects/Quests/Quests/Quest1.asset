@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32bd0c924528d6f489965177a345ea83, type: 3}
+  m_Name: Quest1
+  m_EditorClassIdentifier: 
+  questName: "Qu\xEAte n\xB01 : Des berrys partouuut"
+  description: 
+  age: 1
+  questType: Construction
+  objectives:
+  - {fileID: 11400000, guid: 540a0a93dea94f84c8bbe261deb8f33b, type: 2}
+  - {fileID: 11400000, guid: 9851f0b6aaf819a47b08e88d5cc4e98d, type: 2}
+  prerequisites: []
+  requiredLevel: 0
+  questReward: 0
+  questRewardType: 0

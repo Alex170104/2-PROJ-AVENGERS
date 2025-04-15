@@ -1,10 +1,14 @@
 using Scripts;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+
 using ScriptableObjects.Natural_Elements;
+using ScriptableObjects.Workers;
+using Scripts;
 using Scripts.PRODUCTION_Buildings;
 using Worker;
 using Random = UnityEngine.Random;
+
 
 public class MapManager : MonoBehaviour
 {
@@ -40,9 +44,10 @@ public class MapManager : MonoBehaviour
     [SerializeField] public NaturalElement berryData;
 
     [SerializeField] private placementNaturalElement _placementNaturalElements;
-    [SerializeField] private SpawnNaturalElements spawnNaturalElements;
     [SerializeField] private buildingPlacement buildingsPlacement;
-    
+    [SerializeField] private tilesType tileType;
+    [SerializeField] private SpawnNaturalElements spawnNaturalElements;
+
     public GameObject workerPrefab;
 
     private ScriptableObjects.Workers.Worker worker;
@@ -160,6 +165,7 @@ public class MapManager : MonoBehaviour
         }
         else if (editMod)
         {
+
             Debug.Log("Placement d'un bâtiment");
             buildingsPlacement.PlaceBuilding(gridPos, selectedBuildingData, surfaceTilemap);
         }

@@ -18,7 +18,7 @@ public class RessourceManager : MonoBehaviour
     {
         wood = getTotalWood();
         stone = getTotalStone();
-
+        EventManager.TriggerResourceChanged(); 
     }
 
     public int getNbInventory()
