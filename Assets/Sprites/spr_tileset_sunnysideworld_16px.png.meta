@@ -1133,8 +1133,8 @@ TextureImporter:
         y: 992
         width: 16
         height: 16
-      alignment: 9
-      pivot: {x: 0.5, y: 0.5000038}
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2273,20 +2273,70 @@ TextureImporter:
       name: tree_1
       rect:
         serializedVersion: 2
-        x: 833
+        x: 832
         y: 928
-        width: 14
-        height: 35
-      alignment: 9
-      pivot: {x: 0.5, y: 0.2}
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape:
+      - - {x: 5, y: -4}
+        - {x: 5, y: 8}
+        - {x: -5, y: 8}
+        - {x: -5, y: -4}
+        - {x: -3, y: -7}
+        - {x: 3, y: -7}
+      tessellationDetail: 0
+      bones: []
+      spriteID: f888595f282104346a2aa1b179fcab66
+      internalID: -1497418163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tree_2
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 944
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f244947370840f74c95b134252a82f39
-      internalID: -1497418163
+      spriteID: e2bf1249bd249aa47b6f3670bc6a7f24
+      internalID: 858038349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tree_3
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 960
+        width: 16
+        height: 16
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 661db8f7c0712d44293e9ad695ed75ce
+      internalID: 68447057
       vertices: []
       indices: 
       edges: []
@@ -2678,6 +2728,8 @@ TextureImporter:
       spr_tileset_sunnysideworld_16px_98: -2016649044
       spr_tileset_sunnysideworld_16px_99: 34367093
       tree_1: -1497418163
+      tree_2: 858038349
+      tree_3: 68447057
       water_1: 567111855
       water_10: 269129202
       water_11: 867967868

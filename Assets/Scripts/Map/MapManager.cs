@@ -3,8 +3,6 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 
 using ScriptableObjects.Natural_Elements;
-using ScriptableObjects.Workers;
-using Scripts;
 using Scripts.PRODUCTION_Buildings;
 using Worker;
 using Random = UnityEngine.Random;
@@ -16,6 +14,7 @@ public class MapManager : MonoBehaviour
     [SerializeField] public Tilemap groundTilemap;
     [SerializeField] public Tilemap surfaceTilemap;
     [SerializeField] public Tilemap playerTilemap;
+    [SerializeField] public Tilemap SurfaceTopTilemap;
 
     private Building building;
     private Building selectedBuildingData;
@@ -61,7 +60,7 @@ public class MapManager : MonoBehaviour
     private void Start()
     {
         mainCamera = Camera.main;
-        spawnNaturalElements.SpawnNaturalElement(-4, 0, 20, 60, 15);
+        spawnNaturalElements.SpawnNaturalElement(-4, 0, 20, 100, 15);
     }
     private void Update()
 {

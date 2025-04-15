@@ -5,7 +5,6 @@ using Scripts;
 using Scripts.Natural_Element;
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using Random = UnityEngine.Random;
 
 public class placementNaturalElement : MonoBehaviour
 {
@@ -16,21 +15,45 @@ public class placementNaturalElement : MonoBehaviour
     private int buildingCounter = 0;
 
     private Dictionary<NaturalElementType, Action<Vector3Int, Tilemap, NaturalElement>> elementTypeActions;
+    private MapManager mapManager;
 
     [SerializeField] private NaturalElementManager naturalElementManager;
-
+    
     private void Awake()
     {
         naturalElementManager = FindObjectOfType<NaturalElementManager>();
+        Tilemap surfaceTop = GameObject.Find("SurfaceTop")?.GetComponent<Tilemap>();
+        Tilemap surfaceTop2 = GameObject.Find("SurfaceTop2")?.GetComponent<Tilemap>();
+        if (naturalElementManager == null)
+        {
+            Debug.LogError("NaturalElementManager non trouvé dans la scène !");
+            return;
+        }
+        if (surfaceTop == null)
+        {
+            Debug.LogError("La Tilemap 'SurfaceTop' est introuvable !");
+            return;
+        }
+        if (surfaceTop2 == null)
+        {
+            Debug.LogError("La Tilemap 'SurfaceTop2' est introuvable !");
+            return;
+        }
 
         // Initialisation du dictionnaire
         elementTypeActions = new Dictionary<NaturalElementType, Action<Vector3Int, Tilemap, NaturalElement>>
         {
             { NaturalElementType.Tree, (gridPosition, grid, elementData) =>
                 {
-                    if (elementData.treeSprite != null && elementData.treeSprite.Length > 0)
+                    if (elementData.treeSprite != null && elementData.treeSprite.Length >= 3)
                     {
                         grid.SetTile(gridPosition, elementData.treeSprite[0]);
+                        surfaceTop.SetTile(gridPosition + Vector3Int.up, elementData.treeSprite[1]);
+                        surfaceTop2.SetTile(gridPosition + Vector3Int.up * 2, elementData.treeSprite[2]);
+                    }
+                    else
+                    {
+                        Debug.LogError("Les sprites pour l'arbre sont incomplets !");
                     }
                 }
             },
