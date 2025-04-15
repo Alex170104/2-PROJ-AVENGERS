@@ -67,12 +67,7 @@ namespace Worker
             return new Vector3(x, y, 0f);
         }
 
-        public void StartWaitAfterCut(IEnumerator coroutine)
-        {
-            StartCoroutine(coroutine);
-        }
-        
-        public void StartWaitAfterDeposit(IEnumerator coroutine)
+        public void StartWait(IEnumerator coroutine)
         {
             StartCoroutine(coroutine);
         }

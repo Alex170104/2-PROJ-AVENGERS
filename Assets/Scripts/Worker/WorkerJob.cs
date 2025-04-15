@@ -43,7 +43,7 @@ namespace Worker
                 case BuildingType.StoneQuarry:
                     return buildingInstance.workerStoneQuarryRequired;
                 case BuildingType.Inventory:
-                    return buildingInstance.workerInventoryRequired;
+                    return 0;
                 case BuildingType.FarmBerry:
                     return buildingInstance.workerFarmBerryRequired;
                 case BuildingType.House:
@@ -56,7 +56,7 @@ namespace Worker
         public void AssignWorkersToBuilding(BuildingInstance buildingInstance)
         {
             
-            if (buildingInstance.building.Type == BuildingType.House)
+            if (buildingInstance.building.Type == BuildingType.House || buildingInstance.building.Type == BuildingType.Inventory)
             {
                 return;
             }

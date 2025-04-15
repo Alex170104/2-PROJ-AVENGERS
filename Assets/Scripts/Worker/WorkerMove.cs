@@ -85,7 +85,6 @@ namespace Worker
                         worker.OnArrivalAction = null;
                     }
                 }
-                
             }
             else
             {

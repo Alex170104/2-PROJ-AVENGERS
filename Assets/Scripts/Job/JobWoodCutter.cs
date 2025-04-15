@@ -26,6 +26,11 @@ public class JobWoodCutter : MonoBehaviour
         {
             mapManager = FindObjectOfType<MapManager>();
         }
+        
+        if (buildingManager == null)
+        {
+            buildingManager = FindObjectOfType<BuildingManager>();
+        }
     }
 
 
@@ -37,14 +42,21 @@ public class JobWoodCutter : MonoBehaviour
                 CutTrees(worker);
                 break;
             
+            case WorkerState.Transporting:
+                if (worker.assignedBuilding.woodStorage > 0)
+                {
+                    TransportWood(worker);
+                }
+                break;
+            
             case WorkerState.Pending:
                 if (worker.targetPosition == worker.assignedBuilding.transform.position && worker.isCutter)
                 {
                     worker.state = WorkerState.Cutting;
                 }
-                else if (worker.isTransporter)
+                else if (worker.targetPosition == worker.assignedBuilding.transform.position && worker.isTransporter)
                 {
-                    
+                    worker.state = WorkerState.Transporting;
                 }
                 else
                 {
@@ -63,63 +75,36 @@ public class JobWoodCutter : MonoBehaviour
         // Vérifier si le worker a un bâtiment assigné et s'il s'agit d'un WoodCutter
         if (worker.assignedBuilding != null && worker.assignedBuilding.building.Type == BuildingType.WoodCutter)
         {
+            Debug.Log("Transporter le bois vers l'inventory");
             // Trouver l'inventory le plus proche
-            var closestInventory = buildingManager.buildings
+            var inventories = buildingManager.buildings
                 .Where(b => b.building.Type == BuildingType.Inventory)
-                .OrderBy(b => Vector3.Distance(worker.assignedBuilding.position, b.position))
-                .FirstOrDefault();
+                .ToList();
 
-            if (closestInventory != null)
+            if (inventories.Count == 0)
             {
-                Debug.Log($"Worker {worker.name} transporte le bois vers l'inventory {closestInventory.name}.");
-                worker.targetPosition = closestInventory.position;
-                int woodToTransport = Mathf.Min(worker.maxCapacityResource, worker.assignedBuilding.inventoryStorageWOOD);
-                worker.capacityResource = woodToTransport;
-                worker.isOnPurpose = true;
-                worker.stayDuration = 0.5f * woodToTransport;
-                
-                // DepositWood(worker, closestInventory);
+                return;
             }
-            else
+            
+            var inventory = inventories.OrderBy(t => Vector3.Distance(worker.assignedBuilding.transform.position, t.transform.position)).First();
+            worker.targetPosition = inventory.position;
+            worker.state = WorkerState.Moving;
+            
+            int woodToTransport = Mathf.Min(worker.maxCapacityResource, worker.assignedBuilding.woodStorage);
+            worker.assignedBuilding.woodStorage -= woodToTransport;
+            worker.capacityResource += woodToTransport;
+            
+            worker.OnArrivalAction = (w) =>
             {
-                Debug.LogWarning($"❌ Aucun inventory trouvé pour le worker {worker.name}.");
-            }
+                Debug.Log($"📦 {w.name} dépose le bois dans l'inventory {inventory.name}");
+                WorkerManager.Instance.StartWait(WaitAfterDepositInInventory(w, inventory));
+            };
         }
         else
         {
             Debug.Log($"Worker {worker.name} n'a pas de bâtiment assigné pour transporter le bois.");
         }
     }
-    
-    // private void DepositWood(WorkerInstance worker, BuildingInstance closestInventory)
-    // {
-    //     if (closestInventory != null)
-    //     {
-    //         // Vérifie si le worker transporte du bois
-    //         if (worker.capacityResource > 0)
-    //         {
-    //             // Ajoute le bois transporté par le worker à l'inventaire
-    //             closestInventory.inventoryStorageWOOD += worker.capacityResource;
-    //
-    //             Debug.Log($"✅ Worker {worker.name} a déposé {worker.capacityResource} bois dans l'inventory {closestInventory.name}.");
-    //
-    //             // Réinitialise la quantité de bois transportée par le worker
-    //             worker.capacityResource = 0;
-    //
-    //             // Met à jour l'état du worker
-    //             worker.isOnPurpose = false;
-    //         }
-    //         else
-    //         {
-    //             Debug.LogWarning($"❌ Worker {worker.name} n'a pas de bois à déposer.");
-    //         }
-    //     }
-    //     else
-    //     {
-    //         Debug.LogError($"❌ Aucun inventory valide pour déposer le bois.");
-    //     }
-    // }
-
 
     public void CutTrees(WorkerInstance worker)
     {
@@ -130,8 +115,13 @@ public class JobWoodCutter : MonoBehaviour
             .Where(e => e.naturalElement.Type == NaturalElementType.Tree)
             .ToList();
 
+        if (trees.Count == 0)
+        {
+            return;
+        }
+
         // Envoyer le worker vers le premier arbre trouvé
-        var tree = trees.First();
+        var tree = trees.OrderBy(t => Vector3.Distance(worker.assignedBuilding.transform.position, t.transform.position)).First();
         worker.targetPosition = tree.transform.position;
         worker.state = WorkerState.Moving;
         worker.currentNaturalElementTarget = tree;
@@ -139,7 +129,7 @@ public class JobWoodCutter : MonoBehaviour
         worker.OnArrivalAction = (w) =>
         {
             Debug.Log($"🪓 {w.name} coupe l’arbre");
-            WorkerManager.Instance.StartWaitAfterCut(WaitAfterCut(w));
+            WorkerManager.Instance.StartWait(WaitAfterCut(w));
         };
         Debug.Log($"🌲 Worker {worker.name} se dirige vers l’arbre à {tree.transform.position}");
     }
@@ -153,7 +143,15 @@ public class JobWoodCutter : MonoBehaviour
         worker.OnArrivalAction = (w) =>
         {
             Debug.Log($"📦 {w.name} dépose le bois");
-            WorkerManager.Instance.StartWaitAfterDeposit(WaitAfterDeposit(w));
+            if (worker.isCutter)
+            {
+                WorkerManager.Instance.StartWait(WaitAfterDepositWoodCutter(w));
+            }
+            else if (worker.isTransporter)
+            {
+                WorkerManager.Instance.StartWait(WaitBeforeTransporting(w));
+            }
+            
         };
     }
     
@@ -175,7 +173,7 @@ public class JobWoodCutter : MonoBehaviour
         w.currentNaturalElementTarget = null;
     }
     
-    private IEnumerator WaitAfterDeposit(WorkerInstance w)
+    private IEnumerator WaitAfterDepositWoodCutter(WorkerInstance w)
     {
         Debug.Log("Coroutine lancée !");
         w.state = WorkerState.Busy;
@@ -183,6 +181,23 @@ public class JobWoodCutter : MonoBehaviour
         w.state = WorkerState.Pending;
         w.assignedBuilding.woodStorage += w.capacityResource;
         w.capacityResource = 0;
+    }
+    
+    private IEnumerator WaitAfterDepositInInventory(WorkerInstance w, BuildingInstance closestInventory)
+    {
+        Debug.Log("Coroutine lancée !");
+        w.state = WorkerState.Busy;
+        yield return new WaitForSeconds(2f);
+        w.state = WorkerState.Pending;
+        closestInventory.inventoryStorageWOOD += w.capacityResource;
+        w.capacityResource = 0;
+    }
+    
+    private IEnumerator WaitBeforeTransporting(WorkerInstance w)
+    {
+        w.state = WorkerState.Busy;
+        yield return new WaitForSeconds(2f);
+        w.state = WorkerState.Pending;
     }
     
     
