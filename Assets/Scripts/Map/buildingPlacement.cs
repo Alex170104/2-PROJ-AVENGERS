@@ -9,41 +9,59 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 
 public class buildingPlacement : MonoBehaviour
-{ 
+{
     [SerializeField] private GameObject buildingPrefab;
     [SerializeField] private BuildingManager buildingManager;
     [SerializeField] private RessourceManager _ressourceManager;
     [SerializeField] private tilesType tilesType;
     [SerializeField] private placementNaturalElement placementNaturalElement;
     [SerializeField] private icones _icones;
-    private Dictionary<BuildingType, Action<GameObject>> buildingTypeActions;
+    private infoTiles infoTiles;
     
+    private Dictionary<BuildingType, Action<Tilemap, Vector3Int, Building>> buildingTypeActions;
+
     private int availableWood = 100;
     private int buildingCounter = 0;
-    
+
 
     private void Awake()
     {
+
         _ressourceManager = FindObjectOfType<RessourceManager>();
         _icones = FindObjectOfType<icones>();
         buildingManager = FindObjectOfType<BuildingManager>();
-
-        // Initialize the dictionary
-        buildingTypeActions = new Dictionary<BuildingType, Action<GameObject>>
+        InitializeResources();
+        buildingTypeActions = new Dictionary<BuildingType, Action<Tilemap, Vector3Int, Building>>
         {
-            { BuildingType.WoodCutter, building => AddToList(ref _ressourceManager.woodCuttersList, building) },
-            { BuildingType.StoneQuarry, building => AddToList(ref _ressourceManager.stoneQuarriesList, building) },
-            { BuildingType.Inventory, building => AddToList(ref _ressourceManager.inventoriesList, building) },
-            { BuildingType.House, building => AddToList(ref _ressourceManager.housesList, building) },
-            { BuildingType.FarmBerry, building => AddToList(ref _ressourceManager.berryFarmsList, building) }
+            {
+                BuildingType.WoodCutter,
+                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.woodCutterSprite)
+            },
+            {
+                BuildingType.StoneQuarry,
+                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.stoneQuarrySprite)
+            },
+            {
+                BuildingType.Inventory,
+                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.inventorySprite)
+            },
+            {
+                BuildingType.House,
+                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.houseSprite)
+            },
+            {
+                BuildingType.FarmBerry,
+                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.berryFarmSprite)
+            }
         };
     }
 
-    private void addGameObject(Building buildingData, GameObject newBuilding)
+
+    private void addGameObject(Building buildingData, Tilemap grid, Vector3Int gridPosition)
     {
         if (buildingTypeActions.TryGetValue(buildingData.Type, out var action))
         {
-            action.Invoke(newBuilding);
+            action.Invoke(grid, gridPosition, buildingData);
         }
         else
         {
@@ -51,36 +69,43 @@ public class buildingPlacement : MonoBehaviour
         }
     }
 
-    private void AddToList(ref GameObject[] list, GameObject newBuilding)
-    {
-        if (_ressourceManager != null)
-        {
-            Array.Resize(ref list, list.Length + 1);
-            list[list.Length - 1] = newBuilding;
-        }
-    }
-    
     private void InitializeResources()
     {
         if (buildingManager == null)
         {
             buildingManager = gameObject.AddComponent<BuildingManager>();
         }
+
         buildingManager.StartGeneratingResources();
     }
 
     public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Tilemap grid)
     {
-        if (isPlacable(gridPosition, buildingData, grid) == false)
+        if (buildingPrefab == null)
         {
-            Debug.LogError("❌ Impossible de placer le bâtiment !");
+            Debug.LogError("Aucun prefab assigné à 'buildingPrefab' !");
             return;
         }
-        // Check if there is enough population to place the building
-        var checkPopulation = buildingManager.CheckPopulation();
+        if (infoTiles.GetBuildingInstanceAtPosition(gridPosition))
+        {
+            Debug.LogError("Un bâtiment existe déjà à cette position !");
+            return;
+        }
+        if (infoTiles.GetNaturalElementAtPosition(gridPosition))
+        {
+            Debug.LogError("Un élément naturel existe déjà à cette position !");
+            return;
+        }
+        
+        // Check if the required resources are available
+        if (!HasRequiredResources(buildingData))
+        {
+            Debug.LogError("❌ Pas assez de ressources pour placer ce bâtiment !");
+            return;
+        }
+        
         grid.SetTile(gridPosition, null);
-        Vector2 worldPosition =
-            grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
+        Vector2 worldPosition = grid.CellToWorld(gridPosition);
         GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
 
         newBuilding.name = $"{_icones.GetBuildingIcon(buildingData.name)}{buildingData.name}_{buildingCounter++}";
@@ -91,10 +116,7 @@ public class buildingPlacement : MonoBehaviour
             instance.Init(buildingData, gridPosition);
             buildingManager.AddBuilding(instance);
 
-            // Add the building to the RessourceManager
-            addGameObject(buildingData, newBuilding);
-
-            // Add the building to the tilemap
+            addGameObject(buildingData, grid, gridPosition);
             addTilemap(buildingData, grid, gridPosition, instance);
 
             InitializeResources();
@@ -105,7 +127,9 @@ public class buildingPlacement : MonoBehaviour
         }
     }
 
-    private bool isPlacable(Vector3Int gridPosition, Building buildingData, Tilemap grid)
+
+
+    public bool isPlacable(Vector3Int gridPosition, Building buildingData, Tilemap grid)
     {
         if (buildingPrefab == null)
         {
@@ -115,60 +139,35 @@ public class buildingPlacement : MonoBehaviour
         if (IsBuildingAtPosition(gridPosition))
         {
             Debug.LogError("Un bâtiment existe déjà à cette position !");
-            return false ;
+            return false;
         }
         if (!HasRequiredResources(buildingData))
         {
             Debug.LogError("❌ Pas assez de ressources pour placer ce bâtiment !");
-            return false ;
+            return false;
         }
 
         return true;
     }
     private void addTilemap(Building buildingData, Tilemap grid, Vector3Int gridPosition, BuildingInstance instance)
     {
-        
-        switch (buildingData.Type)
+        if (buildingTypeActions.TryGetValue(buildingData.Type, out var action))
         {
-            case BuildingType.WoodCutter:
-                if (buildingData.woodCutterSprite != null && buildingData.woodCutterSprite.Length > 0)
-                {
-                    grid.SetTile(gridPosition, buildingData.woodCutterSprite[0]);
-                }
-                break;
-            case BuildingType.StoneQuarry:
-                if (buildingData.stoneQuarrySprite != null && buildingData.stoneQuarrySprite.Length > 0)
-                {
-                    grid.SetTile(gridPosition, buildingData.stoneQuarrySprite[0]);
-                }
-                break;
-            case BuildingType.Inventory:
-                if (buildingData.inventorySprite != null && buildingData.inventorySprite.Length > 0)
-                {
-                    grid.SetTile(gridPosition, buildingData.inventorySprite[0]);
-                }
-                break;
-            case BuildingType.House:
-                if (buildingData.houseSprite != null && buildingData.houseSprite.Length > 0)
-                {
-                    grid.SetTile(gridPosition, buildingData.houseSprite[0]);
-                    // SpawnWorkers(buildingData, gridPosition, instance);
-                }
-                break;
-            case BuildingType.FarmBerry:
-                if (buildingData.berryFarmSprite != null && buildingData.berryFarmSprite.Length > 0)
-                {
-                    grid.SetTile(gridPosition, buildingData.berryFarmSprite[0]);
-                }
-                break;
-            case BuildingType.Campfire:
-                if (buildingData.campfireSprite != null && buildingData.campfireSprite.Length > 0)
-                {
-                    grid.SetTile(gridPosition, buildingData.campfireSprite[0]);
-                }
-                break;
+            action.Invoke(grid, gridPosition, buildingData); // Exécute l'action associée au type de bâtiment
+            StartCoroutine(CompleteBuildingConstruction(instance));
         }
-        StartCoroutine(CompleteBuildingConstruction(instance));
+        else
+        {
+            Debug.LogError($"Building type '{buildingData.Type}' is not supported!");
+        }
+    }
+
+    private void AddTile(Tilemap grid, Vector3Int gridPosition, TileBase[] sprites)
+    {
+        if (sprites != null && sprites.Length > 0)
+        {
+            grid.SetTile(gridPosition, sprites[0]);
+        }
     }
 
 

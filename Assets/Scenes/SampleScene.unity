@@ -250,7 +250,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   allQuests:
-  - {fileID: 11400000, guid: 2e93a583c1868d54cb6f1ccb8de5a5e8, type: 2}
+  - {fileID: 11400000, guid: 0c4e07ccc1ea6124580bd4ac4bce188c, type: 2}
+  - {fileID: 11400000, guid: d9e4b71bb4dac964a9fd0378489cb451, type: 2}
+  activeQuests: []
+  completedQuests: []
+  objectivePrefab: {fileID: 6599856473645800784, guid: 7d3b1375fd6fc04489bc7561e330e51b, type: 3}
+  currentLevel: 0
 --- !u!4 &352385425
 Transform:
   m_ObjectHideFlags: 0

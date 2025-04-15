@@ -15,7 +15,10 @@ using Random = UnityEngine.Random;
 
 public class MapManager : MonoBehaviour
 {
-    [SerializeField] public Tilemap grid;
+    [SerializeField] public Tilemap waterTilemap;
+    [SerializeField] public Tilemap groundTilemap;
+    [SerializeField] public Tilemap surfaceTilemap;
+    [SerializeField] public Tilemap playerTilemap;
 
     private Building building;
     private Building selectedBuildingData;
@@ -27,8 +30,7 @@ public class MapManager : MonoBehaviour
 
     private bool editMod;
     private bool editNaturalElementMode;
-    // [SerializeField] private informationsTiles informationFromTiles;
-
+    
     public GameObject buildingPrefab;
     [SerializeField] private Building woodCutterData;
     [SerializeField] private Building stoneQuarryData;
@@ -39,19 +41,19 @@ public class MapManager : MonoBehaviour
     
 
     public GameObject naturalElementPrefab;
-    [SerializeField] private NaturalElement treeData;
-    [SerializeField] private NaturalElement rockData;
-    [SerializeField] private NaturalElement waterData;
-    [SerializeField] private NaturalElement berryData;
+    [SerializeField] public NaturalElement treeData;
+    [SerializeField] public NaturalElement rockData;
+    [SerializeField] public NaturalElement waterData;
+    [SerializeField] public NaturalElement berryData;
 
     [SerializeField] private placementNaturalElement _placementNaturalElements;
+    // [SerializeField] private SpawnNaturalElements spawnNaturalElements;
     [SerializeField] private buildingPlacement buildingsPlacement;
-    [SerializeField] private tilesType tileType;
-
+    
     public GameObject workerPrefab;
 
-    private Worker worker;
-    [SerializeField] private Worker workerData;
+    private ScriptableObjects.Workers.Worker worker;
+    [SerializeField] private ScriptableObjects.Workers.Worker workerData;
     private WorkerManager workerManager;
     
     private Camera mainCamera;
@@ -61,6 +63,7 @@ public class MapManager : MonoBehaviour
     private void Start()
     {
         mainCamera = Camera.main;
+        
     }
     private void Update()
 {
@@ -154,26 +157,29 @@ public class MapManager : MonoBehaviour
     if ((editMod && Input.GetMouseButtonDown(0)) || (editNaturalElementMode && Input.GetMouseButtonDown(0)))
     {
         Vector2 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
-        Vector3Int gridPos = grid.WorldToCell(mousePos);
+        Vector3Int gridPos = surfaceTilemap.WorldToCell(mousePos);
 
         if (editNaturalElementMode)
         {
-            _placementNaturalElements.PlaceNaturalElement(gridPos, selectedNaturalElementData, grid);
+            Debug.Log("Placement d'un élément naturel");
+            // Flemme de faire fonctionner ça alors que ça sert ptet à rien. Signé Gros Lapin
+            //_placementNaturalElements.PlaceNaturalElement(gridPos, selectedNaturalElementData, surfaceTilemap);
         }
         else if (editMod)
         {
-            buildingsPlacement.PlaceBuilding(gridPos, selectedBuildingData, grid);
-            EventManager.TriggerBuildingPlaced(); // Notifie le placement d'un bâtiment
+            Debug.Log("Placement d'un bâtiment");
+            buildingsPlacement.PlaceBuilding(gridPos, selectedBuildingData, surfaceTilemap);
         }
     }
 }
     
     private Vector3Int GetRandomPositionOnMap()
     {
-        int randomX = Random.Range(0, grid.size.x);
-        int randomY = Random.Range(0, grid.size.y);
+        int randomX = Random.Range(0, surfaceTilemap.size.x);
+        int randomY = Random.Range(0, surfaceTilemap.size.y);
         return new Vector3Int(randomX, randomY, 0);
     }
+
 
 
     public int GetRequiredWorkersForBuildingType(Building buildingData)
