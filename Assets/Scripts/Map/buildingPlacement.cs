@@ -16,7 +16,7 @@ public class buildingPlacement : MonoBehaviour
     [SerializeField] private tilesType tilesType;
     [SerializeField] private placementNaturalElement placementNaturalElement;
     [SerializeField] private icones _icones;
-    private infoTiles infoTiles;
+
     
     private Dictionary<BuildingType, Action<Tilemap, Vector3Int, Building>> buildingTypeActions;
 
@@ -81,29 +81,6 @@ public class buildingPlacement : MonoBehaviour
 
     public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Tilemap grid)
     {
-        if (buildingPrefab == null)
-        {
-            Debug.LogError("Aucun prefab assigné à 'buildingPrefab' !");
-            return;
-        }
-        if (infoTiles.GetBuildingInstanceAtPosition(gridPosition))
-        {
-            Debug.LogError("Un bâtiment existe déjà à cette position !");
-            return;
-        }
-        if (infoTiles.GetNaturalElementAtPosition(gridPosition))
-        {
-            Debug.LogError("Un élément naturel existe déjà à cette position !");
-            return;
-        }
-        
-        // Check if the required resources are available
-        if (!HasRequiredResources(buildingData))
-        {
-            Debug.LogError("❌ Pas assez de ressources pour placer ce bâtiment !");
-            return;
-        }
-        
         grid.SetTile(gridPosition, null);
         Vector2 worldPosition = grid.CellToWorld(gridPosition);
         GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
