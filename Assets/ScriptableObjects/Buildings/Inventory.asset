@@ -21,6 +21,7 @@ MonoBehaviour:
   woodPerSecond: 0
   woodStorage: 0
   maxWoodStorage: 0
+  requiredWoodWoodCutter: 0
   woodCutterSprite:
   - {fileID: 0}
   workerStoneQuarry: 0
@@ -31,14 +32,24 @@ MonoBehaviour:
   stoneQuarrySprite:
   - {fileID: 0}
   workerInventory: 0
-  workerInventoryRequired: 1
+  workerInventoryRequired: 0
   totalWood: 0
   totalStone: 0
   maxStorage: 1000
+  productionWorkerArrived: 0
   inventorySprite:
   - {fileID: 11400000, guid: 78dcd34bf18ee884a93ddb9c2d5d0aab, type: 2}
-  population: 0
+  currentPopulation: 0
   maxPopulation: 0
+  workerHouseRequired: 0
+  requiredWoodHouse: 0
+  berryStorageHouse: 0
   houseSprite:
   - {fileID: 0}
   campfireSprite: []
+  workerFarmBerry: 0
+  workerFarmBerryRequired: 0
+  berryPerSecond: 0
+  berryStorage: 0
+  maxBerryStorage: 0
+  berryFarmSprite: []

@@ -7,6 +7,18 @@ using Worker;
 
 namespace Scripts
 {
+    public enum WorkerState
+    {
+        Idle,
+        Moving,
+        Working,
+        Pending,
+        Returning,
+        Busy,
+        Transporting
+        
+    }
+    
     public class WorkerInstance : MonoBehaviour
     {
         public ScriptableObjects.Workers.Worker worker;
@@ -33,7 +45,10 @@ namespace Scripts
         public float stayDuration;
         public bool isOnPurpose;
         public bool isTransporter;
-        public bool isCutter;
+        public bool isWorker;
+        public WorkerState state;
+        public Action<WorkerInstance> OnArrivalAction;
+        public NaturalElementInstance currentNaturalElementTarget;
         
         public Vector3 targetPosition;
         public float moveSpeed;
@@ -66,7 +81,6 @@ namespace Scripts
             maxCapacityResource = workerdata.maxCapacityResource;
             speed = workerdata.speed;
             moveSpeed = speed * 2;
-            
             
             position = gridPosition;
             assignedHouse = house;

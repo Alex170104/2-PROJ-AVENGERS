@@ -1,5 +1,3 @@
-using System;
-using System.Linq;
 using Scripts;
 using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
@@ -13,6 +11,7 @@ namespace Worker
         private Building building;
         
         private JobWoodCutter jobWoodCutter;
+        private JobStoneQuarry jobStoneQuarry;
 
         private void Start()
         {
@@ -20,6 +19,21 @@ namespace Worker
             {
                 workerManager = FindObjectOfType<WorkerManager>();
             }
+
+            if (jobWoodCutter == null)
+            {
+                jobWoodCutter = FindObjectOfType<JobWoodCutter>();
+            }
+            
+            if (jobStoneQuarry == null)
+            {
+                jobStoneQuarry = FindObjectOfType<JobStoneQuarry>();
+            }
+        }
+        
+        private void Update()
+        {
+            CheckAllWorkersJobs();
         }
 
 
@@ -32,7 +46,7 @@ namespace Worker
                 case BuildingType.StoneQuarry:
                     return buildingInstance.workerStoneQuarryRequired;
                 case BuildingType.Inventory:
-                    return buildingInstance.workerInventoryRequired;
+                    return 0;
                 case BuildingType.FarmBerry:
                     return buildingInstance.workerFarmBerryRequired;
                 case BuildingType.House:
@@ -44,9 +58,14 @@ namespace Worker
         
         public void AssignWorkersToBuilding(BuildingInstance buildingInstance)
         {
+            
+            if (buildingInstance.building.Type == BuildingType.House || buildingInstance.building.Type == BuildingType.Inventory)
+            {
+                return;
+            }
             int requiredWorkers = requiredWorker(buildingInstance);
             int assignedWorkers = 0;
-            bool assignAsCutter = true; // Variable pour alterner entre Cutter et Transporter
+            bool assignAsWorker = true; // Variable pour alterner entre Cutter et Transporter
 
             foreach (var worker in workerManager.workers)
             {
@@ -56,18 +75,19 @@ namespace Worker
                     worker.job = buildingInstance;
                     worker.assignedBuilding = buildingInstance;
                     worker.targetPosition = buildingInstance.position;
-                    worker.isOnPurpose = true;
-                    worker.stayDuration = 2f;
                     
-                    if (buildingInstance.building.Type == BuildingType.WoodCutter)
+                    if (buildingInstance.building.Type == BuildingType.WoodCutter || 
+                        buildingInstance.building.Type == BuildingType.StoneQuarry)
                     {
-                        worker.isCutter = assignAsCutter;
-                        worker.isTransporter = !assignAsCutter;
-                        assignAsCutter = !assignAsCutter; // Alterne pour le prochain worker
+                        worker.isWorker = assignAsWorker;
+                        worker.isTransporter = !assignAsWorker;
+                        assignAsWorker = !assignAsWorker; // Alterne pour le prochain worker
+
+                        worker.state = WorkerState.Moving;
                     }
                     else
                     {
-                        worker.isCutter = false;
+                        worker.isWorker = false;
                         worker.isTransporter = false;
                     }
 
@@ -95,63 +115,24 @@ namespace Worker
                 {
                     HandleWorkerJob(worker);
                 }
-                else
-                {
-                    Debug.Log($"Worker {worker.name} n'a pas de job assigné.");
-                }
             }
         }
         
         public void HandleWorkerJob(WorkerInstance worker)
         {
-            if (worker.job == null)
-            {
-                Debug.Log($"Worker {worker.name} n'a pas de job assigné.");
-                return;
-            }
-
             switch (worker.job.building.Type)
             {
                 case BuildingType.WoodCutter:
-                    HandleWoodcutterJob(worker);
+                    jobWoodCutter.HandleWoodcutterJob(worker);
                     break;
                 case BuildingType.StoneQuarry:
-                    HandleMinerJob(worker);
+                    jobStoneQuarry.HandleStoneQuarryJob(worker);
                     break;
                 case BuildingType.FarmBerry:
                     HandleFarmerJob(worker);
                     break;
-                default:
-                    Debug.Log($"Job non reconnu pour le worker {worker.name} : {worker.job.building.Type}");
-                    break;
             }
         }
-
-        private void HandleWoodcutterJob(WorkerInstance worker)
-        {
-            Debug.Log($"Worker {worker.name} effectue le job de Woodcutter.");
-            if (worker.isTransporter)
-            {
-                Debug.Log($"Worker {worker.name} transporte le bois.");
-                jobWoodCutter.TransportWood(worker);
-            }
-            else if (worker.isCutter)
-            {
-                Debug.Log($"Worker {worker.name} coupe du bois.");
-                jobWoodCutter.CutTrees(worker);
-            }
-        }
-        
-        
-        
-        
-        
-        private void HandleMinerJob(WorkerInstance worker)
-        {
-            Debug.Log($"Worker {worker.name} effectue le job de Miner.");
-            // Logique spécifique au Miner
-        }
-
         private void HandleFarmerJob(WorkerInstance worker)
         {
             Debug.Log($"Worker {worker.name} effectue le job de Farmer.");

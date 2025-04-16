@@ -45,4 +45,15 @@ public class SpawnNaturalElements : MonoBehaviour
             possiblePositions.RemoveAt(randomIndex);
         }
     }
+    
+    public void SpawnRocks(int numberOfRocks)
+    {
+        for (int i = 0; i < numberOfRocks; i++)
+        {
+            int randomX = Random.Range(-10, 10);
+            int randomY = Random.Range(-10, 10);
+            Vector3Int rockPosition = new Vector3Int(randomX, randomY, 0);
+            placementNaturalElement.PlaceNaturalElement(rockPosition, mapManager.rockData, mapManager.surfaceTilemap);
+        }
+    }
 }

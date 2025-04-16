@@ -42,7 +42,6 @@ public class buildingPlacement : MonoBehaviour
         _ressourceManager = FindObjectOfType<RessourceManager>();
         _icones = FindObjectOfType<icones>();
         buildingManager = FindObjectOfType<BuildingManager>();
-        InitializeResources();
         buildingTypeActions = new Dictionary<BuildingType, Action<Tilemap, Vector3Int, Building>>
         {
             {
@@ -67,8 +66,8 @@ public class buildingPlacement : MonoBehaviour
             }
         };
     }
-
-
+    
+    
     private void addGameObject(Building buildingData, Tilemap grid, Vector3Int gridPosition)
     {
         if (buildingTypeActions.TryGetValue(buildingData.Type, out var action))
@@ -81,14 +80,6 @@ public class buildingPlacement : MonoBehaviour
         }
     }
     
-    private void InitializeResources()
-    {
-        if (buildingManager == null)
-        {
-            buildingManager = gameObject.AddComponent<BuildingManager>();
-        }
-        buildingManager.StartGeneratingResources();
-    }
     
     public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Tilemap grid)
     {
@@ -108,15 +99,6 @@ public class buildingPlacement : MonoBehaviour
             return;
         }
         
-        // Check if the required resources are available
-        if (!HasRequiredResources(buildingData))
-        {
-            Debug.Log("❌ Pas assez de ressources pour placer ce bâtiment !");
-            return;
-        }
-
-        // Check if there is enough population to place the building
-        var checkPopulation = buildingManager.CheckPopulation();
         grid.SetTile(gridPosition, null);
         Vector2 worldPosition = grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
         GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
@@ -132,8 +114,6 @@ public class buildingPlacement : MonoBehaviour
             addGameObject(buildingData, grid, gridPosition);
             addTilemap(buildingData, grid, gridPosition, instance);
             workerJob.AssignWorkersToBuilding(instance);
-            
-            InitializeResources();
         }
         else
         {
@@ -162,19 +142,6 @@ public class buildingPlacement : MonoBehaviour
         }
     }
     
- private bool HasRequiredResources(Building buildingData)
-    {
-        // switch (buildingData.Type)
-        // {
-        //     case BuildingType.WoodCutter:
-        //         return availableWood >= buildingData.requiredWood;
-        //     case BuildingType.House:
-        //         return availableWood >= buildingData.requiredWood;
-        //     default:
-                return true;
-        // }
-    }
-
 
     private IEnumerator CompleteBuildingConstruction(BuildingInstance instance)
     {

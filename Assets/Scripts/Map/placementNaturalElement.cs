@@ -123,6 +123,7 @@ public class placementNaturalElement : MonoBehaviour
         if (instance != null)
         {
             instance.Init(elementData, gridPosition);
+            naturalElementManager.AddNaturalElement(instance);
 
             // Appel de l'action associée au type d'élément
             if (elementTypeActions.TryGetValue(elementData.Type, out var action))
