@@ -67,7 +67,7 @@ public class buildingPlacement : MonoBehaviour
         }
 
         // Check if there is enough population to place the building
-        var checkPopulation = buildingManager.CheckPopulation();
+        // var checkPopulation = buildingManager.CheckPopulation();
         grid.SetTile(gridPosition, null);
         Vector2 worldPosition = grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
         GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);

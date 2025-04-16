@@ -223,6 +223,7 @@ public class JobWoodCutter : MonoBehaviour
         yield return new WaitForSeconds(w.stayDuration);
         w.state = WorkerState.Pending;
         w.assignedBuilding.woodStorage += w.capacityResource;
+        buildingManager.AddXP(w.assignedBuilding, w.capacityResource);
         w.capacityResource = 0;
     }
     

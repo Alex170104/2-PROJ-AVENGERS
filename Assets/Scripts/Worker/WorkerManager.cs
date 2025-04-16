@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Scripts;
 using Scripts.Natural_Element;
 using Scripts.Population;
@@ -31,6 +32,11 @@ namespace Worker
         public List<WorkerInstance> GetWorkers()
         {
             return workers;
+        }
+
+        public WorkerInstance GetAvailableWorker()
+        {
+            return workers.FirstOrDefault(worker => worker.assignedBuilding == null && worker.job == null);
         }
 
         public int GetTotalWorkers()

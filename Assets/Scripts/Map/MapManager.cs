@@ -23,6 +23,7 @@ public class MapManager : MonoBehaviour
 
     private bool editMod;
     private bool editNaturalElementMode;
+    private bool infoMod;
     
     public GameObject buildingPrefab;
     [SerializeField] private Building woodCutterData;
@@ -59,6 +60,11 @@ public class MapManager : MonoBehaviour
         mainCamera = Camera.main;
         spawnNaturalElements.SpawnTrees(30);
         spawnNaturalElements.SpawnRocks(30);
+        
+        if (buildingManager == null)
+        {
+            buildingManager = FindObjectOfType<BuildingManager>();
+        }
     }
     private void Update()
     {
@@ -148,8 +154,16 @@ public class MapManager : MonoBehaviour
             editMod = true;
             Debug.Log("🍓 Mode placement: FarmBerry");
         }
+        
+        if (Input.GetKeyDown(KeyCode.LeftShift))
+        {
+            editMod = false;
+            editNaturalElementMode = false;
+            infoMod = true;
+            Debug.Log("🔍 Mode vérification: Peut-on monter de niveau ?");
+        }
 
-        if ((editMod && Input.GetMouseButtonDown(0)) || (editNaturalElementMode && Input.GetMouseButtonDown(0)))
+        if ((editMod && Input.GetMouseButtonDown(0)) || (editNaturalElementMode && Input.GetMouseButtonDown(0)) || (infoMod && Input.GetMouseButtonDown(0)))
         {
             Vector2 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
             Vector3Int gridPos = surfaceTilemap.WorldToCell(mousePos);
@@ -161,9 +175,13 @@ public class MapManager : MonoBehaviour
             }
             else if (editMod)
             {
-
                 Debug.Log("Placement d'un bâtiment");
                 buildingsPlacement.PlaceBuilding(gridPos, selectedBuildingData, surfaceTilemap);
+            }
+            else if (infoMod)
+            {
+                Debug.Log("Vérification de la possibilité de monter de niveau");
+                buildingManager.LvlUpCheck(gridPos);
             }
         }
     }

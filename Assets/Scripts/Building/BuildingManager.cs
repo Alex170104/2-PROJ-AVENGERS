@@ -11,7 +11,6 @@ public class BuildingManager : MonoBehaviour
 {
     private MapManager mapManager;
     public List<BuildingInstance> buildings = new List<BuildingInstance>();
-    private bool isGeneratingResources = false;
     private BuildingInstance inventoryBuildingInstance;
     private Building building;
     private PopulationManager populationManager;
@@ -23,312 +22,47 @@ public class BuildingManager : MonoBehaviour
         populationManager = GetComponent<PopulationManager>();
     }
     
-    public void StartGeneratingResources()
+    public BuildingInstance GetBuildingAtPosition(Vector3Int position)
     {
-        foreach (var buildingInstance in buildings)
-        {
-            Debug.Log($"Building: {buildingInstance.building.name}, Assigned Workers: {string.Join(", ", buildingInstance.assignedWorkers.Select(w => w.name))}");
-            StartGeneration(buildingInstance);
-        }
-    }
-
-    private void StartGeneration(BuildingInstance buildingInstance)
-    {
-        if (hasEnoughtWorkers(buildingInstance))
-        {
-            if (!isGeneratingResources)
-            {
-                InvokeRepeating(nameof(GenerateResources), 0f, 1f);
-                isGeneratingResources = true;
-            }
-        }
-    }
-    
-    private bool hasEnoughtWorkers(BuildingInstance buildingInstance)
-    {
-        switch (buildingInstance.building.Type)
-        {
-            case BuildingType.WoodCutter:
-                return buildingInstance.assignedWorkers.Count >= buildingInstance.workerWoodCutterRequired;
-            case BuildingType.StoneQuarry:
-                return buildingInstance.assignedWorkers.Count >= buildingInstance.workerStoneQuarryRequired;
-            case BuildingType.Inventory:
-                return buildingInstance.assignedWorkers.Count >= buildingInstance.workerInventoryRequired;
-            case BuildingType.FarmBerry:
-                return buildingInstance.assignedWorkers.Count >= buildingInstance.workerFarmBerryRequired;
-            default:
-                return false;
-        }
-    }
-    
-    private void UpdateHousePopulation(int workersAdded)
-    {
-        foreach (var buildingInstance in buildings)
-        {
-            if (buildingInstance.building.Type == BuildingType.House)
-            {
-                int populationToDeduct = Math.Min(buildingInstance.currentPopulation, workersAdded);
-                buildingInstance.currentPopulation -= populationToDeduct;
-                workersAdded -= populationToDeduct;
-                if (workersAdded <= 0)
-                {
-                    break;
-                }
-            }
-        }
-    }
-    
-    private void AddWorkers(BuildingInstance buildingInstance, ref int currentPopulation)
-    {
-        if (currentPopulation <= 0)
-        {
-            Debug.Log("❌ No population available!");
-            return;
-        }
-
-        int workersAdded = 0;
-        switch (buildingInstance.building.Type)
-        {
-            case BuildingType.WoodCutter:
-                buildingInstance.workerWoodCutter++;
-                workersAdded = 1;
-                break;
-            case BuildingType.StoneQuarry:
-                buildingInstance.workerStoneQuarry++;
-                workersAdded = 1;
-                break;
-            case BuildingType.Inventory:
-                buildingInstance.workerInventory++;
-                workersAdded = 1;
-                break;
-            case BuildingType.FarmBerry:
-                buildingInstance.workerFarmBerry++;
-                workersAdded = 1;
-                break;
-        }
-
-        currentPopulation -= workersAdded;
-        UpdateHousePopulation(workersAdded);
-    }
-
-    
-
-    private (int totalRequiredPopulation, int currentPopulation) cachedPopulation;
-    private bool isPopulationCacheValid = false;
-
-    public (int totalRequiredPopulation, int currentPopulation) CheckPopulation()
-    {
-        if (isPopulationCacheValid)
-        {
-            return cachedPopulation;
-        }
-
-        int totalRequiredPopulation = 0;
-        int currentPopulation = 0;
-
-        foreach (var buildingInstance in buildings)
-        {
-            if (buildingInstance.building.Type == BuildingType.House)
-            {
-                currentPopulation += buildingInstance.currentPopulation;
-            }
-            else
-            {
-                totalRequiredPopulation += buildingInstance.workerWoodCutterRequired - buildingInstance.workerWoodCutter;
-                totalRequiredPopulation += buildingInstance.workerStoneQuarryRequired - buildingInstance.workerStoneQuarry;
-                totalRequiredPopulation += buildingInstance.workerInventoryRequired - buildingInstance.workerInventory;
-                totalRequiredPopulation += buildingInstance.workerFarmBerryRequired - buildingInstance.workerFarmBerry;
-            }
-        }
-
-        cachedPopulation = (totalRequiredPopulation, currentPopulation);
-        isPopulationCacheValid = true;
-
-        return cachedPopulation;
-    }
-
-// Invalidate the cache when buildings or population change
-    public void InvalidatePopulationCache()
-    {
-        isPopulationCacheValid = false;
+        return buildings.FirstOrDefault(b => b.gridPosition == position);
     }
     
     public void AddBuilding(BuildingInstance buildingInstance)
     {
         buildings.Add(buildingInstance);
-        if (buildingInstance.building.Type == BuildingType.Inventory)
-        {
-            inventoryBuildingInstance = buildingInstance;
-        }
-    }
-    
-    private void GenerateResources()
-    {
-        foreach (var buildingInstance in buildings)
-        {
-            if (buildingInstance.workersArrived)
-            {
-                Debug.Log("✅ Workers arrived!");
-                switch (buildingInstance.building.Type)
-                {
-                    case BuildingType.WoodCutter:
-                        if (buildingInstance.woodStorage < buildingInstance.maxWoodStorage)
-                        {
-                            int woodGenerated = buildingInstance.building.woodPerSecond;
-                            buildingInstance.woodStorage += woodGenerated;
-                            buildingInstance.woodStorage = Mathf.Min(buildingInstance.woodStorage,
-                                buildingInstance.maxWoodStorage);
-                            AddXP(buildingInstance, woodGenerated);
-                        }
-
-                        break;
-
-                    case BuildingType.StoneQuarry:
-                        if (buildingInstance.stoneStorage < buildingInstance.maxStoneStorage)
-                        {
-                            int stoneGenerated = buildingInstance.building.stonePerSecond;
-                            buildingInstance.stoneStorage += stoneGenerated;
-                            buildingInstance.stoneStorage = Mathf.Min(buildingInstance.stoneStorage,
-                                buildingInstance.maxStoneStorage);
-                            AddXP(buildingInstance, stoneGenerated);
-                        }
-
-                        break;
-
-                    case BuildingType.FarmBerry:
-                        if (buildingInstance.berryStorage < buildingInstance.maxBerryStorage)
-                        {
-                            int berryGenerated = buildingInstance.building.berryPerSecond;
-                            buildingInstance.berryStorage += berryGenerated;
-                            buildingInstance.berryStorage = Mathf.Min(buildingInstance.berryStorage,
-                                buildingInstance.maxBerryStorage);
-                            AddXP(buildingInstance, berryGenerated);
-                        }
-
-                        break;
-                }
-            }
-        }
-
-        if (inventoryBuildingInstance != null)
-        {
-            TransferResourcesToInventory();
-        }
-    }
-    
-    private void TransferResourcesToInventory()
-    {
-        foreach (var buildingInstance in buildings)
-        {
-            if (buildingInstance.building == null)
-            {
-                Debug.LogError("❌ Building est NULL !");
-                continue;
-            }
-
-            foreach (var worker in buildingInstance.assignedWorkers)
-            {
-                switch (buildingInstance.building.Type)
-                {
-                    case BuildingType.WoodCutter:
-                        if (worker.capacityResource < worker.maxCapacityResource)
-                        {
-                            StartCoroutine(LoadResources(worker, buildingInstance));
-                        }
-                        else
-                        {
-                            worker.assignedBuilding = inventoryBuildingInstance;
-                            worker.targetPosition = new Vector3(inventoryBuildingInstance.position.x + 0.5f, inventoryBuildingInstance.position.y + 0.5f, 0);
-                            Debug.Log($"🚶 Worker is exiting {buildingInstance.building.Type} and heading to inventory.");
-                            StartCoroutine(TransferResources(worker, buildingInstance));
-                        }
-                        break;
-
-                    case BuildingType.StoneQuarry:
-                        if (buildingInstance.stoneStorage > 0)
-                        {
-                            int stoneToTransfer = Mathf.Min(buildingInstance.stoneStorage, 10);
-                            buildingInstance.stoneStorage -= stoneToTransfer;
-                            inventoryBuildingInstance.inventoryStorageSTONE += stoneToTransfer;
-                        }
-                        break;
-                    
-                    case BuildingType.FarmBerry:
-                        if (buildingInstance.berryStorage > 0)
-                        {
-                            int berryToTransfer = Mathf.Min(buildingInstance.berryStorage, 10);
-                            buildingInstance.berryStorage -= berryToTransfer;
-                            inventoryBuildingInstance.inventoryStorageBERRY += berryToTransfer;
-                        }
-                        break;
-                    
-                    case BuildingType.House:
-                        if (buildingInstance.currentPopulation > 0 && inventoryBuildingInstance.inventoryStorageBERRY > 0 && buildingInstance.berryStorageHouse < buildingInstance.currentPopulation * 5)
-                        {
-                            int berriesNeeded = buildingInstance.currentPopulation * 5;
-                            int berriesToTransfer = Mathf.Min(inventoryBuildingInstance.inventoryStorageBERRY, berriesNeeded);
-                            inventoryBuildingInstance.inventoryStorageBERRY -= berriesToTransfer;
-                            buildingInstance.berryStorageHouse += berriesToTransfer;
-                        }
-                        break;
-                }
-            }
-        }
-    }
-    
-    private IEnumerator LoadResources(WorkerInstance worker, BuildingInstance buildingInstance)
-    {
-        while (Vector3.Distance(worker.transform.position, worker.targetPosition) > 0.1f)
-        {
-            yield return null;
-        }
-        int woodToTransfer = Mathf.Min(buildingInstance.woodStorage, worker.maxCapacityResource);
-        buildingInstance.woodStorage -= woodToTransfer;
-        worker.capacityResource += woodToTransfer;
-        
-        worker.assignedBuilding = worker.job;
-        worker.targetPosition = new Vector3(worker.job.position.x + 0.5f, worker.job.position.y + 0.5f, 0);
-    }
-    
-    private IEnumerator TransferResources(WorkerInstance worker, BuildingInstance buildingInstance)
-    {
-        while (Vector3.Distance(worker.transform.position, worker.targetPosition) > 0.1f)
-        {
-            yield return null;
-        }
-        int woodToTransfer = Mathf.Min(worker.capacityResource, worker.assignedBuilding.maxInventoryStorage - worker.assignedBuilding.inventoryStorageWOOD);
-        worker.assignedBuilding.inventoryStorageWOOD += woodToTransfer;
-        worker.capacityResource -= woodToTransfer;
-        
-        worker.assignedBuilding = worker.job;
-        worker.targetPosition = new Vector3(worker.job.position.x + 0.5f, worker.job.position.y + 0.5f, 0);
     }
     
     public void AddXP(BuildingInstance buildingInstance, int amount)
     {
         buildingInstance.currentXP += amount;
-        if (CanLevelUp(buildingInstance))
-        {
-            Debug.Log($"🚀 {buildingInstance.building.name} leveled up!");
-            LevelUp(buildingInstance);
-        }
     }
     
-    private bool CanLevelUp(BuildingInstance buildingInstance)
+    public void LvlUpCheck(Vector3Int gridPos)
     {
-        if (inventoryBuildingInstance != null)
+        BuildingInstance buildingAtPosition = GetBuildingAtPosition(gridPos);
+        if (buildingAtPosition != null)
         {
-            return buildingInstance.currentXP >= buildingInstance.xpToNextLevel &&
-                   inventoryBuildingInstance.inventoryStorageWOOD >= buildingInstance.requiredWood &&
-                   inventoryBuildingInstance.inventoryStorageSTONE >= buildingInstance.requiredStone;
-
+            Debug.Log($"Bâtiment trouvé : {buildingAtPosition.name}");
+            bool canLevelUp = CanLevelUp(buildingAtPosition);
+            if (canLevelUp)
+            {
+                Debug.Log($"✅ Le bâtiment {buildingAtPosition.name} peut monter de niveau !");
+                LevelUp(buildingAtPosition);
+            }
+            else
+            {
+                Debug.Log($"❌ Le bâtiment {buildingAtPosition.name} ne peut pas monter de niveau.");
+            }
         }
         else
         {
-            return buildingInstance.currentXP >= buildingInstance.xpToNextLevel &&
-                   buildingInstance.woodStorage >= buildingInstance.requiredWood &&
-                   buildingInstance.stoneStorage >= buildingInstance.requiredStone;
+            Debug.Log("Aucun bâtiment trouvé à cette position.");
         }
+    }
+    
+    public bool CanLevelUp(BuildingInstance buildingInstance)
+    {
+        return buildingInstance.currentXP >= buildingInstance.xpToNextLevel;
     }
     
     private void LevelUp(BuildingInstance buildingInstance)
@@ -336,32 +70,19 @@ public class BuildingManager : MonoBehaviour
         buildingInstance.level++;
         buildingInstance.currentXP -= buildingInstance.xpToNextLevel;
         
-        if (inventoryBuildingInstance != null)
-        {
-            inventoryBuildingInstance.inventoryStorageWOOD = Mathf.Max(0, inventoryBuildingInstance.inventoryStorageWOOD - buildingInstance.requiredWood);
-            inventoryBuildingInstance.inventoryStorageSTONE = Mathf.Max(0, inventoryBuildingInstance.inventoryStorageSTONE - buildingInstance.requiredStone);
-        }
-        else
-        {
-            buildingInstance.woodStorage = Mathf.Max(0, buildingInstance.woodStorage - buildingInstance.requiredWood);
-            buildingInstance.stoneStorage = Mathf.Max(0, buildingInstance.stoneStorage - buildingInstance.requiredStone);
-        }
-        
         buildingInstance.xpToNextLevel = Mathf.RoundToInt(buildingInstance.xpToNextLevel * 1.5f);
         
-        buildingInstance.building.woodPerSecond += 1;
-        buildingInstance.building.maxWoodStorage += 10;
-        buildingInstance.building.stonePerSecond += 1;
-        buildingInstance.building.maxStoneStorage += 10;
-        buildingInstance.building.berryPerSecond += 1;
-        buildingInstance.building.maxBerryStorage += 10;
-        buildingInstance.building.maxStorage += 20;
-        buildingInstance.requiredWood = Mathf.RoundToInt(Mathf.Max(1, buildingInstance.requiredWood) * 1.5f);
-        buildingInstance.requiredStone = Mathf.RoundToInt(Mathf.Max(1, buildingInstance.requiredStone) * 1.5f);
-    }
-    
-    private IEnumerator WaitAndProceed(float seconds)
-    {
-        yield return new WaitForSeconds(seconds);
+        buildingInstance.workerWoodCutterRequired += 1;
+        buildingInstance.workerStoneQuarryRequired += 1;
+        buildingInstance.workerFarmBerryRequired += 1;
+        
+        buildingInstance.woodStorage += Mathf.RoundToInt(buildingInstance.woodStorage * 0.1f);
+        
+        WorkerInstance availableWorker = workerManager.GetAvailableWorker();
+        if (availableWorker != null)
+        {
+            availableWorker.assignedBuilding = buildingInstance;
+            Debug.Log($"👷 Worker assigné au WoodCutter : {availableWorker.name}");
+        }
     }
 }
