@@ -33,6 +33,7 @@ public class ButtonTextColorChanger : MonoBehaviour, IPointerEnterHandler, IPoin
         }
         
     }
+    
 
     public void OnPointerEnter(PointerEventData eventData)
     {
