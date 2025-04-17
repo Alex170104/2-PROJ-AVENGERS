@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine.UI;
 using TMPro;
 
+
 public class FilterCollector : MonoBehaviour {
     
     public RectTransform contentParent; 
