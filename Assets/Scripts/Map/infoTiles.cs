@@ -1,4 +1,4 @@
-﻿using Scripts;
+using Scripts;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
