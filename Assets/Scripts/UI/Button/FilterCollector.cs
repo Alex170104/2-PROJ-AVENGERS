@@ -19,7 +19,7 @@ public class FilterCollector : MonoBehaviour {
         
         buttonBuilding[] foundButtons = FindObjectsOfType<buttonBuilding>();
         allBuildingButtons.AddRange(foundButtons);
-        
+        CreateShowAllButton();
         foreach (buttonBuilding button in allButtons)
         {
             if (!string.IsNullOrEmpty(button.filter) && !uniqueFilters.Contains(button.filter))
@@ -84,6 +84,47 @@ public class FilterCollector : MonoBehaviour {
             }
         }
     }
+    
+    public void CreateShowAllButton()
+    {
+        GameObject buttonGO = new GameObject("ButtonShowAll", typeof(RectTransform), typeof(Button), typeof(Image));
+        buttonGO.transform.SetParent(contentParent, false);
+
+        RectTransform rt = buttonGO.GetComponent<RectTransform>();
+        rt.sizeDelta = new Vector2(300, 60);
+
+        GameObject textGO = new GameObject("ButtonText", typeof(RectTransform));
+        textGO.transform.SetParent(buttonGO.transform, false);
+
+        TextMeshProUGUI tmp = textGO.AddComponent<TextMeshProUGUI>();
+        tmp.text = "TOUT AFFICHER";
+        tmp.fontSize = 24;
+        tmp.alignment = TextAlignmentOptions.Center;
+        tmp.color = Color.black;
+
+        RectTransform textRT = textGO.GetComponent<RectTransform>();
+        textRT.anchorMin = Vector2.zero;
+        textRT.anchorMax = Vector2.one;
+        textRT.offsetMin = Vector2.zero;
+        textRT.offsetMax = Vector2.zero;
+
+        Button btn = buttonGO.GetComponent<Button>();
+        btn.onClick.AddListener(() =>
+        {
+            Debug.Log("Affichage de tous les boutons !");
+            ShowAllBuildings();
+        });
+    }
+    
+    private void ShowAllBuildings()
+    {
+        foreach (var building in allBuildingButtons)
+        {
+            building.gameObject.SetActive(true);
+        }
+    }
+
+
 
 
 }
