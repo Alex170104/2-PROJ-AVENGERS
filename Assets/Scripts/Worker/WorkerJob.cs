@@ -63,12 +63,14 @@ namespace Worker
             {
                 return;
             }
-            // int requiredWorkers = requiredWorker(buildingInstance);
-            // int assignedWorkers = 0;
-            bool assignAsWorker = true; // Variable pour alterner entre Cutter et Transporter
+            int currentWorkerCount = buildingInstance.assignedWorkers.Count;
 
             foreach (var worker in workerManager.workers)
             {
+                if (currentWorkerCount >= requiredWorker(buildingInstance))
+                {
+                    break;
+                }
                 if (worker.job == null)
                 {
                     // Assign the worker to the building
@@ -79,9 +81,9 @@ namespace Worker
                     if (buildingInstance.building.Type == BuildingType.WoodCutter || 
                         buildingInstance.building.Type == BuildingType.StoneQuarry)
                     {
-                        worker.isWorker = assignAsWorker;
-                        worker.isTransporter = !assignAsWorker;
-                        assignAsWorker = !assignAsWorker; // Alterne pour le prochain worker
+                        worker.isWorker = (currentWorkerCount % 2 == 0);
+                        worker.isTransporter = !worker.isWorker;
+                        currentWorkerCount++;
 
                         worker.state = WorkerState.Moving;
                     }
@@ -92,18 +94,8 @@ namespace Worker
                     }
 
                     buildingInstance.assignedWorkers.Add(worker);
-                    // assignedWorkers++;
-
-                    // if (assignedWorkers >= requiredWorkers)
-                    // {
-                    //     break;
-                    // }
                 }
             }
-            // if (assignedWorkers < requiredWorkers)
-            // {
-            //     Debug.LogWarning($"❌ Pas assez de travailleurs disponibles. Assignés : {assignedWorkers} / {requiredWorkers}.");
-            // }
         }
 
         

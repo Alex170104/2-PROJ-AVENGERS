@@ -122,9 +122,11 @@ public class placementNaturalElement : MonoBehaviour
         NaturalElementInstance instance = newElement.GetComponent<NaturalElementInstance>();
         if (instance != null)
         {
+            int randomYield = UnityEngine.Random.Range(elementData.minYield, elementData.maxYield);
             instance.Init(elementData, gridPosition);
+            SetYield(randomYield, instance);
             naturalElementManager.AddNaturalElement(instance);
-
+            
             // Appel de l'action associée au type d'élément
             if (elementTypeActions.TryGetValue(elementData.Type, out var action))
             {
@@ -138,6 +140,25 @@ public class placementNaturalElement : MonoBehaviour
         else
         {
             Debug.LogError("Le prefab n'a pas de composant NaturalElementInstance !");
+        }
+    }
+    
+    public void SetYield(int randomYield, NaturalElementInstance instance)
+    {
+        switch (instance.naturalElement.Type)
+        {
+            case NaturalElementType.Tree:
+                instance.naturalElement.woodYield = randomYield;
+                break;
+            case NaturalElementType.Rock:
+                instance.naturalElement.stoneYield = randomYield;
+                break;
+            case NaturalElementType.BerryBush:
+                instance.naturalElement.berryYield = randomYield;
+                break;
+            default:
+                Debug.LogError($"Type d'élément naturel '{instance.naturalElement.Type}' non pris en charge !");
+                break;
         }
     }
 }

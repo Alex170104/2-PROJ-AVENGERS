@@ -13,8 +13,11 @@ MonoBehaviour:
   m_Name: Tree
   m_EditorClassIdentifier: 
   Type: 0
-  woodYield: 2
+  maxYield: 4
+  minYield: 1
+  woodYield: 0
   berryYield: 0
+  stoneYield: 0
   treeSprite:
   - {fileID: 11400000, guid: 136570d43d250be44a3a59e8bac4fa2f, type: 2}
   - {fileID: 11400000, guid: f7a0f31f758a3d3459dd1fcb2990df30, type: 2}

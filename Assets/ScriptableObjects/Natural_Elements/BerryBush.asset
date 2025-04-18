@@ -13,8 +13,11 @@ MonoBehaviour:
   m_Name: BerryBush
   m_EditorClassIdentifier: 
   Type: 3
+  maxYield: 4
+  minYield: 1
   woodYield: 0
-  berryYield: 1
+  berryYield: 0
+  stoneYield: 0
   treeSprite: []
   rockSprite: []
   waterSprite: []

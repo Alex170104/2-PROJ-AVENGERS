@@ -40,18 +40,31 @@ public class BuildingManager : MonoBehaviour
     public void LvlUpCheck(Vector3Int gridPos)
     {
         BuildingInstance buildingAtPosition = GetBuildingAtPosition(gridPos);
+        
         if (buildingAtPosition != null)
         {
-            Debug.Log($"Bâtiment trouvé : {buildingAtPosition.name}");
-            bool canLevelUp = CanLevelUp(buildingAtPosition);
-            if (canLevelUp)
+            var closestInventory = buildings
+                .Where(b => b.building.Type == BuildingType.Inventory)
+                .OrderBy(b => Vector3.Distance(buildingAtPosition.transform.position, b.transform.position))
+                .FirstOrDefault();
+            if (closestInventory != null)
             {
-                Debug.Log($"✅ Le bâtiment {buildingAtPosition.name} peut monter de niveau !");
-                LevelUp(buildingAtPosition);
+                bool canLevelUp = CanLevelUp(buildingAtPosition, closestInventory);
+                if (canLevelUp)
+                {
+                    LevelUp(buildingAtPosition, closestInventory);
+                }
+                else
+                {
+                    Debug.Log($"Impossible de passer au niveau supérieur. Ressources manquantes ou XP insuffisante.");
+                    Debug.Log($"XP actuelle : {buildingAtPosition.currentXP}, XP requise : {buildingAtPosition.xpToNextLevel}");
+                    Debug.Log($"Ressources requises : Bois - {buildingAtPosition.requiredWood}, Pierre - {buildingAtPosition.requiredStone}");
+                    Debug.Log($"Ressources disponibles dans l'inventaire : Bois - {closestInventory.inventoryStorageWOOD}, Pierre - {closestInventory.inventoryStorageSTONE}");
+                }
             }
             else
             {
-                Debug.Log($"❌ Le bâtiment {buildingAtPosition.name} ne peut pas monter de niveau.");
+                Debug.Log("Aucun inventaire trouvé à proximité.");
             }
         }
         else
@@ -60,13 +73,8 @@ public class BuildingManager : MonoBehaviour
         }
     }
     
-    public bool CanLevelUp(BuildingInstance buildingInstance)
+    public bool CanLevelUp(BuildingInstance buildingInstance, BuildingInstance closestInventory)
     {
-        var closestInventory = buildings
-            .Where(b => b.building.Type == BuildingType.Inventory)
-            .OrderBy(b => Vector3.Distance(buildingInstance.transform.position, b.transform.position))
-            .FirstOrDefault();
-
         if (closestInventory == null)
         {
             Debug.Log("Aucun inventory disponible pour vérifier les ressources.");
@@ -75,10 +83,11 @@ public class BuildingManager : MonoBehaviour
 
         bool hasRequiredResources = closestInventory.inventoryStorageWOOD >= buildingInstance.requiredWood;
         hasRequiredResources &= closestInventory.inventoryStorageSTONE >= buildingInstance.requiredStone;
+        
         return buildingInstance.currentXP >= buildingInstance.xpToNextLevel && hasRequiredResources;
     }
     
-    private void LevelUp(BuildingInstance buildingInstance)
+    private void LevelUp(BuildingInstance buildingInstance, BuildingInstance closestInventory)
     {
         buildingInstance.level++;
         buildingInstance.currentXP -= buildingInstance.xpToNextLevel;
@@ -89,13 +98,16 @@ public class BuildingManager : MonoBehaviour
         buildingInstance.workerStoneQuarryRequired += 1;
         buildingInstance.workerFarmBerryRequired += 1;
         
-        buildingInstance.woodStorage += Mathf.RoundToInt(buildingInstance.woodStorage * 0.1f);
+        closestInventory.inventoryStorageWOOD -= buildingInstance.requiredWood;
+        closestInventory.inventoryStorageSTONE -= buildingInstance.requiredStone;
         
-        WorkerInstance availableWorker = workerManager.GetAvailableWorker();
-        if (availableWorker != null)
-        {
-            availableWorker.assignedBuilding = buildingInstance;
-            Debug.Log($"👷 Worker assigné au WoodCutter : {availableWorker.name}");
-        }
+        buildingInstance.woodStorage += Mathf.RoundToInt(buildingInstance.woodStorage * 0.1f);
+        //
+        // WorkerInstance availableWorker = workerManager.GetAvailableWorker();
+        // if (availableWorker != null)
+        // {
+        //     availableWorker.assignedBuilding = buildingInstance;
+        //     Debug.Log($"👷 Worker assigné au WoodCutter : {availableWorker.name}");
+        // }
     }
 }
