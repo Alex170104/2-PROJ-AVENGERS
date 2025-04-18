@@ -9,6 +9,12 @@ namespace Worker
     public class WorkerMove : MonoBehaviour
     {
         private WorkerManager workerManager;
+        public int speed=1;
+        
+        public void setSpeed(int newSpeed) {
+            speed = newSpeed;
+            
+        }
         
         private void Start()
         {
@@ -89,7 +95,7 @@ namespace Worker
             else
             {
                 Vector3 direction = (worker.targetPosition - worker.transform.position).normalized;
-                worker.transform.position += direction * worker.speed * Time.deltaTime * 2;
+                worker.transform.position += direction * worker.speed * Time.deltaTime * 2 *speed;
                 
                 Debug.DrawLine(worker.transform.position, worker.targetPosition, Color.green);
             }
