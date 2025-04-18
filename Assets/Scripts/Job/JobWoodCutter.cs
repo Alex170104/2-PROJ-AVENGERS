@@ -207,6 +207,7 @@ public class JobWoodCutter : MonoBehaviour
         w.state = WorkerState.Pending;
         int woodCollected = w.currentNaturalElementTarget.naturalElement.woodYield;
         w.capacityResource = woodCollected;
+        buildingManager.AddXP(w.assignedBuilding, w.capacityResource);
 
         naturalElementManager.naturalElements.Remove(w.currentNaturalElementTarget);
         Destroy(w.currentNaturalElementTarget.GetComponentInChildren<SpriteRenderer>());
@@ -220,10 +221,11 @@ public class JobWoodCutter : MonoBehaviour
     {
         Debug.Log("Coroutine lancée !");
         w.state = WorkerState.Busy;
+        w.gameObject.SetActive(false);
         yield return new WaitForSeconds(w.stayDuration);
+        w.gameObject.SetActive(true);
         w.state = WorkerState.Pending;
         w.assignedBuilding.woodStorage += w.capacityResource;
-        buildingManager.AddXP(w.assignedBuilding, w.capacityResource);
         w.capacityResource = 0;
     }
     
@@ -231,7 +233,9 @@ public class JobWoodCutter : MonoBehaviour
     {
         Debug.Log("Coroutine lancée !");
         w.state = WorkerState.Busy;
+        w.gameObject.SetActive(false);
         yield return new WaitForSeconds(w.stayDuration);
+        w.gameObject.SetActive(true);
         w.state = WorkerState.Pending;
         closestInventory.inventoryStorageWOOD += w.capacityResource;
         w.capacityResource = 0;

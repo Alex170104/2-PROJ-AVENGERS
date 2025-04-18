@@ -62,7 +62,20 @@ public class BuildingManager : MonoBehaviour
     
     public bool CanLevelUp(BuildingInstance buildingInstance)
     {
-        return buildingInstance.currentXP >= buildingInstance.xpToNextLevel;
+        var closestInventory = buildings
+            .Where(b => b.building.Type == BuildingType.Inventory)
+            .OrderBy(b => Vector3.Distance(buildingInstance.transform.position, b.transform.position))
+            .FirstOrDefault();
+
+        if (closestInventory == null)
+        {
+            Debug.Log("Aucun inventory disponible pour vérifier les ressources.");
+            return false;
+        }
+
+        bool hasRequiredResources = closestInventory.inventoryStorageWOOD >= buildingInstance.requiredWood;
+        hasRequiredResources &= closestInventory.inventoryStorageSTONE >= buildingInstance.requiredStone;
+        return buildingInstance.currentXP >= buildingInstance.xpToNextLevel && hasRequiredResources;
     }
     
     private void LevelUp(BuildingInstance buildingInstance)

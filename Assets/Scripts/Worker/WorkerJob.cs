@@ -63,8 +63,8 @@ namespace Worker
             {
                 return;
             }
-            int requiredWorkers = requiredWorker(buildingInstance);
-            int assignedWorkers = 0;
+            // int requiredWorkers = requiredWorker(buildingInstance);
+            // int assignedWorkers = 0;
             bool assignAsWorker = true; // Variable pour alterner entre Cutter et Transporter
 
             foreach (var worker in workerManager.workers)
@@ -92,18 +92,18 @@ namespace Worker
                     }
 
                     buildingInstance.assignedWorkers.Add(worker);
-                    assignedWorkers++;
+                    // assignedWorkers++;
 
-                    if (assignedWorkers >= requiredWorkers)
-                    {
-                        break;
-                    }
+                    // if (assignedWorkers >= requiredWorkers)
+                    // {
+                    //     break;
+                    // }
                 }
             }
-            if (assignedWorkers < requiredWorkers)
-            {
-                Debug.LogWarning($"❌ Pas assez de travailleurs disponibles. Assignés : {assignedWorkers} / {requiredWorkers}.");
-            }
+            // if (assignedWorkers < requiredWorkers)
+            // {
+            //     Debug.LogWarning($"❌ Pas assez de travailleurs disponibles. Assignés : {assignedWorkers} / {requiredWorkers}.");
+            // }
         }
 
         

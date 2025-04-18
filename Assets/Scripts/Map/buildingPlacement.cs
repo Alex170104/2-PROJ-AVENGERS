@@ -35,6 +35,8 @@ public class buildingPlacement : MonoBehaviour
         {
             Debug.LogError("infoTiles not found in the scene.");
         }
+        
+        InvokeRepeating(nameof(CheckAndAssignWorkers), 0f, 1f);
     }
 
     private void Awake()
@@ -113,11 +115,26 @@ public class buildingPlacement : MonoBehaviour
 
             addGameObject(buildingData, grid, gridPosition);
             addTilemap(buildingData, grid, gridPosition, instance);
-            workerJob.AssignWorkersToBuilding(instance);
+            // workerJob.AssignWorkersToBuilding(instance);
         }
         else
         {
             Debug.LogError("Le prefab n'a pas de composant BuildingInstance !");
+        }
+    }
+    
+    private void CheckAndAssignWorkers()
+    {
+        foreach (var building in buildingManager.buildings)
+        {
+            if (building.building.Type != BuildingType.House && building.building.Type != BuildingType.Inventory)
+            {
+                int maxWorkers = workerJob.requiredWorker(building);
+                if (building.assignedWorkers.Count < maxWorkers)
+                {
+                    workerJob.AssignWorkersToBuilding(building);
+                }
+            }
         }
     }
 

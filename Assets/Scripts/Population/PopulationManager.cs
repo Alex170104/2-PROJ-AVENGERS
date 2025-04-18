@@ -77,7 +77,7 @@ namespace Scripts.Population
         {
             int totalHouseSpace = CheckTotalAvailableHouseSpace();
             
-            if (happiness != null && happiness.CurrentHappiness < 40) // Par exemple, seuil de 80
+            if (happiness != null && happiness.CurrentHappiness < 40)
             {
                 Debug.Log("Le bonheur est trop élevé, aucun worker ne sera ajouté.");
                 return;
