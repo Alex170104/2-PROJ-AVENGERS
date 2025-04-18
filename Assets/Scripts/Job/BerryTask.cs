@@ -92,7 +92,7 @@ public class BerryTask : MonoBehaviour
         while (worker.job == null)
         {
             yield return AssignAndHandleBerryTask(worker);
-            yield return new WaitForSeconds(Random.Range(20f, 30f)); // Attente APRES la tâche complète
+            yield return new WaitForSeconds(Random.Range(20f, 30f));
         }
     }
 
