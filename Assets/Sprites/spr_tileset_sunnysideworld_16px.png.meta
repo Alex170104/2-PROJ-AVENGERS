@@ -2680,7 +2680,7 @@ TextureImporter:
         width: 16
         height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -2689,6 +2689,28 @@ TextureImporter:
       bones: []
       spriteID: 0ea600b43ee1f7842908f7dde88afcc0
       internalID: -2013091265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: building_edge_8
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 816
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 642029b7f3c06664ab4ca1d0ad790f00
+      internalID: 1442796353
       vertices: []
       indices: 
       edges: []
@@ -2716,6 +2738,7 @@ TextureImporter:
       building_edge_5: -778993494
       building_edge_6: 855181867
       building_edge_7: 2032943243
+      building_edge_8: 1442796353
       building_roof_1: 5380459
       building_roof_2: -560273149
       building_roof_3: -2002549291
