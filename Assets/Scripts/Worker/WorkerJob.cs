@@ -1,3 +1,6 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using Scripts;
 using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
@@ -12,6 +15,10 @@ namespace Worker
         
         private JobWoodCutter jobWoodCutter;
         private JobStoneQuarry jobStoneQuarry;
+        
+        private BerryTask berryTask;
+        
+        // private HashSet<WorkerInstance> startedRoutines = new HashSet<WorkerInstance>();
 
         private void Start()
         {
@@ -29,6 +36,13 @@ namespace Worker
             {
                 jobStoneQuarry = FindObjectOfType<JobStoneQuarry>();
             }
+            
+            if (berryTask == null)
+            {
+                berryTask = FindObjectOfType<BerryTask>();
+            }
+            
+            InvokeRepeating(nameof(AssignTemporaryTasksLoop), 0f, 5f);
         }
         
         private void Update()
@@ -71,7 +85,7 @@ namespace Worker
                 {
                     break;
                 }
-                if (worker.job == null)
+                if (worker.job == null && worker.state == WorkerState.Idle)
                 {
                     // Assign the worker to the building
                     worker.job = buildingInstance;
@@ -92,12 +106,10 @@ namespace Worker
                         worker.isWorker = false;
                         worker.isTransporter = false;
                     }
-
                     buildingInstance.assignedWorkers.Add(worker);
                 }
             }
         }
-
         
         public void CheckAllWorkersJobs()
         {
@@ -125,6 +137,18 @@ namespace Worker
                     break;
             }
         }
+        
+        private void AssignTemporaryTasksLoop()
+        {
+            foreach (var worker in workerManager.workers)
+            {
+                if (worker.job == null && worker.state == WorkerState.Idle)
+                {
+                    berryTask.StartWorkerRoutine(worker);
+                }
+            }
+        }
+        
         private void HandleFarmerJob(WorkerInstance worker)
         {
             Debug.Log($"Worker {worker.name} effectue le job de Farmer.");

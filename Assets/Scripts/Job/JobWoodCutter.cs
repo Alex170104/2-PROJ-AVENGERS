@@ -55,25 +55,6 @@ public class JobWoodCutter : MonoBehaviour
             .Except(targetedTrees)
             .ToList();
         
-        // if (inventories.Count == 0)
-        // {
-        //     foreach (var assignedWorker in worker.assignedBuilding.assignedWorkers)
-        //     {
-        //         assignedWorker.isWorker = true;
-        //     }
-        // }
-        // else
-        // {
-        //     foreach (var assignedWorker in worker.assignedBuilding.assignedWorkers)
-        //     {
-        //         if (assignedWorker.isTransporter)
-        //         {
-        //             assignedWorker.isWorker = false;
-        //             assignedWorker.state = WorkerState.Transporting;
-        //         }
-        //     }
-        // }
-        
         switch (worker.state)
         {
             case WorkerState.Working:

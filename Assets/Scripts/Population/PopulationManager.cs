@@ -29,6 +29,7 @@ namespace Scripts.Population
             {
                 StartCoroutine(AdjustPopulationOverTime());
             }
+            
         }
 
         // private void Update()
@@ -124,6 +125,7 @@ namespace Scripts.Population
                 house.currentPopulation++;
                 house.houseWorkers.Add(instance);
                 instance.assignedHouse = house;
+                FindObjectOfType<BerryTask>().StartWorkerRoutine(instance);
             }
         }
         

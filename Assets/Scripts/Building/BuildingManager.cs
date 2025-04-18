@@ -102,12 +102,5 @@ public class BuildingManager : MonoBehaviour
         closestInventory.inventoryStorageSTONE -= buildingInstance.requiredStone;
         
         buildingInstance.woodStorage += Mathf.RoundToInt(buildingInstance.woodStorage * 0.1f);
-        //
-        // WorkerInstance availableWorker = workerManager.GetAvailableWorker();
-        // if (availableWorker != null)
-        // {
-        //     availableWorker.assignedBuilding = buildingInstance;
-        //     Debug.Log($"👷 Worker assigné au WoodCutter : {availableWorker.name}");
-        // }
     }
 }

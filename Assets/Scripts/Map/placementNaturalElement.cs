@@ -14,7 +14,8 @@ public class placementNaturalElement : MonoBehaviour
     [SerializeField] private icones _icones;
     private int buildingCounter = 0;
 
-    private Dictionary<NaturalElementType, Action<Vector3Int, Tilemap, NaturalElement>> elementTypeActions;
+    private Dictionary<NaturalElementType, Action<Vector3Int, Tilemap, NaturalElement, NaturalElementInstance, int>> elementTypeActions;
+    // private Dictionary<NaturalElementType, Action<NaturalElementInstance, int>> elementTypeActionsYield;
     private MapManager mapManager;
 
     [SerializeField] private NaturalElementManager naturalElementManager;
@@ -39,12 +40,20 @@ public class placementNaturalElement : MonoBehaviour
             Debug.LogError("La Tilemap 'SurfaceTop2' est introuvable !");
             return;
         }
+        
+        // elementTypeActionsYield = new Dictionary<NaturalElementType, Action<NaturalElementInstance, int>>
+        // {
+        //     { NaturalElementType.Tree, (instance, yield) => instance.naturalElement.woodYield = yield },
+        //     { NaturalElementType.Rock, (instance, yield) => instance.naturalElement.stoneYield = yield },
+        //     { NaturalElementType.BerryBush, (instance, yield) => instance.naturalElement.berryYield = yield }
+        // };
 
         // Initialisation du dictionnaire
-        elementTypeActions = new Dictionary<NaturalElementType, Action<Vector3Int, Tilemap, NaturalElement>>
+        elementTypeActions = new Dictionary<NaturalElementType, Action<Vector3Int, Tilemap, NaturalElement, NaturalElementInstance, int>>
         {
-            { NaturalElementType.Tree, (gridPosition, grid, elementData) =>
+            { NaturalElementType.Tree, (gridPosition, grid, elementData, instance, yield) =>
                 {
+                    instance.naturalElement.woodYield = yield;
                     if (elementData.treeSprite != null && elementData.treeSprite.Length >= 3)
                     {
                         grid.SetTile(gridPosition, elementData.treeSprite[0]);
@@ -57,15 +66,16 @@ public class placementNaturalElement : MonoBehaviour
                     }
                 }
             },
-            { NaturalElementType.Rock, (gridPosition, grid, elementData) =>
+            { NaturalElementType.Rock, (gridPosition, grid, elementData, instance, yield) =>
                 {
+                    instance.naturalElement.stoneYield = yield;
                     if (elementData.rockSprite != null && elementData.rockSprite.Length > 0)
                     {
                         grid.SetTile(gridPosition, elementData.rockSprite[0]);
                     }
                 }
             },
-            { NaturalElementType.Water, (gridPosition, grid, elementData) =>
+            { NaturalElementType.Water, (gridPosition, grid, elementData, instance, yield) =>
                 {
                     if (elementData.waterSprite != null && elementData.waterSprite.Length > 0)
                     {
@@ -73,8 +83,9 @@ public class placementNaturalElement : MonoBehaviour
                     }
                 }
             },
-            { NaturalElementType.BerryBush, (gridPosition, grid, elementData) =>
+            { NaturalElementType.BerryBush, (gridPosition, grid, elementData, instance, yield) =>
                 {
+                    instance.naturalElement.berryYield = yield;
                     if (elementData.berrySprite != null && elementData.berrySprite.Length > 0)
                     {
                         grid.SetTile(gridPosition, elementData.berrySprite[0]);
@@ -124,13 +135,12 @@ public class placementNaturalElement : MonoBehaviour
         {
             int randomYield = UnityEngine.Random.Range(elementData.minYield, elementData.maxYield);
             instance.Init(elementData, gridPosition);
-            SetYield(randomYield, instance);
             naturalElementManager.AddNaturalElement(instance);
             
             // Appel de l'action associée au type d'élément
             if (elementTypeActions.TryGetValue(elementData.Type, out var action))
             {
-                action.Invoke(gridPosition, grid, elementData);
+                action.Invoke(gridPosition, grid, elementData, instance, randomYield);
             }
             else
             {
@@ -140,25 +150,6 @@ public class placementNaturalElement : MonoBehaviour
         else
         {
             Debug.LogError("Le prefab n'a pas de composant NaturalElementInstance !");
-        }
-    }
-    
-    public void SetYield(int randomYield, NaturalElementInstance instance)
-    {
-        switch (instance.naturalElement.Type)
-        {
-            case NaturalElementType.Tree:
-                instance.naturalElement.woodYield = randomYield;
-                break;
-            case NaturalElementType.Rock:
-                instance.naturalElement.stoneYield = randomYield;
-                break;
-            case NaturalElementType.BerryBush:
-                instance.naturalElement.berryYield = randomYield;
-                break;
-            default:
-                Debug.LogError($"Type d'élément naturel '{instance.naturalElement.Type}' non pris en charge !");
-                break;
         }
     }
 }
