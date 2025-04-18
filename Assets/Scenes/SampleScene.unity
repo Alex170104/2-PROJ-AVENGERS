@@ -11413,6 +11413,10 @@ MonoBehaviour:
   _ressourceManager: {fileID: 1567662710}
   _icones: {fileID: 531942016}
   workerJob: {fileID: 531942019}
+  surfaceBelow: {fileID: 1476379144}
+  surface: {fileID: 930443864}
+  surfaceTop: {fileID: 151281457}
+  surfaceTop2: {fileID: 1836264657}
 --- !u!114 &531942016
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12158,8 +12162,8 @@ TilemapRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -1034814003
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}

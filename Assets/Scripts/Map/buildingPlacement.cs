@@ -16,6 +16,10 @@ public class buildingPlacement : MonoBehaviour
     [SerializeField] private RessourceManager _ressourceManager;
     [SerializeField] private icones _icones;
     [SerializeField] private WorkerJob workerJob;
+    [SerializeField] private Tilemap surfaceBelow;
+    [SerializeField] private Tilemap surface;
+    [SerializeField] private Tilemap surfaceTop;
+    [SerializeField] private Tilemap surfaceTop2;
     
     private infoTiles infoTiles;
     private int availableWood = 100;
@@ -27,6 +31,7 @@ public class buildingPlacement : MonoBehaviour
     {
         workerJob = FindObjectOfType<WorkerJob>();
         infoTiles = FindObjectOfType<infoTiles>();
+        
         if (workerJob == null)
         {
             Debug.LogError("WorkerJob not found in the scene.");
@@ -43,7 +48,13 @@ public class buildingPlacement : MonoBehaviour
         _icones = FindObjectOfType<icones>();
         buildingManager = FindObjectOfType<BuildingManager>();
         buildingTypeActions = new Dictionary<BuildingType, Action<Tilemap, Vector3Int, Building>>
+        
+        
         {
+            {
+                BuildingType.House,
+                (grid, gridPosition, buildingData) => PlaceHouse(gridPosition, buildingData.houseSprite)
+            },
             {
                 BuildingType.WoodCutter,
                 (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.woodCutterSprite)
@@ -55,10 +66,6 @@ public class buildingPlacement : MonoBehaviour
             {
                 BuildingType.Inventory,
                 (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.inventorySprite)
-            },
-            {
-                BuildingType.House,
-                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.houseSprite)
             },
             {
                 BuildingType.FarmBerry,
@@ -134,7 +141,50 @@ public class buildingPlacement : MonoBehaviour
         }
     }
 
+    private void PlaceHouse(Vector3Int gridPosition, TileBase[] sprites)
+    {
+        if (sprites != null && sprites.Length == 19)
+        {
+            surfaceBelow.SetTile(gridPosition + Vector3Int.up, sprites[0]);
+            surfaceBelow.SetTile(gridPosition, sprites[1]);
+            surfaceBelow.SetTile(gridPosition + Vector3Int.right * 3, sprites[2]);
+            
+            surfaceTop.SetTile(gridPosition + Vector3Int.right * 0 + Vector3Int.up * 3, sprites[3]);
+            surfaceTop.SetTile(gridPosition + Vector3Int.right * 1 + Vector3Int.up * 3, sprites[4]);
+            surfaceTop.SetTile(gridPosition + Vector3Int.right * 2 + Vector3Int.up * 3, sprites[5]);
+            surfaceTop.SetTile(gridPosition + Vector3Int.right * 3 + Vector3Int.up * 3, sprites[6]);
+
+            surface.SetTile(gridPosition + Vector3Int.right * 0 + Vector3Int.up * 2, sprites[7]);
+            surface.SetTile(gridPosition + Vector3Int.right * 1 + Vector3Int.up * 2, sprites[8]);
+            surface.SetTile(gridPosition + Vector3Int.right * 2 + Vector3Int.up * 2, sprites[9]);
+            surface.SetTile(gridPosition + Vector3Int.right * 3 + Vector3Int.up * 2, sprites[10]);
+
+            surface.SetTile(gridPosition + Vector3Int.right * 0 + Vector3Int.up * 1, sprites[11]);
+            surface.SetTile(gridPosition + Vector3Int.right * 1 + Vector3Int.up * 1, sprites[12]);
+            surface.SetTile(gridPosition + Vector3Int.right * 2 + Vector3Int.up * 1, sprites[13]);
+            surface.SetTile(gridPosition + Vector3Int.right * 3 + Vector3Int.up * 1, sprites[14]);
+
+            surface.SetTile(gridPosition + Vector3Int.right * 0 + Vector3Int.up * 0, sprites[15]);
+            surface.SetTile(gridPosition + Vector3Int.right * 1 + Vector3Int.up * 0, sprites[16]);
+            surface.SetTile(gridPosition + Vector3Int.right * 2 + Vector3Int.up * 0, sprites[17]);
+            surface.SetTile(gridPosition + Vector3Int.right * 3 + Vector3Int.up * 0, sprites[18]);
+            
+            // J'ai fait une boucle mais comme les couches dépendent des batiments, c'est non réutilisable
+            // for (int i = 0; i < 4; i++)
+            // {
+            //     for (int j = 3; j >= 0; j--)
+            //     {
+            //         surface.SetTile(gridPosition + Vector3Int.right * i + Vector3Int.up * (3 - j), sprites[3 + i + j * 4]);
+            //     }
+            // }
+        }
+        else {
+            Debug.LogError("Le nombre de sprites du SO House est différent de 19 !");
+        }
+    }
+    
     private void AddTile(Tilemap grid, Vector3Int gridPosition, TileBase[] sprites)
+    // Fonction provisoire pour les batiments encore en 1x1
     {
         if (sprites != null && sprites.Length > 0)
         {
