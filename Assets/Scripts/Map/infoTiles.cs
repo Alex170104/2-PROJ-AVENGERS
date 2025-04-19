@@ -69,6 +69,9 @@ public class infoTiles : MonoBehaviour
         return null;
     }
     
+    
+    
+    
     public NaturalElementInstance GetNaturalElementAtPosition(Vector3Int position)
     {
         foreach (var element in naturalElementManager.naturalElements)
