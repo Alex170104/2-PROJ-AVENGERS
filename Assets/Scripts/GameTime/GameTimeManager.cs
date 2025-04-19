@@ -9,6 +9,10 @@ namespace Scripts.GameTime
         public int hours = 10;
         public int minutes = 0;
         public int days = 1;
+        
+        public int speed = 1; 
+        
+        public void setSpeed(int newSpeed){speed=newSpeed;}
 
         private void Start()
         {
@@ -26,7 +30,7 @@ namespace Scripts.GameTime
         
         private void UpdateTime()
         {
-            minutes += 10;
+            minutes += 10*speed;
             if (minutes >= 60)
             {
                 hours += 1;

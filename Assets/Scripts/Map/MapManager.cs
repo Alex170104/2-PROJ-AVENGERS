@@ -25,6 +25,8 @@ public class MapManager : MonoBehaviour
     private bool editMod;
     private bool editNaturalElementMode;
     private bool infoMod;
+
+    private string buildingChoose=null;
     
     public GameObject buildingPrefab;
     [SerializeField] private Building woodCutterData;
@@ -68,9 +70,14 @@ public class MapManager : MonoBehaviour
             buildingManager = FindObjectOfType<BuildingManager>();
         }
     }
+
+    public void Initialize(string infoButton)
+    {
+        buildingChoose= infoButton;
+    }
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (Input.GetKeyDown(KeyCode.Escape) || buildingChoose == "souris")
         {
             editMod = false;
             editNaturalElementMode = false;
@@ -79,7 +86,7 @@ public class MapManager : MonoBehaviour
             Debug.Log("🚫 Mode Information désactivé");
         }
 
-        if (Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetKeyDown("space") || buildingChoose == "campfire")
         {
             editNaturalElementMode = false;
             selectedBuildingData = marketPlaceData;
@@ -87,7 +94,7 @@ public class MapManager : MonoBehaviour
             Debug.Log("🏪 Mode placement: MarketPlace");
         }
 
-        if (Input.GetKeyDown(KeyCode.Alpha1))
+        if (Input.GetKeyDown(KeyCode.Alpha1) || buildingChoose == "woodcutter")
         {
             editNaturalElementMode = false;
             selectedBuildingData = woodCutterData;
@@ -95,7 +102,7 @@ public class MapManager : MonoBehaviour
             Debug.Log("🔨 Mode placement: WoodCutter");
         }
 
-        if (Input.GetKeyDown(KeyCode.Alpha2))
+        if (Input.GetKeyDown(KeyCode.Alpha2) || buildingChoose == "stonequarry")
         {
             editNaturalElementMode = false;
             selectedBuildingData = stoneQuarryData;
@@ -103,7 +110,7 @@ public class MapManager : MonoBehaviour
             Debug.Log("🪨 Mode placement: StoneQuarry");
         }
 
-        if (Input.GetKeyDown(KeyCode.Alpha3))
+        if (Input.GetKeyDown(KeyCode.Alpha3) || buildingChoose == "inventory")
         {
             editNaturalElementMode = false;
             selectedBuildingData = inventoryData;
@@ -111,7 +118,7 @@ public class MapManager : MonoBehaviour
             Debug.Log("📦 Mode placement: Inventory");
         }
 
-        if (Input.GetKeyDown(KeyCode.Alpha4))
+        if (Input.GetKeyDown(KeyCode.Alpha4) || buildingChoose == "house")
         {
             editNaturalElementMode = false;
             selectedBuildingData = houseData;
@@ -119,13 +126,13 @@ public class MapManager : MonoBehaviour
             Debug.Log("🏠 Mode placement: House");
         }
 
-        if (Input.GetKeyDown(KeyCode.Alpha5))
+        if (Input.GetKeyDown(KeyCode.Alpha5) || buildingChoose == "info")
         {
             editMod = false;
             Debug.Log("🚫 Mode Information");
         }
 
-        if (Input.GetKeyDown(KeyCode.Alpha6))
+        if (Input.GetKeyDown(KeyCode.Alpha6) || buildingChoose == "tree")
         {
             editMod = false;
             selectedNaturalElementData = treeData;
@@ -133,7 +140,7 @@ public class MapManager : MonoBehaviour
             Debug.Log("🌳 Mode placement: Tree");
         }
 
-        if (Input.GetKeyDown(KeyCode.Alpha7))
+        if (Input.GetKeyDown(KeyCode.Alpha7) || buildingChoose=="stone")
         {
             editMod = false;
             selectedNaturalElementData = rockData;
@@ -141,7 +148,7 @@ public class MapManager : MonoBehaviour
             Debug.Log("🪨 Mode placement: Rock");
         }
 
-        if (Input.GetKeyDown(KeyCode.Alpha8))
+        if (Input.GetKeyDown(KeyCode.Alpha8) || buildingChoose=="water")
         {
             editMod = false;
             selectedNaturalElementData = waterData;
@@ -149,7 +156,7 @@ public class MapManager : MonoBehaviour
             Debug.Log("💧 Mode placement: Water");
         }
 
-        if (Input.GetKeyDown(KeyCode.Alpha9))
+        if (Input.GetKeyDown(KeyCode.Alpha9) || buildingChoose=="farmberry")
         {
             editNaturalElementMode = false;
             selectedBuildingData = farmBerryData;
