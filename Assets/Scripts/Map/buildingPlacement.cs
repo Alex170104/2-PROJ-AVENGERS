@@ -199,7 +199,7 @@ public class buildingPlacement : MonoBehaviour
     {
         if (sprites != null && sprites.Length == 34)
         {
-            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 4 + Vector3Int.right * 0, sprites[0]);
+            surfaceTop2.SetTile(gridPosition + Vector3Int.up * 4 + Vector3Int.right * 0, sprites[0]);
             surfaceBelow.SetTile(gridPosition + Vector3Int.up * 3 + Vector3Int.right * 0, sprites[1]);
             surfaceBelow.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * 0, sprites[2]);
             surfaceBelow.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 0, sprites[3]);
