@@ -192,7 +192,7 @@ public class JobWoodCutter : MonoBehaviour
 
         naturalElementManager.naturalElements.Remove(w.currentNaturalElementTarget);
         Destroy(w.currentNaturalElementTarget.GetComponentInChildren<SpriteRenderer>());
-        Vector3Int gridPos = Vector3Int.FloorToInt(w.currentNaturalElementTarget.position);
+        Vector3Int gridPos = Vector3Int.FloorToInt(w.currentNaturalElementTarget.positions[0]);
         mapManager.surfaceTilemap.SetTile(gridPos, null);
         Destroy(w.currentNaturalElementTarget.gameObject);
         w.currentNaturalElementTarget = null;

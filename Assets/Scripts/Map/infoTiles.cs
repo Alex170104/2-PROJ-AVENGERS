@@ -76,7 +76,7 @@ public class infoTiles : MonoBehaviour
     {
         foreach (var element in naturalElementManager.naturalElements)
         {
-            if (element.position == position)
+            if (element.positions.Contains(position))
             {
                 return element;
             }

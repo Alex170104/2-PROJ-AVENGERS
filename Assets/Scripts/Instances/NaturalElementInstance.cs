@@ -1,12 +1,14 @@
+using System.Collections.Generic;
 using UnityEngine;
 using ScriptableObjects.Natural_Elements;
+using Scripts.Natural_Element;
 
 namespace Scripts
 {
     public class NaturalElementInstance : MonoBehaviour
     {
         public NaturalElement naturalElement;
-        public Vector3 position;
+        public List<Vector3> positions = new List<Vector3>();
         private SpriteRenderer spriteRenderer;
 
         private void Awake()
@@ -20,23 +22,31 @@ namespace Scripts
 
         public void Init(NaturalElement elementData, Vector3Int gridPosition)
         {
-            position = transform.position;
-            
-            this.naturalElement = ScriptableObject.CreateInstance<NaturalElement>();
-            
-            this.naturalElement.Type = elementData.Type;
-            
-            this.naturalElement.woodYield = elementData.woodYield;
-            this.naturalElement.berryYield = elementData.berryYield;
-            this.naturalElement.stoneYield = elementData.stoneYield;
-            
-            this.naturalElement.treeSprite = elementData.treeSprite;
-            this.naturalElement.rockSprite = elementData.rockSprite;
-            this.naturalElement.waterSprite = elementData.waterSprite;
-            this.naturalElement.berrySprite = elementData.berrySprite;
-            
-            this.position = gridPosition;
+            naturalElement = ScriptableObject.CreateInstance<NaturalElement>();
 
+            naturalElement.Type = elementData.Type;
+
+            naturalElement.woodYield = elementData.woodYield;
+            naturalElement.berryYield = elementData.berryYield;
+            naturalElement.stoneYield = elementData.stoneYield;
+
+            naturalElement.treeSprite = elementData.treeSprite;
+            naturalElement.rockSprite = elementData.rockSprite;
+            naturalElement.waterSprite = elementData.waterSprite;
+            naturalElement.berrySprite = elementData.berrySprite;
+            
+            // Les coordonées ne sont pas les mêmes en focntion du type
+            if (naturalElement.Type == NaturalElementType.BerryBush)
+            {
+                positions.Add(gridPosition);
+            }
+            
+            if (naturalElement.Type == NaturalElementType.Tree)
+            {
+                positions.Add(gridPosition);
+                positions.Add(gridPosition + Vector3Int.up);
+                positions.Add(gridPosition + Vector3Int.up * 2);
+            }
         }
     }
 }
