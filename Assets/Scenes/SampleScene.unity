@@ -1483,7 +1483,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buildingChoose: bigstone
-  filter: public
+  filter: ile 1
 --- !u!114 &264897323
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2180,7 +2180,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buildingChoose: stone
-  filter: public
+  filter: ile 1
 --- !u!114 &301926058
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2359,7 +2359,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buildingChoose: house
-  filter: public
+  filter: ile 1
 --- !u!114 &321573909
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14427,7 +14427,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.392}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -14660,7 +14660,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.392}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.79607844}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -14719,6 +14719,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   contentParent: {fileID: 631235178}
   font: {fileID: 12800000, guid: 8451762b6d09e6748a6269992e616c5b, type: 3}
+  defaultSprite: {fileID: 3588922068369331420, guid: 8b88ea8e6037a9a489f150fccd36eff2, type: 3}
+  selectedSprite: {fileID: -9173437598748476237, guid: c6adc66be24678d4ba2950f3f48c57fc, type: 3}
 --- !u!1 &707307695
 GameObject:
   m_ObjectHideFlags: 0
@@ -15337,7 +15339,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buildingChoose: berry
-  filter: public
+  filter: ile 1
 --- !u!114 &956884002
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15556,7 +15558,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buildingChoose: inventory
-  filter: public
+  filter: ile 1
 --- !u!114 &1024527053
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15990,7 +15992,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buildingChoose: water
-  filter: public
+  filter: ile 1
 --- !u!114 &1092961938
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16320,7 +16322,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buildingChoose: house
-  filter: public
+  filter: ile 1
 --- !u!114 &1197011825
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17637,7 +17639,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buildingChoose: bigberry
-  filter: public
+  filter: ile 1
 --- !u!114 &1717128731
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17856,7 +17858,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buildingChoose: wrought
-  filter: public
+  filter: ile 1
 --- !u!114 &1796370411
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18571,7 +18573,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buildingChoose: tree
-  filter: public
+  filter: ile 1
 --- !u!114 &1894904420
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18840,7 +18842,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buildingChoose: woodcutter
-  filter: public
+  filter: ile 1
 --- !u!114 &1938996171
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19178,7 +19180,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buildingChoose: farmberry
-  filter: public
+  filter: ile 1
 --- !u!114 &2006407493
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19640,7 +19642,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buildingChoose: farm
-  filter: public
+  filter: ile 1
 --- !u!114 &2046739024
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -85641,7 +85643,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buildingChoose: stonequarry
-  filter: public
+  filter: ile 1
 --- !u!114 &2107944165
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -10,17 +10,28 @@ public class FilterCollector : MonoBehaviour {
     public Font font; 
     private int buttonIndex = 0;
     
+    public Sprite defaultSprite;     
+    public Sprite selectedSprite;    
+
+    private string currentFilter = "";
+    
     private HashSet<string> uniqueFilters = new HashSet<string>();
     private List<buttonBuilding> allBuildingButtons = new List<buttonBuilding>();
 
     public void Start()
     {
-        
         buttonBuilding[] allButtons = FindObjectsOfType<buttonBuilding>();
-        
+
         buttonBuilding[] foundButtons = FindObjectsOfType<buttonBuilding>();
         allBuildingButtons.AddRange(foundButtons);
+
+        // 1. Définir le filtre par défaut
+        currentFilter = "TOUT AFFICHER";
+
+        // 2. Créer d'abord le bouton TOUT AFFICHER
         CreateShowAllButton();
+
+        // 3. Créer les boutons des filtres uniques
         foreach (buttonBuilding button in allButtons)
         {
             if (!string.IsNullOrEmpty(button.filter) && !uniqueFilters.Contains(button.filter))
@@ -30,11 +41,13 @@ public class FilterCollector : MonoBehaviour {
             }
         }
 
+        // 4. Appliquer le filtre par défaut
+        ShowAllBuildings();
+        UpdateButtonVisuals();
 
-
-        // Exemple : afficher le nombre de filters trouvés
         Debug.Log("Total de filters : " + uniqueFilters.Count);
     }
+
     
     public void CreateButton(string buttonText)
     {
@@ -42,16 +55,21 @@ public class FilterCollector : MonoBehaviour {
         buttonGO.transform.SetParent(contentParent, false);
 
         RectTransform rt = buttonGO.GetComponent<RectTransform>();
-        rt.sizeDelta = new Vector2(300, 60);
+        rt.sizeDelta = new Vector2(260, 50); // Taille un peu plus petite
 
-        // Créer le texte
+        // Ajoute le sprite par défaut
+        Image img = buttonGO.GetComponent<Image>();
+        img.sprite = defaultSprite;
+        img.type = Image.Type.Sliced;
+
+        // Texte
         GameObject textGO = new GameObject("ButtonText", typeof(RectTransform));
         textGO.transform.SetParent(buttonGO.transform, false);
-        textGO.AddComponent<CanvasRenderer>(); // <-- indispensable pour que le texte s'affiche
+        textGO.AddComponent<CanvasRenderer>();
 
         TextMeshProUGUI tmp = textGO.AddComponent<TextMeshProUGUI>();
         tmp.text = buttonText;
-        tmp.fontSize = 24;
+        tmp.fontSize = 20;
         tmp.alignment = TextAlignmentOptions.Center;
         tmp.color = Color.black;
 
@@ -61,14 +79,15 @@ public class FilterCollector : MonoBehaviour {
         textRT.offsetMin = Vector2.zero;
         textRT.offsetMax = Vector2.zero;
 
-        // Action du bouton
+        // Stocke l'image pour plus tard (si besoin)
         Button btn = buttonGO.GetComponent<Button>();
         btn.onClick.AddListener(() =>
         {
             Debug.Log("Bouton '" + buttonText + "' cliqué !");
+            currentFilter = buttonText;
             ApplyFilter(buttonText);
+            UpdateButtonVisuals();
         });
-
     }
     
     private void ApplyFilter(string selectedFilter)
@@ -86,20 +105,50 @@ public class FilterCollector : MonoBehaviour {
         }
     }
     
+    private void UpdateButtonVisuals()
+    {
+        foreach (Transform child in contentParent)
+        {
+            Button btn = child.GetComponent<Button>();
+            if (btn != null)
+            {
+                Image img = btn.GetComponent<Image>();
+                if (img != null)
+                {
+                    TextMeshProUGUI tmp = btn.GetComponentInChildren<TextMeshProUGUI>();
+                    if (tmp != null && tmp.text == currentFilter)
+                    {
+                        img.sprite = selectedSprite;
+                    }
+                    else
+                    {
+                        img.sprite = defaultSprite;
+                    }
+                }
+            }
+        }
+    }
+
+    
     public void CreateShowAllButton()
     {
         GameObject buttonGO = new GameObject("ButtonShowAll", typeof(RectTransform), typeof(Button), typeof(Image));
         buttonGO.transform.SetParent(contentParent, false);
 
         RectTransform rt = buttonGO.GetComponent<RectTransform>();
-        rt.sizeDelta = new Vector2(300, 60);
+        rt.sizeDelta = new Vector2(260, 50); // même taille que les autres
+
+        Image img = buttonGO.GetComponent<Image>();
+        img.sprite = defaultSprite;
+        img.type = Image.Type.Sliced;
 
         GameObject textGO = new GameObject("ButtonText", typeof(RectTransform));
         textGO.transform.SetParent(buttonGO.transform, false);
+        textGO.AddComponent<CanvasRenderer>();
 
         TextMeshProUGUI tmp = textGO.AddComponent<TextMeshProUGUI>();
         tmp.text = "TOUT AFFICHER";
-        tmp.fontSize = 24;
+        tmp.fontSize = 20;
         tmp.alignment = TextAlignmentOptions.Center;
         tmp.color = Color.black;
 
@@ -113,9 +162,12 @@ public class FilterCollector : MonoBehaviour {
         btn.onClick.AddListener(() =>
         {
             Debug.Log("Affichage de tous les boutons !");
+            currentFilter = "TOUT AFFICHER";
             ShowAllBuildings();
+            UpdateButtonVisuals();
         });
     }
+
     
     private void ShowAllBuildings()
     {
