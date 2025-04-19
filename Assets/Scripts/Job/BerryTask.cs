@@ -79,8 +79,6 @@ public class BerryTask : MonoBehaviour
 
         var berryBush = availableBushes[0];
         reservedBushes.Add(berryBush); // ✅ Réservation
-        
-        yield return new WaitForSeconds(5f);
 
         worker.targetPosition = berryBush.position;
         worker.currentNaturalElementTarget = berryBush;

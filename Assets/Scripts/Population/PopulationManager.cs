@@ -106,7 +106,7 @@ namespace Scripts.Population
                 spawnWorkers.SpawnWorker((int)house.transform.position.x, (int)house.transform.position.y, 1, 1);
             }
             
-            house.currentPopulation += 1;
+            // house.currentPopulation += 1;
             
             // WorkerInstance instance = workerManager.workers.LastOrDefault();
             //

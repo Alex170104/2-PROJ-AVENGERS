@@ -15,11 +15,11 @@ public class SpawnWorkers : MonoBehaviour
     public ScriptableObjects.Workers.Worker workerData;
     private WorkerManager workerManager;
 
-    private void Start()
+    private void Update()
     {
-        InvokeRepeating(nameof(CheckAvailableHouses), 0f, 1f);
+        CheckAvailableHouses();
     }
-    
+
     private void CheckAvailableHouses()
     {
         foreach (var worker in workerManager.workers)
@@ -31,13 +31,14 @@ public class SpawnWorkers : MonoBehaviour
                 {
                     worker.targetPosition = availableHouse.transform.position;
                     worker.state = WorkerState.Moving;
+                    worker.assignedHouse = availableHouse;
+                    availableHouse.assignedWorkers.Add(worker);
+                    availableHouse.currentPopulation += 1;
                     
                     worker.OnArrivalAction = (w) =>
                     {
                         w.state = WorkerState.Idle;
-                        w.assignedHouse = availableHouse;
-                        availableHouse.assignedWorkers.Add(worker);
-                        availableHouse.currentPopulation += 1;
+                        
                     };
                     
                     Debug.Log($"Worker {worker.name} assigné à la maison {availableHouse.name}");
