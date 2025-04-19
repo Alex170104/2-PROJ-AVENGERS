@@ -142,7 +142,7 @@ namespace Worker
         {
             foreach (var worker in workerManager.workers)
             {
-                if (worker.job == null && worker.state == WorkerState.Idle)
+                if (worker.job == null && worker.state == WorkerState.Idle && worker.assignedHouse != null)
                 {
                     berryTask.StartWorkerRoutine(worker);
                 }

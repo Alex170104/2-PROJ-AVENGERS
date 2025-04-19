@@ -41,12 +41,19 @@ MonoBehaviour:
   - {fileID: 0}
   currentPopulation: 0
   maxPopulation: 4
+  workerHouseRequired: 0
   requiredWoodHouse: 0
   berryStorageHouse: 0
   houseSprite:
   - {fileID: 0}
   campfireSprite:
-  - {fileID: 11400000, guid: 9574c3c9280dce64f8b5cf8b87c090fe, type: 2}
+  - {fileID: 11400000, guid: 9b4694b1a95569942a56c7671f01d829, type: 2}
+  marketPlaceSprite: []
+  workerMarketPlace: 0
+  workerMarketPlaceRequired: 0
+  woodStorageMarketPlace: 0
+  stoneStorageMarketPlace: 0
+  berryStorageMarketPlace: 0
   workerFarmBerry: 0
   workerFarmBerryRequired: 0
   berryPerSecond: 0

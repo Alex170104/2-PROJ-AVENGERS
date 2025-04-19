@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using ScriptableObjects.Workers;
 using Scripts.GameTime;
 using Scripts.PRODUCTION_Buildings;
@@ -80,7 +81,7 @@ namespace Scripts.Population
             
             if (happiness != null && happiness.CurrentHappiness < 40)
             {
-                Debug.Log("Le bonheur est trop élevé, aucun worker ne sera ajouté.");
+                Debug.Log("Le bonheur est pas assez élevé, aucun worker ne sera ajouté.");
                 return;
             }
             
@@ -99,34 +100,26 @@ namespace Scripts.Population
         
         public void AddWorker(BuildingInstance house)
         {
-            Transform parent = null;
+            var spawnWorkers = FindObjectOfType<SpawnWorkers>();
+            if (spawnWorkers != null)
             {
-                parent = GameObject.Find("Workers")?.transform;
-                if (parent == null)
-                {
-                    Debug.LogError("Le GameObject 'Workers est introuvable dans la scène !");
-                    return;
-                }
+                spawnWorkers.SpawnWorker((int)house.transform.position.x, (int)house.transform.position.y, 1, 1);
             }
             
-            if (workerManager == null) return;
-
-            Vector3 randomPosition = house.transform.position + new Vector3(Random.Range(-1f, 1f), Random.Range(-1f, 1f), 0);
-            GameObject newWorker = Instantiate(workerPrefab, randomPosition, Quaternion.identity, parent);
-            WorkerInstance instance = newWorker.GetComponent<WorkerInstance>();
-
-            newWorker.name = $"{GetWorkerIcon(workerData.name)}{workerData.name}_{workerManager.workers.Count}";
-
-            if (instance != null)
-            {
-                instance.Init(workerData, Vector3Int.zero, null);
-                workerManager.AddWorker(instance);
-                
-                house.currentPopulation++;
-                house.houseWorkers.Add(instance);
-                instance.assignedHouse = house;
-                FindObjectOfType<BerryTask>().StartWorkerRoutine(instance);
-            }
+            house.currentPopulation += 1;
+            
+            // WorkerInstance instance = workerManager.workers.LastOrDefault();
+            //
+            // if (instance != null)
+            // {
+            //     instance.Init(workerData, Vector3Int.zero, null);
+            //     workerManager.AddWorker(instance);
+            //     
+            //     house.currentPopulation++;
+            //     house.houseWorkers.Add(instance);
+            //     instance.assignedHouse = house;
+            //     FindObjectOfType<BerryTask>().StartWorkerRoutine(instance);
+            // }
         }
         
         private void RemoveWorker()

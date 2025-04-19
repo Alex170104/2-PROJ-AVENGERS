@@ -40,44 +40,6 @@ public class BerryTask : MonoBehaviour
         }
     }
     
-    // public void StartWorkerRoutine(WorkerInstance worker)
-    // {
-    //     if (!startedRoutines.Contains(worker))
-    //     {
-    //         startedRoutines.Add(worker);
-    //         StartCoroutine(WorkerRoutine(worker));
-    //     }
-    // }
-    //
-    // private IEnumerator WorkerRoutine(WorkerInstance worker)
-    // {
-    //     yield return new WaitForSeconds(Random.Range(5f, 10f));
-    //
-    //     while (worker.job == null)
-    //     {
-    //         AssignTemporaryBerryTask(worker);
-    //         yield return new WaitForSeconds(Random.Range(20f, 30f));
-    //     }
-    // }
-    //
-    // public void AssignTemporaryBerryTask(WorkerInstance worker)
-    // {
-    //     Debug.Log("WorkerSTATE: " + worker.state);
-    //     switch (worker.state)
-    //     {
-    //         case WorkerState.Idle:
-    //             worker.state = WorkerState.Working;
-    //             break;
-    //         case WorkerState.Working:
-    //             TemporaryBerryTask(worker);
-    //             break;
-    //         case WorkerState.Pending:
-    //             Debug.Log("Worker is pending, waiting for berry bush.");
-    //             GoToHouse(worker);
-    //             break;
-    //     }
-    // }
-    
     public void StartWorkerRoutine(WorkerInstance worker)
     {
         if (!startedRoutines.Contains(worker))

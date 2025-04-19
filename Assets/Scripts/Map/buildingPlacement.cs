@@ -47,6 +47,14 @@ public class buildingPlacement : MonoBehaviour
         buildingTypeActions = new Dictionary<BuildingType, Action<Tilemap, Vector3Int, Building>>
         {
             {
+                BuildingType.Campfire,
+                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.campfireSprite)
+            },
+            {
+                BuildingType.MarketPlace,
+                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.marketPlaceSprite)
+            },
+            {
                 BuildingType.WoodCutter,
                 (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.woodCutterSprite)
             },
@@ -115,7 +123,6 @@ public class buildingPlacement : MonoBehaviour
 
             addGameObject(buildingData, grid, gridPosition);
             addTilemap(buildingData, grid, gridPosition, instance);
-            // workerJob.AssignWorkersToBuilding(instance);
         }
         else
         {

@@ -33,6 +33,7 @@ public class MapManager : MonoBehaviour
     [SerializeField] private Building inventoryData;
     [SerializeField] private Building houseData;
     [SerializeField] private Building campfireData;
+    [SerializeField] private Building marketPlaceData;
     
 
     public GameObject naturalElementPrefab;
@@ -45,6 +46,7 @@ public class MapManager : MonoBehaviour
     [SerializeField] private buildingPlacement buildingsPlacement;
     [SerializeField] private tilesType tileType;
     [SerializeField] private SpawnNaturalElements spawnNaturalElements;
+    [SerializeField] private SpawnWorkers spawnWorkers;
 
     public GameObject workerPrefab;
 
@@ -60,6 +62,7 @@ public class MapManager : MonoBehaviour
     {
         mainCamera = Camera.main;
         spawnNaturalElements.SpawnNaturalElement(-4, 0, 20, 100, 15);
+        spawnWorkers.SpawnWorker(-4, 0, 20, 10);
         if (buildingManager == null)
         {
             buildingManager = FindObjectOfType<BuildingManager>();
@@ -76,12 +79,12 @@ public class MapManager : MonoBehaviour
             Debug.Log("🚫 Mode Information désactivé");
         }
 
-        if (Input.GetKeyDown("space"))
+        if (Input.GetKeyDown(KeyCode.Space))
         {
             editNaturalElementMode = false;
-            selectedBuildingData = campfireData;
+            selectedBuildingData = marketPlaceData;
             editMod = true;
-            Debug.Log("🔥 Mode placement: Campfire");
+            Debug.Log("🏪 Mode placement: MarketPlace");
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha1))

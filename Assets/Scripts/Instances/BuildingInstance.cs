@@ -29,6 +29,13 @@ namespace Scripts
         
         public List<WorkerInstance> assignedWorkers = new List<WorkerInstance>();
         
+        [Header("Market Place")]
+        public int workerMarketPlace;
+        public int workerMarketPlaceRequired;
+        public int woodStorageMarketPlace;
+        public int stoneStorageMarketPlace;
+        public int berryStorageMarketPlace;
+        
         [Header("Wood Cutter")]
         public int workerWoodCutter;
         public int workerWoodCutterRequired;
@@ -91,6 +98,8 @@ namespace Scripts
 
             this.currentPopulation = 0;
             this.maxPopulation = buildingData.maxPopulation;
+            this.workerMarketPlace = buildingData.workerMarketPlace;
+            this.workerMarketPlaceRequired = buildingData.workerMarketPlaceRequired;
             this.workerWoodCutter = buildingData.workerWoodCutter;
             this.workerWoodCutterRequired = buildingData.workerWoodCutterRequired;
             this.workerStoneQuarry = buildingData.workerStoneQuarry;
@@ -103,6 +112,11 @@ namespace Scripts
             // Initialisation spécifique au type de bâtiment
             switch (buildingData.Type)
             {
+                case BuildingType.MarketPlace:
+                    requiredWood = 0;
+                    requiredStone = 0;
+                    break;
+                
                 case BuildingType.WoodCutter:
                     requiredWood = 10;
                     requiredStone = 0;

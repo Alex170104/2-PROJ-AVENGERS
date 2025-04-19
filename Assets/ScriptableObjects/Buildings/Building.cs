@@ -47,6 +47,15 @@ public class Building : ScriptableObject
     [Header("Campfire Settings")] 
     [SerializeField, HideInInspector] public TileBase[] campfireSprite;
     
+    [Header("Market Place Settings")]
+    [SerializeField, HideInInspector] public TileBase[] marketPlaceSprite;
+    [SerializeField, HideInInspector] public int workerMarketPlace;
+    [SerializeField, HideInInspector] public int workerMarketPlaceRequired;
+    [SerializeField, HideInInspector] public int woodStorageMarketPlace;
+    [SerializeField, HideInInspector] public int stoneStorageMarketPlace;
+    [SerializeField, HideInInspector] public int berryStorageMarketPlace;
+    
+    
     [Header("Farm Berry Settings")]
     [SerializeField, HideInInspector] public int workerFarmBerry;
     [SerializeField, HideInInspector] public int workerFarmBerryRequired;

@@ -17,6 +17,38 @@ namespace Scripts
 
             switch (building.Type)
             {
+                case BuildingType.MarketPlace:
+                    EditorGUILayout.Space();
+                    EditorGUILayout.LabelField("🏪 Market Place Settings", EditorStyles.boldLabel);
+                    building.woodStorageMarketPlace = EditorGUILayout.IntField("Wood Storage", building.woodStorageMarketPlace);
+                    building.stoneStorageMarketPlace = EditorGUILayout.IntField("Stone Storage", building.stoneStorageMarketPlace);
+                    building.berryStorageMarketPlace = EditorGUILayout.IntField("Berry Storage", building.berryStorageMarketPlace);
+
+                    // Display and edit the TileBase array
+                    EditorGUILayout.LabelField("Sprite MarketPlace");
+                    if (building.marketPlaceSprite != null)
+                    {
+                        for (int i = 0; i < building.marketPlaceSprite.Length; i++)
+                        {
+                            building.marketPlaceSprite[i] = (TileBase) EditorGUILayout.ObjectField($"Element {i}", building.marketPlaceSprite[i], typeof(TileBase), false);
+                        }
+                    }
+
+                    if (GUILayout.Button("Add TileBase"))
+                    {
+                        Array.Resize(ref building.marketPlaceSprite, building.marketPlaceSprite.Length + 1);
+                    }
+
+                    if (GUILayout.Button("Remove Last TileBase"))
+                    {
+                        if (building.marketPlaceSprite.Length > 0)
+                        {
+                            Array.Resize(ref building.marketPlaceSprite, building.marketPlaceSprite.Length - 1);
+                        }
+                    } 
+                    building.workerMarketPlaceRequired = EditorGUILayout.IntField("Worker Market Place Required", building.workerMarketPlaceRequired);
+                    break;
+
                 case BuildingType.WoodCutter:
                     EditorGUILayout.Space();
                     EditorGUILayout.LabelField("🌳 Wood Production Settings", EditorStyles.boldLabel);

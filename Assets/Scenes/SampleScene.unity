@@ -11338,6 +11338,7 @@ GameObject:
   - component: {fileID: 531942015}
   - component: {fileID: 531942019}
   - component: {fileID: 531942020}
+  - component: {fileID: 531942021}
   m_Layer: 0
   m_Name: MapManager
   m_TagString: Untagged
@@ -11385,6 +11386,7 @@ MonoBehaviour:
   inventoryData: {fileID: 11400000, guid: 19b66aa838e2f4d498265e5d6e72a72e, type: 2}
   houseData: {fileID: 11400000, guid: ae91d2bb921411d44abb00fe5d23a808, type: 2}
   campfireData: {fileID: 11400000, guid: a296bb818153f9441a3d5e8c2a127873, type: 2}
+  marketPlaceData: {fileID: 11400000, guid: 2491dab9f2629074eb132b423d7ba620, type: 2}
   naturalElementPrefab: {fileID: 566453334010159534, guid: d2856bb88f34a45419578f21a676ac54, type: 3}
   treeData: {fileID: 11400000, guid: 31e7d047c62778243a2d8ff9e7bf662d, type: 2}
   rockData: {fileID: 11400000, guid: dad41689d7da77f48ade81615f1e9d4f, type: 2}
@@ -11394,6 +11396,7 @@ MonoBehaviour:
   buildingsPlacement: {fileID: 531942015}
   tileType: {fileID: 0}
   spawnNaturalElements: {fileID: 531942020}
+  spawnWorkers: {fileID: 531942021}
   workerPrefab: {fileID: 214317852132278018, guid: 70e37594cbc5e804fbb20f2b8606c45a, type: 3}
   workerData: {fileID: 11400000, guid: 5df8f78bc6e158d4aaea7493a5b46bb9, type: 2}
 --- !u!114 &531942015
@@ -11465,6 +11468,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cc6d436a37c478381e447f763670e45, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &531942021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 531942010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c57b53dacc54d2a8eec8612bfe03c4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  workerPrefab: {fileID: 214317852132278018, guid: 70e37594cbc5e804fbb20f2b8606c45a, type: 3}
+  workerData: {fileID: 11400000, guid: 5df8f78bc6e158d4aaea7493a5b46bb9, type: 2}
 --- !u!1 &583116003
 GameObject:
   m_ObjectHideFlags: 0

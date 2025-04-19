@@ -7,6 +7,7 @@ namespace Scripts.PRODUCTION_Buildings
         Inventory,
         House,
         Campfire,
-        FarmBerry
+        FarmBerry,
+        MarketPlace,
     }
 }
