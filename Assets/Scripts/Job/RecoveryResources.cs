@@ -15,7 +15,7 @@ public class RecoveryResources : MonoBehaviour
 
     private void CollectResourcesFromMarketPlace(BuildingInstance buildingInstance)
     {
-        BuildingInstance marketPlace = buildingManager.buildings.Find(b => b.building.Type == BuildingType.Campfire);
+        BuildingInstance marketPlace = buildingManager.buildings.Find(b => b.building.type == BuildingType.Campfire);
 
         if (marketPlace == null)
         {

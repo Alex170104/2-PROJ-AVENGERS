@@ -15,7 +15,7 @@ namespace Scripts
 
             Building building = (Building) target;
 
-            switch (building.Type)
+            switch (building.type)
             {
                 case BuildingType.MarketPlace:
                     EditorGUILayout.Space();

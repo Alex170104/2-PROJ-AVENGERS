@@ -105,7 +105,7 @@ public class BerryTask : MonoBehaviour
     {
         if (worker.assignedHouse != null)
         {
-            worker.targetPosition = worker.assignedHouse.position;
+            worker.targetPosition = worker.assignedHouse.positions[0];
             worker.state = WorkerState.Moving;
             worker.OnArrivalAction = (w) =>
             {

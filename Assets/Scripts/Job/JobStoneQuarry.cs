@@ -37,7 +37,7 @@ public class JobStoneQuarry : MonoBehaviour
     public void HandleStoneQuarryJob(WorkerInstance worker)
     {
         var inventories = buildingManager.buildings
-            .Where(b => b.building.Type == BuildingType.Inventory)
+            .Where(b => b.building.type == BuildingType.Inventory)
             .ToList();
 
         if (inventories.Count == 0)
@@ -95,12 +95,12 @@ public class JobStoneQuarry : MonoBehaviour
     public void TransportStone(WorkerInstance worker)
     {
         // Vérifier si le worker a un bâtiment assigné et s'il s'agit d'un WoodCutter
-        if (worker.assignedBuilding != null && worker.assignedBuilding.building.Type == BuildingType.StoneQuarry)
+        if (worker.assignedBuilding != null && worker.assignedBuilding.building.type == BuildingType.StoneQuarry)
         {
             Debug.Log("Transporter le bois vers l'inventory");
             // Trouver l'inventory le plus proche
             var inventories = buildingManager.buildings
-                .Where(b => b.building.Type == BuildingType.Inventory)
+                .Where(b => b.building.type == BuildingType.Inventory)
                 .ToList();
 
             if (inventories.Count == 0)
@@ -109,7 +109,7 @@ public class JobStoneQuarry : MonoBehaviour
             }
             
             var inventory = inventories.OrderBy(t => Vector3.Distance(worker.assignedBuilding.transform.position, t.transform.position)).First();
-            worker.targetPosition = inventory.position;
+            worker.targetPosition = inventory.positions[0];
             worker.state = WorkerState.Moving;
             
             int stoneToTransport = Mathf.Min(worker.maxCapacityResource, worker.assignedBuilding.stoneStorage);

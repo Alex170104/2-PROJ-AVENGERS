@@ -23,11 +23,23 @@ public class placementNaturalElement : MonoBehaviour
     private void Awake()
     {
         naturalElementManager = FindObjectOfType<NaturalElementManager>();
+        Tilemap surfaceBelow = GameObject.Find("SurfaceBelow")?.GetComponent<Tilemap>();
+        Tilemap surface = GameObject.Find("Surface")?.GetComponent<Tilemap>();
         Tilemap surfaceTop = GameObject.Find("SurfaceTop")?.GetComponent<Tilemap>();
         Tilemap surfaceTop2 = GameObject.Find("SurfaceTop2")?.GetComponent<Tilemap>();
         if (naturalElementManager == null)
         {
             Debug.LogError("NaturalElementManager non trouvé dans la scène !");
+            return;
+        }
+        if (surfaceBelow == null)
+        {
+            Debug.LogError("La Tilemap 'SurfaceBelow' est introuvable !");
+            return;
+        }
+        if (surface == null)
+        {
+            Debug.LogError("La Tilemap 'Surface' est introuvable !");
             return;
         }
         if (surfaceTop == null)
@@ -88,7 +100,8 @@ public class placementNaturalElement : MonoBehaviour
                     instance.naturalElement.berryYield = yield;
                     if (elementData.berrySprite != null && elementData.berrySprite.Length > 0)
                     {
-                        grid.SetTile(gridPosition, elementData.berrySprite[0]);
+                        surfaceBelow.SetTile(gridPosition, elementData.berrySprite[0]);
+                        surface.SetTile(gridPosition, elementData.berrySprite[1]);
                     }
                 }
             }

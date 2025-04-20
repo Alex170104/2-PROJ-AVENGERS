@@ -14,17 +14,13 @@ public class BuildingManager : MonoBehaviour
     private BuildingInstance inventoryBuildingInstance;
     private Building building;
     private PopulationManager populationManager;
+    private infoTiles infoTiles;
     
     private Worker.WorkerManager workerManager;
     
     private void Start()
     {
         populationManager = GetComponent<PopulationManager>();
-    }
-    
-    public BuildingInstance GetBuildingAtPosition(Vector3Int position)
-    {
-        return buildings.FirstOrDefault(b => b.gridPosition == position);
     }
     
     public void AddBuilding(BuildingInstance buildingInstance)
@@ -39,12 +35,12 @@ public class BuildingManager : MonoBehaviour
     
     public void LvlUpCheck(Vector3Int gridPos)
     {
-        BuildingInstance buildingAtPosition = GetBuildingAtPosition(gridPos);
+        BuildingInstance buildingAtPosition = infoTiles.GetBuildingInstanceAtPosition(gridPos);
         
         if (buildingAtPosition != null)
         {
             var closestInventory = buildings
-                .Where(b => b.building.Type == BuildingType.Inventory)
+                .Where(b => b.building.type == BuildingType.Inventory)
                 .OrderBy(b => Vector3.Distance(buildingAtPosition.transform.position, b.transform.position))
                 .FirstOrDefault();
             if (closestInventory != null)

@@ -55,7 +55,7 @@ public class SpawnWorkers : MonoBehaviour
     {
         foreach (var building in FindObjectOfType<BuildingManager>().buildings)
         {
-            if (building.building.Type == BuildingType.House && building.assignedWorkers.Count < building.maxPopulation)
+            if (building.building.type == BuildingType.House && building.assignedWorkers.Count < building.maxPopulation)
             {
                 return building;
             }
@@ -89,7 +89,7 @@ public class SpawnWorkers : MonoBehaviour
             for (int y = -rayon; y <= rayon; y++)
             {
                 Vector3Int position = new Vector3Int(x + xCentre, y + yCentre, 0);
-                if (infoTiles.GetWaterTile(position) == null && infoTiles.GetSurfaceTile(position) == null)
+                if (infoTiles.zoneAvaible(position))
                 {
                     possiblePositions.Add(position);
                 }

@@ -11,8 +11,7 @@ namespace Scripts
         public Building building;
         [FormerlySerializedAs("workerMove")] public Worker.WorkerManager workerManager;
         public BuildingManager buildingManager;
-        public Vector3 position;
-        public Vector3Int gridPosition;
+        public List<Vector3Int> positions = new List<Vector3Int>();
         public bool isUnderConstruction;
         public bool isActive;
         private SpriteRenderer spriteRenderer;
@@ -84,33 +83,54 @@ namespace Scripts
         public void Init(Building buildingData, Vector3Int gridPosition)
         {
             // Référencer directement buildingData au lieu de créer une nouvelle instance
-            this.building = buildingData;
+            building = buildingData;
 
             isUnderConstruction = true;
 
             // Initialisation des propriétés nécessaires
-            this.gridPosition = gridPosition;
-            this.position = transform.position;
+            if (buildingData.type == BuildingType.House)
+            {
+                buildingData.height = 4;
+                buildingData.width = 4;
+            }
+            else if (buildingData.type == BuildingType.MarketPlace)
+            {
+                buildingData.height = 4;
+                buildingData.width = 8;
+            }
+            else
+            {
+                buildingData.height = 5;
+                buildingData.width = 5;
+            }
 
-            this.level = 1;
-            this.currentXP = 0;
-            this.xpToNextLevel = 10;
+            for (int i = 0; i < buildingData.height; i++)
+            {
+                for (int j = 0; j < buildingData.width; j++)
+                {
+                    positions.Add(gridPosition + Vector3Int.up * i + Vector3Int.right * j);
+                }
+            }
+            
+            level = 1;
+            currentXP = 0;
+            xpToNextLevel = 10;
 
-            this.currentPopulation = 0;
-            this.maxPopulation = buildingData.maxPopulation;
-            this.workerMarketPlace = buildingData.workerMarketPlace;
-            this.workerMarketPlaceRequired = buildingData.workerMarketPlaceRequired;
-            this.workerWoodCutter = buildingData.workerWoodCutter;
-            this.workerWoodCutterRequired = buildingData.workerWoodCutterRequired;
-            this.workerStoneQuarry = buildingData.workerStoneQuarry;
-            this.workerStoneQuarryRequired = buildingData.workerStoneQuarryRequired;
-            this.workerInventory = buildingData.workerInventory;
-            this.workerInventoryRequired = buildingData.workerInventoryRequired;
-            this.workerFarmBerry = buildingData.workerFarmBerry;
-            this.workerFarmBerryRequired = buildingData.workerFarmBerryRequired;
+            currentPopulation = 0;
+            maxPopulation = buildingData.maxPopulation;
+            workerMarketPlace = buildingData.workerMarketPlace;
+            workerMarketPlaceRequired = buildingData.workerMarketPlaceRequired;
+            workerWoodCutter = buildingData.workerWoodCutter;
+            workerWoodCutterRequired = buildingData.workerWoodCutterRequired;
+            workerStoneQuarry = buildingData.workerStoneQuarry;
+            workerStoneQuarryRequired = buildingData.workerStoneQuarryRequired;
+            workerInventory = buildingData.workerInventory;
+            workerInventoryRequired = buildingData.workerInventoryRequired;
+            workerFarmBerry = buildingData.workerFarmBerry;
+            workerFarmBerryRequired = buildingData.workerFarmBerryRequired;
 
             // Initialisation spécifique au type de bâtiment
-            switch (buildingData.Type)
+            switch (buildingData.type)
             {
                 case BuildingType.MarketPlace:
                     requiredWood = 0;
@@ -154,7 +174,8 @@ namespace Scripts
                     break;
             }
         }
-                
+        
+        
         public void Construct()
         {
             isUnderConstruction = false;

@@ -29,7 +29,7 @@ namespace Scripts
             BuildingInstance buildingInstance = (BuildingInstance)target;
             
             // Affichage du type de bâtiment
-            buildingInstance.building.Type = (BuildingType)EditorGUILayout.EnumPopup("Building Type", buildingInstance.building.Type);
+            buildingInstance.building.type = (BuildingType)EditorGUILayout.EnumPopup("Building Type", buildingInstance.building.type);
             
             EditorGUILayout.LabelField("Leveling Settings", EditorStyles.boldLabel);
             EditorGUILayout.IntField("Level", buildingInstance.level);
@@ -38,13 +38,13 @@ namespace Scripts
             EditorGUILayout.IntField("Required Wood", buildingInstance.requiredWood);
             EditorGUILayout.IntField("Required Stone", buildingInstance.requiredStone);
             
-            EditorGUILayout.Vector3Field("POSITION", buildingInstance.position);
+            EditorGUILayout.Vector3Field("POSITION", buildingInstance.positions[0]);
             
             EditorGUILayout.LabelField("Assigned Workers", EditorStyles.boldLabel);
             EditorGUILayout.PropertyField(serializedObject.FindProperty("assignedWorkers"), new GUIContent("Assigned Workers"), true);
             
             // Afficher uniquement les variables liées au type sélectionné
-            switch (buildingInstance.building.Type)
+            switch (buildingInstance.building.type)
             {
                 case BuildingType.WoodCutter:
                     EditorGUILayout.LabelField("Wood Cutter Storage", EditorStyles.boldLabel);

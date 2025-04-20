@@ -25,7 +25,18 @@ public class infoTiles : MonoBehaviour
     private void Awake()
     {
         mapManager = FindObjectOfType<MapManager>();
+        buildingManager = FindObjectOfType<BuildingManager>();
+        naturalElementManager = FindObjectOfType<NaturalElementManager>();
+
+        if (buildingManager == null)
+            Debug.LogError("BuildingManager not found in the scene.");
+        if (naturalElementManager == null)
+            Debug.LogError("NaturalElementManager not found in the scene.");
+        if (mapManager == null)
+            Debug.LogError("MapManager not found in the scene.");
     }
+
+    
     public TileBase GetWaterTile(Vector3Int position)
     {
         TileBase tile = mapManager.waterTilemap.GetTile(position);
@@ -46,14 +57,21 @@ public class infoTiles : MonoBehaviour
         return null;
     }
     
-    public TileBase GetSurfaceTile(Vector3Int position)
+    public bool zoneAvaible(Vector3Int position)
     {
-        TileBase tile = mapManager.surfaceTilemap.GetTile(position);
-        if (tile != null)
+        if (GetWaterTile(position) != null)
         {
-            return tile;
+            return false;
         }
-        return null;
+        if (GetBuildingInstanceAtPosition(position)) 
+        {
+            return false;
+        }
+        if (GetNaturalElementAtPosition(position))
+        {
+            return false;
+        }
+        return true;
     }
     
     
@@ -61,14 +79,13 @@ public class infoTiles : MonoBehaviour
     {
         foreach (var building in buildingManager.buildings)
         {
-            if (building.position == position)
+            if (building.positions.Contains(position))
             {
                 return building;
             }
         }
         return null;
     }
-    
     
     
     

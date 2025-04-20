@@ -2,17 +2,13 @@ using Scripts;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using ScriptableObjects.Natural_Elements;
-using Scripts.PRODUCTION_Buildings;
 using Worker;
-using Random = UnityEngine.Random;
 
 public class MapManager : MonoBehaviour
 {
     [SerializeField] public Tilemap waterTilemap;
     [SerializeField] public Tilemap groundTilemap;
     [SerializeField] public Tilemap surfaceTilemap;
-    [SerializeField] public Tilemap playerTilemap;
-    [SerializeField] public Tilemap SurfaceTopTilemap;
 
     private Building building;
     private Building selectedBuildingData;
@@ -46,7 +42,6 @@ public class MapManager : MonoBehaviour
 
     [SerializeField] private placementNaturalElement _placementNaturalElements;
     [SerializeField] private buildingPlacement buildingsPlacement;
-    [SerializeField] private tilesType tileType;
     [SerializeField] private SpawnNaturalElements spawnNaturalElements;
     [SerializeField] private SpawnWorkers spawnWorkers;
 
@@ -63,7 +58,7 @@ public class MapManager : MonoBehaviour
     private void Start()
     {
         mainCamera = Camera.main;
-        spawnNaturalElements.SpawnNaturalElement(-4, 0, 20, 100, 15);
+        spawnNaturalElements.SpawnNaturalElement(-4, 0, 20, 100, 20);
         spawnWorkers.SpawnWorker(-4, 0, 20, 10);
         if (buildingManager == null)
         {

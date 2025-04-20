@@ -8,7 +8,7 @@ namespace Scripts
     public class NaturalElementInstance : MonoBehaviour
     {
         public NaturalElement naturalElement;
-        public List<Vector3> positions = new List<Vector3>();
+        public List<Vector3Int> positions = new List<Vector3Int>();
         private SpriteRenderer spriteRenderer;
 
         private void Awake()
@@ -36,16 +36,23 @@ namespace Scripts
             naturalElement.berrySprite = elementData.berrySprite;
             
             // Les coordonées ne sont pas les mêmes en focntion du type
-            if (naturalElement.Type == NaturalElementType.BerryBush)
+            if (naturalElement.Type == NaturalElementType.BerryBush || naturalElement.Type == NaturalElementType.Tree)
             {
-                positions.Add(gridPosition);
+                elementData.height = 1;
+                elementData.width = 1;
+            }
+            else if (naturalElement.Type == NaturalElementType.Rock)
+            {
+                elementData.height = 2;
+                elementData.width = 2;
             }
             
-            if (naturalElement.Type == NaturalElementType.Tree)
+            for (int i = 0; i < elementData.height; i++)
             {
-                positions.Add(gridPosition);
-                positions.Add(gridPosition + Vector3Int.up);
-                positions.Add(gridPosition + Vector3Int.up * 2);
+                for (int j = 0; j < elementData.width; j++)
+                {
+                    positions.Add(gridPosition + Vector3Int.up * i + Vector3Int.right * j);
+                }
             }
         }
     }
