@@ -15,7 +15,9 @@ MonoBehaviour:
   name: 'Inventory '
   description: 'Inventaire '
   age: 0
-  Type: 2
+  type: 2
+  height: 0
+  width: 0
   workerWoodCutter: 0
   workerWoodCutterRequired: 0
   woodPerSecond: 0
@@ -47,6 +49,12 @@ MonoBehaviour:
   houseSprite:
   - {fileID: 0}
   campfireSprite: []
+  marketPlaceSprite: []
+  workerMarketPlace: 0
+  workerMarketPlaceRequired: 0
+  woodStorageMarketPlace: 0
+  stoneStorageMarketPlace: 0
+  berryStorageMarketPlace: 0
   workerFarmBerry: 0
   workerFarmBerryRequired: 0
   berryPerSecond: 0

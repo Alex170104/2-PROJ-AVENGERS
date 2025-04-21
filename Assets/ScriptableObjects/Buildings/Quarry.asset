@@ -15,12 +15,15 @@ MonoBehaviour:
   name: 'Stone Quarry '
   description: Pierre
   age: 1
-  Type: 1
+  type: 1
+  height: 0
+  width: 0
   workerWoodCutter: 0
   workerWoodCutterRequired: 0
   woodPerSecond: 0
   woodStorage: 0
   maxWoodStorage: 0
+  requiredWoodWoodCutter: 0
   woodCutterSprite:
   - {fileID: 0}
   workerStoneQuarry: 0
@@ -35,10 +38,26 @@ MonoBehaviour:
   totalWood: 0
   totalStone: 0
   maxStorage: 0
+  productionWorkerArrived: 0
   inventorySprite:
   - {fileID: 0}
-  population: 0
+  currentPopulation: 0
   maxPopulation: 0
+  workerHouseRequired: 0
+  requiredWoodHouse: 0
+  berryStorageHouse: 0
   houseSprite:
   - {fileID: 0}
   campfireSprite: []
+  marketPlaceSprite: []
+  workerMarketPlace: 0
+  workerMarketPlaceRequired: 0
+  woodStorageMarketPlace: 0
+  stoneStorageMarketPlace: 0
+  berryStorageMarketPlace: 0
+  workerFarmBerry: 0
+  workerFarmBerryRequired: 0
+  berryPerSecond: 0
+  berryStorage: 0
+  maxBerryStorage: 0
+  berryFarmSprite: []
