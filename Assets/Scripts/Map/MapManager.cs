@@ -2,6 +2,7 @@ using Scripts;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using ScriptableObjects.Natural_Elements;
+using Scripts.PRODUCTION_Buildings;
 using Worker;
 
 public class MapManager : MonoBehaviour
@@ -14,6 +15,7 @@ public class MapManager : MonoBehaviour
     private Building selectedBuildingData;
     private BuildingManager buildingManager;
     private BuildingInstance buildingInstance;
+    private infoTiles infoTiles;
     [SerializeField] private RessourceManager ressourceManager;
 
     private NaturalElement selectedNaturalElementData;
@@ -194,9 +196,9 @@ public class MapManager : MonoBehaviour
             Vector2 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
             Vector3Int gridPos = surfaceTilemap.WorldToCell(mousePos);
 
-            BuildingInstance buildingAtPosition = buildingManager.GetBuildingAtPosition(gridPos);
+            BuildingInstance buildingAtPosition = infoTiles.GetBuildingInstanceAtPosition(gridPos);
             Debug.Log("BuildingInstance à la position: " + buildingAtPosition.name);
-            if (buildingAtPosition.building.Type == BuildingType.Inventory){}
+            if (buildingAtPosition.building.type == BuildingType.Inventory){}
         }
     }
 }
