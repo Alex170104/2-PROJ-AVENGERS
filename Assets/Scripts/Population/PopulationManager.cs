@@ -57,7 +57,7 @@ namespace Scripts.Population
             int totalAvailableSpace = 0;
             foreach (var buildingInstance in buildingManager.buildings)
             {
-                if (buildingInstance.building.Type == BuildingType.House)
+                if (buildingInstance.building.type == BuildingType.House)
                 {
                     totalAvailableSpace += buildingInstance.maxPopulation - buildingInstance.currentPopulation;
                 }
@@ -89,7 +89,7 @@ namespace Scripts.Population
             {
                 foreach (var buildingInstance in buildingManager.buildings)
                 {
-                    if (buildingInstance.building.Type == BuildingType.House && buildingInstance.currentPopulation < buildingInstance.maxPopulation)
+                    if (buildingInstance.building.type == BuildingType.House && buildingInstance.currentPopulation < buildingInstance.maxPopulation)
                     {
                         AddWorker(buildingInstance);
                         break;

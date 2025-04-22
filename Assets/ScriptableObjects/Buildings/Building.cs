@@ -8,7 +8,9 @@ public class Building : ScriptableObject
     public string name;
     public string description;
     public int age;
-    public BuildingType Type;
+    public BuildingType type;
+    public int height;
+    public int width;
     
     [Header("Wood Production Settings")]
     [SerializeField, HideInInspector] public int workerWoodCutter;

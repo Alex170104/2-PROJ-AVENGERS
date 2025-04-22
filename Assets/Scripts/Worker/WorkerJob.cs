@@ -53,7 +53,7 @@ namespace Worker
 
         public int requiredWorker(BuildingInstance buildingInstance)
         {
-            switch (buildingInstance.building.Type)
+            switch (buildingInstance.building.type)
             {
                 case BuildingType.MarketPlace:
                     return buildingInstance.workerMarketPlaceRequired;
@@ -74,7 +74,8 @@ namespace Worker
         
         public void AssignWorkersToBuilding(BuildingInstance buildingInstance)
         {
-            if (buildingInstance.building.Type == BuildingType.House || buildingInstance.building.Type == BuildingType.Inventory)
+            
+            if (buildingInstance.building.type == BuildingType.House || buildingInstance.building.type == BuildingType.Inventory)
             {
                 return;
             }
@@ -90,11 +91,11 @@ namespace Worker
                 {
                     worker.job = buildingInstance;
                     worker.assignedBuilding = buildingInstance;
-                    worker.targetPosition = buildingInstance.position;
+                    worker.targetPosition = buildingInstance.positions[0];
                     
-                    if (buildingInstance.building.Type == BuildingType.WoodCutter || 
-                        buildingInstance.building.Type == BuildingType.StoneQuarry ||
-                        buildingInstance.building.Type == BuildingType.MarketPlace)
+                    if (buildingInstance.building.type == BuildingType.WoodCutter || 
+                        buildingInstance.building.type == BuildingType.StoneQuarry ||
+                        buildingInstance.building.type == BuildingType.MarketPlace)
                     {
                         worker.isWorker = (currentWorkerCount % 2 == 0);
                         worker.isTransporter = !worker.isWorker;
@@ -125,7 +126,7 @@ namespace Worker
         
         public void HandleWorkerJob(WorkerInstance worker)
         {
-            switch (worker.job.building.Type)
+            switch (worker.job.building.type)
             {
                 case BuildingType.WoodCutter:
                     jobWoodCutter.HandleWoodcutterJob(worker);

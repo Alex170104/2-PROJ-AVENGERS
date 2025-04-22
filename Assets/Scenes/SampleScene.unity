@@ -14176,8 +14176,6 @@ MonoBehaviour:
   waterTilemap: {fileID: 2087810140}
   groundTilemap: {fileID: 440339560}
   surfaceTilemap: {fileID: 930443864}
-  playerTilemap: {fileID: 2041927508}
-  SurfaceTopTilemap: {fileID: 151281457}
   ressourceManager: {fileID: 1567662710}
   buildingPrefab: {fileID: 2264005936204162021, guid: 0ad150ea8ed23d044bf85c5f7e8ab6a4, type: 3}
   woodCutterData: {fileID: 11400000, guid: 70ce3a7809005c947b44b08c1fb94a2a, type: 2}
@@ -14194,7 +14192,6 @@ MonoBehaviour:
   berryData: {fileID: 11400000, guid: ef46b6540acaec34883c0d6dfeeffbc7, type: 2}
   _placementNaturalElements: {fileID: 531942017}
   buildingsPlacement: {fileID: 531942015}
-  tileType: {fileID: 0}
   spawnNaturalElements: {fileID: 531942020}
   spawnWorkers: {fileID: 531942021}
   workerPrefab: {fileID: 214317852132278018, guid: 70e37594cbc5e804fbb20f2b8606c45a, type: 3}
@@ -16413,7 +16410,7 @@ GameObject:
   - component: {fileID: 1197011823}
   - component: {fileID: 1197011822}
   m_Layer: 5
-  m_Name: ButtonCampFire
+  m_Name: ButtonMarketPlace
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16492,7 +16489,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: adf311f2fa99427d87dddc9be6ad7c5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  buildingChoose: house
+  buildingChoose: marketplace
   filter: ile 1
 --- !u!114 &1197011825
 MonoBehaviour:
@@ -17534,7 +17531,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 84679800}
   m_Direction: 0
   m_Value: 0
-  m_Size: 0.6981818
+  m_Size: 0.69818175
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -18161,7 +18158,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1800399029}
   - component: {fileID: 1800399028}
-  - component: {fileID: 1800399033}
   - component: {fileID: 1800399031}
   - component: {fileID: 1800399030}
   - component: {fileID: 1800399032}
@@ -18233,18 +18229,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 321e21595dca4a048c578332e31462c8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1800399033
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1800399027}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e6be29c0668b42ab8c8b431f6d30fcb1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1813617063

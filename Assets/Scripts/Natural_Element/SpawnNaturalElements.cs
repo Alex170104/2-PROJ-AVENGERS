@@ -23,7 +23,7 @@ public class SpawnNaturalElements : MonoBehaviour
             for (int y = -rayon; y <= rayon; y++)
             {
                 Vector3Int position = new Vector3Int(x + xCentre, y + yCentre, 0);
-                if (infoTiles.GetWaterTile(position) == null && infoTiles.GetSurfaceTile(position) == null)
+                if (infoTiles.zoneAvaible(position))
                 {
                     possiblePositions.Add(position);
                 }

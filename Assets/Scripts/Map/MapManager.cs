@@ -4,20 +4,18 @@ using UnityEngine.Tilemaps;
 using ScriptableObjects.Natural_Elements;
 using Scripts.PRODUCTION_Buildings;
 using Worker;
-using Random = UnityEngine.Random;
 
 public class MapManager : MonoBehaviour
 {
     [SerializeField] public Tilemap waterTilemap;
     [SerializeField] public Tilemap groundTilemap;
     [SerializeField] public Tilemap surfaceTilemap;
-    [SerializeField] public Tilemap playerTilemap;
-    [SerializeField] public Tilemap SurfaceTopTilemap;
 
     private Building building;
     private Building selectedBuildingData;
     private BuildingManager buildingManager;
     private BuildingInstance buildingInstance;
+    private infoTiles infoTiles;
     [SerializeField] private RessourceManager ressourceManager;
 
     private NaturalElement selectedNaturalElementData;
@@ -47,7 +45,6 @@ public class MapManager : MonoBehaviour
 
     [SerializeField] private placementNaturalElement _placementNaturalElements;
     [SerializeField] private buildingPlacement buildingsPlacement;
-    [SerializeField] private tilesType tileType;
     [SerializeField] private SpawnNaturalElements spawnNaturalElements;
     [SerializeField] private SpawnWorkers spawnWorkers;
 
@@ -64,7 +61,7 @@ public class MapManager : MonoBehaviour
     private void Start()
     {
         mainCamera = Camera.main;
-        spawnNaturalElements.SpawnNaturalElement(-4, 0, 20, 100, 15);
+        spawnNaturalElements.SpawnNaturalElement(-4, 0, 20, 100, 20);
         spawnWorkers.SpawnWorker(-4, 0, 20, 10);
         if (buildingManager == null)
         {
@@ -81,6 +78,7 @@ public class MapManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Escape) || buildingChoose == "souris")
         {
+            buildingChoose="souris";
             editMod = false;
             editNaturalElementMode = false;
             lvlUPMod = false;
@@ -89,7 +87,7 @@ public class MapManager : MonoBehaviour
             Debug.Log("🚫 Mode Information désactivé");
         }
 
-        if (Input.GetKeyDown("space") || buildingChoose == "campfire")
+        if (Input.GetKeyDown("space") || buildingChoose == "marketplace")
         {
             editNaturalElementMode = false;
             selectedBuildingData = marketPlaceData;
@@ -195,6 +193,15 @@ public class MapManager : MonoBehaviour
                 Debug.Log("Vérification de la possibilité de monter de niveau");
                 buildingManager.LvlUpCheck(gridPos);
             }
+        }
+        else if (Input.GetMouseButtonDown(0))
+        {
+            Vector2 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
+            Vector3Int gridPos = surfaceTilemap.WorldToCell(mousePos);
+
+            BuildingInstance buildingAtPosition = infoTiles.GetBuildingInstanceAtPosition(gridPos);
+            Debug.Log("BuildingInstance à la position: " + buildingAtPosition.name);
+            if (buildingAtPosition.building.type == BuildingType.Inventory){}
         }
     }
 }

@@ -80,7 +80,7 @@ public class BerryTask : MonoBehaviour
         var berryBush = availableBushes[0];
         reservedBushes.Add(berryBush); // ✅ Réservation
 
-        worker.targetPosition = berryBush.position;
+        worker.targetPosition = berryBush.positions[0];
         worker.currentNaturalElementTarget = berryBush;
         worker.state = WorkerState.Moving;
 
@@ -105,7 +105,7 @@ public class BerryTask : MonoBehaviour
     {
         if (worker.assignedHouse != null)
         {
-            worker.targetPosition = worker.assignedHouse.position;
+            worker.targetPosition = worker.assignedHouse.positions[0];
             worker.state = WorkerState.Moving;
             worker.OnArrivalAction = (w) =>
             {
@@ -124,7 +124,7 @@ public class BerryTask : MonoBehaviour
         
         naturalElementManager.naturalElements.Remove(w.currentNaturalElementTarget);
         Destroy(w.currentNaturalElementTarget.GetComponentInChildren<SpriteRenderer>());
-        Vector3Int gridPos = Vector3Int.FloorToInt(w.currentNaturalElementTarget.position);
+        Vector3Int gridPos = Vector3Int.FloorToInt(w.currentNaturalElementTarget.positions[0]);
         mapManager.surfaceTilemap.SetTile(gridPos, null);
         reservedBushes.Remove(w.currentNaturalElementTarget);
         Destroy(w.currentNaturalElementTarget.gameObject);

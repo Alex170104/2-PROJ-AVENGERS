@@ -1,6 +1,5 @@
 using UnityEngine;
 
-
 public class buttonBuilding : MonoBehaviour
 {
         public string buildingChoose;
@@ -14,5 +13,3 @@ public class buttonBuilding : MonoBehaviour
                 Debug.Log("Le bouton campfire a été cliqué !");
         }
 }
-    
-    

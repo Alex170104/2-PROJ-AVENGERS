@@ -38,7 +38,7 @@ public class JobWoodCutter : MonoBehaviour
     public void HandleWoodcutterJob(WorkerInstance worker)
     {
         var inventories = buildingManager.buildings
-            .Where(b => b.building.Type == BuildingType.Inventory)
+            .Where(b => b.building.type == BuildingType.Inventory)
             .ToList();
         
         var trees = naturalElementManager.naturalElements
@@ -100,7 +100,7 @@ public class JobWoodCutter : MonoBehaviour
     public void TransportWood(WorkerInstance worker, List<BuildingInstance> inventories)
     {
         // Vérifier si le worker a un bâtiment assigné et s'il s'agit d'un WoodCutter
-        if (worker.assignedBuilding != null && worker.assignedBuilding.building.Type == BuildingType.WoodCutter)
+        if (worker.assignedBuilding != null && worker.assignedBuilding.building.type == BuildingType.WoodCutter)
         {
             Debug.Log("Transporter le bois vers l'inventory");
             // Trouver l'inventory le plus proche
@@ -112,7 +112,7 @@ public class JobWoodCutter : MonoBehaviour
             }
             
             var inventory = inventories.OrderBy(t => Vector3.Distance(worker.assignedBuilding.transform.position, t.transform.position)).First();
-            worker.targetPosition = inventory.position;
+            worker.targetPosition = inventory.positions[0];
             worker.state = WorkerState.Moving;
             
             int woodToTransport = Mathf.Min(worker.maxCapacityResource, worker.assignedBuilding.woodStorage);
@@ -192,7 +192,7 @@ public class JobWoodCutter : MonoBehaviour
 
         naturalElementManager.naturalElements.Remove(w.currentNaturalElementTarget);
         Destroy(w.currentNaturalElementTarget.GetComponentInChildren<SpriteRenderer>());
-        Vector3Int gridPos = Vector3Int.FloorToInt(w.currentNaturalElementTarget.position);
+        Vector3Int gridPos = Vector3Int.FloorToInt(w.currentNaturalElementTarget.positions[0]);
         mapManager.surfaceTilemap.SetTile(gridPos, null);
         Destroy(w.currentNaturalElementTarget.gameObject);
         w.currentNaturalElementTarget = null;
@@ -235,7 +235,7 @@ public class JobWoodCutter : MonoBehaviour
 
         // Récupérer tous les bâtiments de type WoodCutter
         var woodCutterBuildings = buildingManager.buildings
-            .Where(b => b.building.Type == BuildingType.WoodCutter)
+            .Where(b => b.building.type == BuildingType.WoodCutter)
             .ToList();
 
         Gizmos.color = Color.green;

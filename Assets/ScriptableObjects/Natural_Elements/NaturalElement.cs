@@ -8,6 +8,8 @@ namespace ScriptableObjects.Natural_Elements
     public class NaturalElement : ScriptableObject
     {
         public NaturalElementType Type;
+        public int height;
+        public int width;
         public int maxYield;
         public int minYield;
         public int woodYield;
