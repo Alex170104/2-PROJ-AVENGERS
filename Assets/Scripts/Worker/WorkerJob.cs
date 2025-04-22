@@ -78,7 +78,6 @@ namespace Worker
             {
                 return;
             }
-            
 
             foreach (var worker in workerManager.workers)
             {
@@ -89,13 +88,13 @@ namespace Worker
                 }
                 if (worker.job == null && worker.state == WorkerState.Idle)
                 {
-                    // Assign the worker to the building
                     worker.job = buildingInstance;
                     worker.assignedBuilding = buildingInstance;
                     worker.targetPosition = buildingInstance.position;
                     
                     if (buildingInstance.building.Type == BuildingType.WoodCutter || 
-                        buildingInstance.building.Type == BuildingType.StoneQuarry)
+                        buildingInstance.building.Type == BuildingType.StoneQuarry ||
+                        buildingInstance.building.Type == BuildingType.MarketPlace)
                     {
                         worker.isWorker = (currentWorkerCount % 2 == 0);
                         worker.isTransporter = !worker.isWorker;

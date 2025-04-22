@@ -18,7 +18,15 @@ public class JobMarketPlace : MonoBehaviour
     {
         var inventories = buildingManager.buildings
             .Where(b => b.building.Type == BuildingType.Inventory)
-            .ToList();
+            .OrderBy(b => Vector3.Distance(transform.position, b.position))
+            .FirstOrDefault();
+        
+        if (inventories != null)
+        {
+            Debug.Log($"L'inventaire le plus proche est à la position : {inventories.position}");
+            
+        }
+
      
     }
     
