@@ -16413,7 +16413,7 @@ GameObject:
   - component: {fileID: 1197011823}
   - component: {fileID: 1197011822}
   m_Layer: 5
-  m_Name: ButtonCampFire
+  m_Name: ButtonMarketPlace
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16492,7 +16492,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: adf311f2fa99427d87dddc9be6ad7c5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  buildingChoose: house
+  buildingChoose: marketplace
   filter: ile 1
 --- !u!114 &1197011825
 MonoBehaviour:
@@ -17533,7 +17533,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 84679801}
   m_HandleRect: {fileID: 84679800}
   m_Direction: 0
-  m_Value: 0.00000014707267
+  m_Value: 0
   m_Size: 0.6981818
   m_NumberOfSteps: 0
   m_OnValueChanged:

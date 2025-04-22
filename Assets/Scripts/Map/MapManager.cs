@@ -79,6 +79,7 @@ public class MapManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Escape) || buildingChoose == "souris")
         {
+            buildingChoose="souris";
             editMod = false;
             editNaturalElementMode = false;
             selectedBuildingData = null;
@@ -86,7 +87,7 @@ public class MapManager : MonoBehaviour
             Debug.Log("🚫 Mode Information désactivé");
         }
 
-        if (Input.GetKeyDown("space") || buildingChoose == "campfire")
+        if (Input.GetKeyDown("space") || buildingChoose == "marketplace")
         {
             editNaturalElementMode = false;
             selectedBuildingData = marketPlaceData;
@@ -192,6 +193,15 @@ public class MapManager : MonoBehaviour
                 Debug.Log("Vérification de la possibilité de monter de niveau");
                 buildingManager.LvlUpCheck(gridPos);
             }
+        }
+        else if (Input.GetMouseButtonDown(0))
+        {
+            Vector2 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
+            Vector3Int gridPos = surfaceTilemap.WorldToCell(mousePos);
+
+            BuildingInstance buildingAtPosition = buildingManager.GetBuildingAtPosition(gridPos);
+            Debug.Log("BuildingInstance à la position: " + buildingAtPosition.name);
+            if (buildingAtPosition.building.Type == BuildingType.Inventory){}
         }
     }
 }
