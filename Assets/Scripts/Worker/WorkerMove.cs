@@ -13,7 +13,6 @@ namespace Worker
         
         public void setSpeed(int newSpeed) {
             speed = newSpeed;
-            
         }
         
         private void Start()
@@ -29,39 +28,6 @@ namespace Worker
             }
         }
         
-        
-        // private void MoveWorker(WorkerInstance worker)
-        // {
-        //     float distance = Vector3.Distance(worker.transform.position, worker.targetPosition);
-        //
-        //     if (distance <= 0.1f)
-        //     {
-        //         if (worker.state == WorkerState.Idle)
-        //         {
-        //             Vector3 newRandomPosition = new Vector3(
-        //                 UnityEngine.Random.Range(-10f, 10f),
-        //                 UnityEngine.Random.Range(-10f, 10f),
-        //                 worker.transform.position.z
-        //             );
-        //             worker.targetPosition = newRandomPosition;
-        //             Debug.Log($"Worker {worker.name} se déplace vers une nouvelle position aléatoire {worker.targetPosition}.");
-        //         }
-        //             // Il est arrivé à destination, on le marque comme "arrivé"
-        //             worker.isOnPurpose = false;
-        //             worker.IsArrivedAction?.Invoke(worker);
-        //             worker.IsArrivedAction = null;
-        //             Debug.Log($"✅ {worker.name} est arrivé à destination.");
-        //     }
-        //     else
-        //     {
-        //         // Déplacement vers la position cible
-        //         Vector3 direction = (worker.targetPosition - worker.transform.position).normalized;
-        //         worker.transform.position += direction * worker.speed * Time.deltaTime * 2;
-        //
-        //         Debug.Log($"Worker {worker.name} se déplace vers {worker.targetPosition}.");
-        //     }
-        // }
-        
         private void MoveWorker(WorkerInstance worker)
         {
             // Gestion du déplacement
@@ -72,8 +38,8 @@ namespace Worker
                 if (worker.state == WorkerState.Idle)
                 {
                     Vector3 randomTarget = new Vector3(
-                        UnityEngine.Random.Range(-10f, 10f),
-                        UnityEngine.Random.Range(-10f, 10f),
+                        UnityEngine.Random.Range(-4f - 10f, -4f + 10f),
+                        UnityEngine.Random.Range(0f - 10f, 0f + 10f),
                         worker.transform.position.z
                     );
                     worker.targetPosition = randomTarget;

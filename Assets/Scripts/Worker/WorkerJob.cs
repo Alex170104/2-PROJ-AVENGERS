@@ -55,6 +55,8 @@ namespace Worker
         {
             switch (buildingInstance.building.Type)
             {
+                case BuildingType.MarketPlace:
+                    return buildingInstance.workerMarketPlaceRequired;
                 case BuildingType.WoodCutter:
                     return buildingInstance.workerWoodCutterRequired;
                 case BuildingType.StoneQuarry:
@@ -72,15 +74,15 @@ namespace Worker
         
         public void AssignWorkersToBuilding(BuildingInstance buildingInstance)
         {
-            
             if (buildingInstance.building.Type == BuildingType.House || buildingInstance.building.Type == BuildingType.Inventory)
             {
                 return;
             }
-            int currentWorkerCount = buildingInstance.assignedWorkers.Count;
+            
 
             foreach (var worker in workerManager.workers)
             {
+                int currentWorkerCount = buildingInstance.assignedWorkers.Count;
                 if (currentWorkerCount >= requiredWorker(buildingInstance))
                 {
                     break;

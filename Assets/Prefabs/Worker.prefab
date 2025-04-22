@@ -61,6 +61,12 @@ MonoBehaviour:
   assignedBuilding: {fileID: 0}
   assignedHouse: {fileID: 0}
   job: {fileID: 0}
+  stayDuration: 0
+  isOnPurpose: 0
+  isTransporter: 0
+  isWorker: 0
+  state: 0
+  currentNaturalElementTarget: {fileID: 0}
   targetPosition: {x: 0, y: 0, z: 0}
   moveSpeed: 0
 --- !u!212 &3088940291366124053
@@ -105,7 +111,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1225834961
-  m_SortingLayer: 4
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_Sprite: {fileID: 4774605761260637296, guid: 4d67a2c526acd074ea58e9f356c28b80, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

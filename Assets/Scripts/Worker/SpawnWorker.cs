@@ -40,12 +40,6 @@ public class SpawnWorkers : MonoBehaviour
                         w.state = WorkerState.Idle;
                         
                     };
-                    
-                    Debug.Log($"Worker {worker.name} assigné à la maison {availableHouse.name}");
-                }
-                else
-                {
-                    Debug.Log($"Aucune maison disponible pour le worker {worker.name}");
                 }
             }
         }
@@ -96,15 +90,30 @@ public class SpawnWorkers : MonoBehaviour
             }
         }
         
-        GameObject newWorker = Instantiate(workerPrefab, possiblePositions[0], Quaternion.identity, parent);
-        WorkerInstance instance = newWorker.GetComponent<WorkerInstance>();
-
-        newWorker.name = $"{GetWorkerIcon(workerData.name)}{workerData.name}_{workerManager.workers.Count}";
+        System.Random random = new System.Random();
         
-        if (instance != null)
+        for (int i = 0; i < numberOfWorker; i++)
         {
-            instance.Init(workerData, Vector3Int.zero, null);
-            workerManager.AddWorker(instance);
+            if (possiblePositions.Count == 0)
+            {
+                Debug.LogWarning("Pas assez de positions disponibles pour tous les travailleurs.");
+                break;
+            }
+
+            int randomIndex = random.Next(possiblePositions.Count);
+            Vector3Int spawnPosition = possiblePositions[randomIndex];
+            possiblePositions.RemoveAt(randomIndex);
+
+            GameObject newWorker = Instantiate(workerPrefab, spawnPosition, Quaternion.identity, parent);
+            WorkerInstance instance = newWorker.GetComponent<WorkerInstance>();
+
+            newWorker.name = $"{GetWorkerIcon(workerData.name)}{workerData.name}_{workerManager.workers.Count}";
+        
+            if (instance != null)
+            {
+                instance.Init(workerData, Vector3Int.zero, null);
+                workerManager.AddWorker(instance);
+            }
         }
     }
     

@@ -1,7 +1,6 @@
-namespace Job
+using UnityEngine;
+
+public class JobBerryFarm : MonoBehaviour
 {
-    public class JobBerryFarm
-    {
-        
-    }
+    
 }

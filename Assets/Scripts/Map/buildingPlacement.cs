@@ -140,6 +140,8 @@ public class buildingPlacement : MonoBehaviour
             if (building.building.Type != BuildingType.House && building.building.Type != BuildingType.Inventory)
             {
                 int maxWorkers = workerJob.requiredWorker(building);
+                Debug.Log("Max workers: " + maxWorkers);
+                
                 if (building.assignedWorkers.Count < maxWorkers)
                 {
                     workerJob.AssignWorkersToBuilding(building);

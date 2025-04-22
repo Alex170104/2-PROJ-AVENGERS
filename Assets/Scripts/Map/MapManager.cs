@@ -24,6 +24,7 @@ public class MapManager : MonoBehaviour
 
     private bool editMod;
     private bool editNaturalElementMode;
+    private bool lvlUPMod;
     private bool infoMod;
 
     private string buildingChoose=null;
@@ -75,12 +76,14 @@ public class MapManager : MonoBehaviour
     {
         buildingChoose= infoButton;
     }
+    
     private void Update()
     {
         if (Input.GetKeyDown(KeyCode.Escape) || buildingChoose == "souris")
         {
             editMod = false;
             editNaturalElementMode = false;
+            lvlUPMod = false;
             selectedBuildingData = null;
             selectedNaturalElementData = null;
             Debug.Log("🚫 Mode Information désactivé");
@@ -168,11 +171,11 @@ public class MapManager : MonoBehaviour
         {
             editMod = false;
             editNaturalElementMode = false;
-            infoMod = true;
+            lvlUPMod = true;
             Debug.Log("🔍 Mode vérification: Peut-on monter de niveau ?");
         }
 
-        if ((editMod && Input.GetMouseButtonDown(0)) || (editNaturalElementMode && Input.GetMouseButtonDown(0)) || (infoMod && Input.GetMouseButtonDown(0)))
+        if ((editMod && Input.GetMouseButtonDown(0)) || (editNaturalElementMode && Input.GetMouseButtonDown(0)) || (lvlUPMod && Input.GetMouseButtonDown(0)))
         {
             Vector2 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
             Vector3Int gridPos = surfaceTilemap.WorldToCell(mousePos);
@@ -187,7 +190,7 @@ public class MapManager : MonoBehaviour
                 Debug.Log("Placement d'un bâtiment");
                 buildingsPlacement.PlaceBuilding(gridPos, selectedBuildingData, surfaceTilemap);
             }
-            else if (infoMod)
+            else if (lvlUPMod)
             {
                 Debug.Log("Vérification de la possibilité de monter de niveau");
                 buildingManager.LvlUpCheck(gridPos);
