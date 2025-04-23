@@ -318,7 +318,7 @@ public class buildingPlacement : MonoBehaviour
             surface.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 3, sprites[31]);
             surface.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 4, sprites[32]);
             
-            surfaceTop.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * 1, sprites[34]);
+            surfaceTop.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 2, sprites[33]);
         }
         else {
             Debug.LogError("Le nombre de sprites du SO Woodcutter est différent de 34 !");
