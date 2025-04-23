@@ -6,7 +6,7 @@ using UnityEngine;
 
 public class InfoBuilding : MonoBehaviour
 {
-    private infoTiles infoTiles;
+    
     private BuildingInstance buildingAtPosition;
     
     
