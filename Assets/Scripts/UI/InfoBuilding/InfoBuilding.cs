@@ -76,7 +76,9 @@ public class InfoBuilding : MonoBehaviour
 	        case BuildingType.MarketPlace:
 		        descriptionBuilding.text = "Véritable carrefour de la vie urbaine, cette place bourdonne d’activité du lever au coucher du soleil. C’est ici que les travailleurs partagent un repas, que les ressources circulent, et que les potins vont plus vite que les charrettes. Entre cris de marchands et rires d’ouvriers, cette place est l’âme vivante de votre cité — un lieu où tout passe... surtout les baies.";
 		        specialInfoBuilding.text = "Travailleurs : " + buildingAtPosition.workerMarketPlace.ToString()+"/" + buildingAtPosition.workerMarketPlaceRequired.ToString();
-		        break;
+		        specialInfoBuilding.text += "\n\n";
+				
+				break;
 	        case BuildingType.FarmBerry:
 		        descriptionBuilding.text = "Des rangées de buissons bien dodus, un parfum sucré dans l’air et des doigts tout rouges en fin de journée. La ferme à baies fournit une source de nourriture simple mais précieuse, idéale pour nourrir les travailleurs affamés. Les baies ne se contentent pas de remplir les ventres : elles remplissent aussi les paniers, les marchés… et parfois les poches des gourmands.";
 		        break;
