@@ -43,8 +43,7 @@ namespace Worker
         {
             return workers.Count;
         }
-
-
+        
         public void RemoveWorker(WorkerInstance workerInstance)
         {
             workers.Remove(workerInstance);

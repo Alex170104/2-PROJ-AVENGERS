@@ -84,7 +84,7 @@ public class MapManager : MonoBehaviour
             lvlUPMod = false;
             selectedBuildingData = null;
             selectedNaturalElementData = null;
-            Debug.Log("🚫 Mode Information désactivé");
+            // Debug.Log("🚫 Mode Information désactivé");
         }
 
         if (Input.GetKeyDown("space") || buildingChoose == "marketplace")
@@ -92,7 +92,7 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = marketPlaceData;
             editMod = true;
-            Debug.Log("🏪 Mode placement: MarketPlace");
+            // Debug.Log("🏪 Mode placement: MarketPlace");
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha1) || buildingChoose == "woodcutter")
@@ -100,7 +100,7 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = woodCutterData;
             editMod = true;
-            Debug.Log("🔨 Mode placement: WoodCutter");
+            // Debug.Log("🔨 Mode placement: WoodCutter");
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha2) || buildingChoose == "stonequarry")
@@ -108,7 +108,7 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = stoneQuarryData;
             editMod = true;
-            Debug.Log("🪨 Mode placement: StoneQuarry");
+            // Debug.Log("🪨 Mode placement: StoneQuarry");
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha3) || buildingChoose == "inventory")
@@ -116,7 +116,7 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = inventoryData;
             editMod = true;
-            Debug.Log("📦 Mode placement: Inventory");
+            // Debug.Log("📦 Mode placement: Inventory");
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha4) || buildingChoose == "house")
@@ -124,13 +124,13 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = houseData;
             editMod = true;
-            Debug.Log("🏠 Mode placement: House");
+            // Debug.Log("🏠 Mode placement: House");
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha5) || buildingChoose == "info")
         {
             editMod = false;
-            Debug.Log("🚫 Mode Information");
+            // Debug.Log("🚫 Mode Information");
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha6) || buildingChoose == "tree")
@@ -138,7 +138,7 @@ public class MapManager : MonoBehaviour
             editMod = false;
             selectedNaturalElementData = treeData;
             editNaturalElementMode = true;
-            Debug.Log("🌳 Mode placement: Tree");
+            // Debug.Log("🌳 Mode placement: Tree");
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha7) || buildingChoose=="stone")
@@ -146,7 +146,7 @@ public class MapManager : MonoBehaviour
             editMod = false;
             selectedNaturalElementData = rockData;
             editNaturalElementMode = true;
-            Debug.Log("🪨 Mode placement: Rock");
+            // Debug.Log("🪨 Mode placement: Rock");
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha8) || buildingChoose=="water")
@@ -154,7 +154,7 @@ public class MapManager : MonoBehaviour
             editMod = false;
             selectedNaturalElementData = waterData;
             editNaturalElementMode = true;
-            Debug.Log("💧 Mode placement: Water");
+            // Debug.Log("💧 Mode placement: Water");
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha9) || buildingChoose=="farmberry")
@@ -162,7 +162,7 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = farmBerryData;
             editMod = true;
-            Debug.Log("🍓 Mode placement: FarmBerry");
+            // Debug.Log("🍓 Mode placement: FarmBerry");
         }
         
         if (Input.GetKeyDown(KeyCode.LeftShift))
@@ -170,7 +170,7 @@ public class MapManager : MonoBehaviour
             editMod = false;
             editNaturalElementMode = false;
             lvlUPMod = true;
-            Debug.Log("🔍 Mode vérification: Peut-on monter de niveau ?");
+            // Debug.Log("🔍 Mode vérification: Peut-on monter de niveau ?");
         }
 
         if ((editMod && Input.GetMouseButtonDown(0)) || (editNaturalElementMode && Input.GetMouseButtonDown(0)) || (lvlUPMod && Input.GetMouseButtonDown(0)))

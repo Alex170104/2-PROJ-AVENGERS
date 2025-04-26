@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using ResourcesManagement;
 using ScriptableObjects.Workers;
 using Scripts.GameTime;
 using UnityEngine;
@@ -16,7 +18,6 @@ namespace Scripts
         Returning,
         Busy,
         Transporting
-        
     }
     
     public class WorkerInstance : MonoBehaviour
@@ -36,6 +37,7 @@ namespace Scripts
         public int birthHour;
         public int speed;
         public int capacityResource;
+        public Dictionary<ResourceType, int> resourceStorage = new Dictionary<ResourceType, int>();
         public int berryResource;
         public int woodResource;
         public int maxCapacityResource;
@@ -52,6 +54,14 @@ namespace Scripts
         
         public Vector3 targetPosition;
         public float moveSpeed;
+
+        private void Start()
+        {
+            foreach (ResourceType resource in Enum.GetValues(typeof(ResourceType)))
+            {
+                resourceStorage[resource] = 0;
+            }
+        }
         
         private void Awake()
         {

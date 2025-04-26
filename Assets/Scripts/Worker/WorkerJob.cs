@@ -13,6 +13,7 @@ namespace Worker
         private BuildingManager buildingManager;
         private Building building;
         
+        private JobMarketPlace jobMarketPlace;
         private JobWoodCutter jobWoodCutter;
         private JobStoneQuarry jobStoneQuarry;
         
@@ -25,6 +26,11 @@ namespace Worker
             if (workerManager == null)
             {
                 workerManager = FindObjectOfType<WorkerManager>();
+            }
+            
+            if (jobMarketPlace == null)
+            {
+                jobMarketPlace = FindObjectOfType<JobMarketPlace>();
             }
 
             if (jobWoodCutter == null)
@@ -101,6 +107,11 @@ namespace Worker
                         worker.isTransporter = !worker.isWorker;
                         currentWorkerCount++;
 
+                        if (buildingInstance.building.type == BuildingType.MarketPlace)
+                        {
+                            worker.maxCapacityResource = 50;
+                        }
+
                         worker.state = WorkerState.Moving;
                     }
                     else
@@ -128,6 +139,9 @@ namespace Worker
         {
             switch (worker.job.building.type)
             {
+                case BuildingType.MarketPlace:
+                    jobMarketPlace.AssignTaskToWorker(worker);
+                    break;
                 case BuildingType.WoodCutter:
                     jobWoodCutter.HandleWoodcutterJob(worker);
                     break;

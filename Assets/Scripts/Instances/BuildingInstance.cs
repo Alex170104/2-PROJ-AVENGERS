@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using ResourcesManagement;
 using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -51,6 +52,7 @@ namespace Scripts
         public int workerInventory;
         public int workerInventoryRequired;
         public bool productionWorkersArrived;
+        public Dictionary<ResourceType, int> inventoryStorage = new Dictionary<ResourceType, int>();
         public int inventoryStorageWOOD;
         public int inventoryStorageSTONE;
         public int inventoryStorageBERRY;
@@ -69,6 +71,14 @@ namespace Scripts
         public int berryStorage;
         public int maxBerryStorage;
 
+        private void Start()
+        {
+            foreach (ResourceType resource in Enum.GetValues(typeof(ResourceType)))
+            {
+                inventoryStorage[resource] = 0;
+            }
+        }
+        
         private void Awake()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
@@ -155,7 +165,6 @@ namespace Scripts
                     requiredWood = 10;
                     requiredStone = 10;
                     maxInventoryStorage = buildingData.maxStorage;
-                    inventoryStorageWOOD = buildingData.totalWood;
                     productionWorkersArrived = false;
                     break;
 

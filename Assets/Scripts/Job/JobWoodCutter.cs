@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using ResourcesManagement;
 using Scripts;
 using Scripts.Natural_Element;
 using Scripts.PRODUCTION_Buildings;
@@ -218,7 +219,7 @@ public class JobWoodCutter : MonoBehaviour
         yield return new WaitForSeconds(w.stayDuration);
         w.gameObject.SetActive(true);
         w.state = WorkerState.Pending;
-        closestInventory.inventoryStorageWOOD += w.capacityResource;
+        closestInventory.inventoryStorage[ResourceType.Wood] += w.capacityResource;
         w.capacityResource = 0;
     }
     

@@ -38,7 +38,6 @@ public class SpawnWorkers : MonoBehaviour
                     worker.OnArrivalAction = (w) =>
                     {
                         w.state = WorkerState.Idle;
-                        
                     };
                 }
             }

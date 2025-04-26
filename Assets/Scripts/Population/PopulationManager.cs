@@ -105,21 +105,6 @@ namespace Scripts.Population
             {
                 spawnWorkers.SpawnWorker((int)house.transform.position.x, (int)house.transform.position.y, 1, 1);
             }
-            
-            // house.currentPopulation += 1;
-            
-            // WorkerInstance instance = workerManager.workers.LastOrDefault();
-            //
-            // if (instance != null)
-            // {
-            //     instance.Init(workerData, Vector3Int.zero, null);
-            //     workerManager.AddWorker(instance);
-            //     
-            //     house.currentPopulation++;
-            //     house.houseWorkers.Add(instance);
-            //     instance.assignedHouse = house;
-            //     FindObjectOfType<BerryTask>().StartWorkerRoutine(instance);
-            // }
         }
         
         private void RemoveWorker()
