@@ -1,0 +1,102 @@
+
+using System;
+using Scripts;
+using UnityEngine;
+using Scripts.PRODUCTION_Buildings;
+using TMPro;
+using UnityEngine.UI;
+
+public class InfoBuilding : MonoBehaviour
+{
+    
+    private BuildingInstance buildingAtPosition=null;
+    
+    public GameObject infoBuildingPrefab;
+    private bool isPanelOpen = false;
+    
+    public TextMeshProUGUI nameBuilding;
+    public TextMeshProUGUI levelBuilding;
+    public TextMeshProUGUI descriptionBuilding;
+    public TextMeshProUGUI specialInfoBuilding;
+	
+    
+    public void Start()
+    {
+	    infoBuildingPrefab.SetActive(isPanelOpen);
+    }
+
+    private void Update()
+    {
+	    if (buildingAtPosition != null && isPanelOpen)
+	    {
+		    InfoBuildingHUC();
+	    }
+	    
+    }
+
+    public void SetCurrentBuilding(BuildingInstance instance){
+    	buildingAtPosition = instance;
+
+    	if (buildingAtPosition != null)
+    	{
+        	Debug.Log("📦 Bâtiment sélectionné : " + buildingAtPosition.name);
+        	
+	        setIsOpenPanel(true);
+    	}
+    	else
+    	{
+        Debug.Log("🚫 Aucun bâtiment à cette position.");
+        setIsOpenPanel(false);
+    	}
+	}
+
+	public void setIsOpenPanel(bool open)
+	{
+		isPanelOpen = open;
+		infoBuildingPrefab.SetActive(isPanelOpen);
+	}
+    public void InfoBuildingHUC()
+    {
+        nameBuilding.text = buildingAtPosition.building.name;
+        levelBuilding.text=buildingAtPosition.level.ToString();
+        switch (buildingAtPosition.building.type)
+        {
+	        case BuildingType.House:
+		        descriptionBuilding.text = "Un toit, quatre murs, et l’espoir d’un lendemain meilleur. Cette habitation modeste accueille les premiers habitants de votre cité. C’est ici que naissent les rêves, les familles... et parfois les embouteillages de poussettes. Plus votre ville grandit, plus ces maisons deviennent le cœur battant de la vie quotidienne.";
+		        specialInfoBuilding.text = "Population : " + buildingAtPosition.currentPopulation.ToString()+"/" + buildingAtPosition.building.maxPopulation.ToString();
+				specialInfoBuilding.text += "\n\n";
+				specialInfoBuilding.text += "Habitant : " ;
+				
+		        // for (int i = 0; i <buildingAtPosition.currentPopulation; i++)
+		        // {
+			       //  specialInfoBuilding.text += "\n" + buildingAtPosition.houseWorkers[i].worker.name;
+		        // }
+				
+				break;
+	        case BuildingType.MarketPlace:
+		        descriptionBuilding.text = "Véritable carrefour de la vie urbaine, cette place bourdonne d’activité du lever au coucher du soleil. C’est ici que les travailleurs partagent un repas, que les ressources circulent, et que les potins vont plus vite que les charrettes. Entre cris de marchands et rires d’ouvriers, cette place est l’âme vivante de votre cité — un lieu où tout passe... surtout les baies.";
+		        specialInfoBuilding.text = "Travailleurs : " + buildingAtPosition.workerMarketPlace.ToString()+"/" + buildingAtPosition.workerMarketPlaceRequired.ToString();
+		        specialInfoBuilding.text += "\n\n";
+				
+				break;
+	        case BuildingType.FarmBerry:
+		        descriptionBuilding.text = "Des rangées de buissons bien dodus, un parfum sucré dans l’air et des doigts tout rouges en fin de journée. La ferme à baies fournit une source de nourriture simple mais précieuse, idéale pour nourrir les travailleurs affamés. Les baies ne se contentent pas de remplir les ventres : elles remplissent aussi les paniers, les marchés… et parfois les poches des gourmands.";
+		        break;
+	        case BuildingType.Inventory :
+		        descriptionBuilding.text = "Solide, spacieux et toujours un peu poussiéreux, l’entrepôt est le gardien silencieux de vos richesses. C’est là que les ressources sont soigneusement empilées, triées, puis oubliées… jusqu’à ce qu’on en ait désespérément besoin. Il fait le lien entre production et distribution, tout en servant parfois de repaire secret pour une sieste rapide entre deux livraisons.";
+		        break;
+	        case BuildingType.WoodCutter :
+		        descriptionBuilding.text = "Ici, le bois chante… ou plutôt crie sous les lames affûtées des travailleurs. La scierie transforme les troncs bruts en planches bien droites, prêtes à bâtir l’avenir. Ça cogne, ça scie, ça sent bon le pin et la sueur. Sans elle, pas de maisons, pas de meubles, pas de progrès — juste des arbres très intimidants.";
+		        break;
+	        case BuildingType.StoneQuarry :
+		        descriptionBuilding.text = "Un lieu de travail où la sueur et la poussière se mêlent à la détermination. La carrière de pierre est le cœur battant de votre ville, fournissant les matériaux nécessaires pour bâtir des structures solides. Les travailleurs s’affairent, brisant les roches avec des outils rudimentaires, transformant la nature brute en ressources précieuses. Chaque bloc extrait est un pas vers l’avenir.";
+		        break;
+        }
+
+        // Update other UI elements with buildingAtPosition data
+        // For example:
+        // woodStorage.text = buildingAtPosition.woodStorage.ToString();
+        // stoneStorage.text = buildingAtPosition.stoneStorage.ToString();
+        // etc.
+    }
+}

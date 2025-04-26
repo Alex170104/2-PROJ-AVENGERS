@@ -15,7 +15,8 @@ public class MapManager : MonoBehaviour
     private Building selectedBuildingData;
     private BuildingManager buildingManager;
     private BuildingInstance buildingInstance;
-    private infoTiles infoTiles;
+    public infoTiles infoTiles;
+    public InfoBuilding infoBuilding;
     [SerializeField] private RessourceManager ressourceManager;
 
     private NaturalElement selectedNaturalElementData;
@@ -66,6 +67,7 @@ public class MapManager : MonoBehaviour
         if (buildingManager == null)
         {
             buildingManager = FindObjectOfType<BuildingManager>();
+         
         }
     }
 
@@ -192,16 +194,17 @@ public class MapManager : MonoBehaviour
             {
                 Debug.Log("Vérification de la possibilité de monter de niveau");
                 buildingManager.LvlUpCheck(gridPos);
+                infoMod = false;
             }
         }
         else if (Input.GetMouseButtonDown(0))
         {
             Vector2 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
-            Vector3Int gridPos = surfaceTilemap.WorldToCell(mousePos);
+			Vector3Int gridPos = surfaceTilemap.WorldToCell(mousePos);
 
-            BuildingInstance buildingAtPosition = infoTiles.GetBuildingInstanceAtPosition(gridPos);
-            Debug.Log("BuildingInstance à la position: " + buildingAtPosition.name);
-            if (buildingAtPosition.building.type == BuildingType.Inventory){}
+			BuildingInstance buildingAtPosition = infoTiles.GetBuildingInstanceAtPosition(gridPos);
+			infoBuilding.SetCurrentBuilding(buildingAtPosition);
+            
         }
     }
 }
