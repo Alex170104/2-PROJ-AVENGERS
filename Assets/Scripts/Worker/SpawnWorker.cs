@@ -75,10 +75,6 @@ public class SpawnWorkers : MonoBehaviour
         return null;
     }
     
-    
-
-    
-    
     public void SpawnWorker(int xCentre, int yCentre, int rayon, int numberOfWorker)
     {
         Transform parent = null;
