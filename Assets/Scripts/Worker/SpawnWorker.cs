@@ -1,23 +1,42 @@
 
 using System;
 using System.Collections.Generic;
+using System.IO;
 using Scripts;
 using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
 using Worker;
+using System.Linq;
 
 public class SpawnWorkers : MonoBehaviour
 {
+    
     private buildingPlacement buildingPlacement;
     private MapManager mapManager;
     private infoTiles infoTiles;
     public GameObject workerPrefab;
     public ScriptableObjects.Workers.Worker workerData;
     private WorkerManager workerManager;
+    private NameData nameData;
 
     private void Update()
     {
         CheckAvailableHouses();
+    }
+    
+    private void Awake()
+    {
+        mapManager = FindObjectOfType<MapManager>();
+        infoTiles = FindObjectOfType<infoTiles>();
+        workerManager = FindObjectOfType<WorkerManager>();
+        nameData = FindObjectOfType<NameData>();
+        
+        if (nameData != null)
+        {
+            Debug.Log("TEST");
+            string filePath = Path.Combine(Application.dataPath, "Data/WorkerNames.json");
+            nameData.LoadNamesFromJson(filePath);
+        }
     }
 
     private void CheckAvailableHouses()
@@ -55,13 +74,10 @@ public class SpawnWorkers : MonoBehaviour
         }
         return null;
     }
+    
+    
 
-    private void Awake()
-    {
-        mapManager = FindObjectOfType<MapManager>();
-        infoTiles = FindObjectOfType<infoTiles>();
-        workerManager = FindObjectOfType<WorkerManager>();
-    }
+    
     
     public void SpawnWorker(int xCentre, int yCentre, int rayon, int numberOfWorker)
     {
@@ -106,8 +122,12 @@ public class SpawnWorkers : MonoBehaviour
             GameObject newWorker = Instantiate(workerPrefab, spawnPosition, Quaternion.identity, parent);
             WorkerInstance instance = newWorker.GetComponent<WorkerInstance>();
 
-            newWorker.name = $"{GetWorkerIcon(workerData.name)}{workerData.name}_{workerManager.workers.Count}";
-        
+            if (nameData != null)
+            {
+                string randomName = nameData.GetRandomName();
+                newWorker.name = $"👷 {randomName}";
+            }
+            
             if (instance != null)
             {
                 instance.Init(workerData, Vector3Int.zero, null);
