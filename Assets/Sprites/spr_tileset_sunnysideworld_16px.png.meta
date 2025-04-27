@@ -1050,7 +1050,7 @@ TextureImporter:
     heightScale: 0.25
     normalMapFilter: 0
     flipGreenChannel: 0
-  isReadable: 0
+  isReadable: 1
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
@@ -6455,7 +6455,7 @@ TextureImporter:
         width: 16
         height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -6464,6 +6464,50 @@ TextureImporter:
       bones: []
       spriteID: 945b1b63d79135040ab7c8338fb738d2
       internalID: 947152528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mouse_1
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 272
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a70a282dfa7c194fa3083797df5e4f2
+      internalID: 1323014884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ui_1
+      rect:
+        serializedVersion: 2
+        x: 688
+        y: 242
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d799090336b8bc42b018900439c841f
+      internalID: 340367656
       vertices: []
       indices: 
       edges: []
@@ -6638,6 +6682,7 @@ TextureImporter:
       lac7: -1661088366
       lac8: 744092791
       lac9: -1078656794
+      mouse_1: 1323014884
       plant_grass: -783671996
       road_1: 774943649
       road_2: -1142787286
@@ -7044,6 +7089,7 @@ TextureImporter:
       tree_8: -543936817
       tree_9: 430713255
       tree_dead: -2039688238
+      ui_1: 340367656
       water_1: 567111855
       water_10: 269129202
       water_11: 867967868
