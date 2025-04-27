@@ -52,7 +52,7 @@ public class JobWoodCutter : MonoBehaviour
             .ToList();
 
         var availableTrees = trees
-            .Where(tree => Vector3.Distance(worker.assignedBuilding.transform.position, tree.transform.position) <= 4f)
+            .Where(tree => Vector3.Distance(worker.assignedBuilding.transform.position + new Vector3(2, 2, 0), tree.transform.position) <= 8f)            
             .Except(targetedTrees)
             .ToList();
         
@@ -244,7 +244,7 @@ public class JobWoodCutter : MonoBehaviour
         foreach (var woodCutter in woodCutterBuildings)
         {
             // Dessiner un cercle autour de chaque WoodCutter avec une portée de 4 unités
-            Gizmos.DrawWireSphere(woodCutter.transform.position, 4f);
+            Gizmos.DrawWireSphere(woodCutter.transform.position + new Vector3(2, 2, 0), 8f);
         }
     }
     
