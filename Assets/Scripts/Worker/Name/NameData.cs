@@ -19,7 +19,6 @@ public class NameData : MonoBehaviour
             foreach (var entry in nameEntryList.entries)
             {
                 names.Add(entry.prenoms);
-                Debug.Log("PRENOM" + entry.prenoms);
             }
         }
         else

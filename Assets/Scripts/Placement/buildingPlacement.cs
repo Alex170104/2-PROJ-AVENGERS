@@ -114,7 +114,7 @@ public class buildingPlacement : MonoBehaviour
             for (int j = 0; j < buildingData.width; j++)
             {
                 Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
-                if (!infoTiles.zoneAvaible(positionTest))
+                if (!infoTiles.AvailableZone(positionTest))
                 {
                     Debug.LogError("Un élément occupe déjà cette zone !");
                     return;

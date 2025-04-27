@@ -11,6 +11,8 @@ public class MapManager : MonoBehaviour
     [SerializeField] public Tilemap groundTilemap;
     [SerializeField] public Tilemap surfaceTilemap;
     [SerializeField] public Tilemap falaiseTilemap;
+    [SerializeField] public Tilemap interditeTilemap;
+    [SerializeField] public Tilemap interditeHauteur2Tilemap;
 
     private Building building;
     private Building selectedBuildingData;
@@ -64,7 +66,7 @@ public class MapManager : MonoBehaviour
     {
         mainCamera = Camera.main;
         spawnNaturalElements.SpawnNaturalElement(-9, 17, 50, 200, 50);
-        spawnWorkers.SpawnWorker(-4, 0, 20, 10);
+        spawnWorkers.SpawnWorker(-9, 17, 50, 10);
         if (buildingManager == null)
         {
             buildingManager = FindObjectOfType<BuildingManager>();

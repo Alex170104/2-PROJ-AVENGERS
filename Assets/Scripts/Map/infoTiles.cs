@@ -57,20 +57,48 @@ public class infoTiles : MonoBehaviour
         return null;
     }
     
-    public bool zoneAvaible(Vector3Int position)
+    public TileBase GetFalaiseTile(Vector3Int position)
     {
-        if (GetWaterTile(position) != null)
+        TileBase tile = mapManager.falaiseTilemap.GetTile(position);
+        if (tile != null)
         {
-            return false;
+            return tile;
         }
-        if (GetBuildingInstanceAtPosition(position)) 
+        return null;
+    }
+    
+    public TileBase GetInterditeTile(Vector3Int position)
+    {
+        TileBase tile = mapManager.interditeTilemap.GetTile(position);
+        if (tile != null)
         {
-            return false;
+            return tile;
         }
-        if (GetNaturalElementAtPosition(position))
+        return null;
+    }
+    
+    public TileBase GetInterditeHauteur2Tile(Vector3Int position)
+    {
+        TileBase tile = mapManager.interditeHauteur2Tilemap.GetTile(position);
+        if (tile != null)
         {
-            return false;
+            return tile;
         }
+        return null;
+    }
+    
+    public bool AvailableZone(Vector3Int position)
+    {
+        // Doit être sur du sol acceptable
+        if (GetWaterTile(position) != null) return false;
+        if (GetInterditeTile(position) != null) return false;
+        if (GetInterditeHauteur2Tile(position) != null) return false;
+        if (GetBuildingInstanceAtPosition(position)) return false;
+        if (GetNaturalElementAtPosition(position)) return false;
+    
+        // Et doit avoir une tile de sol sous lui
+        if (GetGroundTile(position) == null) return false;
+
         return true;
     }
     
