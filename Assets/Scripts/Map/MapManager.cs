@@ -203,6 +203,7 @@ public class MapManager : MonoBehaviour
 			Vector3Int gridPos = surfaceTilemap.WorldToCell(mousePos);
 
 			BuildingInstance buildingAtPosition = infoTiles.GetBuildingInstanceAtPosition(gridPos);
+            
 			infoBuilding.SetCurrentBuilding(buildingAtPosition);
             
         }
