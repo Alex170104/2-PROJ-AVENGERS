@@ -94,7 +94,7 @@ public class SpawnWorkers : MonoBehaviour
             for (int y = -rayon; y <= rayon; y++)
             {
                 Vector3Int position = new Vector3Int(x + xCentre, y + yCentre, 0);
-                if (infoTiles.zoneAvaible(position))
+                if (infoTiles.AvailableZone(position))
                 {
                     possiblePositions.Add(position);
                 }
