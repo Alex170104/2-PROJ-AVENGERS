@@ -9007,7 +9007,7 @@ TextureImporter:
         width: 16
         height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -9016,6 +9016,116 @@ TextureImporter:
       bones: []
       spriteID: fcb6be779ea2717439c063679732ff02
       internalID: 24034372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_tileset_sunnysideworld_16px_41
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 944
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 366bc319ddad92e4faf889c358ee79c4
+      internalID: 701051676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pont36
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 928
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b8ea962191b55e44b5e71c7a30a261f
+      internalID: 563869435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pont35
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 912
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9b41d17dcce6fc4ba1cd0970d25e3b0
+      internalID: 1536519048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tombe1
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 752
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03d58e92216e6a04a80442021ca17fc0
+      internalID: 641916785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tombe2
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 736
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79c5187ce54f2694683f9fbcc4657380
+      internalID: -2065924793
       vertices: []
       indices: 
       edges: []
@@ -9230,6 +9340,8 @@ TextureImporter:
       pont32: -790675286
       pont33: 1921987653
       pont34: 1733605218
+      pont35: 1536519048
+      pont36: -1745102936
       pont4: 1141145374
       pont5: 657386843
       pont6: -1260073652
@@ -9574,7 +9686,7 @@ TextureImporter:
       spr_tileset_sunnysideworld_16px_39: -1331637336
       spr_tileset_sunnysideworld_16px_4: -1331265138
       spr_tileset_sunnysideworld_16px_40: -1869699874
-      spr_tileset_sunnysideworld_16px_42: -1745102936
+      spr_tileset_sunnysideworld_16px_41: 701051676
       spr_tileset_sunnysideworld_16px_43: -661985969
       spr_tileset_sunnysideworld_16px_44: 1389773364
       spr_tileset_sunnysideworld_16px_45: 1312623412
@@ -9653,6 +9765,8 @@ TextureImporter:
       terre7: 1434316659
       terre8: 1604682185
       terre9: -269801105
+      tombe1: 641916785
+      tombe2: -2065924793
       train1: 1160360501
       train2: -274724265
       train3: -1642177294
