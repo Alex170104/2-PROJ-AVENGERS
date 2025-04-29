@@ -114,10 +114,15 @@ public class buildingPlacement : MonoBehaviour
             for (int j = 0; j < buildingData.width; j++)
             {
                 Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
-                if (!infoTiles.AvailableZone(positionTest))
+                if (!infoTiles.AvailableZone(positionTest, false))
                 {
-                    Debug.LogError("Un élément occupe déjà cette zone !");
+                    Debug.LogError("Impossible de placer le bâtiment ici, la zone n'est pas disponible !");
                     return;
+                }
+                NaturalElementInstance naturalElementInstance = infoTiles.GetNaturalElementAtPosition(positionTest);
+                if (naturalElementInstance != null)
+                {
+                    naturalElementInstance.DestroyNaturalElement(positionTest, naturalElementInstance.naturalElement);
                 }
             }
         }

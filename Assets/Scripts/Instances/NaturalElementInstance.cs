@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using ScriptableObjects.Natural_Elements;
 using Scripts.Natural_Element;
+using UnityEngine.Tilemaps;
 
 namespace Scripts
 {
@@ -10,13 +11,33 @@ namespace Scripts
         public NaturalElement naturalElement;
         public List<Vector3Int> positions = new List<Vector3Int>();
         private SpriteRenderer spriteRenderer;
+        private Tilemap surfaceBelow;
+        private Tilemap surface;
+        private Tilemap surfaceTop;
+        private Tilemap surfaceTop2;
 
         private void Awake()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
+            surfaceBelow = GameObject.Find("SurfaceBelow")?.GetComponent<Tilemap>();
+            surface = GameObject.Find("Surface")?.GetComponent<Tilemap>();
+            surfaceTop = GameObject.Find("SurfaceTop")?.GetComponent<Tilemap>();
+            surfaceTop2 = GameObject.Find("SurfaceTop2")?.GetComponent<Tilemap>();
             if (spriteRenderer == null)
             {
                 Debug.LogError("No SpriteRenderer found on the NaturalElementInstance!");
+            }
+            if (surfaceBelow == null)
+            {
+                Debug.LogError("La Tilemap 'SurfaceBelow' est introuvable !");
+            }
+            if (surface == null)
+            {
+                Debug.LogError("La Tilemap 'Surface' est introuvable !");
+            }
+            if (surfaceTop == null)
+            {
+                Debug.LogError("La Tilemap 'SurfaceTop' est introuvable !");
             }
         }
 
@@ -54,6 +75,35 @@ namespace Scripts
                     positions.Add(gridPosition + Vector3Int.up * i + Vector3Int.right * j);
                 }
             }
+        }
+        
+        public void DestroyNaturalElement(Vector3Int gridPosition, NaturalElement elementData)
+        {
+            if (elementData == null)
+            {
+                Debug.LogError("Aucun élément naturel fourni pour la destruction !");
+                return;
+            }
+
+            switch (elementData.Type)
+            {
+                case NaturalElementType.Tree:
+                    surface.SetTile(gridPosition, null);
+                    surfaceTop.SetTile(gridPosition + Vector3Int.up, null);
+                    surfaceTop2.SetTile(gridPosition + Vector3Int.up * 2, null);
+                    break;
+                case NaturalElementType.Rock:
+                    surface.SetTile(gridPosition, null);
+                    break;
+                case NaturalElementType.BerryBush:
+                    surfaceBelow.SetTile(gridPosition, null);
+                    surface.SetTile(gridPosition + Vector3Int.up, null);
+                    break;
+                default:
+                    Debug.LogError($"Type d'élément naturel '{elementData.Type}' non pris en charge pour la destruction !");
+                    break;
+            }
+            Destroy(gameObject);
         }
     }
 }

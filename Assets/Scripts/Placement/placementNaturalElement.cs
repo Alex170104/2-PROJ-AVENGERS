@@ -87,14 +87,6 @@ public class placementNaturalElement : MonoBehaviour
                     }
                 }
             },
-            { NaturalElementType.Water, (gridPosition, grid, elementData, instance, yield) =>
-                {
-                    if (elementData.waterSprite != null && elementData.waterSprite.Length > 0)
-                    {
-                        grid.SetTile(gridPosition, elementData.waterSprite[0]);
-                    }
-                }
-            },
             { NaturalElementType.BerryBush, (gridPosition, grid, elementData, instance, yield) =>
                 {
                     instance.naturalElement.berryYield = yield;
