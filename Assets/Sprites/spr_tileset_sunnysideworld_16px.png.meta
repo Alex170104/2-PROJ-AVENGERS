@@ -9095,7 +9095,7 @@ TextureImporter:
         width: 16
         height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -9117,7 +9117,7 @@ TextureImporter:
         width: 16
         height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -9126,6 +9126,28 @@ TextureImporter:
       bones: []
       spriteID: 79c5187ce54f2694683f9fbcc4657380
       internalID: -2065924793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: eau
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 960
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70b4b0dc465bc6148942139658acc246
+      internalID: -328940630
       vertices: []
       indices: 
       edges: []
@@ -9222,6 +9244,7 @@ TextureImporter:
       champi2: 100117863
       champi3: -973483612
       chest_1: 973884425
+      eau: -328940630
       falaise: 670841352
       falaise1: 1359143972
       falaise10: 1050753842
