@@ -70,7 +70,6 @@ public class MapManager : MonoBehaviour
         if (buildingManager == null)
         {
             buildingManager = FindObjectOfType<BuildingManager>();
-         
         }
     }
 
