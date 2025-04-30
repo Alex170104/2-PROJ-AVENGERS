@@ -66,8 +66,9 @@ public class JobMarketPlace : MonoBehaviour
     
     public void CollectResourcesFromInventory(WorkerInstance worker, BuildingInstance inventory)
     {
-        if (inventory.inventoryStorage != null && inventory.inventoryStorage.Any(resource => resource.Value > 0) && !worker.resourceStorage.Any(ressource => ressource.Value > 0))
+        if (inventory.inventoryStorage != null && inventory.inventoryStorage.Any(resource => resource.Value > 0) && !worker.resourceStorage.Any(ressource => ressource.Value > 0) && !isWorkerBusy)
         {
+            Debug.Log($"📦 {worker.name} se dirige vers l'inventory {inventory.name}");
             isWorkerBusy = true;
             worker.targetPosition = inventory.positions[0];
             worker.state = WorkerState.Moving;
@@ -116,13 +117,6 @@ public class JobMarketPlace : MonoBehaviour
         
         w.state = WorkerState.Returning;
         isWorkerBusy = false;
-        
-        if (workerQueue.Count > 0)
-        {
-            var nextWorker = workerQueue.Dequeue();
-            Debug.Log($"Worker {nextWorker.name} démarre sa tâche.");
-            CollectResourcesFromInventory(nextWorker, inventory);
-        }
     }
     
     public IEnumerator WaitAfterDepositInMarketPlace(WorkerInstance w, BuildingInstance inventory)
@@ -130,16 +124,14 @@ public class JobMarketPlace : MonoBehaviour
         isWorkerBusy = false;
         w.state = WorkerState.Busy;
         w.gameObject.SetActive(false);
-        
+        Debug.Log("Depot des ressources");
+        yield return new WaitForSeconds(w.stayDuration);
         foreach (var resourceKey in w.resourceStorage.Keys.ToList())
         {
             inventory.inventoryStorage[resourceKey] += w.resourceStorage[resourceKey];
             w.resourceStorage[resourceKey] = 0;
         }
-        Debug.Log("Depot des ressources");
-        yield return new WaitForSeconds(w.stayDuration);
         w.gameObject.SetActive(true);
-        
         w.state = WorkerState.Transporting;
     }
 }
