@@ -118,7 +118,7 @@ public class JobWoodCutter : MonoBehaviour
             
             int woodToTransport = Mathf.Min(worker.maxCapacityResource, worker.assignedBuilding.woodStorage);
             worker.assignedBuilding.woodStorage -= woodToTransport;
-            worker.capacityResource += woodToTransport;
+            worker.resourceStorage[ResourceType.Wood] += woodToTransport;
             
             worker.OnArrivalAction = (w) =>
             {
@@ -219,8 +219,8 @@ public class JobWoodCutter : MonoBehaviour
         yield return new WaitForSeconds(w.stayDuration);
         w.gameObject.SetActive(true);
         w.state = WorkerState.Pending;
-        closestInventory.inventoryStorage[ResourceType.Wood] += w.capacityResource;
-        w.capacityResource = 0;
+        closestInventory.inventoryStorage[ResourceType.Wood] += w.resourceStorage[ResourceType.Wood];
+        w.resourceStorage[ResourceType.Wood] = 0;
     }
     
     private IEnumerator WaitBeforeTransporting(WorkerInstance w)

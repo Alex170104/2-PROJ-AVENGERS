@@ -147,7 +147,7 @@ public class buildingPlacement : MonoBehaviour
     {
         foreach (var building in buildingManager.buildings)
         {
-            if (building.building.type != BuildingType.House && building.building.type != BuildingType.Inventory)
+            if (building.building.type != BuildingType.House && building.building.type != BuildingType.Inventory && workerJob.requiredWorker(building) > 0)
             {
                 int maxWorkers = workerJob.requiredWorker(building);
                 if (building.assignedWorkers.Count < maxWorkers)

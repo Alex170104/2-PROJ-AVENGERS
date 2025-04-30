@@ -129,6 +129,16 @@ public class placementNaturalElement : MonoBehaviour
                 return;
             }
         }
+        else if (elementData.name == "Rock")
+        {
+            parent = GameObject.Find("Rocks")?.transform;
+            if (parent == null)
+            {
+                Debug.LogError("Le GameObject 'Rocks' est introuvable dans la scène !");
+                return;
+            }
+        }
+        
         
         if (naturalElementPrefab == null)
         {

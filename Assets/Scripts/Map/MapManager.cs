@@ -65,12 +65,11 @@ public class MapManager : MonoBehaviour
     private void Start()
     {
         mainCamera = Camera.main;
-        spawnNaturalElements.SpawnNaturalElement(-9, 17, 50, 200, 50);
+        spawnNaturalElements.SpawnNaturalElement(78, 67, 300, 350, 150, 100);
         spawnWorkers.SpawnWorker(-9, 17, 50, 10);
         if (buildingManager == null)
         {
             buildingManager = FindObjectOfType<BuildingManager>();
-         
         }
     }
 

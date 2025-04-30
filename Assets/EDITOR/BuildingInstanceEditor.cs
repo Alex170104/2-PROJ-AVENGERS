@@ -46,6 +46,14 @@ namespace Scripts
             // Afficher uniquement les variables liées au type sélectionné
             switch (buildingInstance.building.type)
             {
+                case BuildingType.MarketPlace:
+                    EditorGUILayout.LabelField("Market Place Storage", EditorStyles.boldLabel);
+                    foreach (var resource in buildingInstance.inventoryStorage)
+                    {
+                        EditorGUILayout.IntField(resource.Key.ToString(), resource.Value);
+                    }
+                    break;
+                
                 case BuildingType.WoodCutter:
                     EditorGUILayout.LabelField("Wood Cutter Storage", EditorStyles.boldLabel);
                     buildingInstance.woodStorage = EditorGUILayout.IntField("Wood Storage", buildingInstance.woodStorage);
@@ -60,19 +68,17 @@ namespace Scripts
             
                 case BuildingType.Inventory:
                     EditorGUILayout.LabelField("Inventory Storage", EditorStyles.boldLabel);
-                    buildingInstance.inventoryStorageWOOD = EditorGUILayout.IntField("Inventory Wood", buildingInstance.inventoryStorageWOOD);
-                    buildingInstance.inventoryStorageSTONE = EditorGUILayout.IntField("Inventory Stone", buildingInstance.inventoryStorageSTONE);
-                    buildingInstance.inventoryStorageBERRY = EditorGUILayout.IntField("Inventory Berry", buildingInstance.inventoryStorageBERRY);
+                    foreach (var resource in buildingInstance.inventoryStorage)
+                    {
+                        EditorGUILayout.IntField(resource.Key.ToString(), resource.Value);
+                    }
                     buildingInstance.maxInventoryStorage = EditorGUILayout.IntField("Max Inventory Storage", buildingInstance.maxInventoryStorage);
-                    EditorGUILayout.IntField("Production Workers", buildingInstance.productionWorkersArrived ? 1 : 0);
                     break;
                 
                 case BuildingType.House:
                     EditorGUILayout.LabelField("House Settings", EditorStyles.boldLabel);
                     buildingInstance.currentPopulation = EditorGUILayout.IntField("currentPopulation", buildingInstance.currentPopulation);
                     buildingInstance.maxPopulation = EditorGUILayout.IntField("Max Population", buildingInstance.maxPopulation);
-                    buildingInstance.berryStorageHouse = EditorGUILayout.IntField("Berry Storage", buildingInstance.berryStorageHouse);
-                    buildingInstance.woodStorageHouse = EditorGUILayout.IntField("Wood Storage", buildingInstance.woodStorageHouse);
                     EditorGUILayout.PropertyField(serializedObject.FindProperty("houseWorkers"), new GUIContent("Workers"), true);
                     break;
             
