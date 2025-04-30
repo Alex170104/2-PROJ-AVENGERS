@@ -80,14 +80,13 @@ namespace Worker
         
         public void AssignWorkersToBuilding(BuildingInstance buildingInstance)
         {
-            
-            if (buildingInstance.building.type == BuildingType.House || buildingInstance.building.type == BuildingType.Inventory)
-            {
-                return;
-            }
-
             foreach (var worker in workerManager.workers)
             {
+                if (worker.job != null)
+                {
+                    continue;
+                }
+                
                 int currentWorkerCount = buildingInstance.assignedWorkers.Count;
                 if (currentWorkerCount >= requiredWorker(buildingInstance))
                 {

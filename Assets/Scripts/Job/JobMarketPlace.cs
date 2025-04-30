@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using Scripts;
 using Scripts.PRODUCTION_Buildings;
@@ -10,6 +11,8 @@ using ResourcesManagement;
 public class JobMarketPlace : MonoBehaviour
 {
     private BuildingManager buildingManager;
+    private bool isWorkerBusy = false;
+    private Queue<WorkerInstance> workerQueue = new Queue<WorkerInstance>();
 
     private void Start()
     {
@@ -22,15 +25,20 @@ public class JobMarketPlace : MonoBehaviour
         // {
         //     BringResourcesToBuild();
         // }
-        // else if (worker.isTransporter)
-        // {
-        //     CollectResourcesFromInventory();
-        // }
+        
         
         var inventory = buildingManager.buildings
             .Where(b => b.building.type == BuildingType.Inventory)
             .OrderBy(b => Vector3.Distance(transform.position, b.positions[0]))
             .FirstOrDefault();
+        
+        if (worker.isTransporter)
+        {
+            if (inventory != null)
+            {
+                CollectResourcesFromInventory(worker, inventory);
+            }
+        }
 
         switch (worker.state)
         {
@@ -58,14 +66,18 @@ public class JobMarketPlace : MonoBehaviour
     
     public void CollectResourcesFromInventory(WorkerInstance worker, BuildingInstance inventory)
     {
-        worker.targetPosition = inventory.positions[0];
-        worker.state = WorkerState.Moving;
-        
-        worker.OnArrivalAction = (w) =>
+        if (inventory.inventoryStorage != null && inventory.inventoryStorage.Any(resource => resource.Value > 0) && !worker.resourceStorage.Any(ressource => ressource.Value > 0))
         {
-            Debug.Log($"📦 {w.name} dépose le bois dans l'inventory {inventory.name}");
-            WorkerManager.Instance.StartWait(WaitBeforeRecupResources(w, inventory));
-        };
+            isWorkerBusy = true;
+            worker.targetPosition = inventory.positions[0];
+            worker.state = WorkerState.Moving;
+            
+            worker.OnArrivalAction = (w) =>
+            {
+                Debug.Log($"📦 {w.name} dépose le bois dans l'inventory {inventory.name}");
+                WorkerManager.Instance.StartWait(WaitBeforeRecupResources(w, inventory));
+            };
+        }
     }
     
     public void BringResourcesToBuild()
@@ -73,24 +85,61 @@ public class JobMarketPlace : MonoBehaviour
         
     }
 
-    public void BackToMarketPlace(WorkerInstance worker)
+    public void BackToMarketPlace(WorkerInstance w)
     {
-        worker.targetPosition = worker.assignedBuilding.positions[0];
+        w.targetPosition = w.assignedBuilding.positions[0];
+        w.state = WorkerState.Moving;
+        
+        w.OnArrivalAction = (worker) =>
+        {
+            Debug.Log($"📦 {worker.name} dépose le bois dans le marketPlace {worker.assignedBuilding.name}");
+            WorkerManager.Instance.StartWait(WaitAfterDepositInMarketPlace(worker, worker.assignedBuilding));
+        };
     }
 
     public IEnumerator WaitBeforeRecupResources(WorkerInstance w, BuildingInstance inventory)
     {
         w.state = WorkerState.Busy;
         w.gameObject.SetActive(false);
+        
+        var resourceKeys = inventory.inventoryStorage.Keys.ToList();
+        
+        foreach (var resourceKey in resourceKeys)
+        {
+            int resourcesToTake = Mathf.Min(w.maxCapacityResource, inventory.inventoryStorage[resourceKey]);
+            w.resourceStorage[resourceKey] += resourcesToTake;
+            inventory.inventoryStorage[resourceKey] -= resourcesToTake;
+        }
+        Debug.Log("Recuperation des ressources");
         yield return new WaitForSeconds(w.stayDuration);
         w.gameObject.SetActive(true);
-        w.state = WorkerState.Pending;
         
-        foreach (var resource in inventory.inventoryStorage)
+        w.state = WorkerState.Returning;
+        isWorkerBusy = false;
+        
+        if (workerQueue.Count > 0)
         {
-            int resourcesToTake = Mathf.Min(w.maxCapacityResource, resource.Value);
-            w.resourceStorage[resource.Key] += resourcesToTake;
-            inventory.inventoryStorage[resource.Key] -= resourcesToTake;
+            var nextWorker = workerQueue.Dequeue();
+            Debug.Log($"Worker {nextWorker.name} démarre sa tâche.");
+            CollectResourcesFromInventory(nextWorker, inventory);
         }
+    }
+    
+    public IEnumerator WaitAfterDepositInMarketPlace(WorkerInstance w, BuildingInstance inventory)
+    {
+        isWorkerBusy = false;
+        w.state = WorkerState.Busy;
+        w.gameObject.SetActive(false);
+        
+        foreach (var resourceKey in w.resourceStorage.Keys.ToList())
+        {
+            inventory.inventoryStorage[resourceKey] += w.resourceStorage[resourceKey];
+            w.resourceStorage[resourceKey] = 0;
+        }
+        Debug.Log("Depot des ressources");
+        yield return new WaitForSeconds(w.stayDuration);
+        w.gameObject.SetActive(true);
+        
+        w.state = WorkerState.Transporting;
     }
 }

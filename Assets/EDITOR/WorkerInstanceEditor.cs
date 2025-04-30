@@ -25,8 +25,12 @@ namespace Scripts
             
             EditorGUILayout.IntField("Speed", workerInstance.speed);
             EditorGUILayout.IntField("Resources", workerInstance.capacityResource);
-            EditorGUILayout.IntField("Berry Resource", workerInstance.berryResource);
-            EditorGUILayout.IntField("Wood Resource", workerInstance.woodResource);
+            
+            EditorGUILayout.LabelField("Ressources Stockées", EditorStyles.boldLabel);
+            foreach (var resource in workerInstance.resourceStorage)
+            {
+                EditorGUILayout.LabelField(resource.Key.ToString(), resource.Value.ToString());
+            }
             
             EditorGUILayout.LabelField("Assigned House", EditorStyles.boldLabel);
             workerInstance.assignedHouse = (BuildingInstance)EditorGUILayout.ObjectField("Assigned House", workerInstance.assignedHouse, typeof(BuildingInstance), true);

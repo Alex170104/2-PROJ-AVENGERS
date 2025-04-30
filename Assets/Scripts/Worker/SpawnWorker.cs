@@ -48,16 +48,26 @@ public class SpawnWorkers : MonoBehaviour
                 BuildingInstance availableHouse = FindAvailableHouse();
                 if (availableHouse != null)
                 {
-                    worker.targetPosition = availableHouse.transform.position;
-                    worker.state = WorkerState.Moving;
-                    worker.assignedHouse = availableHouse;
-                    availableHouse.assignedWorkers.Add(worker);
-                    availableHouse.currentPopulation += 1;
-                    
-                    worker.OnArrivalAction = (w) =>
+                    if (worker.job != null)
                     {
-                        w.state = WorkerState.Idle;
-                    };
+                        worker.assignedHouse = availableHouse;
+                        availableHouse.assignedWorkers.Add(worker);
+                        availableHouse.currentPopulation += 1;
+                    }
+                    else
+                    {
+                        worker.targetPosition = availableHouse.transform.position;
+                        worker.state = WorkerState.Moving;
+                        worker.assignedHouse = availableHouse;
+                        availableHouse.assignedWorkers.Add(worker);
+                        availableHouse.currentPopulation += 1;
+                        
+                        worker.OnArrivalAction = (w) =>
+                        {
+                            w.state = WorkerState.Idle;
+                        };
+                    }
+                    
                 }
             }
         }
