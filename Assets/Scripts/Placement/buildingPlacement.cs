@@ -117,7 +117,6 @@ public class buildingPlacement : MonoBehaviour
                 Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
                 if (!infoTiles.AvailableZone(positionTest, false))
                 {
-                    Debug.LogError("Impossible de placer le bâtiment ici, la zone n'est pas disponible !");
                     return;
                 }
             }

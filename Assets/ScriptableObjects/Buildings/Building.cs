@@ -11,6 +11,7 @@ public class Building : ScriptableObject
     public BuildingType type;
     public int height;
     public int width;
+    [SerializeField] public Sprite screenBuilding;
     public TileBase[] constructionSprite;
     
     [Header("Wood Production Settings")]

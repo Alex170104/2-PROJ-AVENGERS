@@ -5,7 +5,6 @@ using UnityEngine.Tilemaps;
 public class Preview : MonoBehaviour
 {
     [SerializeField] private SpriteRenderer spriteRenderer;
-    [SerializeField] public Sprite testSprite;
     
     private Tilemap tilemap;
     private infoTiles infoTiles;
@@ -43,7 +42,10 @@ public class Preview : MonoBehaviour
     public void UpdatePreview(Vector3Int gridPosition, Building buildingData)
     {
         Vector3 worldPosition = tilemap.CellToWorld(gridPosition);
-        transform.position = worldPosition;
+        float offsetX = (buildingData.width) * tilemap.cellSize.x / 2;
+        float offsetY = (buildingData.height) * tilemap.cellSize.y / 2;
+        transform.position = new Vector3(worldPosition.x + offsetX, worldPosition.y + offsetY, worldPosition.z);
+        
         Color color = new Color(1f, 1f, 1f, 0.5f);
         for (int i = 0; i < buildingData.height; i++)
         {

@@ -16,8 +16,10 @@ MonoBehaviour:
   description: Maison
   age: 1
   type: 3
-  height: 5
-  width: 5
+  height: 4
+  width: 4
+  screenBuilding: {fileID: 9008709255417130034, guid: 3caa1089dab20e34c82d21da59430816, type: 3}
+  constructionSprite: []
   workerWoodCutter: 0
   workerWoodCutterRequired: 0
   woodPerSecond: 0

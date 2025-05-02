@@ -102,6 +102,7 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = marketPlaceData;
             editMod = true;
+            preview.SetPreviewSprite(marketPlaceData.screenBuilding);
             // Debug.Log("🏪 Mode placement: MarketPlace");
         }
 
@@ -110,6 +111,7 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = woodCutterData;
             editMod = true;
+            preview.SetPreviewSprite(woodCutterData.screenBuilding);
             // Debug.Log("🔨 Mode placement: WoodCutter");
         }
 
@@ -134,7 +136,7 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = houseData;
             editMod = true;
-            preview.SetPreviewSprite(preview.testSprite);
+            preview.SetPreviewSprite(houseData.screenBuilding);
             // Debug.Log("🏠 Mode placement: House");
         }
 
@@ -165,6 +167,7 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = farmBerryData;
             editMod = true;
+            preview.SetPreviewSprite(farmBerryData.screenBuilding);
             // Debug.Log("🍓 Mode placement: FarmBerry");
         }
         
