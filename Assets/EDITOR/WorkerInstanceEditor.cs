@@ -31,6 +31,9 @@ namespace Scripts
             {
                 EditorGUILayout.LabelField(resource.Key.ToString(), resource.Value.ToString());
             }
+
+            EditorGUILayout.IntField(workerInstance.maxCapacityResource);
+            
             
             EditorGUILayout.LabelField("Assigned House", EditorStyles.boldLabel);
             workerInstance.assignedHouse = (BuildingInstance)EditorGUILayout.ObjectField("Assigned House", workerInstance.assignedHouse, typeof(BuildingInstance), true);

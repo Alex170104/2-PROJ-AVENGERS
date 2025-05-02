@@ -1,8 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using ResourcesManagement;
 using Scripts;
 using Scripts.Natural_Element;
+using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
 using Worker;
 
@@ -70,6 +72,11 @@ public class BerryTask : MonoBehaviour
             .Where(n => !reservedBushes.Contains(n))
             .OrderBy(n => Vector3.Distance(worker.transform.position, n.transform.position))
             .ToList();
+        
+        var marketPlace = buildingManager.buildings
+            .Where(b => b.building.type == BuildingType.MarketPlace)
+            .OrderBy(b => Vector3.Distance(worker.transform.position, b.positions[0]))
+            .FirstOrDefault();
 
         if (availableBushes.Count == 0)
         {
@@ -93,7 +100,7 @@ public class BerryTask : MonoBehaviour
 
         yield return new WaitUntil(() => worker.state == WorkerState.Pending);
 
-        GoToHouse(worker);
+        GoToMarketPlace(worker, marketPlace);
 
         yield return new WaitUntil(() => worker.state == WorkerState.Idle);
 
@@ -101,17 +108,14 @@ public class BerryTask : MonoBehaviour
         reservedBushes.Remove(berryBush);
     }
     
-    private void GoToHouse(WorkerInstance worker)
+    private void GoToMarketPlace(WorkerInstance worker, BuildingInstance marketPlace)
     {
-        if (worker.assignedHouse != null)
+        worker.targetPosition = marketPlace.positions[0];
+        worker.state = WorkerState.Moving;
+        worker.OnArrivalAction = (w) =>
         {
-            worker.targetPosition = worker.assignedHouse.positions[0];
-            worker.state = WorkerState.Moving;
-            worker.OnArrivalAction = (w) =>
-            {
-                WorkerManager.Instance.StartWait(WaitAfterDeposit(w));
-            };
-        }
+            WorkerManager.Instance.StartWait(WaitAfterDeposit(w, marketPlace));
+        };
     }
 
     public IEnumerator WaitAfterPick(WorkerInstance w)
@@ -120,7 +124,7 @@ public class BerryTask : MonoBehaviour
         yield return new WaitForSeconds(w.stayDuration);
         w.state = WorkerState.Pending;
         int berryCollected = w.currentNaturalElementTarget.naturalElement.berryYield;
-        w.capacityResource = berryCollected;
+        w.resourceStorage[ResourceType.Berry] = berryCollected;
         
         naturalElementManager.naturalElements.Remove(w.currentNaturalElementTarget);
         Destroy(w.currentNaturalElementTarget.GetComponentInChildren<SpriteRenderer>());
@@ -131,14 +135,14 @@ public class BerryTask : MonoBehaviour
         w.currentNaturalElementTarget = null;
     }
     
-    public IEnumerator WaitAfterDeposit(WorkerInstance w)
+    public IEnumerator WaitAfterDeposit(WorkerInstance w, BuildingInstance marketPlace)
     {
         w.state = WorkerState.Busy;
         w.gameObject.SetActive(false);
         yield return new WaitForSeconds(w.stayDuration);
         w.gameObject.SetActive(true);
         w.state = WorkerState.Idle;
-        w.assignedHouse.berryStorageHouse += w.capacityResource;
+        marketPlace.inventoryStorage[ResourceType.Berry] += w.resourceStorage[ResourceType.Berry];
         w.capacityResource = 0;
     }
 }

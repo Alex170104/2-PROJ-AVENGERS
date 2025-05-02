@@ -43,6 +43,8 @@ namespace Scripts
             EditorGUILayout.LabelField("Assigned Workers", EditorStyles.boldLabel);
             EditorGUILayout.PropertyField(serializedObject.FindProperty("assignedWorkers"), new GUIContent("Assigned Workers"), true);
             
+            EditorGUILayout.Toggle("Is Under Construction", buildingInstance.isUnderConstruction);
+            
             // Afficher uniquement les variables liées au type sélectionné
             switch (buildingInstance.building.type)
             {
