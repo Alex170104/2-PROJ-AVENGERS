@@ -14,6 +14,7 @@ public class buildingPlacement : MonoBehaviour
     [SerializeField] private RessourceManager _ressourceManager;
     [SerializeField] private icones _icones;
     [SerializeField] private WorkerJob workerJob;
+    private BuildBuilding buildBuilding;
     [SerializeField] private Tilemap surfaceBelow;
     [SerializeField] private Tilemap surface;
     [SerializeField] private Tilemap surfaceTop;
@@ -33,6 +34,7 @@ public class buildingPlacement : MonoBehaviour
     {
         workerJob = FindObjectOfType<WorkerJob>();
         infoTiles = FindObjectOfType<infoTiles>();
+        buildBuilding = FindObjectOfType<BuildBuilding>();
         
         if (workerJob == null)
         {
@@ -133,9 +135,11 @@ public class buildingPlacement : MonoBehaviour
         {
             instance.Init(buildingData, gridPosition);
             buildingManager.AddBuilding(instance);
-
+            
             addGameObject(buildingData, grid, gridPosition);
             addTilemap(buildingData, grid, gridPosition, instance);
+            buildBuilding.CompleteBuildingConstruction(instance);
+            
         }
         else
         {
@@ -162,8 +166,7 @@ public class buildingPlacement : MonoBehaviour
     {
         if (buildingTypeActions.TryGetValue(buildingData.type, out var action))
         {
-            action.Invoke(grid, gridPosition, buildingData); // Exécute l'action associée au type de bâtiment
-            StartCoroutine(CompleteBuildingConstruction(instance));
+            action.Invoke(grid, gridPosition, buildingData);
         }
         else
         {
@@ -178,12 +181,5 @@ public class buildingPlacement : MonoBehaviour
         {
             grid.SetTile(gridPosition, sprites[0]);
         }
-    }
-    
-
-    private IEnumerator CompleteBuildingConstruction(BuildingInstance instance)
-    {
-        yield return new WaitForSeconds(5f);
-        instance.isUnderConstruction = false;
     }
 }

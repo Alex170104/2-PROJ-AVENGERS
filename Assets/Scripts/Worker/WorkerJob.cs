@@ -15,7 +15,7 @@ namespace Worker
         
         private JobMarketPlace jobMarketPlace;
         private JobWoodCutter jobWoodCutter;
-        private JobStoneQuarry jobStoneQuarry;
+        // private JobStoneQuarry jobStoneQuarry;
         
         private BerryTask berryTask;
         
@@ -38,10 +38,10 @@ namespace Worker
                 jobWoodCutter = FindObjectOfType<JobWoodCutter>();
             }
             
-            if (jobStoneQuarry == null)
-            {
-                jobStoneQuarry = FindObjectOfType<JobStoneQuarry>();
-            }
+            // if (jobStoneQuarry == null)
+            // {
+            //     jobStoneQuarry = FindObjectOfType<JobStoneQuarry>();
+            // }
             
             if (berryTask == null)
             {
@@ -108,7 +108,7 @@ namespace Worker
 
                         if (buildingInstance.building.type == BuildingType.MarketPlace)
                         {
-                            worker.maxCapacityResource = 50;
+                            worker.maxCapacityResource = 1000;
                         }
 
                         worker.state = WorkerState.Moving;
@@ -144,9 +144,9 @@ namespace Worker
                 case BuildingType.WoodCutter:
                     jobWoodCutter.HandleWoodcutterJob(worker);
                     break;
-                case BuildingType.StoneQuarry:
-                    jobStoneQuarry.HandleStoneQuarryJob(worker);
-                    break;
+                // case BuildingType.StoneQuarry:
+                //     jobStoneQuarry.HandleStoneQuarryJob(worker);
+                //     break;
                 case BuildingType.FarmBerry:
                     HandleFarmerJob(worker);
                     break;

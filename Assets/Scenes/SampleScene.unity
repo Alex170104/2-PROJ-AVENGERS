@@ -224412,7 +224412,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 84679801}
   m_HandleRect: {fileID: 84679800}
   m_Direction: 0
-  m_Value: 0
+  m_Value: -0.00000014707263
   m_Size: 0.69818175
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -225135,6 +225135,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9bd5c484973342fd9380b789cdf17a16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  buildingManager: {fileID: 0}
+  naturalElementManager: {fileID: 0}
+  mapManager: {fileID: 0}
 --- !u!114 &1800399031
 MonoBehaviour:
   m_ObjectHideFlags: 0

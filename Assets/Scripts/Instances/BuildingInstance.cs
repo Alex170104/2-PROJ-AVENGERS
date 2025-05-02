@@ -18,23 +18,20 @@ namespace Scripts
         private SpriteRenderer spriteRenderer;
         
         
+        
         [Header("Leveling Settings")]
         public int level;
         public int currentXP;
         public int xpToNextLevel;
         public int requiredWood;
         public int requiredStone;
-        
-        public bool workersArrived = false;
+        public Dictionary<ResourceType, int> ResourcesRequiredForConstruction = new Dictionary<ResourceType, int>();
         
         public List<WorkerInstance> assignedWorkers = new List<WorkerInstance>();
         
         [Header("Market Place")]
         public int workerMarketPlace;
         public int workerMarketPlaceRequired;
-        public int woodStorageMarketPlace;
-        public int stoneStorageMarketPlace;
-        public int berryStorageMarketPlace;
         
         [Header("Wood Cutter")]
         public int workerWoodCutter;
@@ -51,18 +48,12 @@ namespace Scripts
         [Header("Inventory")]
         public int workerInventory;
         public int workerInventoryRequired;
-        public bool productionWorkersArrived;
         public Dictionary<ResourceType, int> inventoryStorage = new Dictionary<ResourceType, int>();
-        public int inventoryStorageWOOD;
-        public int inventoryStorageSTONE;
-        public int inventoryStorageBERRY;
         public int maxInventoryStorage;
         
         [Header("House")]
         public int currentPopulation;
         public int maxPopulation;
-        public int berryStorageHouse;
-        public int woodStorageHouse;
         public List<WorkerInstance> houseWorkers;
         
         [Header("Farm Berry")]
@@ -76,6 +67,7 @@ namespace Scripts
             foreach (ResourceType resource in Enum.GetValues(typeof(ResourceType)))
             {
                 inventoryStorage[resource] = 0;
+                ResourcesRequiredForConstruction[resource] = 0;
             }
         }
         
@@ -94,8 +86,6 @@ namespace Scripts
         {
             // Référencer directement buildingData au lieu de créer une nouvelle instance
             building = buildingData;
-
-            isUnderConstruction = true;
 
             // Initialisation des propriétés nécessaires
             if (buildingData.type == BuildingType.House)
@@ -145,6 +135,9 @@ namespace Scripts
                 case BuildingType.MarketPlace:
                     requiredWood = 0;
                     requiredStone = 0;
+                    inventoryStorage[ResourceType.Wood] = 100;
+                    inventoryStorage[ResourceType.Stone] = 100;
+                    inventoryStorage[ResourceType.Berry] = 100;
                     break;
                 
                 case BuildingType.WoodCutter:
@@ -159,13 +152,14 @@ namespace Scripts
                     requiredStone = 10;
                     maxStoneStorage = buildingData.maxStoneStorage;
                     stoneStorage = buildingData.stoneStorage;
+                    ResourcesRequiredForConstruction[ResourceType.Wood] = 20;
                     break;
 
                 case BuildingType.Inventory:
                     requiredWood = 10;
                     requiredStone = 10;
                     maxInventoryStorage = buildingData.maxStorage;
-                    productionWorkersArrived = false;
+                    ResourcesRequiredForConstruction[ResourceType.Wood] = 15;
                     break;
 
                 case BuildingType.House:
@@ -173,7 +167,7 @@ namespace Scripts
                     requiredStone = 10;
                     maxPopulation = buildingData.maxPopulation;
                     houseWorkers = new List<WorkerInstance>();
-                    berryStorageHouse = buildingData.berryStorageHouse;
+                    ResourcesRequiredForConstruction[ResourceType.Wood] = 10;
                     break;
 
                 case BuildingType.FarmBerry:
