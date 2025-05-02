@@ -15,6 +15,7 @@ namespace Scripts
         private Tilemap surface;
         private Tilemap surfaceTop;
         private Tilemap surfaceTop2;
+        private NaturalElementManager naturalElementManager;
 
         private void Awake()
         {
@@ -23,6 +24,7 @@ namespace Scripts
             surface = GameObject.Find("Surface")?.GetComponent<Tilemap>();
             surfaceTop = GameObject.Find("SurfaceTop")?.GetComponent<Tilemap>();
             surfaceTop2 = GameObject.Find("SurfaceTop2")?.GetComponent<Tilemap>();
+            naturalElementManager = GameObject.Find("NaturalElementManager").GetComponent<NaturalElementManager>();
             if (spriteRenderer == null)
             {
                 Debug.LogError("No SpriteRenderer found on the NaturalElementInstance!");
@@ -38,6 +40,14 @@ namespace Scripts
             if (surfaceTop == null)
             {
                 Debug.LogError("La Tilemap 'SurfaceTop' est introuvable !");
+            }
+            if (surfaceTop2 == null)
+            {
+                Debug.LogError("La Tilemap 'SurfaceTop2' est introuvable !");
+            }
+            if (naturalElementManager == null)
+            {
+                Debug.LogError("NaturalElementManager not found in the scene.");
             }
         }
 
@@ -84,6 +94,8 @@ namespace Scripts
                 Debug.LogError("Aucun élément naturel fourni pour la destruction !");
                 return;
             }
+            
+            naturalElementManager.naturalElements.Remove(this);
 
             switch (elementData.Type)
             {
