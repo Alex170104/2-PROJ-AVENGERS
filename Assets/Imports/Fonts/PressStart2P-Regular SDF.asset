@@ -99,7 +99,7 @@ Material:
     m_Colors:
     - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
     - _EnvMatrixRotation: {r: 0, g: 0, b: 0, a: 0}
-    - _FaceColor: {r: 1, g: 1, b: 1, a: 1}
+    - _FaceColor: {r: 0.9960785, g: 0.9960785, b: 0.9960785, a: 1}
     - _GlowColor: {r: 0, g: 1, b: 0, a: 0.5}
     - _MaskCoord: {r: 0, g: 0, b: 32767, a: 32767}
     - _OutlineColor: {r: 0, g: 0, b: 0, a: 1}
@@ -200,6 +200,10 @@ MonoBehaviour:
       m_LigatureGlyphID: 519
     - m_ComponentGlyphIDs: fa01000019020000fb010000
       m_LigatureGlyphID: 520
+    - m_ComponentGlyphIDs: 9b000000a4000000
+      m_LigatureGlyphID: 245
+    - m_ComponentGlyphIDs: 9b000000b4000000
+      m_LigatureGlyphID: 246
     m_GlyphPairAdjustmentRecords: []
     m_MarkToBaseAdjustmentRecords:
     - m_BaseGlyphID: 538
