@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ResourcesManagement;
 using UnityEditor;
 using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
@@ -35,10 +36,6 @@ namespace Scripts
             EditorGUILayout.IntField("Level", buildingInstance.level);
             EditorGUILayout.IntField("Current XP", buildingInstance.currentXP);
             EditorGUILayout.IntField("XP to Next Level", buildingInstance.xpToNextLevel);
-            EditorGUILayout.IntField("Required Wood", buildingInstance.requiredWood);
-            EditorGUILayout.IntField("Required Stone", buildingInstance.requiredStone);
-            
-            EditorGUILayout.Vector3Field("POSITION", buildingInstance.positions[0]);
             
             EditorGUILayout.LabelField("Assigned Workers", EditorStyles.boldLabel);
             EditorGUILayout.PropertyField(serializedObject.FindProperty("assignedWorkers"), new GUIContent("Assigned Workers"), true);
@@ -50,27 +47,30 @@ namespace Scripts
             {
                 case BuildingType.MarketPlace:
                     EditorGUILayout.LabelField("Market Place Storage", EditorStyles.boldLabel);
-                    foreach (var resource in buildingInstance.inventoryStorage)
+                    foreach (ResourceType resourceType in System.Enum.GetValues(typeof(ResourceType)))
                     {
-                        EditorGUILayout.IntField(resource.Key.ToString(), resource.Value);
+                        int resourceValue = buildingInstance.InventoryStorage.ContainsKey(resourceType) 
+                            ? buildingInstance.InventoryStorage[resourceType] 
+                            : 0;
+                        EditorGUILayout.IntField(resourceType.ToString(), resourceValue);
                     }
                     break;
                 
                 case BuildingType.WoodCutter:
                     EditorGUILayout.LabelField("Wood Cutter Storage", EditorStyles.boldLabel);
-                    buildingInstance.woodStorage = EditorGUILayout.IntField("Wood Storage", buildingInstance.woodStorage);
+                    buildingInstance.InventoryStorage[ResourceType.Wood] = EditorGUILayout.IntField("Wood Storage", buildingInstance.InventoryStorage[ResourceType.Wood]);
                     buildingInstance.maxWoodStorage = EditorGUILayout.IntField("Max Wood Storage", buildingInstance.maxWoodStorage);
                     break;
             
                 case BuildingType.StoneQuarry:
                     EditorGUILayout.LabelField("Quarry Storage", EditorStyles.boldLabel);
-                    buildingInstance.stoneStorage = EditorGUILayout.IntField("Stone Storage", buildingInstance.stoneStorage);
+                    buildingInstance.InventoryStorage[ResourceType.Stone] = EditorGUILayout.IntField("Stone Storage", buildingInstance.InventoryStorage[ResourceType.Stone]);
                     buildingInstance.maxStoneStorage = EditorGUILayout.IntField("Max Stone Storage", buildingInstance.maxStoneStorage);
                     break;
             
                 case BuildingType.Inventory:
                     EditorGUILayout.LabelField("Inventory Storage", EditorStyles.boldLabel);
-                    foreach (var resource in buildingInstance.inventoryStorage)
+                    foreach (var resource in buildingInstance.InventoryStorage)
                     {
                         EditorGUILayout.IntField(resource.Key.ToString(), resource.Value);
                     }
@@ -86,7 +86,7 @@ namespace Scripts
             
                 case BuildingType.FarmBerry:
                     EditorGUILayout.LabelField("FarmBerry Settings", EditorStyles.boldLabel);
-                    buildingInstance.berryStorage = EditorGUILayout.IntField("Berry Storage", buildingInstance.berryStorage);
+                    buildingInstance.InventoryStorage[ResourceType.Berry] = EditorGUILayout.IntField("Berry Storage", buildingInstance.InventoryStorage[ResourceType.Berry]);
                     buildingInstance.maxBerryStorage = EditorGUILayout.IntField("Max Berry Storage", buildingInstance.maxBerryStorage);
                     break;
 

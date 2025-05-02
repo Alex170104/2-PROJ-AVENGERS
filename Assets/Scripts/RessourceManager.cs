@@ -1,4 +1,5 @@
 using System;
+using ResourcesManagement;
 using Scripts;
 using UnityEngine;
 
@@ -30,7 +31,7 @@ public class RessourceManager : MonoBehaviour
         foreach (GameObject building in woodCuttersList)
         {
             BuildingInstance buildingInstance = building.GetComponent<BuildingInstance>();
-            totalWood += buildingInstance.woodStorage;
+            totalWood += buildingInstance.InventoryStorage[ResourceType.Wood];
         }
         return totalWood;
     }

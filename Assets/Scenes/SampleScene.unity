@@ -190406,13 +190406,14 @@ MonoBehaviour:
   stoneQuarryData: {fileID: 11400000, guid: 55d6e19d97c33c74b9d5e9b1387289c5, type: 2}
   farmBerryData: {fileID: 11400000, guid: 8d4ef0df31c9eb34a81e1146e15e45ac, type: 2}
   inventoryData: {fileID: 11400000, guid: 19b66aa838e2f4d498265e5d6e72a72e, type: 2}
+  waterCollectorData: {fileID: 11400000, guid: f6f41f0b0b6e3f54ab7bbf1b55f53fbe, type: 2}
   houseData: {fileID: 11400000, guid: ae91d2bb921411d44abb00fe5d23a808, type: 2}
   campfireData: {fileID: 11400000, guid: a296bb818153f9441a3d5e8c2a127873, type: 2}
   marketPlaceData: {fileID: 11400000, guid: 2491dab9f2629074eb132b423d7ba620, type: 2}
   naturalElementPrefab: {fileID: 566453334010159534, guid: d2856bb88f34a45419578f21a676ac54, type: 3}
   treeData: {fileID: 11400000, guid: 31e7d047c62778243a2d8ff9e7bf662d, type: 2}
   rockData: {fileID: 11400000, guid: dad41689d7da77f48ade81615f1e9d4f, type: 2}
-  waterData: {fileID: 11400000, guid: 44af2b297ed89fd4aad007145e2cb20c, type: 2}
+  wellData: {fileID: 11400000, guid: 44af2b297ed89fd4aad007145e2cb20c, type: 2}
   berryData: {fileID: 11400000, guid: ef46b6540acaec34883c0d6dfeeffbc7, type: 2}
   _placementNaturalElements: {fileID: 531942017}
   buildingsPlacement: {fileID: 531942015}
@@ -224659,8 +224660,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 84679801}
   m_HandleRect: {fileID: 84679800}
   m_Direction: 0
-  m_Value: -0.00000029414542
-  m_Size: 0.69818187
+  m_Value: -0.00000014707275
+  m_Size: 0.6981819
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -225336,6 +225337,8 @@ GameObject:
   - component: {fileID: 1800399030}
   - component: {fileID: 1800399032}
   - component: {fileID: 1800399033}
+  - component: {fileID: 1800399035}
+  - component: {fileID: 1800399034}
   m_Layer: 0
   m_Name: WorkerJob
   m_TagString: Untagged
@@ -225416,6 +225419,30 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ab0772563f674c40baa2917a74b546e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1800399034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1800399027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7666b727f1f94d8cb6d579cda55654b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1800399035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1800399027}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e37ef8826c7f40fcafc23b942f10281a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1813617063

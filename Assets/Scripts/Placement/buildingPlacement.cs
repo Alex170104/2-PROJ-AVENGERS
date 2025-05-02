@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Scripts;
 using Scripts.PRODUCTION_Buildings;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Worker;
@@ -58,6 +59,7 @@ public class buildingPlacement : MonoBehaviour
         housePlacer = new HousePlacer(surfaceBelow, surface, surfaceTop);
         woodCutterPlacer = new WoodCutterPlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
         farmBerryPlacer = new FarmBerryPlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
+        
 
         buildingTypeActions = new Dictionary<BuildingType, Action<Tilemap, Vector3Int, Building>>
         {
@@ -84,6 +86,10 @@ public class buildingPlacement : MonoBehaviour
             {
                 BuildingType.Inventory,
                 (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.inventorySprite)
+            },
+            {
+                BuildingType.WaterCollector,
+                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.waterCollectorSprite)
             }
         };
     }
@@ -145,11 +151,26 @@ public class buildingPlacement : MonoBehaviour
         if (instance != null)
         {
             instance.Init(buildingData, gridPosition);
+            
+            if (JobRegistry.JobBehavioursByType.TryGetValue(buildingData.type, out var jobType))
+            {
+                if (newBuilding.GetComponent(jobType) == null)
+                {
+                    newBuilding.AddComponent(jobType);
+                }
+            }
+            
+            
+            
             buildingManager.AddBuilding(instance);
+            
             
             addGameObject(buildingData, grid, gridPosition);
             addTilemap(buildingData, grid, gridPosition, instance);
             buildBuilding.CompleteBuildingConstruction(instance);
+            
+            Debug.Log(instance.building.type);
+            
             
         }
         else

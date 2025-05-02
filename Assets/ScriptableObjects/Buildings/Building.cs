@@ -1,6 +1,16 @@
+using System;
+using System.Collections.Generic;
+using ResourcesManagement;
 using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+
+[Serializable]
+public class ResourceRequirement
+{
+    public ResourceType resourceType;
+    public int amount;
+}
 
 [CreateAssetMenu(menuName = "Building")]
 public class Building : ScriptableObject
@@ -11,12 +21,30 @@ public class Building : ScriptableObject
     public BuildingType type;
     public int height;
     public int width;
-    public TileBase[] constructionSprite;
+
+    public int woodRequired;
+    public int stoneRequired;
+    public int berryRequired;
+
+    public List<ResourceRequirement> resourceRequirements = new List<ResourceRequirement>();
+    
+    public Dictionary<ResourceType, int> ResourcesRequiredForConstruction
+    {
+        get
+        {
+            var dictionary = new Dictionary<ResourceType, int>();
+            foreach (var requirement in resourceRequirements)
+            {
+                dictionary[requirement.resourceType] = requirement.amount;
+            }
+            return dictionary;
+        }
+    }
     
     [Header("Wood Production Settings")]
     [SerializeField, HideInInspector] public int workerWoodCutter;
     [SerializeField, HideInInspector] public int workerWoodCutterRequired;
-    [SerializeField, HideInInspector] public int woodPerSecond;
+    // [SerializeField, HideInInspector] public int woodPerSecond;
     [SerializeField, HideInInspector] public int woodStorage;
     [SerializeField, HideInInspector] public int maxWoodStorage;
     [SerializeField, HideInInspector] public int requiredWoodWoodCutter;
@@ -25,7 +53,7 @@ public class Building : ScriptableObject
     [Header("Stone Production Settings")]
     [SerializeField, HideInInspector] public int workerStoneQuarry;
     [SerializeField, HideInInspector] public int workerStoneQuarryRequired;
-    [SerializeField, HideInInspector] public int stonePerSecond;
+    // [SerializeField, HideInInspector] public int stonePerSecond;
     [SerializeField, HideInInspector] public int stoneStorage;
     [SerializeField, HideInInspector] public int maxStoneStorage;
     [SerializeField, HideInInspector] public TileBase[] stoneQuarrySprite;
@@ -47,23 +75,21 @@ public class Building : ScriptableObject
     [SerializeField, HideInInspector] public int berryStorageHouse;
     [SerializeField, HideInInspector] public TileBase[] houseSprite;
     
-    [Header("Campfire Settings")] 
-    [SerializeField, HideInInspector] public TileBase[] campfireSprite;
-    
     [Header("Market Place Settings")]
     [SerializeField, HideInInspector] public TileBase[] marketPlaceSprite;
     [SerializeField, HideInInspector] public int workerMarketPlace;
     [SerializeField, HideInInspector] public int workerMarketPlaceRequired;
-    [SerializeField, HideInInspector] public int woodStorageMarketPlace;
-    [SerializeField, HideInInspector] public int stoneStorageMarketPlace;
-    [SerializeField, HideInInspector] public int berryStorageMarketPlace;
-    
     
     [Header("Farm Berry Settings")]
     [SerializeField, HideInInspector] public int workerFarmBerry;
     [SerializeField, HideInInspector] public int workerFarmBerryRequired;
-    [SerializeField, HideInInspector] public int berryPerSecond;
     [SerializeField, HideInInspector] public int berryStorage;
     [SerializeField, HideInInspector] public int maxBerryStorage;
     [SerializeField, HideInInspector] public TileBase[] berryFarmSprite;
+    
+    [Header("Water Collector Settings")]
+    [SerializeField, HideInInspector] public int workerWaterCollector;
+    [SerializeField, HideInInspector] public int workerWaterCollectorRequired;
+    [SerializeField, HideInInspector] public int maxWaterCollectorStorage;
+    [SerializeField, HideInInspector] public TileBase[] waterCollectorSprite;
 }

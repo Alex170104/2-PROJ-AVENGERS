@@ -50,10 +50,11 @@ namespace Scripts
             naturalElement.woodYield = elementData.woodYield;
             naturalElement.berryYield = elementData.berryYield;
             naturalElement.stoneYield = elementData.stoneYield;
+            naturalElement.waterYield = elementData.waterYield;
 
             naturalElement.treeSprite = elementData.treeSprite;
             naturalElement.rockSprite = elementData.rockSprite;
-            naturalElement.waterSprite = elementData.waterSprite;
+            naturalElement.wellSprite = elementData.wellSprite;
             naturalElement.berrySprite = elementData.berrySprite;
             
             // Les coordonées ne sont pas les mêmes en focntion du type

@@ -22,12 +22,4 @@ public class NaturalElementManager : MonoBehaviour
             .ToList();
         return listElements;
     }
-
-    public NaturalElementInstance GetClosestBerryBush(WorkerInstance worker)
-    {
-        List<NaturalElementInstance> listBerryBushes = GetNaturalElementsByType(NaturalElementType.BerryBush);
-        var closestBush = listBerryBushes.OrderBy(t => Vector3.Distance(worker.position, t.transform.position)).First();
-
-        return closestBush;
-    }
 }

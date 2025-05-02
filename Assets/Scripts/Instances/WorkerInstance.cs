@@ -38,14 +38,12 @@ namespace Scripts
         public int speed;
         public int capacityResource;
         public Dictionary<ResourceType, int> resourceStorage = new Dictionary<ResourceType, int>();
-        public int berryResource;
-        public int woodResource;
         public int maxCapacityResource;
         public BuildingInstance assignedBuilding;
         public BuildingInstance assignedHouse;
         public BuildingInstance job;
         public float stayDuration;
-        public bool isOnPurpose;
+        public bool isBusy;
         public bool isTransporter;
         public bool isWorker;
         public WorkerState state;
@@ -91,10 +89,10 @@ namespace Scripts
             maxCapacityResource = workerdata.maxCapacityResource;
             speed = workerdata.speed;
             moveSpeed = speed * 2;
+            isBusy = false;
             
             position = gridPosition;
             assignedHouse = house;
-            
             
             spriteRenderer.sprite = worker.workerSprite[0];
             spriteRenderer.sortingLayerName = "Player";

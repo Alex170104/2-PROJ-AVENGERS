@@ -18,16 +18,18 @@ MonoBehaviour:
   type: 6
   height: 4
   width: 8
+  woodRequired: 100
+  stoneRequired: 100
+  berryRequired: 100
+  constructionSprite: []
   workerWoodCutter: 0
   workerWoodCutterRequired: 0
-  woodPerSecond: 0
   woodStorage: 0
   maxWoodStorage: 0
   requiredWoodWoodCutter: 0
   woodCutterSprite: []
   workerStoneQuarry: 0
   workerStoneQuarryRequired: 0
-  stonePerSecond: 0
   stoneStorage: 0
   maxStoneStorage: 0
   stoneQuarrySprite: []
@@ -44,7 +46,6 @@ MonoBehaviour:
   requiredWoodHouse: 0
   berryStorageHouse: 0
   houseSprite: []
-  campfireSprite: []
   marketPlaceSprite:
   - {fileID: 11400000, guid: 7b0d50dc818bfa94eb8b01027a16d99b, type: 2}
   - {fileID: 11400000, guid: 7b0d50dc818bfa94eb8b01027a16d99b, type: 2}
@@ -105,9 +106,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b5592dc47696d99419b6759b51f4e934, type: 2}
   workerMarketPlace: 0
   workerMarketPlaceRequired: 4
-  woodStorageMarketPlace: 0
-  stoneStorageMarketPlace: 0
-  berryStorageMarketPlace: 0
   workerFarmBerry: 0
   workerFarmBerryRequired: 0
   berryPerSecond: 0

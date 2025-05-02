@@ -133,21 +133,8 @@ namespace Scripts.Population
                 if (worker.assignedHouse != null)
                 {
                     worker.targetPosition = worker.assignedHouse.transform.position;
-                    worker.isOnPurpose = true;
                     worker.stayDuration = 6f;
                     Debug.Log($"Worker {worker.name} retourne à la maison pour manger.");
-
-                    // if (worker.assignedHouse.berryStorageHouse > 0)
-                    // {
-                    //     int berriesToEat = Mathf.Min(1, worker.assignedHouse.berryStorageHouse);
-                    //     worker.assignedHouse.berryStorageHouse -= berriesToEat;
-                    //     worker.hunger = Mathf.Max(0, worker.hunger - berriesToEat);
-                    //     Debug.Log($"Worker {worker.name} a mangé {berriesToEat} baies. Faim restante : {worker.hunger}");
-                    // }
-                    // else
-                    // {
-                    //     Debug.Log($"Worker {worker.name} n'a pas trouvé de baies à manger.");
-                    // }
                 }
             }
         }

@@ -25,39 +25,33 @@ namespace Scripts
         public int xpToNextLevel;
         public int requiredWood;
         public int requiredStone;
+        // public Dictionary<ResourceType, int> ResourcesRequiredForConstruction = new Dictionary<ResourceType, int>();
+        
         public Dictionary<ResourceType, int> ResourcesRequiredForConstruction = new Dictionary<ResourceType, int>();
+        public Dictionary<ResourceType, int> InventoryStorage = new Dictionary<ResourceType, int>();
         
         public List<WorkerInstance> assignedWorkers = new List<WorkerInstance>();
         
         [Header("Market Place")]
-        public int workerMarketPlace;
         public int workerMarketPlaceRequired;
         
         [Header("Wood Cutter")]
-        public int workerWoodCutter;
         public int workerWoodCutterRequired;
-        public int woodStorage;
         public int maxWoodStorage;
         
         [Header("Stone Quarry")]
-        public int workerStoneQuarry;
         public int workerStoneQuarryRequired;
         public int stoneStorage;
         public int maxStoneStorage;
         
         [Header("Inventory")]
-        public int workerInventory;
-        public int workerInventoryRequired;
-        public Dictionary<ResourceType, int> inventoryStorage = new Dictionary<ResourceType, int>();
         public int maxInventoryStorage;
         
         [Header("House")]
         public int currentPopulation;
         public int maxPopulation;
-        public List<WorkerInstance> houseWorkers;
         
         [Header("Farm Berry")]
-        public int workerFarmBerry;
         public int workerFarmBerryRequired;
         public int berryStorage;
         public int maxBerryStorage;
@@ -66,7 +60,7 @@ namespace Scripts
         {
             foreach (ResourceType resource in Enum.GetValues(typeof(ResourceType)))
             {
-                inventoryStorage[resource] = 0;
+                InventoryStorage[resource] = 0;
                 ResourcesRequiredForConstruction[resource] = 0;
             }
         }
@@ -78,8 +72,6 @@ namespace Scripts
             {
                 Debug.LogError("No SpriteRenderer found on the BuildingInstance!");
             }
-
-            houseWorkers = new List<WorkerInstance>();
         }
         
         public void Init(Building buildingData, Vector3Int gridPosition)
@@ -118,61 +110,32 @@ namespace Scripts
 
             currentPopulation = 0;
             maxPopulation = buildingData.maxPopulation;
-            workerMarketPlace = buildingData.workerMarketPlace;
             workerMarketPlaceRequired = buildingData.workerMarketPlaceRequired;
-            workerWoodCutter = buildingData.workerWoodCutter;
             workerWoodCutterRequired = buildingData.workerWoodCutterRequired;
-            workerStoneQuarry = buildingData.workerStoneQuarry;
             workerStoneQuarryRequired = buildingData.workerStoneQuarryRequired;
-            workerInventory = buildingData.workerInventory;
-            workerInventoryRequired = buildingData.workerInventoryRequired;
-            workerFarmBerry = buildingData.workerFarmBerry;
             workerFarmBerryRequired = buildingData.workerFarmBerryRequired;
 
             // Initialisation spécifique au type de bâtiment
             switch (buildingData.type)
             {
-                case BuildingType.MarketPlace:
-                    requiredWood = 0;
-                    requiredStone = 0;
-                    inventoryStorage[ResourceType.Wood] = 100;
-                    inventoryStorage[ResourceType.Stone] = 100;
-                    inventoryStorage[ResourceType.Berry] = 100;
-                    break;
-                
                 case BuildingType.WoodCutter:
-                    requiredWood = 10;
-                    requiredStone = 0;
                     maxWoodStorage = buildingData.maxWoodStorage;
-                    woodStorage = buildingData.woodStorage;
                     break;
 
                 case BuildingType.StoneQuarry:
-                    requiredWood = 0;
-                    requiredStone = 10;
                     maxStoneStorage = buildingData.maxStoneStorage;
-                    stoneStorage = buildingData.stoneStorage;
-                    ResourcesRequiredForConstruction[ResourceType.Wood] = 20;
+                    
                     break;
 
                 case BuildingType.Inventory:
-                    requiredWood = 10;
-                    requiredStone = 10;
                     maxInventoryStorage = buildingData.maxStorage;
-                    ResourcesRequiredForConstruction[ResourceType.Wood] = 15;
                     break;
 
                 case BuildingType.House:
-                    requiredWood = 10;
-                    requiredStone = 10;
                     maxPopulation = buildingData.maxPopulation;
-                    houseWorkers = new List<WorkerInstance>();
-                    ResourcesRequiredForConstruction[ResourceType.Wood] = 10;
                     break;
 
                 case BuildingType.FarmBerry:
-                    requiredWood = 10;
-                    requiredStone = 0;
                     maxBerryStorage = buildingData.maxBerryStorage;
                     break;
             }

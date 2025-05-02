@@ -15,6 +15,7 @@ namespace ScriptableObjects.Natural_Elements
         public int woodYield;
         public int berryYield;
         public int stoneYield;
+        public int waterYield;
         
         [Header("Tree Settings")]
         [SerializeField, HideInInspector] public TileBase[] treeSprite;
@@ -22,8 +23,8 @@ namespace ScriptableObjects.Natural_Elements
         [Header("Rock Settings")]
         [SerializeField, HideInInspector] public TileBase[] rockSprite;
         
-        [Header("Water Settings")]
-        [SerializeField, HideInInspector] public TileBase[] waterSprite;
+        [Header("Well Settings")]
+        [SerializeField, HideInInspector] public TileBase[] wellSprite;
         
         [Header("Berry Settings")]
         [SerializeField, HideInInspector] public TileBase[] berrySprite;

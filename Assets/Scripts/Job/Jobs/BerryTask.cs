@@ -142,7 +142,7 @@ public class BerryTask : MonoBehaviour
         yield return new WaitForSeconds(w.stayDuration);
         w.gameObject.SetActive(true);
         w.state = WorkerState.Idle;
-        marketPlace.inventoryStorage[ResourceType.Berry] += w.resourceStorage[ResourceType.Berry];
+        marketPlace.InventoryStorage[ResourceType.Berry] += w.resourceStorage[ResourceType.Berry];
         w.capacityResource = 0;
     }
 }
