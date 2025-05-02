@@ -51,13 +51,6 @@ public class BuildingManager : MonoBehaviour
                 {
                     LevelUp(buildingAtPosition, closestInventory);
                 }
-                else
-                {
-                    Debug.Log($"Impossible de passer au niveau supérieur. Ressources manquantes ou XP insuffisante.");
-                    Debug.Log($"XP actuelle : {buildingAtPosition.currentXP}, XP requise : {buildingAtPosition.xpToNextLevel}");
-                    Debug.Log($"Ressources requises : Bois - {buildingAtPosition.requiredWood}, Pierre - {buildingAtPosition.requiredStone}");
-                    Debug.Log($"Ressources disponibles dans l'inventaire : Bois - {closestInventory.inventoryStorage[ResourceType.Wood]}, Pierre - {closestInventory.inventoryStorage[ResourceType.Stone]}");
-                }
             }
             else
             {
@@ -78,8 +71,8 @@ public class BuildingManager : MonoBehaviour
             return false;
         }
 
-        bool hasRequiredResources = closestInventory.inventoryStorage[ResourceType.Wood] >= buildingInstance.requiredWood;
-        hasRequiredResources &= closestInventory.inventoryStorage[ResourceType.Stone] >= buildingInstance.requiredStone;
+        bool hasRequiredResources = closestInventory.InventoryStorage[ResourceType.Wood] >= buildingInstance.requiredWood;
+        hasRequiredResources &= closestInventory.InventoryStorage[ResourceType.Stone] >= buildingInstance.requiredStone;
         
         return buildingInstance.currentXP >= buildingInstance.xpToNextLevel && hasRequiredResources;
     }
@@ -95,8 +88,8 @@ public class BuildingManager : MonoBehaviour
         buildingInstance.workerStoneQuarryRequired += 1;
         buildingInstance.workerFarmBerryRequired += 1;
         
-        closestInventory.inventoryStorage[ResourceType.Wood] -= buildingInstance.requiredWood;
-        closestInventory.inventoryStorage[ResourceType.Stone] -= buildingInstance.requiredStone;
+        closestInventory.InventoryStorage[ResourceType.Wood] -= buildingInstance.requiredWood;
+        closestInventory.InventoryStorage[ResourceType.Stone] -= buildingInstance.requiredStone;
         
         buildingInstance.woodStorage += Mathf.RoundToInt(buildingInstance.woodStorage * 0.1f);
     }

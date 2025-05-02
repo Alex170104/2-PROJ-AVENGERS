@@ -25,7 +25,10 @@ namespace Scripts
         public int xpToNextLevel;
         public int requiredWood;
         public int requiredStone;
+        // public Dictionary<ResourceType, int> ResourcesRequiredForConstruction = new Dictionary<ResourceType, int>();
+        
         public Dictionary<ResourceType, int> ResourcesRequiredForConstruction = new Dictionary<ResourceType, int>();
+        public Dictionary<ResourceType, int> InventoryStorage = new Dictionary<ResourceType, int>();
         
         public List<WorkerInstance> assignedWorkers = new List<WorkerInstance>();
         
@@ -48,7 +51,6 @@ namespace Scripts
         [Header("Inventory")]
         public int workerInventory;
         public int workerInventoryRequired;
-        public Dictionary<ResourceType, int> inventoryStorage = new Dictionary<ResourceType, int>();
         public int maxInventoryStorage;
         
         [Header("House")]
@@ -66,7 +68,7 @@ namespace Scripts
         {
             foreach (ResourceType resource in Enum.GetValues(typeof(ResourceType)))
             {
-                inventoryStorage[resource] = 0;
+                InventoryStorage[resource] = 0;
                 ResourcesRequiredForConstruction[resource] = 0;
             }
         }
@@ -135,9 +137,9 @@ namespace Scripts
                 case BuildingType.MarketPlace:
                     requiredWood = 0;
                     requiredStone = 0;
-                    inventoryStorage[ResourceType.Wood] = 100;
-                    inventoryStorage[ResourceType.Stone] = 100;
-                    inventoryStorage[ResourceType.Berry] = 100;
+                    InventoryStorage[ResourceType.Wood] = 100;
+                    InventoryStorage[ResourceType.Stone] = 100;
+                    InventoryStorage[ResourceType.Berry] = 100;
                     break;
                 
                 case BuildingType.WoodCutter:
@@ -145,6 +147,7 @@ namespace Scripts
                     requiredStone = 0;
                     maxWoodStorage = buildingData.maxWoodStorage;
                     woodStorage = buildingData.woodStorage;
+                    ResourcesRequiredForConstruction[ResourceType.Wood] = 20;
                     break;
 
                 case BuildingType.StoneQuarry:
@@ -153,6 +156,7 @@ namespace Scripts
                     maxStoneStorage = buildingData.maxStoneStorage;
                     stoneStorage = buildingData.stoneStorage;
                     ResourcesRequiredForConstruction[ResourceType.Wood] = 20;
+                    
                     break;
 
                 case BuildingType.Inventory:

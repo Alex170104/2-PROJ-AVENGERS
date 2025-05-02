@@ -12,7 +12,6 @@ public class JobMarketPlace : MonoBehaviour
 {
     private BuildingManager buildingManager;
     private bool isWorkerBusy = false;
-    private Queue<WorkerInstance> workerQueue = new Queue<WorkerInstance>();
 
     private void Start()
     {
@@ -31,6 +30,8 @@ public class JobMarketPlace : MonoBehaviour
             .OrderBy(b => Vector3.Distance(worker.transform.position, b.positions[0]))
             .ToList();
         
+        
+        
         if (worker.isWorker)
         {
             worker.state = WorkerState.Working;
@@ -44,12 +45,8 @@ public class JobMarketPlace : MonoBehaviour
         switch (worker.state)
         {
             case WorkerState.Working:
-                if (buildingsUnderConstruction != null)
-                {
-                    var buildingToBuild = buildingsUnderConstruction.FirstOrDefault(b => !b.assignedWorkers.Contains(worker));
-                    Debug.Log("📦 " + worker.name + " se dirige vers le bâtiment à construire " + buildingToBuild.name);
-                    BringResourcesToBuild(worker, buildingToBuild);
-                }
+                var buildingToBuild = buildingsUnderConstruction.FirstOrDefault(b => !b.assignedWorkers.Contains(worker));
+                BringResourcesToBuild(worker, buildingToBuild);
                 break;
 
             case WorkerState.Transporting:
@@ -67,7 +64,7 @@ public class JobMarketPlace : MonoBehaviour
     
     public void CollectResourcesFromInventory(WorkerInstance worker, BuildingInstance inventory)
     {
-        if (inventory.inventoryStorage != null && inventory.inventoryStorage.Any(resource => resource.Value > 0) && !worker.resourceStorage.Any(ressource => ressource.Value > 0) && !isWorkerBusy)
+        if (inventory.InventoryStorage != null && inventory.InventoryStorage.Any(resource => resource.Value > 0) && !worker.resourceStorage.Any(ressource => ressource.Value > 0) && !isWorkerBusy)
         {
             Debug.Log($"📦 {worker.name} se dirige vers l'inventory {inventory.name}");
             isWorkerBusy = true;
@@ -90,13 +87,13 @@ public class JobMarketPlace : MonoBehaviour
             {
                 int amountNeeded = resource.Value;
                 int amountToTake = Mathf.Min(worker.maxCapacityResource - worker.resourceStorage.Values.Sum(), amountNeeded);
-
+        
                 if (amountToTake > 0)
                 {
                     worker.resourceStorage[resource.Key] += amountToTake;
-                    worker.assignedBuilding.inventoryStorage[resource.Key] -= amountToTake;
+                    worker.assignedBuilding.InventoryStorage[resource.Key] -= amountToTake;
                 }
-
+        
                 if (worker.resourceStorage.Values.Sum() >= worker.maxCapacityResource)
                 {
                     break; // Le worker ne peut plus transporter plus de ressources
@@ -104,6 +101,8 @@ public class JobMarketPlace : MonoBehaviour
             }
         }
         Debug.Log($"📦 {worker.name} se dirige vers le bâtiment à construire {building.name}");
+        worker.isBusy = true;
+        isWorkerBusy = true;
         worker.targetPosition = building.positions[0];
         worker.state = WorkerState.Moving;
         
@@ -134,13 +133,13 @@ public class JobMarketPlace : MonoBehaviour
         w.state = WorkerState.Busy;
         w.gameObject.SetActive(false);
         
-        var resourceKeys = inventory.inventoryStorage.Keys.ToList();
+        var resourceKeys = inventory.InventoryStorage.Keys.ToList();
         
         foreach (var resourceKey in resourceKeys)
         {
-            int resourcesToTake = Mathf.Min(w.maxCapacityResource, inventory.inventoryStorage[resourceKey]);
+            int resourcesToTake = Mathf.Min(w.maxCapacityResource, inventory.InventoryStorage[resourceKey]);
             w.resourceStorage[resourceKey] += resourcesToTake;
-            inventory.inventoryStorage[resourceKey] -= resourcesToTake;
+            inventory.InventoryStorage[resourceKey] -= resourcesToTake;
         }
         Debug.Log("Recuperation des ressources");
         yield return new WaitForSeconds(w.stayDuration);
@@ -159,7 +158,7 @@ public class JobMarketPlace : MonoBehaviour
         yield return new WaitForSeconds(w.stayDuration);
         foreach (var resourceKey in w.resourceStorage.Keys.ToList())
         {
-            inventory.inventoryStorage[resourceKey] += w.resourceStorage[resourceKey];
+            inventory.InventoryStorage[resourceKey] += w.resourceStorage[resourceKey];
             w.resourceStorage[resourceKey] = 0;
         }
         w.gameObject.SetActive(true);
@@ -175,8 +174,13 @@ public class JobMarketPlace : MonoBehaviour
         {
             building.ResourcesRequiredForConstruction[resourceKey] -= w.resourceStorage[resourceKey];
             w.resourceStorage[resourceKey] = 0;
+            building.ResourcesRequiredForConstruction[resourceKey] = 0; // S'assurer qu'il n'y a pas de valeurs négatives
+            if (building.ResourcesRequiredForConstruction.Values.All(value => value == 0))
+            {
+                Debug.Log($"✅ Toutes les ressources ont été livrées pour le bâtiment {building.name}.");
+                building.isUnderConstruction = false; // Marquer la construction comme terminée
+            }
         }
-
         w.state = WorkerState.Returning;
     }
 }

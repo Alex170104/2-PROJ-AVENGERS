@@ -224412,8 +224412,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 84679801}
   m_HandleRect: {fileID: 84679800}
   m_Direction: 0
-  m_Value: -0.00000014707263
-  m_Size: 0.69818175
+  m_Value: 0
+  m_Size: 0.6981818
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -225135,9 +225135,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9bd5c484973342fd9380b789cdf17a16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  buildingManager: {fileID: 0}
-  naturalElementManager: {fileID: 0}
-  mapManager: {fileID: 0}
 --- !u!114 &1800399031
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -780646,6 +780643,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1372316375991042352}
   - component: {fileID: 4261979431035070662}
+  - component: {fileID: 7752780784187494724}
   m_Layer: 0
   m_Name: BuildingManager
   m_TagString: Untagged
@@ -780653,6 +780651,18 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &7752780784187494724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7752780784187494723}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 086cc89a80734ccca5f27f8ff56d90c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

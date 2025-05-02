@@ -1,4 +1,5 @@
 using System;
+using ResourcesManagement;
 using Scripts.PRODUCTION_Buildings;
 using UnityEditor;
 using UnityEngine;
@@ -14,16 +15,39 @@ namespace Scripts
             DrawDefaultInspector();
 
             Building building = (Building) target;
+            
+            if (building.resourceRequirements != null)
+            {
+                for (int i = 0; i < building.resourceRequirements.Count; i++)
+                {
+                    var requirement = building.resourceRequirements[i];
+                    EditorGUILayout.BeginHorizontal();
+                    requirement.resourceType = (ResourceType)EditorGUILayout.EnumPopup("Resource", requirement.resourceType);
+                    requirement.amount = EditorGUILayout.IntField("Amount", requirement.amount);
+                    if (GUILayout.Button("Remove"))
+                    {
+                        building.resourceRequirements.RemoveAt(i);
+                    }
+                    EditorGUILayout.EndHorizontal();
+                }
+            }
+
+            if (GUILayout.Button("Add Resource"))
+            {
+                building.resourceRequirements.Add(new ResourceRequirement());
+            }
+
+            if (GUI.changed)
+            {
+                EditorUtility.SetDirty(building);
+            }
 
             switch (building.type)
             {
                 case BuildingType.MarketPlace:
                     EditorGUILayout.Space();
                     EditorGUILayout.LabelField("🏪 Market Place Settings", EditorStyles.boldLabel);
-                    building.woodStorageMarketPlace = EditorGUILayout.IntField("Wood Storage", building.woodStorageMarketPlace);
-                    building.stoneStorageMarketPlace = EditorGUILayout.IntField("Stone Storage", building.stoneStorageMarketPlace);
-                    building.berryStorageMarketPlace = EditorGUILayout.IntField("Berry Storage", building.berryStorageMarketPlace);
-
+                    
                     // Display and edit the TileBase array
                     EditorGUILayout.LabelField("Sprite MarketPlace");
                     if (building.marketPlaceSprite != null)
@@ -52,11 +76,10 @@ namespace Scripts
                 case BuildingType.WoodCutter:
                     EditorGUILayout.Space();
                     EditorGUILayout.LabelField("🌳 Wood Production Settings", EditorStyles.boldLabel);
-                    building.woodPerSecond = EditorGUILayout.IntField("Wood Per Second", building.woodPerSecond);
-                    building.woodStorage = EditorGUILayout.IntField("Wood Storage", building.woodStorage);
                     building.maxWoodStorage = EditorGUILayout.IntField("Max Wood Storage", building.maxWoodStorage);
                     // Display and edit the TileBase array
-                    EditorGUILayout.LabelField("Sprite WoodCutter");
+                    EditorGUILayout.Space();
+                    EditorGUILayout.LabelField("Sprite WoodCutter", EditorStyles.boldLabel);
                     if (building.woodCutterSprite != null)
                     {
                         for (int i = 0; i < building.woodCutterSprite.Length; i++)
@@ -83,11 +106,10 @@ namespace Scripts
                 case BuildingType.StoneQuarry:
                     EditorGUILayout.Space();
                     EditorGUILayout.LabelField("🪨 Stone Production Settings", EditorStyles.boldLabel);
-                    building.stonePerSecond = EditorGUILayout.IntField("Stone Per Second", building.stonePerSecond);
-                    building.stoneStorage = EditorGUILayout.IntField("Stone Storage", building.stoneStorage);
                     building.maxStoneStorage = EditorGUILayout.IntField("Max Stone Storage", building.maxStoneStorage);
                     // Display and edit the TileBase array
-                    EditorGUILayout.LabelField("Sprite Stone Quarry");
+                    EditorGUILayout.Space();
+                    EditorGUILayout.LabelField("Sprite Stone Quarry", EditorStyles.boldLabel);
                     if (building.stoneQuarrySprite != null)
                     {
                         for (int i = 0; i < building.stoneQuarrySprite.Length; i++)
@@ -114,11 +136,11 @@ namespace Scripts
                 case BuildingType.Inventory:
                     EditorGUILayout.Space();
                     EditorGUILayout.LabelField("📦 Inventory Settings", EditorStyles.boldLabel);
-                    building.totalWood = EditorGUILayout.IntField("Total Wood", building.totalWood);
-                    building.totalStone = EditorGUILayout.IntField("Total Stone", building.totalStone);
+                    
                     building.maxStorage = EditorGUILayout.IntField("Max Inventory Storage", building.maxStorage);
                     // Display and edit the TileBase array
-                    EditorGUILayout.LabelField("Sprite Inventory");
+                    EditorGUILayout.Space();
+                    EditorGUILayout.LabelField("Sprite Inventory", EditorStyles.boldLabel);
                     if (building.inventorySprite != null)
                     {
                         for (int i = 0; i < building.inventorySprite.Length; i++)
@@ -147,9 +169,9 @@ namespace Scripts
                     EditorGUILayout.LabelField("🏠 House Settings", EditorStyles.boldLabel);
                     building.currentPopulation = EditorGUILayout.IntField("Population", building.currentPopulation);
                     building.maxPopulation = EditorGUILayout.IntField("Max Population", building.maxPopulation);
-                    building.berryStorageHouse = EditorGUILayout.IntField("Berry Storage", building.berryStorageHouse);
                     // Display and edit the TileBase array
-                    EditorGUILayout.LabelField("Sprite House");
+                    EditorGUILayout.Space();
+                    EditorGUILayout.LabelField("Sprite House", EditorStyles.boldLabel);
                     if (building.houseSprite != null)
                     {
                         for (int i = 0; i < building.houseSprite.Length; i++)
@@ -172,39 +194,13 @@ namespace Scripts
                     }
                     break;
                 
-                case BuildingType.Campfire:
-                    EditorGUILayout.Space();
-                    EditorGUILayout.LabelField("🔥 Campfire Settings", EditorStyles.boldLabel);
-                    EditorGUILayout.LabelField("Sprite Campfire");
-                    if (building.campfireSprite != null)
-                    {
-                        for (int i = 0; i < building.campfireSprite.Length; i++)
-                        {
-                            building.campfireSprite[i] = (TileBase) EditorGUILayout.ObjectField($"Element {i}", building.campfireSprite[i], typeof(TileBase), false);
-                        }
-                    }
-                    if (GUILayout.Button("Add TileBase"))
-                    {
-                        Array.Resize(ref building.campfireSprite, building.campfireSprite.Length + 1);
-                    }
-
-                    if (GUILayout.Button("Remove Last TileBase"))
-                    {
-                        if (building.campfireSprite.Length > 0)
-                        {
-                            Array.Resize(ref building.campfireSprite, building.campfireSprite.Length - 1);
-                        }
-                    }
-                    break;
-
                 case BuildingType.FarmBerry:
                     EditorGUILayout.Space();
                     EditorGUILayout.LabelField("🍓 Farm Berry Settings", EditorStyles.boldLabel);
-                    building.berryPerSecond = EditorGUILayout.IntField("Berry Per Second", building.berryPerSecond);
-                    building.berryStorage = EditorGUILayout.IntField("Berry Storage", building.berryStorage);
                     building.maxBerryStorage = EditorGUILayout.IntField("Max Berry Storage", building.maxBerryStorage);
                     // Display and edit the TileBase array
-                    EditorGUILayout.LabelField("Sprite Berry Farm");
+                    EditorGUILayout.Space();
+                    EditorGUILayout.LabelField("Sprite Berry Farm", EditorStyles.boldLabel);
                     if (building.berryFarmSprite != null)
                     {
                         for (int i = 0; i < building.berryFarmSprite.Length; i++)

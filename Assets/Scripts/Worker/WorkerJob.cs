@@ -127,31 +127,36 @@ namespace Worker
         {
             foreach (var worker in workerManager.workers)
             {
-                if (worker.job != null)
+                // if (worker.job != null)
+                // {
+                //     HandleWorkerJob(worker);
+                // }
+                var job = worker.assignedBuilding.GetComponent<IJobBehaviour>();
+                if (job != null)
                 {
-                    HandleWorkerJob(worker);
+                    job.HandleJob(worker);
                 }
             }
         }
         
-        public void HandleWorkerJob(WorkerInstance worker)
-        {
-            switch (worker.job.building.type)
-            {
-                case BuildingType.MarketPlace:
-                    jobMarketPlace.AssignTaskToWorker(worker);
-                    break;
-                case BuildingType.WoodCutter:
-                    jobWoodCutter.HandleWoodcutterJob(worker);
-                    break;
-                // case BuildingType.StoneQuarry:
-                //     jobStoneQuarry.HandleStoneQuarryJob(worker);
-                //     break;
-                case BuildingType.FarmBerry:
-                    HandleFarmerJob(worker);
-                    break;
-            }
-        }
+        // public void HandleWorkerJob(WorkerInstance worker)
+        // {
+        //     switch (worker.job.building.type)
+        //     {
+        //         case BuildingType.MarketPlace:
+        //             jobMarketPlace.AssignTaskToWorker(worker);
+        //             break;
+        //         case BuildingType.WoodCutter:
+        //             jobWoodCutter.HandleWoodcutterJob(worker);
+        //             break;
+        //         // case BuildingType.StoneQuarry:
+        //         //     jobStoneQuarry.HandleStoneQuarryJob(worker);
+        //         //     break;
+        //         case BuildingType.FarmBerry:
+        //             HandleFarmerJob(worker);
+        //             break;
+        //     }
+        // }
         
         private void AssignTemporaryTasksLoop()
         {

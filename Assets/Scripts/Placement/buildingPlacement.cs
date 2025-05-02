@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Scripts;
 using Scripts.PRODUCTION_Buildings;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Worker;
@@ -134,11 +135,26 @@ public class buildingPlacement : MonoBehaviour
         if (instance != null)
         {
             instance.Init(buildingData, gridPosition);
+            
+            if (JobRegistry.JobBehavioursByType.TryGetValue(buildingData.type, out var jobType))
+            {
+                if (newBuilding.GetComponent(jobType) == null)
+                {
+                    newBuilding.AddComponent(jobType);
+                }
+            }
+            
+            
+            
             buildingManager.AddBuilding(instance);
+            
             
             addGameObject(buildingData, grid, gridPosition);
             addTilemap(buildingData, grid, gridPosition, instance);
             buildBuilding.CompleteBuildingConstruction(instance);
+            
+            Debug.Log(instance.building.type);
+            
             
         }
         else

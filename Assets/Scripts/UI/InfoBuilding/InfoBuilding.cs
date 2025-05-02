@@ -87,9 +87,9 @@ public class InfoBuilding : MonoBehaviour
 			        specialInfoBuilding.text += "\n" + buildingAtPosition.assignedWorkers[i].name;
 		        }
 		        specialInfoBuilding.text += "\n\n";
-		        specialInfoBuilding.text += "Bois stocké : "+ buildingAtPosition.inventoryStorage[ResourceType.Wood].ToString();
-		        specialInfoBuilding.text += "\nPierre stocké : "+buildingAtPosition.inventoryStorage[ResourceType.Stone].ToString();
-		        specialInfoBuilding.text += "\nBaie stocké : "+buildingAtPosition.inventoryStorage[ResourceType.Berry].ToString();
+		        specialInfoBuilding.text += "Bois stocké : "+ buildingAtPosition.InventoryStorage[ResourceType.Wood].ToString();
+		        specialInfoBuilding.text += "\nPierre stocké : "+buildingAtPosition.InventoryStorage[ResourceType.Stone].ToString();
+		        specialInfoBuilding.text += "\nBaie stocké : "+buildingAtPosition.InventoryStorage[ResourceType.Berry].ToString();
 				break;
 	        case BuildingType.FarmBerry:
 		        descriptionBuilding.text = "Des rangées de buissons bien dodus, un parfum sucré dans l’air et des doigts tout rouges en fin de journée. La ferme à baies fournit une source de nourriture simple mais précieuse, idéale pour nourrir les travailleurs affamés. Les baies ne se contentent pas de remplir les ventres : elles remplissent aussi les paniers, les marchés… et parfois les poches des gourmands.";
