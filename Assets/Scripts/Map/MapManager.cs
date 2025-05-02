@@ -57,6 +57,7 @@ public class MapManager : MonoBehaviour
     private ScriptableObjects.Workers.Worker worker;
     [SerializeField] private ScriptableObjects.Workers.Worker workerData;
     private WorkerManager workerManager;
+    private BuildingPreview buildingPreview;
     
     private Camera mainCamera;
     
@@ -65,6 +66,7 @@ public class MapManager : MonoBehaviour
     private void Start()
     {
         mainCamera = Camera.main;
+        buildingPreview = FindObjectOfType<BuildingPreview>();
         spawnNaturalElements.SpawnNaturalElement(-9, 17, 50, 200, 50);
         spawnWorkers.SpawnWorker(-9, 17, 50, 10);
         if (buildingManager == null)
@@ -177,6 +179,14 @@ public class MapManager : MonoBehaviour
             // Debug.Log("🔍 Mode vérification: Peut-on monter de niveau ?");
         }
 
+        if (editMod)
+        {
+            Vector2 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
+            Vector3Int gridPos = surfaceTilemap.WorldToCell(mousePos);
+            buildingPreview.ShowPreview();
+            buildingPreview.UpdatePreviewPosition(gridPos, infoTiles.AvailableZone(gridPos, false));
+        }
+        
         if ((editMod && Input.GetMouseButtonDown(0)) || (editNaturalElementMode && Input.GetMouseButtonDown(0)) || (lvlUPMod && Input.GetMouseButtonDown(0)))
         {
             Vector2 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);

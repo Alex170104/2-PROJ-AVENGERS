@@ -48,8 +48,7 @@ MonoBehaviour:
   building: {fileID: 0}
   workerManager: {fileID: 0}
   buildingManager: {fileID: 0}
-  position: {x: 0, y: 0, z: 0}
-  gridPosition: {x: 0, y: 0, z: 0}
+  positions: []
   isUnderConstruction: 0
   isActive: 1
   level: 0
@@ -59,6 +58,11 @@ MonoBehaviour:
   requiredStone: 0
   workersArrived: 0
   assignedWorkers: []
+  workerMarketPlace: 0
+  workerMarketPlaceRequired: 0
+  woodStorageMarketPlace: 0
+  stoneStorageMarketPlace: 0
+  berryStorageMarketPlace: 0
   workerWoodCutter: 0
   workerWoodCutterRequired: 0
   woodStorage: 0
@@ -125,7 +129,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 731664081
-  m_SortingLayer: 3
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

@@ -205072,8 +205072,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 84679801}
   m_HandleRect: {fileID: 84679800}
   m_Direction: 0
-  m_Value: -0.00000014707267
-  m_Size: 0.6981818
+  m_Value: -0.00000014707271
+  m_Size: 0.69818187
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -206121,6 +206121,54 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1 &1852677894
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1852677896}
+  - component: {fileID: 1852677895}
+  m_Layer: 0
+  m_Name: BuildingPreview
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1852677895
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1852677894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e37e75857ef410d8351351900065506, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  surface: {fileID: 930443864}
+  buildingPrefab: {fileID: 2264005936204162021, guid: 0ad150ea8ed23d044bf85c5f7e8ab6a4, type: 3}
+  validPlacementMaterial: {fileID: 2100000, guid: f74c27922b75fb945a0a65aa8720369e, type: 2}
+  invalidPlacementMaterial: {fileID: 2100000, guid: f74c27922b75fb945a0a65aa8720369e, type: 2}
+--- !u!4 &1852677896
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1852677894}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -8.370165, y: 16.08656, z: -0.23114997}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1854597872
 GameObject:
   m_ObjectHideFlags: 0
@@ -833540,5 +833588,6 @@ SceneRoots:
   - {fileID: 309512821}
   - {fileID: 2025070935}
   - {fileID: 1959397360}
+  - {fileID: 1852677896}
   - {fileID: 935003188}
   - {fileID: 354501103}
