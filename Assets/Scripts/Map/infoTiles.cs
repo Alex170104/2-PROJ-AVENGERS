@@ -87,14 +87,14 @@ public class infoTiles : MonoBehaviour
         return null;
     }
     
-    public bool AvailableZone(Vector3Int position)
+    public bool AvailableZone(Vector3Int position, bool verifNaturalElement = true)
     {
         // Doit être sur du sol acceptable
         if (GetWaterTile(position) != null) return false;
         if (GetInterditeTile(position) != null) return false;
         if (GetInterditeHauteur2Tile(position) != null) return false;
         if (GetBuildingInstanceAtPosition(position)) return false;
-        if (GetNaturalElementAtPosition(position)) return false;
+        if (verifNaturalElement && GetNaturalElementAtPosition(position)) return false;
     
         // Et doit avoir une tile de sol sous lui
         if (GetGroundTile(position) == null) return false;

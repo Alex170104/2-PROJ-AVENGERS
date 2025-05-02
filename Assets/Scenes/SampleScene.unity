@@ -190090,9 +190090,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cam: {fileID: 519420031}
-  zoomSpeed: 12
+  zoomSpeed: 80
   minCamSize: 3
-  maxCamSize: 30
+  maxCamSize: 60
 --- !u!1 &531942010
 GameObject:
   m_ObjectHideFlags: 0
@@ -224412,8 +224412,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 84679801}
   m_HandleRect: {fileID: 84679800}
   m_Direction: 0
-  m_Value: -0.00000014707263
-  m_Size: 0.69818175
+  m_Value: -0.00000014707267
+  m_Size: 0.6981818
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -225135,9 +225135,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9bd5c484973342fd9380b789cdf17a16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  buildingManager: {fileID: 0}
-  naturalElementManager: {fileID: 0}
-  mapManager: {fileID: 0}
 --- !u!114 &1800399031
 MonoBehaviour:
   m_ObjectHideFlags: 0

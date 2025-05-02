@@ -53,8 +53,7 @@ public class buildingPlacement : MonoBehaviour
         _ressourceManager = FindObjectOfType<RessourceManager>();
         _icones = FindObjectOfType<icones>();
         buildingManager = FindObjectOfType<BuildingManager>();
-
-        // Instanciation des placers
+        
         marketPlacePlacer = new MarketPlacePlacer(surfaceBelow, surface, surfaceTop);
         housePlacer = new HousePlacer(surfaceBelow, surface, surfaceTop);
         woodCutterPlacer = new WoodCutterPlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
@@ -116,10 +115,22 @@ public class buildingPlacement : MonoBehaviour
             for (int j = 0; j < buildingData.width; j++)
             {
                 Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
-                if (!infoTiles.AvailableZone(positionTest))
+                if (!infoTiles.AvailableZone(positionTest, false))
                 {
-                    Debug.LogError("Un élément occupe déjà cette zone !");
+                    Debug.LogError("Impossible de placer le bâtiment ici, la zone n'est pas disponible !");
                     return;
+                }
+            }
+        }
+        for (int i = 0; i < buildingData.height; i++)
+        {
+            for (int j = 0; j < buildingData.width; j++)
+            {
+                Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
+                NaturalElementInstance naturalElementInstance = infoTiles.GetNaturalElementAtPosition(positionTest);
+                if (naturalElementInstance != null)
+                {
+                    naturalElementInstance.DestroyNaturalElement(positionTest, naturalElementInstance.naturalElement);
                 }
             }
         }

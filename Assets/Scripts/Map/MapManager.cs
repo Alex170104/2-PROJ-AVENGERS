@@ -176,7 +176,7 @@ public class MapManager : MonoBehaviour
             lvlUPMod = true;
             // Debug.Log("🔍 Mode vérification: Peut-on monter de niveau ?");
         }
-
+        
         if ((editMod && Input.GetMouseButtonDown(0)) || (editNaturalElementMode && Input.GetMouseButtonDown(0)) || (lvlUPMod && Input.GetMouseButtonDown(0)))
         {
             Vector2 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);

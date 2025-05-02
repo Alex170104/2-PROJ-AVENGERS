@@ -3,9 +3,9 @@ using UnityEngine;
 public class CameraMovements : MonoBehaviour
 {
     [SerializeField] private Camera cam;
-    [SerializeField] private float zoomSpeed = 12.0f;
-    [SerializeField] private float minCamSize = 3.0f;
-    [SerializeField] private float maxCamSize = 30.0f;
+    [SerializeField] private float zoomSpeed;
+    [SerializeField] private float minCamSize;
+    [SerializeField] private float maxCamSize;
     
     private Vector3 clickOrigin;
 
@@ -28,7 +28,8 @@ public class CameraMovements : MonoBehaviour
         float scroll = Input.GetAxis("Mouse ScrollWheel");
         if (scroll != 0.0f)
         {
-            float newSize = cam.orthographicSize - scroll * zoomSpeed;
+            float dynamicZoomSpeed = zoomSpeed * cam.orthographicSize / maxCamSize;
+            float newSize = cam.orthographicSize - scroll * dynamicZoomSpeed;
             cam.orthographicSize = Mathf.Clamp(newSize, minCamSize, maxCamSize);
         }
     }
