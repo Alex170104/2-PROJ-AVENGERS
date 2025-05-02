@@ -1,11 +1,12 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-
+using UnityEngine.UI;
 public class buttonActionner : MonoBehaviour
 {       
         //Button 1
         public GameObject window; 
         private bool isWindowOpen = false;
+        public Button buttonSouris;
         
         void Start()
         {
@@ -22,6 +23,13 @@ public class buttonActionner : MonoBehaviour
             {
                 child.gameObject.SetActive(isWindowOpen);
             }
+            if (!isWindowOpen)
+            {
+                buttonSouris.onClick.Invoke();
+            }
+            
+            
+            
             
         }
         
