@@ -36,6 +36,7 @@ public class MapManager : MonoBehaviour
     [SerializeField] private Building stoneQuarryData;
     [SerializeField] private Building farmBerryData;
     [SerializeField] private Building inventoryData;
+    [SerializeField] private Building waterCollectorData;
     [SerializeField] private Building houseData;
     [SerializeField] private Building campfireData;
     [SerializeField] private Building marketPlaceData;
@@ -44,7 +45,7 @@ public class MapManager : MonoBehaviour
     public GameObject naturalElementPrefab;
     [SerializeField] public NaturalElement treeData;
     [SerializeField] public NaturalElement rockData;
-    [SerializeField] public NaturalElement waterData;
+    [SerializeField] public NaturalElement wellData;
     [SerializeField] public NaturalElement berryData;
 
     [SerializeField] private placementNaturalElement _placementNaturalElements;
@@ -65,7 +66,7 @@ public class MapManager : MonoBehaviour
     private void Start()
     {
         mainCamera = Camera.main;
-        spawnNaturalElements.SpawnNaturalElement(78, 67, 300, 350, 150, 100);
+        spawnNaturalElements.SpawnNaturalElement(78, 67, 300, 350, 150, 100, 10);
         spawnWorkers.SpawnWorker(-9, 17, 50, 10);
         if (buildingManager == null)
         {
@@ -155,9 +156,9 @@ public class MapManager : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Alpha8) || buildingChoose=="water")
         {
-            editMod = false;
-            selectedNaturalElementData = waterData;
-            editNaturalElementMode = true;
+            editNaturalElementMode = false;
+            selectedBuildingData = waterCollectorData;
+            editMod = true;
             // Debug.Log("💧 Mode placement: Water");
         }
 

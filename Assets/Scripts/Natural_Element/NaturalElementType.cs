@@ -4,7 +4,7 @@ namespace Scripts.Natural_Element
     {
         Tree,
         Rock,
-        Water,
+        Well,
         BerryBush
     }
 }

@@ -87,11 +87,18 @@ public class placementNaturalElement : MonoBehaviour
                     }
                 }
             },
-            { NaturalElementType.Water, (gridPosition, grid, elementData, instance, yield) =>
+            { NaturalElementType.Well, (gridPosition, grid, elementData, instance, yield) =>
                 {
-                    if (elementData.waterSprite != null && elementData.waterSprite.Length > 0)
+                    instance.naturalElement.waterYield = yield;
+                    if (elementData.wellSprite != null && elementData.wellSprite.Length >= 6)
                     {
-                        grid.SetTile(gridPosition, elementData.waterSprite[0]);
+                        for (int i = 0; i < 3; i++) // Hauteur (3)
+                        {
+                            for (int j = 0; j < 2; j++) // Largeur (2)
+                            {
+                                surface.SetTile(gridPosition + new Vector3Int(j, i, 0), elementData.wellSprite[i * 2 + j]);
+                            }
+                        }
                     }
                 }
             },

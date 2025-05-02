@@ -76,30 +76,30 @@ namespace Scripts
 
                     break;
 
-                case NaturalElementType.Water:
+                case NaturalElementType.Well:
                     EditorGUILayout.Space();
                     EditorGUILayout.LabelField("💧 Water Settings", EditorStyles.boldLabel);
                     // Display and edit the TileBase array
                     EditorGUILayout.LabelField("Sprite Water");
-                    if (naturalElement.waterSprite != null)
+                    if (naturalElement.wellSprite != null)
                     {
-                        for (int i = 0; i < naturalElement.waterSprite.Length; i++)
+                        for (int i = 0; i < naturalElement.wellSprite.Length; i++)
                         {
-                            naturalElement.waterSprite[i] = (TileBase)EditorGUILayout.ObjectField($"Element {i}",
-                                naturalElement.waterSprite[i], typeof(TileBase), false);
+                            naturalElement.wellSprite[i] = (TileBase)EditorGUILayout.ObjectField($"Element {i}",
+                                naturalElement.wellSprite[i], typeof(TileBase), false);
                         }
                     }
 
                     if (GUILayout.Button("Add TileBase"))
                     {
-                        Array.Resize(ref naturalElement.waterSprite, naturalElement.waterSprite.Length + 1);
+                        Array.Resize(ref naturalElement.wellSprite, naturalElement.wellSprite.Length + 1);
                     }
 
                     if (GUILayout.Button("Remove Last TileBase"))
                     {
-                        if (naturalElement.waterSprite.Length > 0)
+                        if (naturalElement.wellSprite.Length > 0)
                         {
-                            Array.Resize(ref naturalElement.waterSprite, naturalElement.waterSprite.Length - 1);
+                            Array.Resize(ref naturalElement.wellSprite, naturalElement.wellSprite.Length - 1);
                         }
                     }
 

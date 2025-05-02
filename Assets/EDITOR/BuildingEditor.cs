@@ -223,6 +223,36 @@ namespace Scripts
                     }
                     building.workerFarmBerryRequired = EditorGUILayout.IntField("Worker Farm Berry Required", building.workerFarmBerryRequired);
                     break;
+                
+                case BuildingType.WaterCollector:
+                    EditorGUILayout.Space();
+                    EditorGUILayout.LabelField("💧 Water Collector Settings", EditorStyles.boldLabel);
+                    building.maxWaterCollectorStorage = EditorGUILayout.IntField("Max Water Storage", building.maxWaterCollectorStorage);
+                    // Display and edit the TileBase array
+                    EditorGUILayout.Space();
+                    EditorGUILayout.LabelField("Sprite Water Collector", EditorStyles.boldLabel);
+                    if (building.waterCollectorSprite != null)
+                    {
+                        for (int i = 0; i < building.waterCollectorSprite.Length; i++)
+                        {
+                            building.waterCollectorSprite[i] = (TileBase) EditorGUILayout.ObjectField($"Element {i}", building.waterCollectorSprite[i], typeof(TileBase), false);
+                        }
+                    }
+
+                    if (GUILayout.Button("Add TileBase"))
+                    {
+                        Array.Resize(ref building.waterCollectorSprite, building.waterCollectorSprite.Length + 1);
+                    }
+
+                    if (GUILayout.Button("Remove Last TileBase"))
+                    {
+                        if (building.waterCollectorSprite.Length > 0)
+                        {
+                            Array.Resize(ref building.waterCollectorSprite, building.waterCollectorSprite.Length - 1);
+                        }
+                    }
+                    building.workerWaterCollectorRequired = EditorGUILayout.IntField("Worker Farm Berry Required", building.workerWaterCollectorRequired);
+                    break;
 
 
                 default:

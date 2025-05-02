@@ -91,6 +91,6 @@ public class BuildingManager : MonoBehaviour
         closestInventory.InventoryStorage[ResourceType.Wood] -= buildingInstance.requiredWood;
         closestInventory.InventoryStorage[ResourceType.Stone] -= buildingInstance.requiredStone;
         
-        buildingInstance.woodStorage += Mathf.RoundToInt(buildingInstance.woodStorage * 0.1f);
+        buildingInstance.InventoryStorage[ResourceType.Wood] += Mathf.RoundToInt(buildingInstance.InventoryStorage[ResourceType.Wood] * 0.1f);
     }
 }

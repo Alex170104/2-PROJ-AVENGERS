@@ -14,9 +14,8 @@ public class SpawnNaturalElements : MonoBehaviour
         infoTiles = FindObjectOfType<infoTiles>();
     }
     
-    public void SpawnNaturalElement(int xCentre, int yCentre, int rayon, int numberOfTrees, int numberOfBerryBush, int numberOfRocks)
+    public void SpawnNaturalElement(int xCentre, int yCentre, int rayon, int numberOfTrees, int numberOfBerryBush, int numberOfRocks, int numberOfWell)
     {
-        
         List<Vector3Int> possiblePositions = new List<Vector3Int>();
         for (int x = -rayon; x <= rayon; x++)
         {
@@ -49,6 +48,13 @@ public class SpawnNaturalElements : MonoBehaviour
             int randomIndex = Random.Range(0, possiblePositions.Count);
             Vector3Int rockPosition = possiblePositions[randomIndex];
             placementNaturalElement.PlaceNaturalElement(rockPosition, mapManager.rockData, mapManager.surfaceTilemap);
+            possiblePositions.RemoveAt(randomIndex);
+        }
+        for (int i = 0; i < numberOfWell && possiblePositions.Count > 0; i++)
+        {
+            int randomIndex = Random.Range(0, possiblePositions.Count);
+            Vector3Int wellPosition = possiblePositions[randomIndex];
+            placementNaturalElement.PlaceNaturalElement(wellPosition, mapManager.wellData, mapManager.surfaceTilemap);
             possiblePositions.RemoveAt(randomIndex);
         }
     }

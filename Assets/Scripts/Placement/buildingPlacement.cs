@@ -60,6 +60,7 @@ public class buildingPlacement : MonoBehaviour
         housePlacer = new HousePlacer(surfaceBelow, surface, surfaceTop);
         woodCutterPlacer = new WoodCutterPlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
         farmBerryPlacer = new FarmBerryPlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
+        
 
         buildingTypeActions = new Dictionary<BuildingType, Action<Tilemap, Vector3Int, Building>>
         {
@@ -86,6 +87,10 @@ public class buildingPlacement : MonoBehaviour
             {
                 BuildingType.Inventory,
                 (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.inventorySprite)
+            },
+            {
+                BuildingType.WaterCollector,
+                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.waterCollectorSprite)
             }
         };
     }

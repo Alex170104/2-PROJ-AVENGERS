@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9ca87eaf72052f4481a9b3e6a0d1250, type: 3}
+  m_Name: WaterCollector
+  m_EditorClassIdentifier: 
+  name: WaterCollector
+  description: 
+  age: 1
+  type: 7
+  height: 5
+  width: 5
+  woodRequired: 0
+  stoneRequired: 0
+  berryRequired: 0
+  resourceRequirements: []
+  workerWoodCutter: 0
+  workerWoodCutterRequired: 0
+  woodStorage: 0
+  maxWoodStorage: 0
+  requiredWoodWoodCutter: 0
+  woodCutterSprite:
+  - {fileID: 11400000, guid: b74db4713bd6c8e4f9b50dfc1c8505d5, type: 2}
+  workerStoneQuarry: 0
+  workerStoneQuarryRequired: 0
+  stoneStorage: 0
+  maxStoneStorage: 0
+  stoneQuarrySprite: []
+  workerInventory: 0
+  workerInventoryRequired: 0
+  totalWood: 0
+  totalStone: 0
+  maxStorage: 0
+  productionWorkerArrived: 0
+  inventorySprite: []
+  currentPopulation: 0
+  maxPopulation: 0
+  workerHouseRequired: 0
+  requiredWoodHouse: 0
+  berryStorageHouse: 0
+  houseSprite: []
+  marketPlaceSprite: []
+  workerMarketPlace: 0
+  workerMarketPlaceRequired: 0
+  workerFarmBerry: 0
+  workerFarmBerryRequired: 0
+  berryStorage: 0
+  maxBerryStorage: 0
+  berryFarmSprite: []
+  workerWaterCollector: 0
+  workerWaterCollectorRequired: 0
+  maxWaterCollectorStorage: 0
+  waterCollectorSprite:
+  - {fileID: 11400000, guid: b74db4713bd6c8e4f9b50dfc1c8505d5, type: 2}

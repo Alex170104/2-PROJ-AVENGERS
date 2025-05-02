@@ -83,8 +83,13 @@ public class Building : ScriptableObject
     [Header("Farm Berry Settings")]
     [SerializeField, HideInInspector] public int workerFarmBerry;
     [SerializeField, HideInInspector] public int workerFarmBerryRequired;
-    [SerializeField, HideInInspector] public int berryPerSecond;
     [SerializeField, HideInInspector] public int berryStorage;
     [SerializeField, HideInInspector] public int maxBerryStorage;
     [SerializeField, HideInInspector] public TileBase[] berryFarmSprite;
+    
+    [Header("Water Collector Settings")]
+    [SerializeField, HideInInspector] public int workerWaterCollector;
+    [SerializeField, HideInInspector] public int workerWaterCollectorRequired;
+    [SerializeField, HideInInspector] public int maxWaterCollectorStorage;
+    [SerializeField, HideInInspector] public TileBase[] waterCollectorSprite;
 }

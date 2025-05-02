@@ -9,5 +9,6 @@ namespace Scripts.PRODUCTION_Buildings
         Campfire,
         FarmBerry,
         MarketPlace,
+        WaterCollector
     }
 }
