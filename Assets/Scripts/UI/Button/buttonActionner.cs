@@ -28,9 +28,6 @@ public class buttonActionner : MonoBehaviour
                 buttonSouris.onClick.Invoke();
             }
             
-            
-            
-            
         }
         
         //si vous voulez rajoutez des boutons specifiques
