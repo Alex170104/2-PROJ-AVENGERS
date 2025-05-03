@@ -199,7 +199,7 @@ public class MapManager : MonoBehaviour
                 infoMod = false;
             }
         }
-        else if (Input.GetMouseButtonDown(0))
+        else if (Input.GetMouseButtonDown(0) && !InputBlocker.IsPointerOverUI())
         {
             Vector2 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
 			Vector3Int gridPos = surfaceTilemap.WorldToCell(mousePos);
