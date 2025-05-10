@@ -2362,6 +2362,10 @@ Tilemap:
     m_Data: {fileID: 0}
   - m_RefCount: 0
     m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   m_TileMatrixArray:
   - m_RefCount: 124
     m_Data:
@@ -2405,8 +2409,8 @@ Tilemap:
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Origin: {x: 0, y: 0, z: 0}
-  m_Size: {x: 130, y: 145, z: 1}
+  m_Origin: {x: -18, y: 0, z: 0}
+  m_Size: {x: 148, y: 145, z: 1}
   m_TileAnchor: {x: 0.5, y: 0.5, z: 0}
   m_TileOrientation: 0
   m_TileOrientationMatrix:
@@ -224270,7 +224274,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   spriteRenderer: {fileID: 1472407385}
-  testSprite: {fileID: 9008709255417130034, guid: 3caa1089dab20e34c82d21da59430816, type: 3}
 --- !u!4 &1472407384
 Transform:
   m_ObjectHideFlags: 0
@@ -224761,8 +224764,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 84679801}
   m_HandleRect: {fileID: 84679800}
   m_Direction: 0
-  m_Value: 0.00000014707263
-  m_Size: 0.69818175
+  m_Value: 0
+  m_Size: 0.6981818
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
