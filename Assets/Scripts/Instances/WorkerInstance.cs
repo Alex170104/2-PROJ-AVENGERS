@@ -38,6 +38,7 @@ namespace Scripts
         public int speed;
         public int capacityResource;
         public Dictionary<ResourceType, int> resourceStorage = new Dictionary<ResourceType, int>();
+        public Dictionary<ToolType, int> ToolStorage = new Dictionary<ToolType, int>();
         public int maxCapacityResource;
         public BuildingInstance assignedBuilding;
         public BuildingInstance assignedHouse;
@@ -49,6 +50,7 @@ namespace Scripts
         public WorkerState state;
         public Action<WorkerInstance> OnArrivalAction;
         public NaturalElementInstance currentNaturalElementTarget;
+        public BuildingInstance currentBuildingTarget;
         
         public Vector3 targetPosition;
         public float moveSpeed;

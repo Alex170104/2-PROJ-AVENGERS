@@ -13,16 +13,17 @@ MonoBehaviour:
   m_Name: Rock
   m_EditorClassIdentifier: 
   Type: 1
-  height: 2
-  width: 2
+  height: 1
+  width: 1
   maxYield: 4
   minYield: 1
   woodYield: 0
   berryYield: 0
   stoneYield: 0
+  waterYield: 0
   treeSprite: []
   rockSprite:
   - {fileID: 11400000, guid: 51d25bd20ee2d364580875a4b11a0bea, type: 2}
-  waterSprite: []
+  wellSprite: []
   berrySprite:
   - {fileID: 11400000, guid: 9574c3c9280dce64f8b5cf8b87c090fe, type: 2}

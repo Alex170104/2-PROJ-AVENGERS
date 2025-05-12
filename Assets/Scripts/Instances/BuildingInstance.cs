@@ -29,6 +29,7 @@ namespace Scripts
         
         public Dictionary<ResourceType, int> ResourcesRequiredForConstruction = new Dictionary<ResourceType, int>();
         public Dictionary<ResourceType, int> InventoryStorage = new Dictionary<ResourceType, int>();
+        public Dictionary<ToolType, int> ToolStorage = new Dictionary<ToolType, int>();
         
         public List<WorkerInstance> assignedWorkers = new List<WorkerInstance>();
         
@@ -55,13 +56,17 @@ namespace Scripts
         public int workerFarmBerryRequired;
         public int berryStorage;
         public int maxBerryStorage;
+        
+        [Header("Forge")]
+        public int workerForgeRequired;
+        public int maxToolStorage;
 
         private void Start()
         {
             foreach (ResourceType resource in Enum.GetValues(typeof(ResourceType)))
             {
                 InventoryStorage[resource] = 0;
-                ResourcesRequiredForConstruction[resource] = 0;
+                // ResourcesRequiredForConstruction[resource] = 0;
             }
         }
         
@@ -114,6 +119,7 @@ namespace Scripts
             workerWoodCutterRequired = buildingData.workerWoodCutterRequired;
             workerStoneQuarryRequired = buildingData.workerStoneQuarryRequired;
             workerFarmBerryRequired = buildingData.workerFarmBerryRequired;
+            workerForgeRequired = buildingData.workerForgeRequired;
 
             // Initialisation spécifique au type de bâtiment
             switch (buildingData.type)
@@ -138,13 +144,48 @@ namespace Scripts
                 case BuildingType.FarmBerry:
                     maxBerryStorage = buildingData.maxBerryStorage;
                     break;
+                
+                case BuildingType.Forge:
+                    maxToolStorage = buildingData.maxToolStorage;
+                    break;
             }
         }
         
-        
-        public void Construct()
+        public bool HasResource(ResourceType resourceType, int amount)
         {
-            isUnderConstruction = false;
+            return InventoryStorage.ContainsKey(resourceType) && InventoryStorage[resourceType] >= amount;
+        }
+
+        public void RemoveResource(ResourceType resourceType, int amount)
+        {
+            if (InventoryStorage.ContainsKey(resourceType))
+                InventoryStorage[resourceType] -= amount;
+        }
+
+        public void AddResource(ResourceType resourceType, int amount)
+        {
+            if (!InventoryStorage.ContainsKey(resourceType))
+                InventoryStorage[resourceType] = 0;
+            InventoryStorage[resourceType] += amount;
+        }
+        
+        
+        public void AddTool(ToolType toolType, int amount)
+        {
+            if (!ToolStorage.ContainsKey(toolType))
+                ToolStorage[toolType] = 0;
+            ToolStorage[toolType] += amount;
+        }
+
+        public void RemoveTool(ToolType toolType, int amount)
+        {
+            if (ToolStorage.ContainsKey(toolType))
+                ToolStorage[toolType] -= amount;
+        }
+
+        public bool HasTool(ToolType toolType, int amount)
+        {
+            return ToolStorage.ContainsKey(toolType) && ToolStorage[toolType] >= amount;
         }
     }
 }

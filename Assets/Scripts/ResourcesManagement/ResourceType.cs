@@ -6,6 +6,10 @@ namespace ResourcesManagement
         Wood,
         Stone,
         Berry,
-        Iron
+        Iron,
+        Tool,
+        Gold,
+        Diamond,
+        Food,
     }
 }

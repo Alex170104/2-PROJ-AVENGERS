@@ -6,6 +6,13 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 
 [Serializable]
+public class ToolResourceRequirement
+{
+    public ToolType toolType; // Type d'outil
+    public List<ResourceRequirement> resourceRequirements = new List<ResourceRequirement>();
+}
+
+[Serializable]
 public class ResourceRequirement
 {
     public ResourceType resourceType;
@@ -21,10 +28,10 @@ public class Building : ScriptableObject
     public BuildingType type;
     public int height;
     public int width;
-
-    public int woodRequired;
-    public int stoneRequired;
-    public int berryRequired;
+    //
+    // public int woodRequired;
+    // public int stoneRequired;
+    // public int berryRequired;
 
     public List<ResourceRequirement> resourceRequirements = new List<ResourceRequirement>();
     
@@ -92,4 +99,11 @@ public class Building : ScriptableObject
     [SerializeField, HideInInspector] public int workerWaterCollectorRequired;
     [SerializeField, HideInInspector] public int maxWaterCollectorStorage;
     [SerializeField, HideInInspector] public TileBase[] waterCollectorSprite;
+    
+    [Header("Forge Settings")]
+    [SerializeField, HideInInspector] public int workerForge;
+    [SerializeField, HideInInspector] public int workerForgeRequired;
+    [SerializeField, HideInInspector] public int maxToolStorage;
+    [SerializeField, HideInInspector] public TileBase[] forgeSprite;
+    // [SerializeField, HideInInspector] public List<ToolResourceRequirement> toolResourceRequirements = new List<ToolResourceRequirement>();
 }

@@ -16,26 +16,26 @@ namespace Scripts
 
             Building building = (Building) target;
             
-            if (building.resourceRequirements != null)
-            {
-                for (int i = 0; i < building.resourceRequirements.Count; i++)
-                {
-                    var requirement = building.resourceRequirements[i];
-                    EditorGUILayout.BeginHorizontal();
-                    requirement.resourceType = (ResourceType)EditorGUILayout.EnumPopup("Resource", requirement.resourceType);
-                    requirement.amount = EditorGUILayout.IntField("Amount", requirement.amount);
-                    if (GUILayout.Button("Remove"))
-                    {
-                        building.resourceRequirements.RemoveAt(i);
-                    }
-                    EditorGUILayout.EndHorizontal();
-                }
-            }
-
-            if (GUILayout.Button("Add Resource"))
-            {
-                building.resourceRequirements.Add(new ResourceRequirement());
-            }
+            // if (building.resourceRequirements != null)
+            // {
+            //     for (int i = 0; i < building.resourceRequirements.Count; i++)
+            //     {
+            //         var requirement = building.resourceRequirements[i];
+            //         EditorGUILayout.BeginHorizontal();
+            //         requirement.resourceType = (ResourceType)EditorGUILayout.EnumPopup("Resource", requirement.resourceType);
+            //         requirement.amount = EditorGUILayout.IntField("Amount", requirement.amount);
+            //         if (GUILayout.Button("Remove"))
+            //         {
+            //             building.resourceRequirements.RemoveAt(i);
+            //         }
+            //         EditorGUILayout.EndHorizontal();
+            //     }
+            // }
+            //
+            // if (GUILayout.Button("Add Resource"))
+            // {
+            //     building.resourceRequirements.Add(new ResourceRequirement());
+            // }
 
             if (GUI.changed)
             {
@@ -253,7 +253,36 @@ namespace Scripts
                     }
                     building.workerWaterCollectorRequired = EditorGUILayout.IntField("Worker Farm Berry Required", building.workerWaterCollectorRequired);
                     break;
+                
+                case BuildingType.Forge:
+                    EditorGUILayout.Space();
+                    EditorGUILayout.LabelField("🔨 Forge Settings", EditorStyles.boldLabel);
+                    building.maxToolStorage = EditorGUILayout.IntField("Max Tool Storage", building.maxToolStorage);
 
+                    EditorGUILayout.Space();
+                    EditorGUILayout.LabelField("Sprite Forge", EditorStyles.boldLabel);
+                    if (building.forgeSprite != null)
+                    {
+                        for (int i = 0; i < building.forgeSprite.Length; i++)
+                        {
+                            building.forgeSprite[i] = (TileBase) EditorGUILayout.ObjectField($"Element {i}", building.forgeSprite[i], typeof(TileBase), false);
+                        }
+                    }
+
+                    if (GUILayout.Button("Add TileBase"))
+                    {
+                        Array.Resize(ref building.forgeSprite, building.forgeSprite.Length + 1);
+                    }
+
+                    if (GUILayout.Button("Remove Last TileBase"))
+                    {
+                        if (building.forgeSprite.Length > 0)
+                        {
+                            Array.Resize(ref building.forgeSprite, building.forgeSprite.Length - 1);
+                        }
+                    }
+                    building.workerForgeRequired = EditorGUILayout.IntField("Worker Forge Required", building.workerForgeRequired);
+                    break;
 
                 default:
                     EditorGUILayout.Space();

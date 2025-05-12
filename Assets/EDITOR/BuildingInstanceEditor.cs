@@ -42,6 +42,15 @@ namespace Scripts
             
             EditorGUILayout.Toggle("Is Under Construction", buildingInstance.isUnderConstruction);
             
+            foreach (ToolType toolType in System.Enum.GetValues(typeof(ToolType)))
+            {
+                int toolValue = buildingInstance.ToolStorage.ContainsKey(toolType)
+                    ? buildingInstance.ToolStorage[toolType]
+                    : 0;
+                buildingInstance.ToolStorage[toolType] = EditorGUILayout.IntField($"{toolType} Storage", toolValue);
+            }
+            
+            
             // Afficher uniquement les variables liées au type sélectionné
             switch (buildingInstance.building.type)
             {
@@ -88,6 +97,18 @@ namespace Scripts
                     EditorGUILayout.LabelField("FarmBerry Settings", EditorStyles.boldLabel);
                     buildingInstance.InventoryStorage[ResourceType.Berry] = EditorGUILayout.IntField("Berry Storage", buildingInstance.InventoryStorage[ResourceType.Berry]);
                     buildingInstance.maxBerryStorage = EditorGUILayout.IntField("Max Berry Storage", buildingInstance.maxBerryStorage);
+                    break;
+                
+                case BuildingType.Forge:
+                    EditorGUILayout.LabelField("Forge Settings", EditorStyles.boldLabel);
+                    foreach (ToolType toolType in System.Enum.GetValues(typeof(ToolType)))
+                    {
+                        int toolValue = buildingInstance.ToolStorage.ContainsKey(toolType)
+                            ? buildingInstance.ToolStorage[toolType]
+                            : 0;
+                        buildingInstance.ToolStorage[toolType] = EditorGUILayout.IntField($"{toolType} Tool Storage", toolValue);
+                    }
+                    buildingInstance.maxToolStorage = EditorGUILayout.IntField("Max Tool Storage", buildingInstance.maxToolStorage);
                     break;
 
                 default:

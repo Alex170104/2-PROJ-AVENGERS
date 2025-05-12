@@ -20,6 +20,7 @@ public class buildingPlacement : MonoBehaviour
     [SerializeField] private Tilemap surface;
     [SerializeField] private Tilemap surfaceTop;
     [SerializeField] private Tilemap surfaceTop2;
+    private NaturalElementManager naturalElementManager;
     
     private infoTiles infoTiles;
     private MarketPlacePlacer marketPlacePlacer;
@@ -36,6 +37,7 @@ public class buildingPlacement : MonoBehaviour
         workerJob = FindObjectOfType<WorkerJob>();
         infoTiles = FindObjectOfType<infoTiles>();
         buildBuilding = FindObjectOfType<BuildBuilding>();
+        naturalElementManager = FindObjectOfType<NaturalElementManager>();
         
         if (workerJob == null)
         {
@@ -90,7 +92,12 @@ public class buildingPlacement : MonoBehaviour
             {
                 BuildingType.WaterCollector,
                 (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.waterCollectorSprite)
-            }
+            },
+            {
+                BuildingType.Forge,
+                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.forgeSprite)
+            },
+            
         };
     }
     
@@ -115,7 +122,7 @@ public class buildingPlacement : MonoBehaviour
             Debug.LogError("Aucun prefab assigné à 'buildingPrefab' !");
             return;
         }
-        
+
         for (int i = 0; i < buildingData.height; i++)
         {
             for (int j = 0; j < buildingData.width; j++)
@@ -123,20 +130,23 @@ public class buildingPlacement : MonoBehaviour
                 Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
                 if (!infoTiles.AvailableZone(positionTest, false))
                 {
-                    Debug.LogError("Impossible de placer le bâtiment ici, la zone n'est pas disponible !");
+                    Debug.LogError("Le bâtiment ne peut pas être placé ici, la zone n'est pas disponible !");
                     return;
                 }
             }
         }
+
+        // Suppression des éléments naturels dans les positions du bâtiment
         for (int i = 0; i < buildingData.height; i++)
         {
             for (int j = 0; j < buildingData.width; j++)
             {
                 Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
                 NaturalElementInstance naturalElementInstance = infoTiles.GetNaturalElementAtPosition(positionTest);
+
                 if (naturalElementInstance != null)
                 {
-                    naturalElementInstance.DestroyNaturalElement(positionTest, naturalElementInstance.naturalElement);
+                    naturalElementManager.DestroyNaturalElement(positionTest, naturalElementInstance.naturalElement);
                 }
             }
         }
