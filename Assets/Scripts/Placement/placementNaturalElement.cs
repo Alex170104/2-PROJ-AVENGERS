@@ -13,6 +13,7 @@ public class placementNaturalElement : MonoBehaviour
     public GameObject naturalElementPrefab;
     [SerializeField] private icones _icones;
     private int buildingCounter = 0;
+    private infoTiles infoTiles;
 
     private Dictionary<NaturalElementType, Action<Vector3Int, Tilemap, NaturalElement, NaturalElementInstance, int>> elementTypeActions;
     // private Dictionary<NaturalElementType, Action<NaturalElementInstance, int>> elementTypeActionsYield;
@@ -23,6 +24,7 @@ public class placementNaturalElement : MonoBehaviour
     private void Awake()
     {
         naturalElementManager = FindObjectOfType<NaturalElementManager>();
+        infoTiles = FindObjectOfType<infoTiles>();
         Tilemap surfaceBelow = GameObject.Find("SurfaceBelow")?.GetComponent<Tilemap>();
         Tilemap surface = GameObject.Find("Surface")?.GetComponent<Tilemap>();
         Tilemap surfaceTop = GameObject.Find("SurfaceTop")?.GetComponent<Tilemap>();
@@ -117,69 +119,86 @@ public class placementNaturalElement : MonoBehaviour
 
     public void PlaceNaturalElement(Vector3Int gridPosition, NaturalElement elementData, Tilemap grid)
     {
-        Transform parent = null;
-        if (elementData.name == "Tree")
+        if (infoTiles.AvailableZone(gridPosition))
         {
-            parent = GameObject.Find("Trees")?.transform;
-            if (parent == null)
+            Transform parent = null;
+            if (elementData.name == "Tree")
             {
-                Debug.LogError("Le GameObject 'Trees' est introuvable dans la scène !");
+                parent = GameObject.Find("Trees")?.transform;
+                if (parent == null)
+                {
+                    Debug.LogError("Le GameObject 'Trees' est introuvable dans la scène !");
+                    return;
+                }
+            }
+            else if (elementData.name == "BerryBush")
+            {
+                parent = GameObject.Find("BerryBushes")?.transform;
+                if (parent == null)
+                {
+                    Debug.LogError("Le GameObject 'BerryBushTree' est introuvable dans la scène !");
+                    return;
+                }
+            }
+            else if (elementData.name == "Rock")
+            {
+                parent = GameObject.Find("Rocks")?.transform;
+                if (parent == null)
+                {
+                    Debug.LogError("Le GameObject 'Rocks' est introuvable dans la scène !");
+                    return;
+                }
+            }
+
+            if (naturalElementPrefab == null)
+            {
+                Debug.LogError("Aucun prefab assigné à 'naturalElementPrefab' !");
                 return;
             }
-        }
-        else if (elementData.name == "BerryBush")
-        {
-            parent = GameObject.Find("BerryBushes")?.transform;
-            if (parent == null)
+
+            // for (int i = 0; i < elementData.height; i++)
+            // {
+            //     for (int j = 0; j < elementData.width; j++)
+            //     {
+            //         Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
+            //         NaturalElementInstance naturalElementInstance = infoTiles.GetNaturalElementAtPosition(positionTest);
+            //         if (naturalElementInstance != null)
+            //         {
+            //             naturalElementManager.DestroyNaturalElement(positionTest, naturalElementInstance.naturalElement);
+            //         }
+            //     }
+            // }
+
+            grid.SetTile(gridPosition, null);
+
+            Vector2 worldPosition =
+                grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
+            GameObject newElement = Instantiate(naturalElementPrefab, worldPosition, Quaternion.identity, parent);
+
+            newElement.name =
+                $"{_icones.GetElementIcon(elementData.Type.ToString())}{elementData.Type}_{buildingCounter++}";
+
+            NaturalElementInstance instance = newElement.GetComponent<NaturalElementInstance>();
+            if (instance != null)
             {
-                Debug.LogError("Le GameObject 'BerryBushTree' est introuvable dans la scène !");
-                return;
-            }
-        }
-        else if (elementData.name == "Rock")
-        {
-            parent = GameObject.Find("Rocks")?.transform;
-            if (parent == null)
-            {
-                Debug.LogError("Le GameObject 'Rocks' est introuvable dans la scène !");
-                return;
-            }
-        }
-        
-        
-        if (naturalElementPrefab == null)
-        {
-            Debug.LogError("Aucun prefab assigné à 'naturalElementPrefab' !");
-            return;
-        }
+                int randomYield = UnityEngine.Random.Range(elementData.minYield, elementData.maxYield);
+                instance.Init(elementData, gridPosition);
+                naturalElementManager.AddNaturalElement(instance);
 
-        grid.SetTile(gridPosition, null);
-
-        Vector2 worldPosition = grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
-        GameObject newElement = Instantiate(naturalElementPrefab, worldPosition, Quaternion.identity, parent);
-
-        newElement.name = $"{_icones.GetElementIcon(elementData.Type.ToString())}{elementData.Type}_{buildingCounter++}";
-
-        NaturalElementInstance instance = newElement.GetComponent<NaturalElementInstance>();
-        if (instance != null)
-        {
-            int randomYield = UnityEngine.Random.Range(elementData.minYield, elementData.maxYield);
-            instance.Init(elementData, gridPosition);
-            naturalElementManager.AddNaturalElement(instance);
-            
-            // Appel de l'action associée au type d'élément
-            if (elementTypeActions.TryGetValue(elementData.Type, out var action))
-            {
-                action.Invoke(gridPosition, grid, elementData, instance, randomYield);
+                // Appel de l'action associée au type d'élément
+                if (elementTypeActions.TryGetValue(elementData.Type, out var action))
+                {
+                    action.Invoke(gridPosition, grid, elementData, instance, randomYield);
+                }
+                else
+                {
+                    Debug.LogError($"Type d'élément naturel '{elementData.Type}' non pris en charge !");
+                }
             }
             else
             {
-                Debug.LogError($"Type d'élément naturel '{elementData.Type}' non pris en charge !");
+                Debug.LogError("Le prefab n'a pas de composant NaturalElementInstance !");
             }
-        }
-        else
-        {
-            Debug.LogError("Le prefab n'a pas de composant NaturalElementInstance !");
         }
     }
 }

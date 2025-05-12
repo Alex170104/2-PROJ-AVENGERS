@@ -17,7 +17,7 @@ namespace Worker
         private JobWoodCutter jobWoodCutter;
         // private JobStoneQuarry jobStoneQuarry;
         
-        private BerryTask berryTask;
+        private JobHouse jobHouse;
         
         // private HashSet<WorkerInstance> startedRoutines = new HashSet<WorkerInstance>();
 
@@ -43,12 +43,12 @@ namespace Worker
             //     jobStoneQuarry = FindObjectOfType<JobStoneQuarry>();
             // }
             
-            if (berryTask == null)
+            if (jobHouse == null)
             {
-                berryTask = FindObjectOfType<BerryTask>();
+                jobHouse = FindObjectOfType<JobHouse>();
             }
             
-            InvokeRepeating(nameof(AssignTemporaryTasksLoop), 0f, 5f);
+            // InvokeRepeating(nameof(AssignTemporaryTasksLoop), 0f, 5f);
         }
         
         private void Update()
@@ -71,6 +71,8 @@ namespace Worker
                     return 0;
                 case BuildingType.FarmBerry:
                     return buildingInstance.workerFarmBerryRequired;
+                case BuildingType.Forge:
+                    return buildingInstance.workerForgeRequired;
                 case BuildingType.House:
                     return 0;
                 default:
@@ -100,6 +102,10 @@ namespace Worker
                     
                     if (buildingInstance.building.type == BuildingType.WoodCutter || 
                         buildingInstance.building.type == BuildingType.StoneQuarry ||
+                        buildingInstance.building.type == BuildingType.FarmBerry ||
+                        buildingInstance.building.type == BuildingType.Forge ||
+                        buildingInstance.building.type == BuildingType.WaterCollector ||
+                        
                         buildingInstance.building.type == BuildingType.MarketPlace)
                     {
                         worker.isWorker = (currentWorkerCount % 2 == 0);
@@ -123,18 +129,46 @@ namespace Worker
             }
         }
         
+        // public void CheckAllWorkersJobs()
+        // {
+        //     foreach (var worker in workerManager.workers)
+        //     {
+        //         // if (worker.job != null)
+        //         // {
+        //         //     HandleWorkerJob(worker);
+        //         // }
+        //         var job = worker.assignedBuilding.GetComponent<IJobBehaviour>();
+        //         if (job != null)
+        //         {
+        //             job.HandleJob(worker);
+        //         }
+        //     }
+        // }
+        
         public void CheckAllWorkersJobs()
         {
+            if (workerManager == null || workerManager.workers == null)
+            {
+                Debug.LogError("WorkerManager ou sa liste de workers est null.");
+                return;
+            }
+        
             foreach (var worker in workerManager.workers)
             {
-                // if (worker.job != null)
-                // {
-                //     HandleWorkerJob(worker);
-                // }
+                if (worker.assignedBuilding == null)
+                {
+                    Debug.LogWarning($"Le worker {worker.name} n'a pas de bâtiment assigné.");
+                    continue;
+                }
+        
                 var job = worker.assignedBuilding.GetComponent<IJobBehaviour>();
                 if (job != null)
                 {
                     job.HandleJob(worker);
+                }
+                else
+                {
+                    Debug.LogWarning($"Le bâtiment assigné au worker {worker.name} n'a pas de comportement de job.");
                 }
             }
         }
@@ -164,7 +198,7 @@ namespace Worker
             {
                 if (worker.job == null && worker.state == WorkerState.Idle && worker.assignedHouse != null)
                 {
-                    berryTask.StartWorkerRoutine(worker);
+                    jobHouse.StartWorkerRoutine(worker);
                 }
             }
         }

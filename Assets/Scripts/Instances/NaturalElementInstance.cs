@@ -10,6 +10,7 @@ namespace Scripts
     {
         public NaturalElement naturalElement;
         public List<Vector3Int> positions = new List<Vector3Int>();
+        private NaturalElementManager naturalElementManager;
         private SpriteRenderer spriteRenderer;
         private Tilemap surfaceBelow;
         private Tilemap surface;
@@ -57,18 +58,17 @@ namespace Scripts
             naturalElement.wellSprite = elementData.wellSprite;
             naturalElement.berrySprite = elementData.berrySprite;
             
-            // Les coordonées ne sont pas les mêmes en focntion du type
-            if (naturalElement.Type == NaturalElementType.BerryBush || naturalElement.Type == NaturalElementType.Tree)
-            {
-                elementData.height = 1;
-                elementData.width = 1;
-            }
-            else if (naturalElement.Type == NaturalElementType.Rock)
-            {
-                elementData.height = 2;
-                elementData.width = 2;
-            }
-            
+            // // Les coordonées ne sont pas les mêmes en focntion du type
+            // if (naturalElement.Type == NaturalElementType.BerryBush || naturalElement.Type == NaturalElementType.Tree)
+            // {
+            //     elementData.height = 1;
+            //     elementData.width = 1;
+            // }
+            // else if (naturalElement.Type == NaturalElementType.Rock)
+            // {
+            //     elementData.height = 2;
+            //     elementData.width = 2;
+            // }
             for (int i = 0; i < elementData.height; i++)
             {
                 for (int j = 0; j < elementData.width; j++)
@@ -76,35 +76,6 @@ namespace Scripts
                     positions.Add(gridPosition + Vector3Int.up * i + Vector3Int.right * j);
                 }
             }
-        }
-        
-        public void DestroyNaturalElement(Vector3Int gridPosition, NaturalElement elementData)
-        {
-            if (elementData == null)
-            {
-                Debug.LogError("Aucun élément naturel fourni pour la destruction !");
-                return;
-            }
-
-            switch (elementData.Type)
-            {
-                case NaturalElementType.Tree:
-                    surface.SetTile(gridPosition, null);
-                    surfaceTop.SetTile(gridPosition + Vector3Int.up, null);
-                    surfaceTop2.SetTile(gridPosition + Vector3Int.up * 2, null);
-                    break;
-                case NaturalElementType.Rock:
-                    surface.SetTile(gridPosition, null);
-                    break;
-                case NaturalElementType.BerryBush:
-                    surfaceBelow.SetTile(gridPosition, null);
-                    surface.SetTile(gridPosition + Vector3Int.up, null);
-                    break;
-                default:
-                    Debug.LogError($"Type d'élément naturel '{elementData.Type}' non pris en charge pour la destruction !");
-                    break;
-            }
-            Destroy(gameObject);
         }
     }
 }

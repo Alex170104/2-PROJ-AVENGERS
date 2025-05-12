@@ -40,6 +40,7 @@ public class MapManager : MonoBehaviour
     [SerializeField] private Building houseData;
     [SerializeField] private Building campfireData;
     [SerializeField] private Building marketPlaceData;
+    [SerializeField] private Building forgeData;
     
 
     public GameObject naturalElementPrefab;
@@ -60,13 +61,13 @@ public class MapManager : MonoBehaviour
     private WorkerManager workerManager;
     
     private Camera mainCamera;
-    
 
-    //Permet de créer le GO qui va contenir les buildings 
     private void Start()
     {
         mainCamera = Camera.main;
-        spawnNaturalElements.SpawnNaturalElement(78, 67, 300, 350, 150, 100, 10);
+        spawnNaturalElements.SpawnNaturalElement(-9, 17, 50, 75, 50, 0, 2);
+        spawnNaturalElements.SpawnNaturalElement(100, 17, 30, 20, 50, 100, 2);
+        spawnNaturalElements.SpawnNaturalElement(140, 110, 60, 130, 75, 30, 3);
         spawnWorkers.SpawnWorker(-9, 17, 50, 10);
         if (buildingManager == null)
         {
@@ -111,7 +112,7 @@ public class MapManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha2) || buildingChoose == "stonequarry")
         {
             editNaturalElementMode = false;
-            selectedBuildingData = stoneQuarryData;
+            selectedBuildingData = forgeData;
             editMod = true;
             // Debug.Log("🪨 Mode placement: StoneQuarry");
         }
@@ -168,6 +169,13 @@ public class MapManager : MonoBehaviour
             selectedBuildingData = farmBerryData;
             editMod = true;
             // Debug.Log("🍓 Mode placement: FarmBerry");
+        }
+        
+        if (buildingChoose=="forge")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = forgeData;
+            editMod = true;
         }
         
         if (Input.GetKeyDown(KeyCode.LeftShift))
