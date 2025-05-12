@@ -39,7 +39,13 @@ public class MapManager : MonoBehaviour
     [SerializeField] private Building houseData;
     [SerializeField] private Building campfireData;
     [SerializeField] private Building marketPlaceData;
-    
+    [SerializeField] private Building wellData;
+    [SerializeField] private Building fishingHutData;
+    [SerializeField] private Building forgeryData;
+    [SerializeField] private Building inConstruction;
+    [SerializeField] private Building mineralQuerryData;
+    [SerializeField] private Building windMillData;
+    [SerializeField] private Building henHouseData;
 
     public GameObject naturalElementPrefab;
     [SerializeField] public NaturalElement treeData;
@@ -70,7 +76,6 @@ public class MapManager : MonoBehaviour
         if (buildingManager == null)
         {
             buildingManager = FindObjectOfType<BuildingManager>();
-         
         }
     }
 
@@ -103,7 +108,7 @@ public class MapManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha1) || buildingChoose == "woodcutter")
         {
             editNaturalElementMode = false;
-            selectedBuildingData = woodCutterData;
+            selectedBuildingData = henHouseData;
             editMod = true;
             // Debug.Log("🔨 Mode placement: WoodCutter");
         }
@@ -128,6 +133,7 @@ public class MapManager : MonoBehaviour
         {
             editNaturalElementMode = false;
             selectedBuildingData = houseData;
+            Debug.Log(("Building type: " + houseData.type + houseData.inConstructionSprite.Length));
             editMod = true;
             // Debug.Log("🏠 Mode placement: House");
         }

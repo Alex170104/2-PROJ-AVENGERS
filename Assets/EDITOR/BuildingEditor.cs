@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Scripts.PRODUCTION_Buildings;
 using UnityEditor;
 using UnityEngine;
@@ -9,235 +10,250 @@ namespace Scripts
     [CustomEditor(typeof(Building))]
     public class BuildingEditor : Editor
     {
+        private Dictionary<BuildingType, System.Action<Building>> buildingTypeActions;
+
+        private void OnEnable()
+        {
+            buildingTypeActions = new Dictionary<BuildingType, System.Action<Building>>
+            {
+                {
+                    BuildingType.MarketPlace, building =>
+                    {
+                        EditorGUILayout.Space();
+                        EditorGUILayout.LabelField("🏪 Market Place Settings", EditorStyles.boldLabel);
+                        building.woodStorageMarketPlace = EditorGUILayout.IntField("Wood Storage", building.woodStorageMarketPlace);
+                        building.stoneStorageMarketPlace = EditorGUILayout.IntField("Stone Storage", building.stoneStorageMarketPlace);
+                        building.berryStorageMarketPlace = EditorGUILayout.IntField("Berry Storage", building.berryStorageMarketPlace);
+
+                        DisplayTileBaseArray("Sprite MarketPlace", ref building.marketPlaceSprite);
+                        building.workerMarketPlaceRequired = EditorGUILayout.IntField("Worker Market Place Required", building.workerMarketPlaceRequired);
+                    }
+                },
+                {
+                    BuildingType.Well , building =>
+                    {
+                        EditorGUILayout.Space();
+                        EditorGUILayout.LabelField("💧 Well Settings", EditorStyles.boldLabel);
+                        building.waterStorage = EditorGUILayout.IntField("Water Storage", building.waterStorage);
+                        building.maxWaterStorage = EditorGUILayout.IntField("Max Water Storage", building.maxWaterStorage);
+
+                        DisplayTileBaseArray("Sprite Well", ref building.wellSprite);
+                        building.workerWellRequired = EditorGUILayout.IntField("Worker Well Required", building.workerWellRequired);
+                    }
+                },
+                {
+                    BuildingType.FishingHut, building =>
+                    {
+                        EditorGUILayout.Space();
+                        EditorGUILayout.LabelField("🎣 Fishing Hut Settings", EditorStyles.boldLabel);
+                        building.fishPerSecond = EditorGUILayout.IntField("Fish Per Second", building.fishPerSecond);
+                        building.fishStorage = EditorGUILayout.IntField("Fish Storage", building.fishStorage);
+                        building.maxFishStorage = EditorGUILayout.IntField("Max Fish Storage", building.maxFishStorage);
+                        DisplayTileBaseArray("Sprite Fishing Hut", ref building.fishingHutSprite);
+                        building.workerFishingHutRequired = EditorGUILayout.IntField("Worker Fishing Hut Required", building.workerFishingHutRequired);
+                        
+                    }
+                },
+                {
+                    BuildingType.Forgery, building =>
+                    {
+                        EditorGUILayout.Space();
+                        EditorGUILayout.LabelField("⚒️ Forgery Settings", EditorStyles.boldLabel);
+                        building.toolsPerSecond = EditorGUILayout.IntField("Tools Storage", building.toolsPerSecond);
+                        building.toolsStorage = EditorGUILayout.IntField("Tools Storage", building.toolsStorage);
+                        building.maxToolsStorage = EditorGUILayout.IntField("Max Tools Storage", building.maxToolsStorage);
+                        DisplayTileBaseArray("Sprite Forgery", ref building.forgingSprite);
+                        building.workerForgingRequired = EditorGUILayout.IntField("Worker Forging Required", building.workerForgingRequired);
+                    }
+                },
+                {
+                    BuildingType.WoodCutter, building =>
+                    {
+                        EditorGUILayout.Space();
+                        EditorGUILayout.LabelField("🌳 Wood Production Settings", EditorStyles.boldLabel);
+                        building.woodPerSecond = EditorGUILayout.IntField("Wood Per Second", building.woodPerSecond);
+                        building.woodStorage = EditorGUILayout.IntField("Wood Storage", building.woodStorage);
+                        building.maxWoodStorage = EditorGUILayout.IntField("Max Wood Storage", building.maxWoodStorage);
+
+                        DisplayTileBaseArray("Sprite WoodCutter", ref building.woodCutterSprite);
+                        building.workerWoodCutterRequired = EditorGUILayout.IntField("Worker Wood Cutter Required", building.workerWoodCutterRequired);
+                    }
+                },
+                {
+                    BuildingType.StoneQuarry, building =>
+                    {
+                        EditorGUILayout.Space();
+                        EditorGUILayout.LabelField("🪨 Stone Production Settings", EditorStyles.boldLabel);
+                        building.stonePerSecond = EditorGUILayout.IntField("Stone Per Second", building.stonePerSecond);
+                        building.stoneStorage = EditorGUILayout.IntField("Stone Storage", building.stoneStorage);
+                        building.maxStoneStorage = EditorGUILayout.IntField("Max Stone Storage", building.maxStoneStorage);
+
+                        DisplayTileBaseArray("Sprite Stone Quarry", ref building.stoneQuarrySprite);
+                        building.workerStoneQuarryRequired = EditorGUILayout.IntField("Worker Stone Quarry Required", building.workerStoneQuarryRequired);
+                    }
+                },
+                {
+                    BuildingType.Inventory, building =>
+                    {
+                        EditorGUILayout.Space();
+                        EditorGUILayout.LabelField("📦 Inventory Settings", EditorStyles.boldLabel);
+                        building.totalWood = EditorGUILayout.IntField("Total Wood", building.totalWood);
+                        building.totalStone = EditorGUILayout.IntField("Total Stone", building.totalStone);
+                        building.maxStorage = EditorGUILayout.IntField("Max Inventory Storage", building.maxStorage);
+
+                        DisplayTileBaseArray("Sprite Inventory", ref building.inventorySprite);
+                        building.workerInventoryRequired = EditorGUILayout.IntField("Worker Inventory Required", building.workerInventoryRequired);
+                    }
+                },
+                {
+                    BuildingType.House, building =>
+                    {
+                        EditorGUILayout.Space();
+                        EditorGUILayout.LabelField("🏠 House Settings", EditorStyles.boldLabel);
+                        building.currentPopulation = EditorGUILayout.IntField("Population", building.currentPopulation);
+                        building.maxPopulation = EditorGUILayout.IntField("Max Population", building.maxPopulation);
+                        building.berryStorageHouse = EditorGUILayout.IntField("Berry Storage", building.berryStorageHouse);
+
+                        DisplayTileBaseArray("Sprite House", ref building.houseSprite);
+                    }
+                },
+                {
+                    BuildingType.WindMill, building =>
+                    {
+                        EditorGUILayout.Space();
+                        EditorGUILayout.LabelField("🌬️ Wind Mill Settings", EditorStyles.boldLabel);
+                        building.flourPerSecond = EditorGUILayout.IntField("Flour Per Second", building.flourPerSecond);
+                        building.flourStorage = EditorGUILayout.IntField("Flour Storage", building.flourStorage);
+                        building.maxFlourStorage = EditorGUILayout.IntField("Max Flour Storage", building.maxFlourStorage);
+                        DisplayTileBaseArray("Sprite Wind Mill", ref building.windMillSprite);
+                        building.workerWindMillRequired = EditorGUILayout.IntField("Worker Wind Mill Required", building.workerWindMillRequired);
+                    }
+                },
+                {
+                    BuildingType.CowPen, building =>
+                    {
+                        EditorGUILayout.Space();
+                        EditorGUILayout.LabelField("🐄 Cow Pen Settings", EditorStyles.boldLabel);
+                        building.milkPerSecond = EditorGUILayout.IntField("Milk Per Second", building.milkPerSecond);
+                        building.milkStorage = EditorGUILayout.IntField("Milk Storage", building.milkStorage);
+                        building.maxMilkStorage = EditorGUILayout.IntField("Max Milk Storage", building.maxMilkStorage);
+                        DisplayTileBaseArray("Sprite Cow Pen", ref building.cowPenSprite);
+                        building.workerCowPenRequired = EditorGUILayout.IntField("Worker Cow Pen Required", building.workerCowPenRequired);
+                    }
+                },
+                {
+                    BuildingType.HenHouse, building =>
+                    {
+                        EditorGUILayout.Space();
+                        EditorGUILayout.LabelField("🐔 Hen House Settings", EditorStyles.boldLabel);
+                        building.eggsPerSecond = EditorGUILayout.IntField("Eggs Per Second", building.eggsPerSecond);
+                        building.eggStorage = EditorGUILayout.IntField("Egg Storage", building.eggStorage);
+                        building.maxEggStorage = EditorGUILayout.IntField("Max Egg Storage", building.maxEggStorage);
+                        DisplayTileBaseArray("Sprite Hen House", ref building.henHouseSprite);
+                        building.workerHenHouseRequired = EditorGUILayout.IntField("Worker Hen House Required", building.workerHenHouseRequired);
+                    }
+                },
+                {
+                    BuildingType.PigPen, building =>
+                    {
+                        EditorGUILayout.Space();
+                        EditorGUILayout.LabelField("🐖 Pig Pen Settings", EditorStyles.boldLabel);
+                        building.meatPerSecond = EditorGUILayout.IntField("Meat Per Second", building.meatPerSecond);
+                        building.meatStorage = EditorGUILayout.IntField("Meat Storage", building.meatStorage);
+                        building.maxMeatStorage = EditorGUILayout.IntField("Max Meat Storage", building.maxMeatStorage);
+                        DisplayTileBaseArray("Sprite Pig Pen", ref building.pigPenSprite);
+                        building.workerPigPenRequired = EditorGUILayout.IntField("Worker Pig Pen Required", building.workerPigPenRequired);
+                    }
+                },
+                {
+                    BuildingType.MineralQuerry, buildingInstance =>
+                    {
+                        EditorGUILayout.LabelField("⛏️ Mineral Quarry Settings", EditorStyles.boldLabel);
+                        buildingInstance.mineralsPerSecond = EditorGUILayout.IntField("Minerals Per Second", buildingInstance.mineralsPerSecond);
+                        buildingInstance.mineralStorage = EditorGUILayout.IntField("Mineral Storage", buildingInstance.mineralStorage);
+                        buildingInstance.maxMineralStorage = EditorGUILayout.IntField("Max Mineral Storage", buildingInstance.maxMineralStorage);
+                        DisplayTileBaseArray("Sprite Mineral Quarry", ref buildingInstance.mineralQuarrySprite);
+                    }
+                },
+                {
+                    BuildingType.WheatFarm, buildingInstance =>
+                    {
+                        EditorGUILayout.LabelField("🌾 Wheat Farm Settings", EditorStyles.boldLabel);
+                        buildingInstance.wheatStorage = EditorGUILayout.IntField("Wheat Storage", buildingInstance.wheatStorage);
+                        buildingInstance.maxWheatStorage = EditorGUILayout.IntField("Max Wheat Storage", buildingInstance.maxWheatStorage);
+                        DisplayTileBaseArray("Sprite Wheat Farm", ref buildingInstance.wheatFarmSprite);
+                    }
+                },
+                {
+                    BuildingType.WheatField, buildingInstance =>
+                    {
+                        EditorGUILayout.LabelField("🌱 Wheat Field Settings", EditorStyles.boldLabel);
+                        buildingInstance.wheatGrowthRate = EditorGUILayout.IntField("Wheat Growth Rate", buildingInstance.wheatGrowthRate);
+                        buildingInstance.maxWheatCapacity = EditorGUILayout.IntField("Max Wheat Capacity", buildingInstance.maxWheatCapacity);
+                        DisplayTileBaseArray("Sprite Wheat Field", ref buildingInstance.wheatFieldSprite);
+                    }
+                },
+                {
+                    BuildingType.inConstruction, buildingInstance =>
+                    {
+                        EditorGUILayout.LabelField("in Construction Settings", EditorStyles.boldLabel);
+                        DisplayTileBaseArray("In Construction tiles", ref buildingInstance.inConstructionSprite);
+                    }
+                },
+                {
+                    BuildingType.Campfire, buildingInstance =>
+                    {
+                        EditorGUILayout.LabelField("🔥 Campfire Settings", EditorStyles.boldLabel);
+                        DisplayTileBaseArray("Sprite Campfire", ref buildingInstance.campfireSprite);
+                    }
+                }
+            };
+        }
+
         public override void OnInspectorGUI()
         {
             DrawDefaultInspector();
 
-            Building building = (Building) target;
+            Building building = (Building)target;
 
-            switch (building.type)
+            if (buildingTypeActions.TryGetValue(building.type, out var action))
             {
-                case BuildingType.MarketPlace:
-                    EditorGUILayout.Space();
-                    EditorGUILayout.LabelField("🏪 Market Place Settings", EditorStyles.boldLabel);
-                    building.woodStorageMarketPlace = EditorGUILayout.IntField("Wood Storage", building.woodStorageMarketPlace);
-                    building.stoneStorageMarketPlace = EditorGUILayout.IntField("Stone Storage", building.stoneStorageMarketPlace);
-                    building.berryStorageMarketPlace = EditorGUILayout.IntField("Berry Storage", building.berryStorageMarketPlace);
-
-                    // Display and edit the TileBase array
-                    EditorGUILayout.LabelField("Sprite MarketPlace");
-                    if (building.marketPlaceSprite != null)
-                    {
-                        for (int i = 0; i < building.marketPlaceSprite.Length; i++)
-                        {
-                            building.marketPlaceSprite[i] = (TileBase) EditorGUILayout.ObjectField($"Element {i}", building.marketPlaceSprite[i], typeof(TileBase), false);
-                        }
-                    }
-
-                    if (GUILayout.Button("Add TileBase"))
-                    {
-                        Array.Resize(ref building.marketPlaceSprite, building.marketPlaceSprite.Length + 1);
-                    }
-
-                    if (GUILayout.Button("Remove Last TileBase"))
-                    {
-                        if (building.marketPlaceSprite.Length > 0)
-                        {
-                            Array.Resize(ref building.marketPlaceSprite, building.marketPlaceSprite.Length - 1);
-                        }
-                    } 
-                    building.workerMarketPlaceRequired = EditorGUILayout.IntField("Worker Market Place Required", building.workerMarketPlaceRequired);
-                    break;
-
-                case BuildingType.WoodCutter:
-                    EditorGUILayout.Space();
-                    EditorGUILayout.LabelField("🌳 Wood Production Settings", EditorStyles.boldLabel);
-                    building.woodPerSecond = EditorGUILayout.IntField("Wood Per Second", building.woodPerSecond);
-                    building.woodStorage = EditorGUILayout.IntField("Wood Storage", building.woodStorage);
-                    building.maxWoodStorage = EditorGUILayout.IntField("Max Wood Storage", building.maxWoodStorage);
-                    // Display and edit the TileBase array
-                    EditorGUILayout.LabelField("Sprite WoodCutter");
-                    if (building.woodCutterSprite != null)
-                    {
-                        for (int i = 0; i < building.woodCutterSprite.Length; i++)
-                        {
-                            building.woodCutterSprite[i] = (TileBase) EditorGUILayout.ObjectField($"Element {i}", building.woodCutterSprite[i], typeof(TileBase), false);
-                        }
-                    }
-
-                    if (GUILayout.Button("Add TileBase"))
-                    {
-                        Array.Resize(ref building.woodCutterSprite, building.woodCutterSprite.Length + 1);
-                    }
-
-                    if (GUILayout.Button("Remove Last TileBase"))
-                    {
-                        if (building.woodCutterSprite.Length > 0)
-                        {
-                            Array.Resize(ref building.woodCutterSprite, building.woodCutterSprite.Length - 1);
-                        }
-                    } 
-                    building.workerWoodCutterRequired = EditorGUILayout.IntField("Worker Wood Cutter Required", building.workerWoodCutterRequired);
-                    break;
-
-                case BuildingType.StoneQuarry:
-                    EditorGUILayout.Space();
-                    EditorGUILayout.LabelField("🪨 Stone Production Settings", EditorStyles.boldLabel);
-                    building.stonePerSecond = EditorGUILayout.IntField("Stone Per Second", building.stonePerSecond);
-                    building.stoneStorage = EditorGUILayout.IntField("Stone Storage", building.stoneStorage);
-                    building.maxStoneStorage = EditorGUILayout.IntField("Max Stone Storage", building.maxStoneStorage);
-                    // Display and edit the TileBase array
-                    EditorGUILayout.LabelField("Sprite Stone Quarry");
-                    if (building.stoneQuarrySprite != null)
-                    {
-                        for (int i = 0; i < building.stoneQuarrySprite.Length; i++)
-                        {
-                            building.stoneQuarrySprite[i] = (TileBase) EditorGUILayout.ObjectField($"Element {i}", building.stoneQuarrySprite[i], typeof(TileBase), false);
-                        }
-                    }
-
-                    if (GUILayout.Button("Add TileBase"))
-                    {
-                        Array.Resize(ref building.stoneQuarrySprite, building.stoneQuarrySprite.Length + 1);
-                    }
-
-                    if (GUILayout.Button("Remove Last TileBase"))
-                    {
-                        if (building.stoneQuarrySprite.Length > 0)
-                        {
-                            Array.Resize(ref building.stoneQuarrySprite, building.stoneQuarrySprite.Length - 1);
-                        }
-                    }
-                    building.workerStoneQuarryRequired = EditorGUILayout.IntField("Worker Stone Quarry Required", building.workerStoneQuarryRequired);
-                    break;
-
-                case BuildingType.Inventory:
-                    EditorGUILayout.Space();
-                    EditorGUILayout.LabelField("📦 Inventory Settings", EditorStyles.boldLabel);
-                    building.totalWood = EditorGUILayout.IntField("Total Wood", building.totalWood);
-                    building.totalStone = EditorGUILayout.IntField("Total Stone", building.totalStone);
-                    building.maxStorage = EditorGUILayout.IntField("Max Inventory Storage", building.maxStorage);
-                    // Display and edit the TileBase array
-                    EditorGUILayout.LabelField("Sprite Inventory");
-                    if (building.inventorySprite != null)
-                    {
-                        for (int i = 0; i < building.inventorySprite.Length; i++)
-                        {
-                            building.inventorySprite[i] = (TileBase) EditorGUILayout.ObjectField($"Element {i}", building.inventorySprite[i], typeof(TileBase), false);
-                        }
-                    }
-
-                    if (GUILayout.Button("Add TileBase"))
-                    {
-                        Array.Resize(ref building.inventorySprite, building.inventorySprite.Length + 1);
-                    }
-
-                    if (GUILayout.Button("Remove Last TileBase"))
-                    {
-                        if (building.inventorySprite.Length > 0)
-                        {
-                            Array.Resize(ref building.inventorySprite, building.inventorySprite.Length - 1);
-                        }
-                    }
-                    building.workerInventoryRequired = EditorGUILayout.IntField("Worker Inventory Required", building.workerInventoryRequired);
-                    break;
-
-                case BuildingType.House:
-                    EditorGUILayout.Space();
-                    EditorGUILayout.LabelField("🏠 House Settings", EditorStyles.boldLabel);
-                    building.currentPopulation = EditorGUILayout.IntField("Population", building.currentPopulation);
-                    building.maxPopulation = EditorGUILayout.IntField("Max Population", building.maxPopulation);
-                    building.berryStorageHouse = EditorGUILayout.IntField("Berry Storage", building.berryStorageHouse);
-                    // Display and edit the TileBase array
-                    EditorGUILayout.LabelField("Sprite House");
-                    if (building.houseSprite != null)
-                    {
-                        for (int i = 0; i < building.houseSprite.Length; i++)
-                        {
-                            building.houseSprite[i] = (TileBase) EditorGUILayout.ObjectField($"Element {i}", building.houseSprite[i], typeof(TileBase), false);
-                        }
-                    }
-
-                    if (GUILayout.Button("Add TileBase"))
-                    {
-                        Array.Resize(ref building.houseSprite, building.houseSprite.Length + 1);
-                    }
-
-                    if (GUILayout.Button("Remove Last TileBase"))
-                    {
-                        if (building.houseSprite.Length > 0)
-                        {
-                            Array.Resize(ref building.houseSprite, building.houseSprite.Length - 1);
-                        }
-                    }
-                    break;
-                
-                case BuildingType.Campfire:
-                    EditorGUILayout.Space();
-                    EditorGUILayout.LabelField("🔥 Campfire Settings", EditorStyles.boldLabel);
-                    EditorGUILayout.LabelField("Sprite Campfire");
-                    if (building.campfireSprite != null)
-                    {
-                        for (int i = 0; i < building.campfireSprite.Length; i++)
-                        {
-                            building.campfireSprite[i] = (TileBase) EditorGUILayout.ObjectField($"Element {i}", building.campfireSprite[i], typeof(TileBase), false);
-                        }
-                    }
-                    if (GUILayout.Button("Add TileBase"))
-                    {
-                        Array.Resize(ref building.campfireSprite, building.campfireSprite.Length + 1);
-                    }
-
-                    if (GUILayout.Button("Remove Last TileBase"))
-                    {
-                        if (building.campfireSprite.Length > 0)
-                        {
-                            Array.Resize(ref building.campfireSprite, building.campfireSprite.Length - 1);
-                        }
-                    }
-                    break;
-
-                case BuildingType.FarmBerry:
-                    EditorGUILayout.Space();
-                    EditorGUILayout.LabelField("🍓 Farm Berry Settings", EditorStyles.boldLabel);
-                    building.berryPerSecond = EditorGUILayout.IntField("Berry Per Second", building.berryPerSecond);
-                    building.berryStorage = EditorGUILayout.IntField("Berry Storage", building.berryStorage);
-                    building.maxBerryStorage = EditorGUILayout.IntField("Max Berry Storage", building.maxBerryStorage);
-                    // Display and edit the TileBase array
-                    EditorGUILayout.LabelField("Sprite Berry Farm");
-                    if (building.berryFarmSprite != null)
-                    {
-                        for (int i = 0; i < building.berryFarmSprite.Length; i++)
-                        {
-                            building.berryFarmSprite[i] = (TileBase) EditorGUILayout.ObjectField($"Element {i}", building.berryFarmSprite[i], typeof(TileBase), false);
-                        }
-                    }
-
-                    if (GUILayout.Button("Add TileBase"))
-                    {
-                        Array.Resize(ref building.berryFarmSprite, building.berryFarmSprite.Length + 1);
-                    }
-
-                    if (GUILayout.Button("Remove Last TileBase"))
-                    {
-                        if (building.berryFarmSprite.Length > 0)
-                        {
-                            Array.Resize(ref building.berryFarmSprite, building.berryFarmSprite.Length - 1);
-                        }
-                    }
-                    building.workerFarmBerryRequired = EditorGUILayout.IntField("Worker Farm Berry Required", building.workerFarmBerryRequired);
-                    break;
-
-
-                default:
-                    EditorGUILayout.Space();
-                    EditorGUILayout.LabelField("⚠️ Select a Building Type to see resource settings.", EditorStyles.helpBox);
-                    break;
+                action.Invoke(building);
+            }
+            else
+            {
+                EditorGUILayout.Space();
+                EditorGUILayout.LabelField("⚠️ Select a Building Type to see resource settings.", EditorStyles.helpBox);
             }
 
             if (GUI.changed)
             {
                 EditorUtility.SetDirty(building);
+            }
+        }
+
+        private void DisplayTileBaseArray(string label, ref TileBase[] tileArray)
+        {
+            EditorGUILayout.LabelField(label);
+            if (tileArray != null)
+            {
+                for (int i = 0; i < tileArray.Length; i++)
+                {
+                    tileArray[i] = (TileBase)EditorGUILayout.ObjectField($"Element {i}", tileArray[i], typeof(TileBase), false);
+                }
+            }
+
+            if (GUILayout.Button("Add TileBase"))
+            {
+                Array.Resize(ref tileArray, tileArray.Length + 1);
+            }
+
+            if (GUILayout.Button("Remove Last TileBase"))
+            {
+                if (tileArray.Length > 0)
+                {
+                    Array.Resize(ref tileArray, tileArray.Length - 1);
+                }
             }
         }
     }
