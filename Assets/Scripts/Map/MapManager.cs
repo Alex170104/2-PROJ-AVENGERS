@@ -2,7 +2,6 @@ using Scripts;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using ScriptableObjects.Natural_Elements;
-using Scripts.PRODUCTION_Buildings;
 using Worker;
 
 public class MapManager : MonoBehaviour
@@ -65,6 +64,7 @@ public class MapManager : MonoBehaviour
     private WorkerManager workerManager;
     
     private Camera mainCamera;
+    private Preview preview;
     
 
     //Permet de créer le GO qui va contenir les buildings 
@@ -78,7 +78,11 @@ public class MapManager : MonoBehaviour
         if (buildingManager == null)
         {
             buildingManager = FindObjectOfType<BuildingManager>();
-         
+        }
+        preview = FindObjectOfType<Preview>();
+        if (preview == null)
+        {
+            Debug.LogError("Preview not found in the scene.");
         }
     }
 
@@ -97,6 +101,7 @@ public class MapManager : MonoBehaviour
             lvlUPMod = false;
             selectedBuildingData = null;
             selectedNaturalElementData = null;
+            preview.HidePreview();
             // Debug.Log("🚫 Mode Information désactivé");
         }
 
@@ -105,14 +110,16 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = marketPlaceData;
             editMod = true;
+            preview.SetPreviewSprite(marketPlaceData.screenBuilding);
             // Debug.Log("🏪 Mode placement: MarketPlace");
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha1) || buildingChoose == "woodcutter")
         {
             editNaturalElementMode = false;
-            selectedBuildingData= forgeryData;
+            selectedBuildingData = woodCutterData;
             editMod = true;
+            preview.SetPreviewSprite(woodCutterData.screenBuilding);
             // Debug.Log("🔨 Mode placement: WoodCutter");
         }
 
@@ -137,6 +144,7 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = houseData;
             editMod = true;
+            preview.SetPreviewSprite(houseData.screenBuilding);
             // Debug.Log("🏠 Mode placement: House");
         }
 
@@ -175,6 +183,7 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = farmBerryData;
             editMod = true;
+            preview.SetPreviewSprite(farmBerryData.screenBuilding);
             // Debug.Log("🍓 Mode placement: FarmBerry");
         }
         
@@ -186,11 +195,17 @@ public class MapManager : MonoBehaviour
             // Debug.Log("🔍 Mode vérification: Peut-on monter de niveau ?");
         }
 
+        Vector2 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
+        Vector3Int gridPos = surfaceTilemap.WorldToCell(mousePos);
+        
+        if (editMod)
+        {
+            preview.ShowPreview();
+            preview.UpdatePreview(gridPos, selectedBuildingData);
+        }
+        
         if ((editMod && Input.GetMouseButtonDown(0)) || (editNaturalElementMode && Input.GetMouseButtonDown(0)) || (lvlUPMod && Input.GetMouseButtonDown(0)))
         {
-            Vector2 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
-            Vector3Int gridPos = surfaceTilemap.WorldToCell(mousePos);
-
             if (editNaturalElementMode)
             {
                 Debug.Log("Placement d'un élément naturel");
@@ -210,9 +225,6 @@ public class MapManager : MonoBehaviour
         }
         else if (Input.GetMouseButtonDown(0))
         {
-            Vector2 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
-			Vector3Int gridPos = surfaceTilemap.WorldToCell(mousePos);
-
 			BuildingInstance buildingAtPosition = infoTiles.GetBuildingInstanceAtPosition(gridPos);
             
 			infoBuilding.SetCurrentBuilding(buildingAtPosition);

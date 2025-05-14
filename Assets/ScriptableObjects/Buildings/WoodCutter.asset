@@ -18,12 +18,11 @@ MonoBehaviour:
   type: 0
   height: 5
   width: 5
-  woodRequired: 0
-  stoneRequired: 0
-  berryRequired: 0
-  resourceRequirements: []
+  screenBuilding: {fileID: 21300000, guid: 85d5d9db8914413409998e80619001a7, type: 3}
+  constructionSprite: []
   workerWoodCutter: 0
   workerWoodCutterRequired: 2
+  woodPerSecond: 1
   woodStorage: 0
   maxWoodStorage: 50
   requiredWoodWoodCutter: 0
@@ -64,6 +63,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1017e8891aa65394380dd0518596ae98, type: 2}
   workerStoneQuarry: 0
   workerStoneQuarryRequired: 0
+  stonePerSecond: 0
   stoneStorage: 0
   maxStoneStorage: 0
   stoneQuarrySprite: []
@@ -80,19 +80,16 @@ MonoBehaviour:
   requiredWoodHouse: 0
   berryStorageHouse: 0
   houseSprite: []
+  campfireSprite: []
   marketPlaceSprite: []
   workerMarketPlace: 0
   workerMarketPlaceRequired: 0
+  woodStorageMarketPlace: 0
+  stoneStorageMarketPlace: 0
+  berryStorageMarketPlace: 0
   workerFarmBerry: 0
   workerFarmBerryRequired: 0
+  berryPerSecond: 0
   berryStorage: 0
   maxBerryStorage: 0
   berryFarmSprite: []
-  workerWaterCollector: 0
-  workerWaterCollectorRequired: 0
-  maxWaterCollectorStorage: 0
-  waterCollectorSprite: []
-  workerForge: 0
-  workerForgeRequired: 0
-  maxToolStorage: 0
-  forgeSprite: []

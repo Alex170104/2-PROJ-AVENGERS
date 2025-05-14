@@ -84,9 +84,6 @@ public class buildingPlacement : MonoBehaviour
         CowPenPlacer = new CowPenPlacer(surfaceBelow, surface, surfaceTop);
         PigPenPlacer = new PigPenPlacer(surfaceBelow, surface, surfaceTop);
         
-        
-        
-        
 
         buildingTypeActions = new Dictionary<BuildingType, Action<Tilemap, Vector3Int, Building>>
         {
@@ -191,18 +188,15 @@ public class buildingPlacement : MonoBehaviour
                 }
             }
         }
-
-        // Suppression des éléments naturels dans les positions du bâtiment
         for (int i = 0; i < buildingData.height; i++)
         {
             for (int j = 0; j < buildingData.width; j++)
             {
                 Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
                 NaturalElementInstance naturalElementInstance = infoTiles.GetNaturalElementAtPosition(positionTest);
-
                 if (naturalElementInstance != null)
                 {
-                    naturalElementManager.DestroyNaturalElement(positionTest, naturalElementInstance.naturalElement);
+                    naturalElementInstance.DestroyNaturalElement(positionTest, naturalElementInstance.naturalElement);
                 }
             }
         }
@@ -229,7 +223,6 @@ public class buildingPlacement : MonoBehaviour
             
             
             buildingManager.AddBuilding(instance);
-            
             
             addGameObject(buildingData, grid, gridPosition);
             addTilemap(buildingData, grid, gridPosition, instance);
@@ -265,8 +258,7 @@ public class buildingPlacement : MonoBehaviour
         if (buildingTypeActions.TryGetValue(buildingData.type, out var action))
         {
             action.Invoke(grid, gridPosition, buildingData);
-            
-          }
+        }
         else
         {
             Debug.LogError($"Building type '{buildingData.type}' is not supported!");

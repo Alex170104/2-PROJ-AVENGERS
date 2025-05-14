@@ -5,8 +5,6 @@ using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
-
-
 [CreateAssetMenu(menuName = "Building")]
 public class Building : ScriptableObject
 {
@@ -16,6 +14,8 @@ public class Building : ScriptableObject
     public BuildingType type;
     public int height;
     public int width;
+    [SerializeField] public Sprite screenBuilding;
+    public TileBase[] constructionSprite;
     
     [Serializable]
     public class ToolResourceRequirement

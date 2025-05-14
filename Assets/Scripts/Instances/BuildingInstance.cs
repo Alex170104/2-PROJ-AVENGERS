@@ -128,23 +128,6 @@ namespace Scripts
             // Référencer directement buildingData au lieu de créer une nouvelle instance
             building = buildingData;
 
-            // Initialisation des propriétés nécessaires
-            if (buildingData.type == BuildingType.House)
-            {
-                buildingData.height = 4;
-                buildingData.width = 4;
-            }
-            else if (buildingData.type == BuildingType.MarketPlace)
-            {
-                buildingData.height = 4;
-                buildingData.width = 8;
-            }
-            else
-            {
-                buildingData.height = 5;
-                buildingData.width = 5;
-            }
-
             for (int i = 0; i < buildingData.height; i++)
             {
                 for (int j = 0; j < buildingData.width; j++)

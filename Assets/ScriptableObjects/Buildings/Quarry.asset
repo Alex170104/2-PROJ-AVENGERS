@@ -16,16 +16,14 @@ MonoBehaviour:
   description: Pierre
   age: 1
   type: 1
-  height: 0
-  width: 0
-  woodRequired: 0
-  stoneRequired: 0
-  berryRequired: 0
-  resourceRequirements:
-  - resourceType: 1
-    amount: 10
+  height: 5
+  width: 5
+  screenBuilding: {fileID: 21300000, guid: 25c6f08b26e6f5c4c99b0f401b54f0e7, type: 3}
+  constructionSprite: []
+  resourceRequirements: []
   workerWoodCutter: 0
   workerWoodCutterRequired: 0
+  woodPerSecond: 0
   woodStorage: 0
   maxWoodStorage: 0
   requiredWoodWoodCutter: 0
@@ -33,6 +31,7 @@ MonoBehaviour:
   - {fileID: 0}
   workerStoneQuarry: 0
   workerStoneQuarryRequired: 2
+  stonePerSecond: 1
   stoneStorage: 0
   maxStoneStorage: 50
   stoneQuarrySprite:
@@ -52,19 +51,74 @@ MonoBehaviour:
   berryStorageHouse: 0
   houseSprite:
   - {fileID: 0}
+  campfireSprite: []
   marketPlaceSprite: []
   workerMarketPlace: 0
   workerMarketPlaceRequired: 0
+  woodStorageMarketPlace: 0
+  stoneStorageMarketPlace: 0
+  berryStorageMarketPlace: 0
   workerFarmBerry: 0
   workerFarmBerryRequired: 0
+  berryPerSecond: 0
   berryStorage: 0
   maxBerryStorage: 0
   berryFarmSprite: []
-  workerWaterCollector: 0
-  workerWaterCollectorRequired: 0
-  maxWaterCollectorStorage: 0
-  waterCollectorSprite: []
-  workerForge: 0
-  workerForgeRequired: 0
-  maxToolStorage: 0
-  forgeSprite: []
+  workerWell: 0
+  workerWellRequired: 0
+  waterPerSecond: 0
+  waterStorage: 0
+  maxWaterStorage: 0
+  wellSprite: []
+  workerFishingHut: 0
+  workerFishingHutRequired: 0
+  fishPerSecond: 0
+  fishStorage: 0
+  maxFishStorage: 0
+  fishingHutSprite: []
+  workerForging: 0
+  workerForgingRequired: 0
+  toolsPerSecond: 0
+  toolsStorage: 0
+  maxToolsStorage: 0
+  forgingSprite: []
+  workerMineralQuarry: 0
+  workerMineralQuarryRequired: 0
+  mineralsPerSecond: 0
+  mineralStorage: 0
+  maxMineralStorage: 0
+  mineralQuarrySprite: []
+  workerWheatFarm: 0
+  workerWheatFarmRequired: 0
+  wheatPerSecond: 0
+  wheatStorage: 0
+  maxWheatStorage: 0
+  wheatFarmSprite: []
+  wheatGrowthRate: 0
+  maxWheatCapacity: 0
+  wheatFieldSprite: []
+  workerWindMill: 0
+  workerWindMillRequired: 0
+  flourPerSecond: 0
+  flourStorage: 0
+  maxFlourStorage: 0
+  windMillSprite: []
+  workerCowPen: 0
+  workerCowPenRequired: 0
+  milkPerSecond: 0
+  milkStorage: 0
+  maxMilkStorage: 0
+  cowPenSprite: []
+  workerHenHouse: 0
+  workerHenHouseRequired: 0
+  eggsPerSecond: 0
+  eggStorage: 0
+  maxEggStorage: 0
+  henHouseSprite: []
+  workerPigPen: 0
+  workerPigPenRequired: 0
+  meatPerSecond: 0
+  meatStorage: 0
+  maxMeatStorage: 0
+  pigPenSprite: []
+  inConstructionSprite: []

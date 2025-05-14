@@ -24,6 +24,7 @@ namespace Scripts
             surface = GameObject.Find("Surface")?.GetComponent<Tilemap>();
             surfaceTop = GameObject.Find("SurfaceTop")?.GetComponent<Tilemap>();
             surfaceTop2 = GameObject.Find("SurfaceTop2")?.GetComponent<Tilemap>();
+            naturalElementManager = GameObject.Find("NaturalElementManager").GetComponent<NaturalElementManager>();
             if (spriteRenderer == null)
             {
                 Debug.LogError("No SpriteRenderer found on the NaturalElementInstance!");
@@ -40,6 +41,14 @@ namespace Scripts
             {
                 Debug.LogError("La Tilemap 'SurfaceTop' est introuvable !");
             }
+            if (surfaceTop2 == null)
+            {
+                Debug.LogError("La Tilemap 'SurfaceTop2' est introuvable !");
+            }
+            if (naturalElementManager == null)
+            {
+                Debug.LogError("NaturalElementManager not found in the scene.");
+            }
         }
 
         public void Init(NaturalElement elementData, Vector3Int gridPosition)
@@ -51,24 +60,23 @@ namespace Scripts
             naturalElement.woodYield = elementData.woodYield;
             naturalElement.berryYield = elementData.berryYield;
             naturalElement.stoneYield = elementData.stoneYield;
-            naturalElement.waterYield = elementData.waterYield;
 
             naturalElement.treeSprite = elementData.treeSprite;
             naturalElement.rockSprite = elementData.rockSprite;
-            naturalElement.wellSprite = elementData.wellSprite;
             naturalElement.berrySprite = elementData.berrySprite;
             
-            // // Les coordonées ne sont pas les mêmes en focntion du type
-            // if (naturalElement.Type == NaturalElementType.BerryBush || naturalElement.Type == NaturalElementType.Tree)
-            // {
-            //     elementData.height = 1;
-            //     elementData.width = 1;
-            // }
-            // else if (naturalElement.Type == NaturalElementType.Rock)
-            // {
-            //     elementData.height = 2;
-            //     elementData.width = 2;
-            // }
+            // Les coordonées ne sont pas les mêmes en focntion du type
+            if (naturalElement.Type == NaturalElementType.BerryBush || naturalElement.Type == NaturalElementType.Tree)
+            {
+                elementData.height = 1;
+                elementData.width = 1;
+            }
+            else if (naturalElement.Type == NaturalElementType.Rock)
+            {
+                elementData.height = 2;
+                elementData.width = 2;
+            }
+            
             for (int i = 0; i < elementData.height; i++)
             {
                 for (int j = 0; j < elementData.width; j++)
@@ -76,6 +84,37 @@ namespace Scripts
                     positions.Add(gridPosition + Vector3Int.up * i + Vector3Int.right * j);
                 }
             }
+        }
+        
+        public void DestroyNaturalElement(Vector3Int gridPosition, NaturalElement elementData)
+        {
+            if (elementData == null)
+            {
+                Debug.LogError("Aucun élément naturel fourni pour la destruction !");
+                return;
+            }
+            
+            naturalElementManager.naturalElements.Remove(this);
+
+            switch (elementData.Type)
+            {
+                case NaturalElementType.Tree:
+                    surface.SetTile(gridPosition, null);
+                    surfaceTop.SetTile(gridPosition + Vector3Int.up, null);
+                    surfaceTop2.SetTile(gridPosition + Vector3Int.up * 2, null);
+                    break;
+                case NaturalElementType.Rock:
+                    surface.SetTile(gridPosition, null);
+                    break;
+                case NaturalElementType.BerryBush:
+                    surfaceBelow.SetTile(gridPosition, null);
+                    surface.SetTile(gridPosition + Vector3Int.up, null);
+                    break;
+                default:
+                    Debug.LogError($"Type d'élément naturel '{elementData.Type}' non pris en charge pour la destruction !");
+                    break;
+            }
+            Destroy(gameObject);
         }
     }
 }
