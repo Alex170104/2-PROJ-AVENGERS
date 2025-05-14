@@ -27,6 +27,7 @@ public class buildingPlacement : MonoBehaviour
     private MarketPlacePlacer marketPlacePlacer;
     private HousePlacer housePlacer;
     private WoodCutterPlacer woodCutterPlacer;
+    private StoneQuarryPlacer stoneQuarryPlacer;
     private FarmBerryPlacer farmBerryPlacer;
     private WellPlacer wellPlacer;
     private FishingHutPlacer fishingHutPlacer;
@@ -73,6 +74,8 @@ public class buildingPlacement : MonoBehaviour
         marketPlacePlacer = new MarketPlacePlacer(surfaceBelow, surface, surfaceTop);
         housePlacer = new HousePlacer(surfaceBelow, surface, surfaceTop);
         woodCutterPlacer = new WoodCutterPlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
+        stoneQuarryPlacer = new StoneQuarryPlacer(surfaceBelow, surface, surfaceTop);
+        
         farmBerryPlacer = new FarmBerryPlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
         
         wellPlacer = new WellPlacer(surfaceBelow,surface, surfaceTop);
@@ -105,7 +108,7 @@ public class buildingPlacement : MonoBehaviour
             },
             {
                 BuildingType.StoneQuarry,
-                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.stoneQuarrySprite)
+                (grid, gridPosition, buildingData) => stoneQuarryPlacer.PlaceStoneQuarry(gridPosition, buildingData.stoneQuarrySprite)
             },
             {
                 BuildingType.Inventory,

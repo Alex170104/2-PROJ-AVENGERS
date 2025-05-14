@@ -10,40 +10,76 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9ca87eaf72052f4481a9b3e6a0d1250, type: 3}
-  m_Name: MineralQuerry
+  m_Name: Stone Quarry
   m_EditorClassIdentifier: 
-  name: Mineral Querry
-  description: 
-  age: 2
-  type: 10
+  name: Stone Quarry
+  description: STONE
+  age: 1
+  type: 1
   height: 5
   width: 5
+  screenBuilding: {fileID: 21300000, guid: 25c6f08b26e6f5c4c99b0f401b54f0e7, type: 3}
+  constructionSprite: []
+  resourceRequirements: []
   workerWoodCutter: 0
   workerWoodCutterRequired: 0
   woodPerSecond: 0
   woodStorage: 0
   maxWoodStorage: 0
   requiredWoodWoodCutter: 0
-  woodCutterSprite: []
+  woodCutterSprite:
+  - {fileID: 0}
   workerStoneQuarry: 0
-  workerStoneQuarryRequired: 0
-  stonePerSecond: 0
+  workerStoneQuarryRequired: 2
+  stonePerSecond: 1
   stoneStorage: 0
-  maxStoneStorage: 0
-  stoneQuarrySprite: []
+  maxStoneStorage: 50
+  stoneQuarrySprite:
+  - {fileID: 11400000, guid: 05e16db4f0a1b0a4ab3d854d507ee95e, type: 2}
+  - {fileID: 11400000, guid: 4ef400e44b45c894baa6b21c6fb0da28, type: 2}
+  - {fileID: 11400000, guid: 32fc484a3d25af9419356e7fb908e5d7, type: 2}
+  - {fileID: 11400000, guid: 94846e49469304f4584d7d8fc18449ba, type: 2}
+  - {fileID: 11400000, guid: 20ca23408c72b0f49b36f093e3aa76f9, type: 2}
+  - {fileID: 11400000, guid: 051a0e9a5455c224a9e2707be9be6131, type: 2}
+  - {fileID: 11400000, guid: 840886a1d54ddd445a07b526da308e2c, type: 2}
+  - {fileID: 11400000, guid: 70c6436086ce26e4db2bac12c2174bde, type: 2}
+  - {fileID: 11400000, guid: ad550ff9be79c47429082b24669a6101, type: 2}
+  - {fileID: 11400000, guid: e88b113f3e5225f44b2f0891d0df3fec, type: 2}
+  - {fileID: 11400000, guid: 27ed8c790301bee4892dd75806f13852, type: 2}
+  - {fileID: 11400000, guid: 887d4d588bada624c9a515758b4aa291, type: 2}
+  - {fileID: 11400000, guid: 97ed7fa2bded9f144849fadc70ce5fe5, type: 2}
+  - {fileID: 11400000, guid: 338ea1a7d08e82d4fab25bae2338e91b, type: 2}
+  - {fileID: 11400000, guid: 61d591c234c399649abb52f4734a7ce0, type: 2}
+  - {fileID: 11400000, guid: 1a040e2f9c47ca84582f0cb2d1238b28, type: 2}
+  - {fileID: 11400000, guid: 93ece469bb2b4954e86ab48c6e0dfc8c, type: 2}
+  - {fileID: 11400000, guid: 00959ecf69c1d9945b5c281a18ee66ed, type: 2}
+  - {fileID: 11400000, guid: a9666443d88588f418d34dfac776e1cb, type: 2}
+  - {fileID: 11400000, guid: 315edeb2c514d294daf81fbaaf735175, type: 2}
+  - {fileID: 11400000, guid: 46c77f84c38d4a748b0a11f74b61382b, type: 2}
+  - {fileID: 11400000, guid: 0554f3ba839c0db41b5bdc208c877b95, type: 2}
+  - {fileID: 11400000, guid: a0d882c517e1cee41b5754b62564930e, type: 2}
+  - {fileID: 11400000, guid: b06d35aa1eb21bf49ada9a6d16c4f3c5, type: 2}
+  - {fileID: 11400000, guid: 179c2873c1606474fb3841cadd28df08, type: 2}
+  - {fileID: 11400000, guid: f9c56403b934f424399b8e6f21a93aaf, type: 2}
+  - {fileID: 11400000, guid: ee68a654936dd1043852dd25e7091a94, type: 2}
+  - {fileID: 11400000, guid: dd93721d44c74274b8c2e953551c7f88, type: 2}
+  - {fileID: 11400000, guid: 325051fe6ed6ad646adf62ae376dd34f, type: 2}
+  - {fileID: 11400000, guid: ab60b62de129b1e41bb2fbec51ce3e80, type: 2}
   workerInventory: 0
   workerInventoryRequired: 0
   totalWood: 0
   totalStone: 0
   maxStorage: 0
   productionWorkerArrived: 0
-  inventorySprite: []
+  inventorySprite:
+  - {fileID: 0}
   currentPopulation: 0
   maxPopulation: 0
   workerHouseRequired: 0
   requiredWoodHouse: 0
   berryStorageHouse: 0
-  houseSprite: []
+  houseSprite:
+  - {fileID: 0}
   campfireSprite: []
   marketPlaceSprite: []
   workerMarketPlace: 0
@@ -79,7 +115,7 @@ MonoBehaviour:
   workerMineralQuarryRequired: 0
   mineralsPerSecond: 0
   mineralStorage: 0
-  maxMineralStorage: 100
+  maxMineralStorage: 0
   mineralQuarrySprite:
   - {fileID: 11400000, guid: 05e16db4f0a1b0a4ab3d854d507ee95e, type: 2}
   - {fileID: 11400000, guid: 4ef400e44b45c894baa6b21c6fb0da28, type: 2}

@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9ca87eaf72052f4481a9b3e6a0d1250, type: 3}
-  m_Name: Quarry
+  m_Name: MineralQuarry
   m_EditorClassIdentifier: 
-  name: 'Stone Quarry '
-  description: Pierre
-  age: 1
-  type: 1
+  name: Mineral Querry
+  description: Iron diamond
+  age: 2
+  type: 10
   height: 5
   width: 5
-  screenBuilding: {fileID: 21300000, guid: 25c6f08b26e6f5c4c99b0f401b54f0e7, type: 3}
+  screenBuilding: {fileID: 0}
   constructionSprite: []
   resourceRequirements: []
   workerWoodCutter: 0
@@ -27,30 +27,27 @@ MonoBehaviour:
   woodStorage: 0
   maxWoodStorage: 0
   requiredWoodWoodCutter: 0
-  woodCutterSprite:
-  - {fileID: 0}
+  woodCutterSprite: []
   workerStoneQuarry: 0
-  workerStoneQuarryRequired: 2
-  stonePerSecond: 1
+  workerStoneQuarryRequired: 0
+  stonePerSecond: 0
   stoneStorage: 0
-  maxStoneStorage: 50
+  maxStoneStorage: 0
   stoneQuarrySprite:
-  - {fileID: 11400000, guid: e5eb6302ebf4c4d49b6ca1fe375c27dc, type: 2}
+  - {fileID: 0}
   workerInventory: 0
   workerInventoryRequired: 0
   totalWood: 0
   totalStone: 0
   maxStorage: 0
   productionWorkerArrived: 0
-  inventorySprite:
-  - {fileID: 0}
+  inventorySprite: []
   currentPopulation: 0
   maxPopulation: 0
   workerHouseRequired: 0
   requiredWoodHouse: 0
   berryStorageHouse: 0
-  houseSprite:
-  - {fileID: 0}
+  houseSprite: []
   campfireSprite: []
   marketPlaceSprite: []
   workerMarketPlace: 0
@@ -86,8 +83,13 @@ MonoBehaviour:
   workerMineralQuarryRequired: 0
   mineralsPerSecond: 0
   mineralStorage: 0
-  maxMineralStorage: 0
-  mineralQuarrySprite: []
+  maxMineralStorage: 100
+  mineralQuarrySprite:
+  - {fileID: 11400000, guid: cf9b5b92fdb054f4c948156d0d8a8f5a, type: 2}
+  - {fileID: 11400000, guid: 44459952175606b4cbf3867a9bc9dc5b, type: 2}
+  - {fileID: 11400000, guid: 0f8fb325045ab9248a764186627a87d4, type: 2}
+  - {fileID: 11400000, guid: 5c5e9bf03f89395448817df0937f4bd3, type: 2}
+  - {fileID: 11400000, guid: 9cd24ce3d8f996e4683a94db4a592599, type: 2}
   workerWheatFarm: 0
   workerWheatFarmRequired: 0
   wheatPerSecond: 0
