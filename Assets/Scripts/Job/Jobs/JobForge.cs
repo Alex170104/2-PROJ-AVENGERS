@@ -156,7 +156,6 @@ public class JobForge : MonoBehaviour, IJobBehaviour
                 targetBuilding.AddTool(GetToolTypeForLevel(worker.assignedBuilding.level), 1);
                 w.ToolStorage[GetToolTypeForLevel(worker.assignedBuilding.level)] -= 1;
                 w.state = WorkerState.Returning;
-                
             };
         }
     }
