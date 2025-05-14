@@ -145,11 +145,11 @@ public class buildingPlacement : MonoBehaviour
             },
             {
                 BuildingType.CowPen,
-                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.cowPenSprite)
+                (grid, gridPosition, buildingData) => CowPenPlacer.PlaceCowPen(gridPosition, buildingData.cowPenSprite)
             },
             {
                 BuildingType.PigPen,
-                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.pigPenSprite)
+                (grid, gridPosition, buildingData) => PigPenPlacer.PlacePigPen(gridPosition, buildingData.pigPenSprite)
             }
         };
     }

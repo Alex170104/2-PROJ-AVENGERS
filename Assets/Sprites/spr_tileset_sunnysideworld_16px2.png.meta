@@ -9491,7 +9491,7 @@ TextureImporter:
         width: 16
         height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -9513,7 +9513,7 @@ TextureImporter:
         width: 16
         height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -9522,6 +9522,72 @@ TextureImporter:
       bones: []
       spriteID: d51c213c4ed3ce84ea8aceaa31fff9e4
       internalID: -2094446860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bath1
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 736
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3eb7d7a84019e148905eae399a8d943
+      internalID: -738292520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bath2
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 736
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db4d106c30f23df4f9241a80e2494330
+      internalID: 951236039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_tileset_sunnysideworld_16px2_0
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 288
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 766f5963eb5d91e4395c8f4b357160aa
+      internalID: -1398704519
       vertices: []
       indices: 
       edges: []
@@ -9550,6 +9616,8 @@ TextureImporter:
       barrier_4: -1467650265
       barrier_5: -1588529050
       barrier_6: 2089948745
+      bath1: -738292520
+      bath2: 951236039
       berryBush_1: 250062476
       berry_1: 1099088776
       berry_2: 1944701695
@@ -9807,6 +9875,7 @@ TextureImporter:
       shadow7: 1225480447
       shadow8: 1024095410
       sign: 71100620
+      spr_tileset_sunnysideworld_16px2_0: -1398704519
       spr_tileset_sunnysideworld_16px_0: -279903920
       spr_tileset_sunnysideworld_16px_1: -1840042070
       spr_tileset_sunnysideworld_16px_10: -874438130
