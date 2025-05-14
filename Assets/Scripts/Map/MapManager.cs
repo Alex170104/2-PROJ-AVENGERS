@@ -36,17 +36,21 @@ public class MapManager : MonoBehaviour
     [SerializeField] private Building stoneQuarryData;
     [SerializeField] private Building farmBerryData;
     [SerializeField] private Building inventoryData;
-    [SerializeField] private Building waterCollectorData;
     [SerializeField] private Building houseData;
     [SerializeField] private Building campfireData;
     [SerializeField] private Building marketPlaceData;
-    [SerializeField] private Building forgeData;
-    
+    [SerializeField] private Building wellData;
+    [SerializeField] private Building fishingHutData;
+    [SerializeField] private Building forgeryData;
+    [SerializeField] private Building inConstruction;
+    [SerializeField] private Building mineralQuerryData;
+    [SerializeField] private Building windMillData;
+    [SerializeField] private Building henHouseData;
 
     public GameObject naturalElementPrefab;
     [SerializeField] public NaturalElement treeData;
     [SerializeField] public NaturalElement rockData;
-    [SerializeField] public NaturalElement wellData;
+    [SerializeField] public NaturalElement waterData;
     [SerializeField] public NaturalElement berryData;
 
     [SerializeField] private placementNaturalElement _placementNaturalElements;
@@ -61,7 +65,9 @@ public class MapManager : MonoBehaviour
     private WorkerManager workerManager;
     
     private Camera mainCamera;
+    
 
+    //Permet de créer le GO qui va contenir les buildings 
     private void Start()
     {
         mainCamera = Camera.main;
@@ -72,6 +78,7 @@ public class MapManager : MonoBehaviour
         if (buildingManager == null)
         {
             buildingManager = FindObjectOfType<BuildingManager>();
+         
         }
     }
 
@@ -112,7 +119,7 @@ public class MapManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha2) || buildingChoose == "stonequarry")
         {
             editNaturalElementMode = false;
-            selectedBuildingData = forgeData;
+            selectedBuildingData = stoneQuarryData;
             editMod = true;
             // Debug.Log("🪨 Mode placement: StoneQuarry");
         }
@@ -171,13 +178,6 @@ public class MapManager : MonoBehaviour
             // Debug.Log("🍓 Mode placement: FarmBerry");
         }
         
-        if (buildingChoose=="forge")
-        {
-            editNaturalElementMode = false;
-            selectedBuildingData = forgeData;
-            editMod = true;
-        }
-        
         if (Input.GetKeyDown(KeyCode.LeftShift))
         {
             editMod = false;
@@ -185,7 +185,7 @@ public class MapManager : MonoBehaviour
             lvlUPMod = true;
             // Debug.Log("🔍 Mode vérification: Peut-on monter de niveau ?");
         }
-        
+
         if ((editMod && Input.GetMouseButtonDown(0)) || (editNaturalElementMode && Input.GetMouseButtonDown(0)) || (lvlUPMod && Input.GetMouseButtonDown(0)))
         {
             Vector2 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);

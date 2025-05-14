@@ -9,7 +9,16 @@ namespace Scripts.PRODUCTION_Buildings
         Campfire,
         FarmBerry,
         MarketPlace,
-        WaterCollector,
-        Forge
+        Forgery,
+        Well,
+        FishingHut,
+        MineralQuerry,
+        WheatFarm,
+        WheatField,
+        WindMill,
+        CowPen,
+        HenHouse,
+        PigPen,
+        inConstruction
     }
 }

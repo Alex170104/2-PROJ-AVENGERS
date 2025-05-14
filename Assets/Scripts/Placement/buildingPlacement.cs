@@ -22,11 +22,24 @@ public class buildingPlacement : MonoBehaviour
     [SerializeField] private Tilemap surfaceTop2;
     private NaturalElementManager naturalElementManager;
     
+    
     private infoTiles infoTiles;
     private MarketPlacePlacer marketPlacePlacer;
     private HousePlacer housePlacer;
     private WoodCutterPlacer woodCutterPlacer;
     private FarmBerryPlacer farmBerryPlacer;
+    private WellPlacer wellPlacer;
+    private FishingHutPlacer fishingHutPlacer;
+    private ForgeryPlacer forgeryPlacer;
+    private inConstructionPlacer inConstructionPlacer;
+    private MineralQuerryPlacer mineralQuerryPlacer;
+    private WindMillPlacer windMillPlacer;
+    private HenHousePlacer HenHousePlacer;
+    private CowPenPlacer CowPenPlacer;
+    private PigPenPlacer PigPenPlacer;
+    
+    
+    
     private int availableWood = 100;
     private int buildingCounter = 0;
     
@@ -62,6 +75,18 @@ public class buildingPlacement : MonoBehaviour
         woodCutterPlacer = new WoodCutterPlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
         farmBerryPlacer = new FarmBerryPlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
         
+        wellPlacer = new WellPlacer(surfaceBelow,surface, surfaceTop);
+        forgeryPlacer = new ForgeryPlacer(surface, surfaceBelow,surfaceTop, surfaceTop2);
+        inConstructionPlacer = new inConstructionPlacer(surfaceBelow, surface, surfaceTop);
+        mineralQuerryPlacer = new MineralQuerryPlacer(surfaceBelow, surface, surfaceTop);
+        windMillPlacer = new WindMillPlacer(surfaceBelow, surface, surfaceTop);
+        HenHousePlacer = new HenHousePlacer(surfaceBelow, surface, surfaceTop);
+        CowPenPlacer = new CowPenPlacer(surfaceBelow, surface, surfaceTop);
+        PigPenPlacer = new PigPenPlacer(surfaceBelow, surface, surfaceTop);
+        
+        
+        
+        
 
         buildingTypeActions = new Dictionary<BuildingType, Action<Tilemap, Vector3Int, Building>>
         {
@@ -90,14 +115,45 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.inventorySprite)
             },
             {
-                BuildingType.WaterCollector,
-                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.waterCollectorSprite)
+                BuildingType.Campfire,
+                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.campfireSprite)
             },
             {
-                BuildingType.Forge,
-                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.forgeSprite)
+                BuildingType.Well,
+                (grid, gridPosition, buildingData) => wellPlacer.PlaceWell(gridPosition, buildingData.wellSprite)
             },
-            
+            {
+                BuildingType.FishingHut,
+                (grid, gridPosition, buildingData) => fishingHutPlacer.PlaceFishingHut(gridPosition, buildingData.wellSprite)
+            },
+            {
+                BuildingType.Forgery,
+                (grid, gridPosition, buildingData) => forgeryPlacer.PlaceForgery(gridPosition, buildingData.forgingSprite)
+            },
+            {
+                BuildingType.inConstruction,
+                (grid, gridPosition, buildingData) => inConstructionPlacer.PlaceInConstruction(gridPosition, buildingData.inConstructionSprite)
+            },
+            {
+                BuildingType.MineralQuerry,
+                (grid, gridPosition, buildingData) => mineralQuerryPlacer.PlaceMineralQuerry(gridPosition, buildingData.mineralQuarrySprite)
+            },
+            {
+                BuildingType.WindMill,
+                (grid, gridPosition, buildingData) => windMillPlacer.PlaceWindMill(gridPosition, buildingData.windMillSprite)
+            },
+            {
+                BuildingType.HenHouse,
+                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.henHouseSprite)
+            },
+            {
+                BuildingType.CowPen,
+                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.cowPenSprite)
+            },
+            {
+                BuildingType.PigPen,
+                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.pigPenSprite)
+            }
         };
     }
     
@@ -122,7 +178,7 @@ public class buildingPlacement : MonoBehaviour
             Debug.LogError("Aucun prefab assigné à 'buildingPrefab' !");
             return;
         }
-
+        
         for (int i = 0; i < buildingData.height; i++)
         {
             for (int j = 0; j < buildingData.width; j++)
@@ -209,7 +265,8 @@ public class buildingPlacement : MonoBehaviour
         if (buildingTypeActions.TryGetValue(buildingData.type, out var action))
         {
             action.Invoke(grid, gridPosition, buildingData);
-        }
+            
+          }
         else
         {
             Debug.LogError($"Building type '{buildingData.type}' is not supported!");

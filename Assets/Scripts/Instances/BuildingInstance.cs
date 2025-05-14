@@ -56,10 +56,72 @@ namespace Scripts
         public int workerFarmBerryRequired;
         public int berryStorage;
         public int maxBerryStorage;
+
+        [Header("Well")]
+        public int workerWell;
+        public int workerWellRequired;
+        public int waterStorage;
+        public int maxWaterStorage;
+        public int waterPerSecond;
+
+        [Header("Forging")]
+        public int workerForging;
+        public int workerForgingRequired;
+        public int forgingStorage;
+        public int maxForgingStorage;
+        public int forgingPerSecond;
+
+        [Header("Fishing Hut")]
+        public int workerFishingHut;
+        public int workerFishingHutRequired;
+        public int fishStorage;
+        public int maxFishStorage;
+        public int fishPerSecond;
         
-        [Header("Forge")]
-        public int workerForgeRequired;
-        public int maxToolStorage;
+        [Header("Mineral Quarry")]
+        public int workerMineralQuarry;
+        public int workerMineralQuarryRequired;
+        public int mineralStorage;
+        public int maxMineralStorage;
+
+        [Header("Wheat Farm")]
+        public int workerWheatFarm;
+        public int workerWheatFarmRequired;
+        public int wheatStorage;
+        public int maxWheatStorage;
+
+        [Header("Wheat Field")]
+        public int wheatGrowthRate;
+        public int maxWheatCapacity;
+
+        [Header("Wind Mill")]
+        public int workerWindMill;
+        public int workerWindMillRequired;
+        public int flourStorage;
+        public int maxFlourStorage;
+
+        [Header("Cow Pen")]
+        public int workerCowPen;
+        public int workerCowPenRequired;
+        public int milkStorage;
+        public int maxMilkStorage;
+
+        [Header("Hen House")]
+        public int workerHenHouse;
+        public int workerHenHouseRequired;
+        public int eggStorage;
+        public int maxEggStorage;
+
+        [Header("Pig Pen")]
+        public int workerPigPen;
+        public int workerPigPenRequired;
+        public int meatStorage;
+        public int maxMeatStorage;
+        
+        [Header("In Construction")]
+        
+
+        private Dictionary<BuildingType, Action> buildingTypeInitializers;
 
         private void Start()
         {
@@ -69,7 +131,7 @@ namespace Scripts
                 // ResourcesRequiredForConstruction[resource] = 0;
             }
         }
-        
+
         private void Awake()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
@@ -185,7 +247,7 @@ namespace Scripts
 
         public bool HasTool(ToolType toolType, int amount)
         {
-            return ToolStorage.ContainsKey(toolType) && ToolStorage[toolType] >= amount;
+            isUnderConstruction = false;
         }
     }
 }
