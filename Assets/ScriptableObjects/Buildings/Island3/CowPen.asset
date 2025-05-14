@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9ca87eaf72052f4481a9b3e6a0d1250, type: 3}
   m_Name: CowPen
   m_EditorClassIdentifier: 
-  name: 
-  description: 
-  age: 0
+  name: CowPen
+  description: Y a des vaches
+  age: 1
   type: 14
-  height: 0
-  width: 0
+  height: 5
+  width: 5
+  resourceRequirements: []
   workerWoodCutter: 0
   workerWoodCutterRequired: 0
   woodPerSecond: 0
@@ -101,7 +102,10 @@ MonoBehaviour:
   milkPerSecond: 0
   milkStorage: 0
   maxMilkStorage: 0
-  cowPenSprite: []
+  cowPenSprite:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   workerHenHouse: 0
   workerHenHouseRequired: 0
   eggsPerSecond: 0
@@ -114,3 +118,4 @@ MonoBehaviour:
   meatStorage: 0
   maxMeatStorage: 0
   pigPenSprite: []
+  inConstructionSprite: []

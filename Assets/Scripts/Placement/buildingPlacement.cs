@@ -80,7 +80,7 @@ public class buildingPlacement : MonoBehaviour
         inConstructionPlacer = new inConstructionPlacer(surfaceBelow, surface, surfaceTop);
         mineralQuerryPlacer = new MineralQuerryPlacer(surfaceBelow, surface, surfaceTop);
         windMillPlacer = new WindMillPlacer(surfaceBelow, surface, surfaceTop);
-        HenHousePlacer = new HenHousePlacer(surfaceBelow, surface, surfaceTop);
+        HenHousePlacer = new HenHousePlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
         CowPenPlacer = new CowPenPlacer(surfaceBelow, surface, surfaceTop);
         PigPenPlacer = new PigPenPlacer(surfaceBelow, surface, surfaceTop);
         
@@ -141,7 +141,7 @@ public class buildingPlacement : MonoBehaviour
             },
             {
                 BuildingType.HenHouse,
-                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.henHouseSprite)
+                (grid, gridPosition, buildingData) => HenHousePlacer.PlaceHenHouse(gridPosition, buildingData.henHouseSprite)
             },
             {
                 BuildingType.CowPen,
