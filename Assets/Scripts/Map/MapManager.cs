@@ -204,7 +204,7 @@ public class MapManager : MonoBehaviour
             preview.UpdatePreview(gridPos, selectedBuildingData);
         }
         
-        if ((editMod && Input.GetMouseButtonDown(0)) || (editNaturalElementMode && Input.GetMouseButtonDown(0)) || (lvlUPMod && Input.GetMouseButtonDown(0)))
+        if ((editMod && Input.GetMouseButtonDown(0) && !InputBlocker.IsPointerOverUI()) || (editNaturalElementMode && Input.GetMouseButtonDown(0) && !InputBlocker.IsPointerOverUI()) || (lvlUPMod && Input.GetMouseButtonDown(0)))
         {
             if (editNaturalElementMode)
             {
@@ -223,7 +223,7 @@ public class MapManager : MonoBehaviour
                 infoMod = false;
             }
         }
-        else if (Input.GetMouseButtonDown(0))
+        else if (Input.GetMouseButtonDown(0) && !InputBlocker.IsPointerOverUI())
         {
 			BuildingInstance buildingAtPosition = infoTiles.GetBuildingInstanceAtPosition(gridPos);
             
