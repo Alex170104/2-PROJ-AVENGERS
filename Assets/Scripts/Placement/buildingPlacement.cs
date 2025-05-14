@@ -233,7 +233,7 @@ public class buildingPlacement : MonoBehaviour
             
             addGameObject(buildingData, grid, gridPosition);
             addTilemap(buildingData, grid, gridPosition, instance);
-            buildBuilding.CompleteBuildingConstruction(instance);
+            //buildBuilding.CompleteBuildingConstruction(instance);
             
             Debug.Log(instance.building.type);
             
