@@ -42,6 +42,18 @@ namespace Scripts
                     }
                 },
                 {
+                    BuildingType.FarmBerry, building =>
+                    {
+                        EditorGUILayout.Space();
+                        EditorGUILayout.LabelField("🍓 Farm Berry Settings", EditorStyles.boldLabel);
+                        building.berryPerSecond = EditorGUILayout.IntField("Berry Per Second", building.berryPerSecond);
+                        building.berryStorage = EditorGUILayout.IntField("Berry Storage", building.berryStorage);
+                        building.maxBerryStorage = EditorGUILayout.IntField("Max Berry Storage", building.maxBerryStorage);
+                        DisplayTileBaseArray("Sprite Farm Berry", ref building.berryFarmSprite);
+                        building.workerFarmBerryRequired = EditorGUILayout.IntField("Worker Farm Berry Required", building.workerFarmBerryRequired);
+                    }
+                },
+                {
                     BuildingType.FishingHut, building =>
                     {
                         EditorGUILayout.Space();

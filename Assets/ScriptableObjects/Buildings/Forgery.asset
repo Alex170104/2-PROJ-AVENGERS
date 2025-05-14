@@ -18,6 +18,9 @@ MonoBehaviour:
   type: 7
   height: 5
   width: 5
+  screenBuilding: {fileID: 0}
+  constructionSprite: []
+  resourceRequirements: []
   workerWoodCutter: 0
   workerWoodCutterRequired: 0
   woodPerSecond: 0
@@ -145,3 +148,4 @@ MonoBehaviour:
   meatStorage: 0
   maxMeatStorage: 0
   pigPenSprite: []
+  inConstructionSprite: []
