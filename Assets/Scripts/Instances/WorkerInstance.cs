@@ -4,6 +4,7 @@ using ResourcesManagement;
 using ScriptableObjects.Workers;
 using Scripts.GameTime;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.Serialization;
 using Worker;
 
@@ -54,6 +55,9 @@ namespace Scripts
         
         public Vector3 targetPosition;
         public float moveSpeed;
+        
+        [SerializeField] public Transform target;
+        NavMeshAgent agent;
 
         private void Start()
         {
@@ -61,6 +65,9 @@ namespace Scripts
             {
                 resourceStorage[resource] = 0;
             }
+            agent = GetComponent<NavMeshAgent>();
+            agent.updateRotation = false;
+            agent.updateUpAxis = false;
         }
         
         private void Awake()
@@ -103,6 +110,11 @@ namespace Scripts
         public BuildingInstance GetAssignedHouse()
         {
             return assignedHouse;
+        }
+
+        public void Update()
+        {
+            agent.SetDestination(target.position);
         }
     }
 }

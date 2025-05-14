@@ -191448,9 +191448,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cam: {fileID: 519420031}
-  zoomSpeed: 12
-  minCamSize: 3
-  maxCamSize: 30
+  zoomSpeed: 25
+  minCamSize: 5
+  maxCamSize: 40
 --- !u!1 &531942010
 GameObject:
   m_ObjectHideFlags: 0
@@ -227729,7 +227729,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 84679801}
   m_HandleRect: {fileID: 84679800}
   m_Direction: 0
-  m_Value: -0.00000025431316
+  m_Value: 0
   m_Size: 0.8
   m_NumberOfSteps: 0
   m_OnValueChanged:
