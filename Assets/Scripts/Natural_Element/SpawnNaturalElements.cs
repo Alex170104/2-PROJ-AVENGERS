@@ -28,13 +28,6 @@ public class SpawnNaturalElements : MonoBehaviour
                 }
             }
         }
-        for (int i = 0; i < numberOfWell && possiblePositions.Count > 0; i++)
-        {
-            int randomIndex = Random.Range(0, possiblePositions.Count);
-            Vector3Int wellPosition = possiblePositions[randomIndex];
-            placementNaturalElement.PlaceNaturalElement(wellPosition, mapManager.wellData, mapManager.surfaceTilemap);
-            possiblePositions.RemoveAt(randomIndex);
-        }
         for (int i = 0; i < numberOfTrees && possiblePositions.Count > 0; i++)
         {
             int randomIndex = Random.Range(0, possiblePositions.Count);

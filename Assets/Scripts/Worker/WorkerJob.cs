@@ -71,7 +71,7 @@ namespace Worker
                     return 0;
                 case BuildingType.FarmBerry:
                     return buildingInstance.workerFarmBerryRequired;
-                case BuildingType.Forge:
+                case BuildingType.Forgery:
                     return buildingInstance.workerForgeRequired;
                 case BuildingType.House:
                     return 0;
@@ -103,8 +103,8 @@ namespace Worker
                     if (buildingInstance.building.type == BuildingType.WoodCutter || 
                         buildingInstance.building.type == BuildingType.StoneQuarry ||
                         buildingInstance.building.type == BuildingType.FarmBerry ||
-                        buildingInstance.building.type == BuildingType.Forge ||
-                        buildingInstance.building.type == BuildingType.WaterCollector ||
+                        buildingInstance.building.type == BuildingType.Forgery ||
+                        buildingInstance.building.type == BuildingType.Well ||
                         
                         buildingInstance.building.type == BuildingType.MarketPlace)
                     {

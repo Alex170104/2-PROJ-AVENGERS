@@ -16,112 +16,94 @@ namespace Scripts
         public bool isUnderConstruction;
         public bool isActive;
         private SpriteRenderer spriteRenderer;
-        
-        
-        
-        [Header("Leveling Settings")]
-        public int level;
+
+
+
+        [Header("Leveling Settings")] public int level;
         public int currentXP;
         public int xpToNextLevel;
         public int requiredWood;
         public int requiredStone;
         // public Dictionary<ResourceType, int> ResourcesRequiredForConstruction = new Dictionary<ResourceType, int>();
-        
+
         public Dictionary<ResourceType, int> ResourcesRequiredForConstruction = new Dictionary<ResourceType, int>();
         public Dictionary<ResourceType, int> InventoryStorage = new Dictionary<ResourceType, int>();
         public Dictionary<ToolType, int> ToolStorage = new Dictionary<ToolType, int>();
-        
+
         public List<WorkerInstance> assignedWorkers = new List<WorkerInstance>();
-        
-        [Header("Market Place")]
-        public int workerMarketPlaceRequired;
-        
-        [Header("Wood Cutter")]
-        public int workerWoodCutterRequired;
+
+        [Header("Market Place")] public int workerMarketPlaceRequired;
+
+        [Header("Wood Cutter")] public int workerWoodCutterRequired;
         public int maxWoodStorage;
-        
-        [Header("Stone Quarry")]
-        public int workerStoneQuarryRequired;
+
+        [Header("Stone Quarry")] public int workerStoneQuarryRequired;
         public int stoneStorage;
         public int maxStoneStorage;
-        
-        [Header("Inventory")]
-        public int maxInventoryStorage;
-        
-        [Header("House")]
-        public int currentPopulation;
+
+        [Header("Inventory")] public int maxInventoryStorage;
+
+        [Header("House")] public int currentPopulation;
         public int maxPopulation;
-        
-        [Header("Farm Berry")]
-        public int workerFarmBerryRequired;
+
+        [Header("Farm Berry")] public int workerFarmBerryRequired;
         public int berryStorage;
         public int maxBerryStorage;
 
-        [Header("Well")]
-        public int workerWell;
+        [Header("Well")] public int workerWell;
         public int workerWellRequired;
         public int waterStorage;
         public int maxWaterStorage;
         public int waterPerSecond;
 
-        [Header("Forging")]
-        public int workerForging;
+        [Header("Forging")] public int workerForging;
         public int workerForgingRequired;
         public int forgingStorage;
         public int maxForgingStorage;
         public int forgingPerSecond;
+        public int maxToolStorage;
+        public int workerForgeRequired;
 
-        [Header("Fishing Hut")]
-        public int workerFishingHut;
+        [Header("Fishing Hut")] public int workerFishingHut;
         public int workerFishingHutRequired;
         public int fishStorage;
         public int maxFishStorage;
         public int fishPerSecond;
-        
-        [Header("Mineral Quarry")]
-        public int workerMineralQuarry;
+
+        [Header("Mineral Quarry")] public int workerMineralQuarry;
         public int workerMineralQuarryRequired;
         public int mineralStorage;
         public int maxMineralStorage;
 
-        [Header("Wheat Farm")]
-        public int workerWheatFarm;
+        [Header("Wheat Farm")] public int workerWheatFarm;
         public int workerWheatFarmRequired;
         public int wheatStorage;
         public int maxWheatStorage;
 
-        [Header("Wheat Field")]
-        public int wheatGrowthRate;
+        [Header("Wheat Field")] public int wheatGrowthRate;
         public int maxWheatCapacity;
 
-        [Header("Wind Mill")]
-        public int workerWindMill;
+        [Header("Wind Mill")] public int workerWindMill;
         public int workerWindMillRequired;
         public int flourStorage;
         public int maxFlourStorage;
 
-        [Header("Cow Pen")]
-        public int workerCowPen;
+        [Header("Cow Pen")] public int workerCowPen;
         public int workerCowPenRequired;
         public int milkStorage;
         public int maxMilkStorage;
 
-        [Header("Hen House")]
-        public int workerHenHouse;
+        [Header("Hen House")] public int workerHenHouse;
         public int workerHenHouseRequired;
         public int eggStorage;
         public int maxEggStorage;
 
-        [Header("Pig Pen")]
-        public int workerPigPen;
+        [Header("Pig Pen")] public int workerPigPen;
         public int workerPigPenRequired;
         public int meatStorage;
         public int maxMeatStorage;
-        
-        [Header("In Construction")]
-        
 
-        private Dictionary<BuildingType, Action> buildingTypeInitializers;
+        [Header("In Construction")] private Dictionary<BuildingType, Action> buildingTypeInitializers;
 
         private void Start()
         {
@@ -140,7 +122,7 @@ namespace Scripts
                 Debug.LogError("No SpriteRenderer found on the BuildingInstance!");
             }
         }
-        
+
         public void Init(Building buildingData, Vector3Int gridPosition)
         {
             // Référencer directement buildingData au lieu de créer une nouvelle instance
@@ -170,7 +152,7 @@ namespace Scripts
                     positions.Add(gridPosition + Vector3Int.up * i + Vector3Int.right * j);
                 }
             }
-            
+
             level = 1;
             currentXP = 0;
             xpToNextLevel = 10;
@@ -181,7 +163,7 @@ namespace Scripts
             workerWoodCutterRequired = buildingData.workerWoodCutterRequired;
             workerStoneQuarryRequired = buildingData.workerStoneQuarryRequired;
             workerFarmBerryRequired = buildingData.workerFarmBerryRequired;
-            workerForgeRequired = buildingData.workerForgeRequired;
+            workerForgeRequired = buildingData.workerForgingRequired;
 
             // Initialisation spécifique au type de bâtiment
             switch (buildingData.type)
@@ -192,7 +174,7 @@ namespace Scripts
 
                 case BuildingType.StoneQuarry:
                     maxStoneStorage = buildingData.maxStoneStorage;
-                    
+
                     break;
 
                 case BuildingType.Inventory:
@@ -206,13 +188,13 @@ namespace Scripts
                 case BuildingType.FarmBerry:
                     maxBerryStorage = buildingData.maxBerryStorage;
                     break;
-                
-                case BuildingType.Forge:
-                    maxToolStorage = buildingData.maxToolStorage;
+
+                case BuildingType.Forgery:
+                    maxToolStorage = buildingData.maxToolsStorage;
                     break;
             }
         }
-        
+
         public bool HasResource(ResourceType resourceType, int amount)
         {
             return InventoryStorage.ContainsKey(resourceType) && InventoryStorage[resourceType] >= amount;
@@ -230,8 +212,8 @@ namespace Scripts
                 InventoryStorage[resourceType] = 0;
             InventoryStorage[resourceType] += amount;
         }
-        
-        
+
+
         public void AddTool(ToolType toolType, int amount)
         {
             if (!ToolStorage.ContainsKey(toolType))
@@ -248,6 +230,8 @@ namespace Scripts
         public bool HasTool(ToolType toolType, int amount)
         {
             isUnderConstruction = false;
+            return isUnderConstruction;
         }
-    }
+    
+}
 }

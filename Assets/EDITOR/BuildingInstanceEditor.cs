@@ -31,7 +31,7 @@ namespace Scripts
                     BuildingType.WoodCutter, buildingInstance =>
                     {
                         EditorGUILayout.LabelField("Wood Cutter Storage", EditorStyles.boldLabel);
-                        buildingInstance.InventoryStorage[resourceType.Wood] = EditorGUILayout.IntField("Wood Storage", buildingInstance.woodStorage);
+                        buildingInstance.InventoryStorage[ResourceType.Wood] = EditorGUILayout.IntField("Wood Storage", buildingInstance.InventoryStorage[ResourceType.Wood]);
                         buildingInstance.maxWoodStorage = EditorGUILayout.IntField("Max Wood Storage", buildingInstance.maxWoodStorage);
                     }
                 },
@@ -47,9 +47,9 @@ namespace Scripts
                     BuildingType.Inventory, buildingInstance =>
                     {
                         EditorGUILayout.LabelField("Inventory Storage", EditorStyles.boldLabel);
-                        buildingInstance.inventoryStorageWOOD = EditorGUILayout.IntField("Inventory Wood", buildingInstance.inventoryStorageWOOD);
-                        buildingInstance.inventoryStorageSTONE = EditorGUILayout.IntField("Inventory Stone", buildingInstance.inventoryStorageSTONE);
-                        buildingInstance.inventoryStorageBERRY = EditorGUILayout.IntField("Inventory Berry", buildingInstance.inventoryStorageBERRY);
+                        buildingInstance.InventoryStorage[ResourceType.Wood] = EditorGUILayout.IntField("Inventory Wood", buildingInstance.InventoryStorage[ResourceType.Wood]);
+                        buildingInstance.InventoryStorage[ResourceType.Stone] = EditorGUILayout.IntField("Inventory Stone", buildingInstance.InventoryStorage[ResourceType.Stone]);
+                        buildingInstance.InventoryStorage[ResourceType.Berry] = EditorGUILayout.IntField("Inventory Berry", buildingInstance.InventoryStorage[ResourceType.Berry]);
                         buildingInstance.maxInventoryStorage = EditorGUILayout.IntField("Max Inventory Storage", buildingInstance.maxInventoryStorage);
                         foreach (ToolType toolType in System.Enum.GetValues(typeof(ToolType)))
                         {
@@ -66,8 +66,6 @@ namespace Scripts
                         EditorGUILayout.LabelField("House Settings", EditorStyles.boldLabel);
                         buildingInstance.currentPopulation = EditorGUILayout.IntField("Current Population", buildingInstance.currentPopulation);
                         buildingInstance.maxPopulation = EditorGUILayout.IntField("Max Population", buildingInstance.maxPopulation);
-                        buildingInstance.berryStorageHouse = EditorGUILayout.IntField("Berry Storage", buildingInstance.berryStorageHouse);
-                        buildingInstance.woodStorageHouse = EditorGUILayout.IntField("Wood Storage", buildingInstance.woodStorageHouse);
                         EditorGUILayout.PropertyField(serializedObject.FindProperty("houseWorkers"), new GUIContent("Workers"), true);
                     }
                 },

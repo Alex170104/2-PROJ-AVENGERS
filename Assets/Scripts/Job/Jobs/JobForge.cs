@@ -16,11 +16,11 @@ public class JobForge : MonoBehaviour, IJobBehaviour
     private BuildingManager buildingManager;
     
     [Header("Ressources nécessaires par niveau")]
-    public List<ResourceRequirement> level1Requirements;
-    public List<ResourceRequirement> level2Requirements;
-    public List<ResourceRequirement> level3Requirements;
-    public List<ResourceRequirement> level4Requirements;
-    public List<ResourceRequirement> level5Requirements;
+    public List<Building.ResourceRequirement> level1Requirements;
+    public List<Building.ResourceRequirement> level2Requirements;
+    public List<Building.ResourceRequirement> level3Requirements;
+    public List<Building.ResourceRequirement> level4Requirements;
+    public List<Building.ResourceRequirement> level5Requirements;
 
     [Header("Temps de production (en secondes)")]
     public float productionTime = 5f;
@@ -52,7 +52,7 @@ public class JobForge : MonoBehaviour, IJobBehaviour
                 {
                     // Trouver le bâtiment de production le plus proche sans outil
                     var targetBuilding = buildingManager.buildings
-                        .Where(b => b.building.type != BuildingType.MarketPlace && b.building.type != BuildingType.Inventory && b.building.type != BuildingType.House && b.building.type != BuildingType.Forge)
+                        .Where(b => b.building.type != BuildingType.MarketPlace && b.building.type != BuildingType.Inventory && b.building.type != BuildingType.House && b.building.type != BuildingType.Forgery)
                         .Where(b => !b.HasTool(GetToolTypeForLevel(worker.assignedBuilding.level), 1))
                         .OrderBy(b => Vector3.Distance(worker.assignedBuilding.transform.position, b.transform.position))
                         .FirstOrDefault();
@@ -100,7 +100,7 @@ public class JobForge : MonoBehaviour, IJobBehaviour
         
     }
 
-    private void BringResources(BuildingInstance marketPlace, WorkerInstance worker, List<ResourceRequirement> requirements)
+    private void BringResources(BuildingInstance marketPlace, WorkerInstance worker, List<Building.ResourceRequirement> requirements)
     {
         if (requirements.All(req => marketPlace.HasResource(req.resourceType, req.amount)))
         {
@@ -204,16 +204,16 @@ public class JobForge : MonoBehaviour, IJobBehaviour
 
     
 
-    private List<ResourceRequirement> GetRequirementsForCurrentLevel(WorkerInstance w)
+    private List<Building.ResourceRequirement> GetRequirementsForCurrentLevel(WorkerInstance w)
     {
         return w.assignedBuilding.level switch
         {
-            1 => level1Requirements?.Select(req => new ResourceRequirement { resourceType = req.resourceType, amount = req.amount }).ToList() ?? new List<ResourceRequirement>(),
-            2 => level2Requirements?.Select(req => new ResourceRequirement { resourceType = req.resourceType, amount = req.amount }).ToList() ?? new List<ResourceRequirement>(),
-            3 => level3Requirements?.Select(req => new ResourceRequirement { resourceType = req.resourceType, amount = req.amount }).ToList() ?? new List<ResourceRequirement>(),
-            4 => level4Requirements?.Select(req => new ResourceRequirement { resourceType = req.resourceType, amount = req.amount }).ToList() ?? new List<ResourceRequirement>(),
-            5 => level5Requirements?.Select(req => new ResourceRequirement { resourceType = req.resourceType, amount = req.amount }).ToList() ?? new List<ResourceRequirement>(),
-            _ => new List<ResourceRequirement>()
+            1 => level1Requirements?.Select(req => new Building.ResourceRequirement { resourceType = req.resourceType, amount = req.amount }).ToList() ?? new List<Building.ResourceRequirement>(),
+            2 => level2Requirements?.Select(req => new Building.ResourceRequirement { resourceType = req.resourceType, amount = req.amount }).ToList() ?? new List<Building.ResourceRequirement>(),
+            3 => level3Requirements?.Select(req => new Building.ResourceRequirement { resourceType = req.resourceType, amount = req.amount }).ToList() ?? new List<Building.ResourceRequirement>(),
+            4 => level4Requirements?.Select(req => new Building.ResourceRequirement { resourceType = req.resourceType, amount = req.amount }).ToList() ?? new List<Building.ResourceRequirement>(),
+            5 => level5Requirements?.Select(req => new Building.ResourceRequirement { resourceType = req.resourceType, amount = req.amount }).ToList() ?? new List<Building.ResourceRequirement>(),
+            _ => new List<Building.ResourceRequirement>()
         };
     }
     

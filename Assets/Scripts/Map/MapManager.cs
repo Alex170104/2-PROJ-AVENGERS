@@ -111,7 +111,7 @@ public class MapManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha1) || buildingChoose == "woodcutter")
         {
             editNaturalElementMode = false;
-            selectedBuildingData = woodCutterData;
+            selectedBuildingData= forgeryData;
             editMod = true;
             // Debug.Log("🔨 Mode placement: WoodCutter");
         }
@@ -165,7 +165,7 @@ public class MapManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha8) || buildingChoose=="water")
         {
             editNaturalElementMode = false;
-            selectedBuildingData = waterCollectorData;
+            selectedBuildingData= wellData;
             editMod = true;
             // Debug.Log("💧 Mode placement: Water");
         }

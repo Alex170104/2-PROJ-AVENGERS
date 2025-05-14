@@ -125,6 +125,7 @@ public class Building : ScriptableObject
     [SerializeField, HideInInspector] public int toolsPerSecond;
     [SerializeField, HideInInspector] public int toolsStorage;
     [SerializeField, HideInInspector] public int maxToolsStorage;
+    
     [SerializeField, HideInInspector] public TileBase[] forgingSprite;
  
     [Header("Mineral Quarry Settings")]

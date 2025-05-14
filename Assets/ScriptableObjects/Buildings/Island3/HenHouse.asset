@@ -1,0 +1,138 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9ca87eaf72052f4481a9b3e6a0d1250, type: 3}
+  m_Name: HenHouse
+  m_EditorClassIdentifier: 
+  name: HenHouse
+  description: Chicken lives hear
+  age: 0
+  type: 15
+  height: 5
+  width: 5
+  workerWoodCutter: 0
+  workerWoodCutterRequired: 0
+  woodPerSecond: 0
+  woodStorage: 0
+  maxWoodStorage: 0
+  requiredWoodWoodCutter: 0
+  woodCutterSprite: []
+  workerStoneQuarry: 0
+  workerStoneQuarryRequired: 0
+  stonePerSecond: 0
+  stoneStorage: 0
+  maxStoneStorage: 0
+  stoneQuarrySprite: []
+  workerInventory: 0
+  workerInventoryRequired: 0
+  totalWood: 0
+  totalStone: 0
+  maxStorage: 0
+  productionWorkerArrived: 0
+  inventorySprite: []
+  currentPopulation: 0
+  maxPopulation: 0
+  workerHouseRequired: 0
+  requiredWoodHouse: 0
+  berryStorageHouse: 0
+  houseSprite: []
+  campfireSprite: []
+  marketPlaceSprite: []
+  workerMarketPlace: 0
+  workerMarketPlaceRequired: 0
+  woodStorageMarketPlace: 0
+  stoneStorageMarketPlace: 0
+  berryStorageMarketPlace: 0
+  workerFarmBerry: 0
+  workerFarmBerryRequired: 0
+  berryPerSecond: 0
+  berryStorage: 0
+  maxBerryStorage: 0
+  berryFarmSprite: []
+  workerWell: 0
+  workerWellRequired: 0
+  waterPerSecond: 0
+  waterStorage: 0
+  maxWaterStorage: 0
+  wellSprite: []
+  workerFishingHut: 0
+  workerFishingHutRequired: 0
+  fishPerSecond: 0
+  fishStorage: 0
+  maxFishStorage: 0
+  fishingHutSprite: []
+  workerForging: 0
+  workerForgingRequired: 0
+  toolsPerSecond: 0
+  toolsStorage: 0
+  maxToolsStorage: 0
+  forgingSprite: []
+  workerMineralQuarry: 0
+  workerMineralQuarryRequired: 0
+  mineralsPerSecond: 0
+  mineralStorage: 0
+  maxMineralStorage: 0
+  mineralQuarrySprite: []
+  workerWheatFarm: 0
+  workerWheatFarmRequired: 0
+  wheatPerSecond: 0
+  wheatStorage: 0
+  maxWheatStorage: 0
+  wheatFarmSprite: []
+  wheatGrowthRate: 0
+  maxWheatCapacity: 0
+  wheatFieldSprite: []
+  workerWindMill: 0
+  workerWindMillRequired: 0
+  flourPerSecond: 0
+  flourStorage: 0
+  maxFlourStorage: 0
+  windMillSprite: []
+  workerCowPen: 0
+  workerCowPenRequired: 0
+  milkPerSecond: 0
+  milkStorage: 0
+  maxMilkStorage: 0
+  cowPenSprite: []
+  workerHenHouse: 0
+  workerHenHouseRequired: 0
+  eggsPerSecond: 0
+  eggStorage: 0
+  maxEggStorage: 0
+  henHouseSprite:
+  - {fileID: 11400000, guid: e85c6cf5c67d63545950ba7304aec71e, type: 2}
+  - {fileID: 11400000, guid: f1966371a7a90de47aa116be79a5641c, type: 2}
+  - {fileID: 11400000, guid: ef4bda4f00987064e8e26d2083d4ed0a, type: 2}
+  - {fileID: 11400000, guid: 2199170b676c32943b129b2e2a10be77, type: 2}
+  - {fileID: 11400000, guid: 7167d4f8af1f260478c21e295655cd72, type: 2}
+  - {fileID: 11400000, guid: 598b3d6617bb8cd4d99a0074a1dcaa4f, type: 2}
+  - {fileID: 11400000, guid: fb084d223d667c44a9b724dc28289628, type: 2}
+  - {fileID: 11400000, guid: 9277c2a2ef1cab041ab12a6e545fc223, type: 2}
+  - {fileID: 11400000, guid: 53e4d5199bbf5864aa8b1ba06a080ebe, type: 2}
+  - {fileID: 11400000, guid: 00e4092bc980ab641b8393136a2f8d5d, type: 2}
+  - {fileID: 11400000, guid: ba010a0c17dd11f479f654eac21639fe, type: 2}
+  - {fileID: 11400000, guid: 6e94bd8579063e74eb45cd4cdf639e36, type: 2}
+  - {fileID: 11400000, guid: 700e5d0691dd1ff4aa5c537b0c571219, type: 2}
+  - {fileID: 11400000, guid: 8a2d775dfa0e5d0449ade2fae578f755, type: 2}
+  - {fileID: 11400000, guid: 99ad6cb8aa28b024d97c18f6ff75cdc2, type: 2}
+  - {fileID: 11400000, guid: 172b89f255b04b3448096a544aa778e6, type: 2}
+  - {fileID: 11400000, guid: 26edee146f7489b498830e9caef29fdb, type: 2}
+  - {fileID: 11400000, guid: eab137c59edabee4082cdc4c1be6c419, type: 2}
+  - {fileID: 11400000, guid: a77c3821535367a40908642069efccdc, type: 2}
+  - {fileID: 11400000, guid: 75a4aa1fdb0699c4ea626b1f326616af, type: 2}
+  - {fileID: 11400000, guid: 992da30f08d4488419fbdf65322be184, type: 2}
+  workerPigPen: 0
+  workerPigPenRequired: 0
+  meatPerSecond: 0
+  meatStorage: 0
+  maxMeatStorage: 0
+  pigPenSprite: []
+  inConstructionSprite: []
