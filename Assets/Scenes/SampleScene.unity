@@ -197683,7 +197683,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 4006508487290959016, guid: 81dbd22668687f541a9c218a169184f5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 4520b7ab7a1ea884abff2cca2ccd36d4, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -226580,7 +226580,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1286991130}
   - component: {fileID: 1286991129}
-  - component: {fileID: 1286991128}
   m_Layer: 0
   m_Name: Test Target
   m_TagString: Untagged
@@ -226588,19 +226587,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1286991128
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1286991127}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5543988f641045268d50525a2f6c770d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  target: {fileID: 0}
 --- !u!212 &1286991129
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -227743,7 +227729,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 84679801}
   m_HandleRect: {fileID: 84679800}
   m_Direction: 0
-  m_Value: 0
+  m_Value: -0.00000025431316
   m_Size: 0.8
   m_NumberOfSteps: 0
   m_OnValueChanged:
