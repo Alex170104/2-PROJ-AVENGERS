@@ -79,7 +79,7 @@ public class buildingPlacement : MonoBehaviour
         forgeryPlacer = new ForgeryPlacer(surface, surfaceBelow,surfaceTop, surfaceTop2);
         inConstructionPlacer = new inConstructionPlacer(surfaceBelow, surface, surfaceTop);
         mineralQuerryPlacer = new MineralQuerryPlacer(surfaceBelow, surface, surfaceTop);
-        windMillPlacer = new WindMillPlacer(surfaceBelow, surface, surfaceTop);
+        windMillPlacer = new WindMillPlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
         HenHousePlacer = new HenHousePlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
         CowPenPlacer = new CowPenPlacer(surfaceBelow, surface, surfaceTop);
         PigPenPlacer = new PigPenPlacer(surfaceBelow, surface, surfaceTop);
