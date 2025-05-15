@@ -67385,6 +67385,65 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &423827295
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 423827297}
+  - component: {fileID: 423827296}
+  m_Layer: 0
+  m_Name: QuestManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &423827296
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 423827295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ac9a94c67059ce458c4900386b07b98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  allQuests:
+  - {fileID: 11400000, guid: 6281a6ae7ebf6c349bb0147714cec051, type: 2}
+  - {fileID: 11400000, guid: 10aab83c21844114db3ef499aee097d2, type: 2}
+  - {fileID: 11400000, guid: 11da3065466f34d4a9120578f51d32ec, type: 2}
+  - {fileID: 11400000, guid: 8b85bbd69a3a8354b9d7eb7cb55aa16b, type: 2}
+  - {fileID: 11400000, guid: 98f4ca7ce6bc3824ea617c23cad120d4, type: 2}
+  - {fileID: 11400000, guid: 644fdee49dba2bf4ebf27951300315ff, type: 2}
+  - {fileID: 11400000, guid: d54a597394e1ecd4da661d65e1c352b2, type: 2}
+  - {fileID: 11400000, guid: 733fa1bced93ec34481283ac302dbc07, type: 2}
+  - {fileID: 11400000, guid: e8e0932fd80dc3f4894f1debfb8145be, type: 2}
+  - {fileID: 11400000, guid: ab36794845355094eb6edf63101a4c50, type: 2}
+  activeQuests: []
+  completedQuests: []
+  objectivePrefab: {fileID: 6599856473645800784, guid: 7d3b1375fd6fc04489bc7561e330e51b, type: 3}
+  ressourceManager: {fileID: 1567662710}
+--- !u!4 &423827297
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 423827295}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.6263828, y: 11.092181, z: -0.26787117}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &429526698
 GameObject:
   m_ObjectHideFlags: 0
@@ -227324,11 +227383,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 440928f3aa2c9fe46aaa2d936c4738d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  marketPlace: []
   woodCuttersList: []
   stoneQuarriesList: []
   inventoriesList: []
   housesList: []
   berryFarmsList: []
+  fisheriesList: []
+  forgesList: []
+  MineralQuarry: []
+  windMillsList: []
+  henHousesList: []
+  cowPensList: []
+  pigPensList: []
   wood: 0
   stone: 0
   berry: 0
@@ -785052,3 +785119,4 @@ SceneRoots:
   - {fileID: 935003188}
   - {fileID: 354501103}
   - {fileID: 497239589}
+  - {fileID: 423827297}

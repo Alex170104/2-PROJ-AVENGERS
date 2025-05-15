@@ -120,7 +120,7 @@ public class MapManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha1) || buildingChoose == "woodcutter")
         {
             editNaturalElementMode = false;
-            selectedBuildingData = mineralQuerryData;
+            selectedBuildingData = woodCutterData;
             editMod = true;
             preview.SetPreviewSprite(woodCutterData.screenBuilding);
             // Debug.Log("🔨 Mode placement: WoodCutter");

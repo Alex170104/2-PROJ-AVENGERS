@@ -33,7 +33,6 @@ public class SpawnWorkers : MonoBehaviour
         
         if (nameData != null)
         {
-            Debug.Log("TEST");
             string filePath = Path.Combine(Application.streamingAssetsPath, "WorkerNames.json");
             nameData.LoadNamesFromJson(filePath);
         }

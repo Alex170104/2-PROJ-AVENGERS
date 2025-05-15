@@ -5,5 +5,15 @@ public enum ObjectiveType
     ReachPopulation,  // Atteindre une population cible
     CustomCondition,   // Condition personnalisée
     BuildBerryFarms,
-    BuildWoodCuters
+    BuildWoodCuters,
+    
+    buildingMP,
+    buildingWoodCutters,
+    buildingInventorys,
+    buildingHouses,
+    buildingStoneQuarry,
+    buildingBerryFarms,
+    buildingFisheries,
+    buildingForge,
+    buildingWell
 }

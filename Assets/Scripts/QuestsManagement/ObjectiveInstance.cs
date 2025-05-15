@@ -22,15 +22,25 @@ public class ObjectiveInstance : MonoBehaviour
 
     private void Awake()
     {
+
         isCompleted = false;
         progress = 0;
         validationMethods = new Dictionary<ObjectiveType, Func<bool>>
         {
-            { ObjectiveType.CollectResources, CheckResourceCollection },
-            { ObjectiveType.BuildHouses, CheckHouseBuildings },
-            { ObjectiveType.ReachPopulation, CheckPopulation },
-            { ObjectiveType.BuildBerryFarms, CheckBerryFarms },
-            { ObjectiveType.BuildWoodCuters, CheckWoodCutter }
+        { ObjectiveType.BuildHouses, CheckHouseBuildings },
+        { ObjectiveType.BuildBerryFarms, CheckBerryFarms },
+        { ObjectiveType.BuildWoodCuters, CheckWoodCutter },
+        { ObjectiveType.buildingMP, CheckBuildingMarketPlace },
+        { ObjectiveType.buildingWoodCutters, CheckBuildingWoodCutters },
+        { ObjectiveType.buildingInventorys, CheckBuildingInventorys },
+        { ObjectiveType.buildingHouses, CheckBuildingHouses },
+        { ObjectiveType.buildingStoneQuarry, CheckBuildingStoneQuarry },
+        { ObjectiveType.buildingBerryFarms, CheckBuildingBerryFarms },
+        { ObjectiveType.buildingFisheries, CheckBuildingFisheries },
+        { ObjectiveType.buildingForge, CheckBuildingForge },
+        { ObjectiveType.buildingWell, CheckBuildingWell }
+
+           
         };
     }
 
@@ -39,21 +49,28 @@ public class ObjectiveInstance : MonoBehaviour
         this.ressourceManager = ressourceManager; 
     }
 
-    public bool CheckCompletion()
+    public bool CheckCompletion(RessourceManager ressourceManager)
     {
+        this.ressourceManager = ressourceManager; 
+        if (ressourceManager == null)
+        {
+            Debug.LogError("RessourceManager non initialisé. Impossible de vérifier l'achèvement de l'objectif.");
+            return false;
+        }
+
+        // Vérifie si l'objectif est déjà complété
         if (isCompleted) return true;
 
+        // Vérifie si la méthode de validation existe pour le type d'objectif
         if (validationMethods.TryGetValue(objectiveType, out var validationMethod))
-        {isCompleted = validationMethod.Invoke(); }
-        return isCompleted;
-    }
+        {
+            isCompleted = validationMethod.Invoke();
+        }
 
-    private bool CheckResourceCollection()
-    {
-        if (ressourceManager.wood >= target)
-        { isCompleted = true; }
         return isCompleted;
     }
+    
+
 
     private bool CheckHouseBuildings()
     {
@@ -62,25 +79,10 @@ public class ObjectiveInstance : MonoBehaviour
         return isCompleted;
     }
 
-    private bool CheckPopulation()
-    {
-        int totalPopulation = 0;
-        foreach (var house in ressourceManager.housesList)
-        {
-            var buildingInstance = house.GetComponent<BuildingInstance>();
-            totalPopulation += buildingInstance.currentPopulation;
-        }
-
-        if (totalPopulation >= target)
-        {
-            isCompleted = true;
-        }
-        return isCompleted;
-    }
-
     private bool CheckBerryFarms()
     {
         progress = ressourceManager.berryFarmsList.Length;
+
 
         if (progress >= target)
         {
@@ -91,10 +93,98 @@ public class ObjectiveInstance : MonoBehaviour
 
     private bool CheckWoodCutter()
     {
-        if (ressourceManager.woodCuttersList.Length >= target)
+		progress = ressourceManager.woodCuttersList.Length;
+        if ( progress >= target)
         {
             isCompleted = true;
         }
         return isCompleted;
     }
+
+
+
+private bool CheckBuildingMarketPlace()
+{
+	
+    if (ressourceManager.marketPlace.Length >= target)
+    {
+        isCompleted = true;
+    }
+    return isCompleted;
+}
+
+private bool CheckBuildingWoodCutters()
+{
+    if (ressourceManager.woodCuttersList.Length >= target)
+    {
+        isCompleted = true;
+    }
+    return isCompleted;
+}
+
+private bool CheckBuildingInventorys()
+{
+    if (ressourceManager.inventoriesList.Length >= target)
+    {
+        isCompleted = true;
+    }
+    return isCompleted;
+}
+
+private bool CheckBuildingHouses()
+{
+    if (ressourceManager.housesList.Length >= target)
+    {
+        isCompleted = true;
+    }
+    return isCompleted;
+}
+
+private bool CheckBuildingStoneQuarry()
+{
+    if (ressourceManager.stoneQuarriesList.Length >= target)
+    {
+        isCompleted = true;
+    }
+    return isCompleted;
+}
+
+private bool CheckBuildingBerryFarms()
+{
+    if (ressourceManager.berryFarmsList.Length >= target)
+    {
+        isCompleted = true;
+    }
+    return isCompleted;
+}
+
+private bool CheckBuildingFisheries()
+{
+    if (ressourceManager.fisheriesList.Length >= target)
+    {
+        isCompleted = true;
+    }
+    return isCompleted;
+}
+
+private bool CheckBuildingForge()
+{
+    if (ressourceManager.forgesList.Length >= target)
+    {
+        isCompleted = true;
+    }
+    return isCompleted;
+}
+
+private bool CheckBuildingWell()
+{
+    if (ressourceManager.windMillsList.Length >= target)
+    {
+        isCompleted = true;
+    }
+    return isCompleted;
+}
+	
+
+ 
 }
