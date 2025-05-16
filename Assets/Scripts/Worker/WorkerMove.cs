@@ -160,13 +160,13 @@ namespace Worker
             infoTiles = FindObjectOfType<infoTiles>();
         }
         
-        public void Update()
-        {
-            foreach (var worker in workerManager.GetWorkers())
-            {
-                MoveWorker(worker);
-            }
-        }
+        // public void Update()
+        // {
+        //     foreach (var worker in workerManager.GetWorkers())
+        //     {
+        //         MoveWorker(worker);
+        //     }
+        // }
         
         private void MoveWorker(WorkerInstance worker)
         {
@@ -177,9 +177,9 @@ namespace Worker
                 worker.transform.position = worker.targetPosition;
                 if (worker.state == WorkerState.Idle)
                 {
-                    Vector3 randomTarget = GetRandomTarget();
-                    worker.targetPosition = randomTarget;
-                    worker.state = WorkerState.Idle;
+                    // Vector3 randomTarget = GetRandomTarget();
+                    // worker.targetPosition = randomTarget;
+                    // worker.state = WorkerState.Idle;
                 }
                 
                 if (worker.state == WorkerState.Moving)

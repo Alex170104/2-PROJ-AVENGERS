@@ -7,6 +7,7 @@ using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
 using Worker;
 using System.Linq;
+using UnityEngine.AI;
 
 public class SpawnWorkers : MonoBehaviour
 {
@@ -64,7 +65,7 @@ public class SpawnWorkers : MonoBehaviour
                         
                         worker.OnArrivalAction = (w) =>
                         {
-                            w.state = WorkerState.Idle;
+                            //w.state = WorkerState.Idle;
                         };
                     }
                     
@@ -128,6 +129,8 @@ public class SpawnWorkers : MonoBehaviour
             GameObject newWorker = Instantiate(workerPrefab, spawnPosition, Quaternion.identity, parent);
             WorkerInstance instance = newWorker.GetComponent<WorkerInstance>();
 
+            NavMeshAgent agent = newWorker.AddComponent<NavMeshAgent>();
+            
             if (nameData != null)
             {
                 string randomName = nameData.GetRandomName();
