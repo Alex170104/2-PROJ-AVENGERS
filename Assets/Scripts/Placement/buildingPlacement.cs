@@ -270,12 +270,11 @@ public class buildingPlacement : MonoBehaviour
             }
             
             buildingManager.AddBuilding(instance);
+            buildingManager.TakeResources(instance);
             
             addGameObject(buildingData, grid, gridPosition);
             
             Debug.Log(instance.building.type);
-            
-            
         }
         else
         {
