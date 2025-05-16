@@ -114,7 +114,7 @@ namespace Scripts
                     Debug.LogError($"Type d'élément naturel '{elementData.Type}' non pris en charge pour la destruction !");
                     break;
             }
-            Destroy(gameObject);
+            // Destroy(gameObject);
         }
     }
 }

@@ -29,6 +29,28 @@ public class BuildingManager : MonoBehaviour
         buildings.Add(buildingInstance);
     }
     
+    public void TakeResources(BuildingInstance instance)
+    {
+        foreach (var b in buildings)
+        {
+            if (b.building.type != BuildingType.Inventory && b.building.type != BuildingType.MarketPlace)
+            {
+                // Collecter les clés à modifier
+                var keysToModify = new List<ResourceType>(b.InventoryStorage.Keys);
+
+                foreach (var resourceKey in keysToModify)
+                {
+                    int resourceValue = b.InventoryStorage[resourceKey];
+                    if (resourceValue > 0)
+                    {
+                        b.InventoryStorage[resourceKey] -= resourceValue;
+                        instance.InventoryStorage[resourceKey] += resourceValue;
+                    }
+                }
+            }
+        }
+    }
+    
     public void AddXP(BuildingInstance buildingInstance, int amount)
     {
         buildingInstance.currentXP += amount;

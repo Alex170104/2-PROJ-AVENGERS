@@ -221,14 +221,13 @@ public class buildingPlacement : MonoBehaviour
             }
             
             buildingManager.AddBuilding(instance);
+            buildingManager.TakeResources(instance);
             
             addGameObject(buildingData, grid, gridPosition);
             addTilemap(buildingData, grid, gridPosition, instance);
             //buildBuilding.CompleteBuildingConstruction(instance);
             
             Debug.Log(instance.building.type);
-            
-            
         }
         else
         {

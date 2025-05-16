@@ -103,14 +103,14 @@ namespace Scripts
 
         [Header("In Construction")] private Dictionary<BuildingType, Action> buildingTypeInitializers;
 
-        private void Start()
-        {
-            foreach (ResourceType resource in Enum.GetValues(typeof(ResourceType)))
-            {
-                InventoryStorage[resource] = 0;
-                // ResourcesRequiredForConstruction[resource] = 0;
-            }
-        }
+        // private void Start()
+        // {
+        //     foreach (ResourceType resource in Enum.GetValues(typeof(ResourceType)))
+        //     {
+        //         InventoryStorage[resource] = 0;
+        //         // ResourcesRequiredForConstruction[resource] = 0;
+        //     }
+        // }
 
         private void Awake()
         {
@@ -145,6 +145,11 @@ namespace Scripts
             workerStoneQuarryRequired = buildingData.workerStoneQuarryRequired;
             workerFarmBerryRequired = buildingData.workerFarmBerryRequired;
             workerForgeRequired = buildingData.workerForgingRequired;
+            
+            foreach (ResourceType resource in Enum.GetValues(typeof(ResourceType)))
+            {
+                InventoryStorage[resource] = 0;
+            }
 
             // Initialisation spécifique au type de bâtiment
             switch (buildingData.type)
@@ -155,7 +160,6 @@ namespace Scripts
 
                 case BuildingType.StoneQuarry:
                     maxStoneStorage = buildingData.maxStoneStorage;
-
                     break;
 
                 case BuildingType.Inventory:
@@ -194,7 +198,6 @@ namespace Scripts
             InventoryStorage[resourceType] += amount;
         }
 
-
         public void AddTool(ToolType toolType, int amount)
         {
             if (!ToolStorage.ContainsKey(toolType))
@@ -212,18 +215,6 @@ namespace Scripts
         {
             isUnderConstruction = false;
             return isUnderConstruction;
-        }
-        
-        public void ActivateJob()
-        {
-            var jobBehaviour = GetComponent<IJobBehaviour>();
-            if (jobBehaviour != null)
-            {
-                foreach (var worker in assignedWorkers)
-                {
-                    jobBehaviour.HandleJob(worker);
-                }
-            }
         }
     }
 }

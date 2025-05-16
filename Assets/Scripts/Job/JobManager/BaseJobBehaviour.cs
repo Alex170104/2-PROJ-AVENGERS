@@ -11,11 +11,11 @@ public abstract class BaseJobBehaviour : MonoBehaviour, IJobBehaviour
 {
     protected abstract NaturalElementType TargetResourceType { get; }
     protected abstract ResourceType HarvestedResourceType { get; }
-    private NaturalElementInstance naturalElementInstance;
     protected abstract int GetResourceYield(NaturalElementInstance instance);
 
     protected NaturalElementManager naturalElementManager;
     protected BuildingManager buildingManager;
+    protected NaturalElementInstance naturalElementInstance;
     
     private Dictionary<WorkerInstance, bool> workerStates = new Dictionary<WorkerInstance, bool>();
     private Dictionary<NaturalElementInstance, bool> resourceLocks = new Dictionary<NaturalElementInstance, bool>();
@@ -26,6 +26,12 @@ public abstract class BaseJobBehaviour : MonoBehaviour, IJobBehaviour
     {
         naturalElementManager = FindObjectOfType<NaturalElementManager>();
         buildingManager = FindObjectOfType<BuildingManager>();
+        naturalElementInstance = FindObjectOfType<NaturalElementInstance>();
+    }
+    
+    private bool IsValidResource(NaturalElementInstance e)
+    {
+        return e != null && e.naturalElement != null && e.transform != null && e.positions != null && e.positions.Count > 0;
     }
 
     public void HandleJob(WorkerInstance worker)
@@ -40,10 +46,10 @@ public abstract class BaseJobBehaviour : MonoBehaviour, IJobBehaviour
         if (workerStates[worker]) return;
 
         var resources = naturalElementManager.naturalElements
+            .Where(e => IsValidResource(e))
             .Where(e => e.naturalElement.Type == TargetResourceType &&
-                        Vector3.Distance(worker.assignedBuilding.positions[0], e.transform.position) <= 10f && 
+                        Vector3.Distance(worker.assignedBuilding.positions[0], e.transform.position) <= 10f &&
                         (!resourceLocks.ContainsKey(e) || !resourceLocks[e]))
-                        
             .ToList();
 
         if (resources.Count == 0)
@@ -61,6 +67,7 @@ public abstract class BaseJobBehaviour : MonoBehaviour, IJobBehaviour
     protected virtual IEnumerator JobCycle(WorkerInstance worker, NaturalElementInstance resource)
     {
         workerStates[worker] = true;
+        yield return new WaitForSeconds(worker.stayDuration);
 
         // Aller au resource
         worker.target = resource.transform;
@@ -79,15 +86,39 @@ public abstract class BaseJobBehaviour : MonoBehaviour, IJobBehaviour
     {
         yield return new WaitForSeconds(worker.stayDuration);
 
-        int yield = GetResourceYield(resource);
-        worker.resourceStorage[HarvestedResourceType] += yield;
-        naturalElementInstance.DestroyNaturalElement(resource.positions[0], resource.naturalElement);
-        
+        if (resource == null || resource.naturalElement == null || resource.positions == null || resource.positions.Count == 0)
+        {
+            Debug.LogError("Resource or its properties are null or destroyed.");
+            if (resourceLocks.ContainsKey(resource))
+            {
+                resourceLocks.Remove(resource);
+            }
+            workerStates[worker] = false;
+            yield break;
+        }
 
-        // Aller au bâtiment d’inventaire
+        int yieldAmount = GetResourceYield(resource);
+        worker.resourceStorage[HarvestedResourceType] += yieldAmount;
+
+        if (resourceLocks.ContainsKey(resource))
+        {
+            resourceLocks.Remove(resource);
+        }
+
+        // Sauvegarder les infos AVANT destruction
+        var gridPos = resource.positions[0];
+        var elementData = resource.naturalElement;
+        var resourceGO = resource.gameObject;
+
+        // Effectuer la destruction (tiles + visuel)
+        naturalElementInstance.DestroyNaturalElement(gridPos, elementData);
+        Destroy(resourceGO); // On détruit maintenant, car plus rien ne dépend de l'objet
+
+        // Trouver le bâtiment d'inventaire
         var inventory = buildingManager.buildings
             .FirstOrDefault(b => b.building.type == BuildingType.Inventory) ?? worker.assignedBuilding;
 
+        // Aller déposer
         worker.target = inventory.transform;
         worker.isArrived = false;
 
@@ -98,11 +129,10 @@ public abstract class BaseJobBehaviour : MonoBehaviour, IJobBehaviour
             w.resourceStorage[HarvestedResourceType] = 0;
 
             workerStates[w] = false;
-            
-            // resourceLocks[resource] = false;
 
             // Redémarre le cycle
             HandleJob(w);
         };
     }
+
 }
