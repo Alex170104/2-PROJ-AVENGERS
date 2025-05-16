@@ -8,6 +8,9 @@ namespace Scripts
     {
         public override void OnInspectorGUI()
         {
+            
+            // DrawDefaultInspector();
+            
             WorkerInstance workerInstance = (WorkerInstance)target;
                 
             // workerInstance.worker.Type = (BuildingType)EditorGUILayout.EnumPopup("Building Type", buildingInstance.building.Type);
@@ -31,7 +34,7 @@ namespace Scripts
             {
                 EditorGUILayout.LabelField(resource.Key.ToString(), resource.Value.ToString());
             }
-
+            
             EditorGUILayout.IntField(workerInstance.maxCapacityResource);
             
             
@@ -40,7 +43,8 @@ namespace Scripts
             
             EditorGUILayout.LabelField("Assigned Building", EditorStyles.boldLabel);
             workerInstance.assignedBuilding = (BuildingInstance)EditorGUILayout.ObjectField("Assigned Building Job", workerInstance.assignedBuilding, typeof(BuildingInstance), true);
-            workerInstance.targetPosition = EditorGUILayout.Vector3Field("Target Position", workerInstance.targetPosition);
+            
+            workerInstance.target = (Transform)EditorGUILayout.ObjectField("Target", workerInstance.target, typeof(Transform), true);
             
             EditorGUILayout.LabelField("Job", EditorStyles.boldLabel);
             workerInstance.job = (BuildingInstance)EditorGUILayout.ObjectField("Job", workerInstance.job, typeof(BuildingInstance), true);
