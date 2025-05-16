@@ -52,6 +52,7 @@ namespace Scripts
         public Action<WorkerInstance> OnArrivalAction;
         public NaturalElementInstance currentNaturalElementTarget;
         public BuildingInstance currentBuildingTarget;
+        public bool isArrived;
         
         public Vector3 targetPosition;
         public float moveSpeed;
@@ -69,6 +70,7 @@ namespace Scripts
             agent.obstacleAvoidanceType = ObstacleAvoidanceType.NoObstacleAvoidance;
             agent.updateRotation = false;
             agent.updateUpAxis = false;
+            agent.stoppingDistance = 1f;
         }
         
         private void Awake()
@@ -100,6 +102,8 @@ namespace Scripts
             speed = workerdata.speed;
             moveSpeed = speed * 2;
             isBusy = false;
+            isArrived = false;
+            
             
             position = gridPosition;
             assignedHouse = house;
@@ -115,7 +119,30 @@ namespace Scripts
 
         public void Update()
         {
-            agent.SetDestination(target.position);
+            if (target != null)
+            {
+                agent.SetDestination(target.position);
+        
+                // Vérifie si le worker est arrivé
+                if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
+                {
+                    if (!isArrived)
+                    {
+                        isArrived = true;
+                        state = WorkerState.Idle; // ou autre état selon ton système
+
+                        // Exécute une action à l’arrivée s’il y en a une
+                        OnArrivalAction?.Invoke(this);
+                    }
+                }
+                else
+                {
+                    isArrived = false;
+                }
+            }
         }
+
+        
+        
     }
 }

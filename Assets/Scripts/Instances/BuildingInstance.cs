@@ -17,8 +17,6 @@ namespace Scripts
         public bool isActive;
         private SpriteRenderer spriteRenderer;
 
-
-
         [Header("Leveling Settings")] public int level;
         public int currentXP;
         public int xpToNextLevel;
@@ -215,6 +213,17 @@ namespace Scripts
             isUnderConstruction = false;
             return isUnderConstruction;
         }
-    
-}
+        
+        public void ActivateJob()
+        {
+            var jobBehaviour = GetComponent<IJobBehaviour>();
+            if (jobBehaviour != null)
+            {
+                foreach (var worker in assignedWorkers)
+                {
+                    jobBehaviour.HandleJob(worker);
+                }
+            }
+        }
+    }
 }

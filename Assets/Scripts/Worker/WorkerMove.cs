@@ -175,12 +175,12 @@ namespace Worker
             if (HasArrived(worker.transform.position, worker.targetPosition))
             {
                 worker.transform.position = worker.targetPosition;
-                if (worker.state == WorkerState.Idle)
-                {
-                    // Vector3 randomTarget = GetRandomTarget();
-                    // worker.targetPosition = randomTarget;
-                    // worker.state = WorkerState.Idle;
-                }
+                // if (worker.state == WorkerState.Idle)
+                // {
+                //     // Vector3 randomTarget = GetRandomTarget();
+                //     // worker.targetPosition = randomTarget;
+                //     // worker.state = WorkerState.Idle;
+                // }
                 
                 if (worker.state == WorkerState.Moving)
                 {
