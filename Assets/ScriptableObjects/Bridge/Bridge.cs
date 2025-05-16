@@ -1,13 +1,13 @@
-﻿using System;
-using NavMeshPlus.Components;
+﻿using NavMeshPlus.Components;
 using UnityEngine;
-using UnityEngine.AI;
 using UnityEngine.Tilemaps;
 
 public class Bridge : MonoBehaviour
 {
-    [SerializeField] private int posX;
-    [SerializeField] private int posY;
+    [SerializeField] private int bridge1PosX;
+    [SerializeField] private int bridge1PosY;
+    [SerializeField] private int bridge2PosX;
+    [SerializeField] private int bridge2PosY;
     
     [SerializeField] private Tilemap walkable;
     [SerializeField] private Tilemap surfaceBelow;
@@ -29,13 +29,19 @@ public class Bridge : MonoBehaviour
     {
         navMesh = FindFirstObjectByType<NavMeshSurface>();
     }
+    
+    private void Start()
+    {
+        ConstructBridge1();
+        //ConstructBridge2();
+    }
 
     public void ConstructBridge1()
     {
-        surfaceBelow.SetTile(new Vector3Int(posX+10, posY-1, 0), footBridge);
-        surfaceBelow.SetTile(new Vector3Int(posX+10, posY, 0), footBridgeUp);
-        surfaceBelow.SetTile(new Vector3Int(posX+12, posY-1, 0), footBridge);
-        surfaceBelow.SetTile(new Vector3Int(posX+12, posY, 0), footBridgeUp);
+        surfaceBelow.SetTile(new Vector3Int(bridge1PosX+10, bridge1PosY-1, 0), footBridge);
+        surfaceBelow.SetTile(new Vector3Int(bridge1PosX+10, bridge1PosY, 0), footBridgeUp);
+        surfaceBelow.SetTile(new Vector3Int(bridge1PosX+12, bridge1PosY-1, 0), footBridge);
+        surfaceBelow.SetTile(new Vector3Int(bridge1PosX+12, bridge1PosY, 0), footBridgeUp);
         
         for (int i = 0; i < 23; i++)
         {
@@ -43,27 +49,40 @@ public class Bridge : MonoBehaviour
             {
                 if (j == 0 || j == 3)
                 {
-                    surfaceTop.SetTile(new Vector3Int(posX+i, posY+j, 0), barrier);
+                    surfaceTop.SetTile(new Vector3Int(bridge1PosX+i, bridge1PosY+j, 0), barrier);
                     if (j == 0)
                     {
-                        surface.SetTile(new Vector3Int(posX+i, posY+j, 0), bridgeEdge);
+                        surface.SetTile(new Vector3Int(bridge1PosX+i, bridge1PosY+j, 0), bridgeEdge);
                     }
                     else
                     {
-                        surface.SetTile(new Vector3Int(posX+i, posY+j, 0), bridgeEdge);
-                        surface.SetTransformMatrix(new Vector3Int(posX+i, posY+j, 0), Matrix4x4.Rotate(Quaternion.Euler(180, 0, 0)));
+                        surface.SetTile(new Vector3Int(bridge1PosX+i, bridge1PosY+j, 0), bridgeEdge);
+                        surface.SetTransformMatrix(new Vector3Int(bridge1PosX+i, bridge1PosY+j, 0), Matrix4x4.Rotate(Quaternion.Euler(180, 0, 0)));
                     }
                 }
                 else
                 {
-                    walkable.SetTile(new Vector3Int(posX+i, posY+j, 0), shadow);
-                    surfaceBelow.SetTile(new Vector3Int(posX+i, posY+j, 0), bridgeBreak);
-                    surface.SetTile(new Vector3Int(posX+i, posY+j, 0), bridgeNotBreak);
+                    walkable.SetTile(new Vector3Int(bridge1PosX+i, bridge1PosY+j, 0), shadow);
+                    surfaceBelow.SetTile(new Vector3Int(bridge1PosX+i, bridge1PosY+j, 0), bridgeBreak);
+                    surface.SetTile(new Vector3Int(bridge1PosX+i, bridge1PosY+j, 0), bridgeNotBreak);
                     if (i > 5 && i < 15)
                     {
-                        falaise.SetTile(new Vector3Int(posX + i, posY + j - 3, 0), shadow);
+                        falaise.SetTile(new Vector3Int(bridge1PosX + i, bridge1PosY + j - 3, 0), shadow);
                     }
                 }
+            }
+        }
+        
+        navMesh.BuildNavMesh();
+    }
+    
+    public void ConstructBridge2()
+    {
+        for (int i = 0; i < 23; i++)
+        {
+            for (int j = 0; j < 4; j++)
+            {
+                
             }
         }
         
