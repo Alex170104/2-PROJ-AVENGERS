@@ -66,6 +66,7 @@ namespace Scripts
                 resourceStorage[resource] = 0;
             }
             agent = GetComponent<NavMeshAgent>();
+            agent.obstacleAvoidanceType = ObstacleAvoidanceType.NoObstacleAvoidance;
             agent.updateRotation = false;
             agent.updateUpAxis = false;
         }
