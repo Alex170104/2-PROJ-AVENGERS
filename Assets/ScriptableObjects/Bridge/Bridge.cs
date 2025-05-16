@@ -16,9 +16,11 @@ public class Bridge : MonoBehaviour
     [SerializeField] private Tilemap falaise;
     
     [SerializeField] private TileBase bridgeBreak;
-    [SerializeField] private TileBase bridgeNotBreak;
+    [SerializeField] private TileBase bridgeNotBreakHorizontal;
+    [SerializeField] private TileBase bridgeNotBreakVertical;
     [SerializeField] private TileBase bridgeEdge;
-    [SerializeField] private TileBase barrier;
+    [SerializeField] private TileBase barrierHorizontal;
+    [SerializeField] private TileBase barrierVertical;
     [SerializeField] private TileBase footBridge;
     [SerializeField] private TileBase footBridgeUp;
     [SerializeField] private TileBase shadow;
@@ -28,12 +30,6 @@ public class Bridge : MonoBehaviour
     private void Awake()
     {
         navMesh = FindFirstObjectByType<NavMeshSurface>();
-    }
-    
-    private void Start()
-    {
-        ConstructBridge1();
-        //ConstructBridge2();
     }
 
     public void ConstructBridge1()
@@ -49,7 +45,7 @@ public class Bridge : MonoBehaviour
             {
                 if (j == 0 || j == 3)
                 {
-                    surfaceTop.SetTile(new Vector3Int(bridge1PosX+i, bridge1PosY+j, 0), barrier);
+                    surfaceTop.SetTile(new Vector3Int(bridge1PosX+i, bridge1PosY+j, 0), barrierHorizontal);
                     if (j == 0)
                     {
                         surface.SetTile(new Vector3Int(bridge1PosX+i, bridge1PosY+j, 0), bridgeEdge);
@@ -57,14 +53,14 @@ public class Bridge : MonoBehaviour
                     else
                     {
                         surface.SetTile(new Vector3Int(bridge1PosX+i, bridge1PosY+j, 0), bridgeEdge);
-                        surface.SetTransformMatrix(new Vector3Int(bridge1PosX+i, bridge1PosY+j, 0), Matrix4x4.Rotate(Quaternion.Euler(180, 0, 0)));
+                        surface.SetTransformMatrix(new Vector3Int(bridge1PosX+i, bridge1PosY+j, 0), Matrix4x4.Rotate(Quaternion.Euler(0, 0, 180)));
                     }
                 }
                 else
                 {
                     walkable.SetTile(new Vector3Int(bridge1PosX+i, bridge1PosY+j, 0), shadow);
                     surfaceBelow.SetTile(new Vector3Int(bridge1PosX+i, bridge1PosY+j, 0), bridgeBreak);
-                    surface.SetTile(new Vector3Int(bridge1PosX+i, bridge1PosY+j, 0), bridgeNotBreak);
+                    surface.SetTile(new Vector3Int(bridge1PosX+i, bridge1PosY+j, 0), bridgeNotBreakHorizontal);
                     if (i > 5 && i < 15)
                     {
                         falaise.SetTile(new Vector3Int(bridge1PosX + i, bridge1PosY + j - 3, 0), shadow);
@@ -78,11 +74,35 @@ public class Bridge : MonoBehaviour
     
     public void ConstructBridge2()
     {
-        for (int i = 0; i < 23; i++)
+        for (int i = 0; i < 19; i++)
         {
             for (int j = 0; j < 4; j++)
             {
-                
+                if (j == 0 || j == 3)
+                {
+                    surfaceTop.SetTile(new Vector3Int(bridge2PosX + j, bridge2PosY + i, 0), barrierVertical);
+                    if (j == 0)
+                    {
+                        surface.SetTile(new Vector3Int(bridge2PosX + j, bridge2PosY + i, 0), bridgeEdge);
+                        surface.SetTransformMatrix(new Vector3Int(bridge2PosX + j, bridge2PosY + i, 0), Matrix4x4.Rotate(Quaternion.Euler(0, 0, -90)));
+                    }
+                    else
+                    {
+                        surface.SetTile(new Vector3Int(bridge2PosX + j, bridge2PosY + i, 0), bridgeEdge);
+                        surface.SetTransformMatrix(new Vector3Int(bridge2PosX + j, bridge2PosY + i, 0), Matrix4x4.Rotate(Quaternion.Euler(0, 0, 90)));
+                    }
+                }
+                else
+                {
+                    walkable.SetTile(new Vector3Int(bridge2PosX + j, bridge2PosY + i, 0), shadow);
+                    surfaceBelow.SetTile(new Vector3Int(bridge2PosX + j, bridge2PosY + i, 0), bridgeBreak);
+                    surfaceBelow.SetTransformMatrix(new Vector3Int(bridge2PosX + j, bridge2PosY + i, 0), Matrix4x4.Rotate(Quaternion.Euler(0, 0, 90)));
+                    surface.SetTile(new Vector3Int(bridge2PosX + j, bridge2PosY + i, 0), bridgeNotBreakVertical);
+                }
+                if (j >= 0 && j <= 1 && i > 0  && i < 18)
+                {
+                    surfaceBelow.SetTile(new Vector3Int(bridge2PosX + j - 1, bridge2PosY + i, 0), shadow);
+                }
             }
         }
         
