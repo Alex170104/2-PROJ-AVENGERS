@@ -11,6 +11,7 @@ namespace Worker
     {
         private WorkerManager workerManager;
         private BuildingManager buildingManager;
+        private BuildingInstance buildingInstance;
         private Building building;
         
         private JobMarketPlace jobMarketPlace;
@@ -18,6 +19,7 @@ namespace Worker
         // private JobStoneQuarry jobStoneQuarry;
         
         private JobHouse jobHouse;
+        
         
         // private HashSet<WorkerInstance> startedRoutines = new HashSet<WorkerInstance>();
 
@@ -36,6 +38,11 @@ namespace Worker
             if (jobWoodCutter == null)
             {
                 jobWoodCutter = FindObjectOfType<JobWoodCutter>();
+            }
+
+            if (buildingInstance == null)
+            {
+                buildingInstance = FindObjectOfType<BuildingInstance>();
             }
             
             // if (jobStoneQuarry == null)
@@ -98,52 +105,12 @@ namespace Worker
                 {
                     worker.job = buildingInstance;
                     worker.assignedBuilding = buildingInstance;
-                    worker.target = buildingInstance.GetComponent<Transform>();                    
+                    worker.target = buildingInstance.transform;                   
                     
-                    if (buildingInstance.building.type == BuildingType.WoodCutter || 
-                        buildingInstance.building.type == BuildingType.StoneQuarry ||
-                        buildingInstance.building.type == BuildingType.FarmBerry ||
-                        buildingInstance.building.type == BuildingType.Forgery ||
-                        buildingInstance.building.type == BuildingType.Well ||
-                        
-                        buildingInstance.building.type == BuildingType.MarketPlace)
-                    {
-                        worker.isWorker = (currentWorkerCount % 2 == 0);
-                        worker.isTransporter = !worker.isWorker;
-                        currentWorkerCount++;
-
-                        if (buildingInstance.building.type == BuildingType.MarketPlace)
-                        {
-                            worker.maxCapacityResource = 1000;
-                        }
-
-                        worker.state = WorkerState.Moving;
-                    }
-                    else
-                    {
-                        worker.isWorker = false;
-                        worker.isTransporter = false;
-                    }
                     buildingInstance.assignedWorkers.Add(worker);
                 }
             }
         }
-        
-        // public void CheckAllWorkersJobs()
-        // {
-        //     foreach (var worker in workerManager.workers)
-        //     {
-        //         // if (worker.job != null)
-        //         // {
-        //         //     HandleWorkerJob(worker);
-        //         // }
-        //         var job = worker.assignedBuilding.GetComponent<IJobBehaviour>();
-        //         if (job != null)
-        //         {
-        //             job.HandleJob(worker);
-        //         }
-        //     }
-        // }
         
         public void CheckAllWorkersJobs()
         {
@@ -173,25 +140,6 @@ namespace Worker
             }
         }
         
-        // public void HandleWorkerJob(WorkerInstance worker)
-        // {
-        //     switch (worker.job.building.type)
-        //     {
-        //         case BuildingType.MarketPlace:
-        //             jobMarketPlace.AssignTaskToWorker(worker);
-        //             break;
-        //         case BuildingType.WoodCutter:
-        //             jobWoodCutter.HandleWoodcutterJob(worker);
-        //             break;
-        //         // case BuildingType.StoneQuarry:
-        //         //     jobStoneQuarry.HandleStoneQuarryJob(worker);
-        //         //     break;
-        //         case BuildingType.FarmBerry:
-        //             HandleFarmerJob(worker);
-        //             break;
-        //     }
-        // }
-        
         private void AssignTemporaryTasksLoop()
         {
             foreach (var worker in workerManager.workers)
@@ -201,12 +149,6 @@ namespace Worker
                     jobHouse.StartWorkerRoutine(worker);
                 }
             }
-        }
-        
-        private void HandleFarmerJob(WorkerInstance worker)
-        {
-            Debug.Log($"Worker {worker.name} effectue le job de Farmer.");
-            // Logique spécifique au Farmer
         }
     }
 }
