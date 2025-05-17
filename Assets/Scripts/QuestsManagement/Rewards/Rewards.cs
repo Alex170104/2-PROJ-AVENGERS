@@ -48,7 +48,8 @@ public class Reward : ScriptableObject
     }
 
     private void ApplyBridgeConstructionReward(RessourceManager ressourceManager, GameObject bridge)
-    {
+    { 
+        Debug.Log("testeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee");
         if (bridge.TryGetComponent<Bridge>(out var bridgeComponent))
         {
             bridgeComponent.ConstructBridge2();
