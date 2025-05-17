@@ -191250,6 +191250,8 @@ MonoBehaviour:
   mineralQuerryData: {fileID: 0}
   windMillData: {fileID: 0}
   henHouseData: {fileID: 0}
+  cowData: {fileID: 0}
+  pigPenData: {fileID: 0}
   naturalElementPrefab: {fileID: 566453334010159534, guid: d2856bb88f34a45419578f21a676ac54, type: 3}
   treeData: {fileID: 11400000, guid: 31e7d047c62778243a2d8ff9e7bf662d, type: 2}
   rockData: {fileID: 11400000, guid: dad41689d7da77f48ade81615f1e9d4f, type: 2}
@@ -226704,11 +226706,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 440928f3aa2c9fe46aaa2d936c4738d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  marketPlace: []
   woodCuttersList: []
   stoneQuarriesList: []
   inventoriesList: []
   housesList: []
   berryFarmsList: []
+  fisheriesList: []
+  forgesList: []
+  MineralQuarry: []
+  windMillsList: []
+  henHousesList: []
+  cowPensList: []
+  pigPensList: []
   wood: 0
   stone: 0
   berry: 0
@@ -227818,6 +227828,74 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab0772563f674c40baa2917a74b546e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1807648364
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1807648366}
+  - component: {fileID: 1807648365}
+  m_Layer: 0
+  m_Name: QuestManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1807648365
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1807648364}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ac9a94c67059ce458c4900386b07b98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  allQuests:
+  - {fileID: 11400000, guid: 6281a6ae7ebf6c349bb0147714cec051, type: 2}
+  - {fileID: 11400000, guid: 10aab83c21844114db3ef499aee097d2, type: 2}
+  - {fileID: 11400000, guid: 11da3065466f34d4a9120578f51d32ec, type: 2}
+  - {fileID: 11400000, guid: 8b85bbd69a3a8354b9d7eb7cb55aa16b, type: 2}
+  - {fileID: 11400000, guid: 98f4ca7ce6bc3824ea617c23cad120d4, type: 2}
+  - {fileID: 11400000, guid: 644fdee49dba2bf4ebf27951300315ff, type: 2}
+  - {fileID: 11400000, guid: d54a597394e1ecd4da661d65e1c352b2, type: 2}
+  - {fileID: 11400000, guid: 733fa1bced93ec34481283ac302dbc07, type: 2}
+  - {fileID: 11400000, guid: e8e0932fd80dc3f4894f1debfb8145be, type: 2}
+  - {fileID: 11400000, guid: ab36794845355094eb6edf63101a4c50, type: 2}
+  - {fileID: 11400000, guid: b97b850f2fae5494d8653e1479f40c8c, type: 2}
+  - {fileID: 11400000, guid: db6c3e3c85d40c148b9e26e4c5961c13, type: 2}
+  - {fileID: 11400000, guid: 7b21894eec1f1d44789a681cf5947b26, type: 2}
+  - {fileID: 11400000, guid: 8f65a2b9f747e1845a1368ee1ef21f39, type: 2}
+  - {fileID: 11400000, guid: 133cfff22f1b6874fae9ceaba4e5b0d5, type: 2}
+  - {fileID: 11400000, guid: 42592c581507cc84ba8b2b7d5764dabd, type: 2}
+  - {fileID: 11400000, guid: 505777abb4e0d404cac366df5da4d59a, type: 2}
+  - {fileID: 11400000, guid: d853aa41bce8b4a47a8075c477693c5b, type: 2}
+  activeQuests: []
+  completedQuests: []
+  objectivePrefab: {fileID: 6599856473645800784, guid: 7d3b1375fd6fc04489bc7561e330e51b, type: 3}
+  ressourceManager: {fileID: 1567662710}
+  bridgeGameObject: {fileID: 771785851}
+--- !u!4 &1807648366
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1807648364}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 45.187218, y: 16.591541, z: 0.018503731}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1813617063
 GameObject:
   m_ObjectHideFlags: 0
@@ -923302,3 +923380,4 @@ SceneRoots:
   - {fileID: 497239589}
   - {fileID: 1309759059}
   - {fileID: 771785853}
+  - {fileID: 1807648366}

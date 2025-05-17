@@ -11,6 +11,7 @@ public class QuestManager : MonoBehaviour
     public GameObject objectivePrefab;
 
     [SerializeField]private RessourceManager ressourceManager;
+    [SerializeField] private GameObject bridgeGameObject;
 
     private void Start()    
     {
@@ -117,7 +118,7 @@ public class QuestManager : MonoBehaviour
             {
                 completedQuests.Add(quest);
                 Debug.Log($"Quête '{quest.questName}' complétée !");
-                quest.ApplyRewards(ressourceManager);
+                quest.ApplyRewards(ressourceManager, bridgeGameObject);
             }
         }
 
