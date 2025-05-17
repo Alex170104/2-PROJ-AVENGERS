@@ -52,7 +52,7 @@ public class Reward : ScriptableObject
         Debug.Log("testeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee");
         if (bridge.TryGetComponent<Bridge>(out var bridgeComponent))
         {
-            bridgeComponent.ConstructBridge2();
+            bridgeComponent.ConstructBridge1();
             Debug.Log("Construction du pont 1 terminée !");
         }
         else
