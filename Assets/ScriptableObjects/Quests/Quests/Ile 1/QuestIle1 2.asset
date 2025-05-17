@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32bd0c924528d6f489965177a345ea83, type: 3}
+  m_Name: QuestIle1 2
+  m_EditorClassIdentifier: 
+  questName: Nouveau logement
+  description: 'Construire 3 maisons '
+  age: 0
+  questType: 
+  objectives:
+  - {fileID: 11400000, guid: dfa39760e9f87ff41a66c2d892d9ce23, type: 2}
+  prerequisites:
+  - {fileID: 11400000, guid: 6281a6ae7ebf6c349bb0147714cec051, type: 2}
+  requiredLevel: 0
+  questReward: 0
+  questRewardType: 0

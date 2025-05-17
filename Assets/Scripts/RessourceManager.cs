@@ -5,12 +5,20 @@ using UnityEngine;
 
 public class RessourceManager : MonoBehaviour
 {
-
+    public GameObject[] marketPlace;
     public GameObject[] woodCuttersList;
     public GameObject[] stoneQuarriesList;
     public GameObject[] inventoriesList;
     public GameObject[] housesList;
-    public GameObject[] berryFarmsList; 
+    public GameObject[] berryFarmsList;
+    public GameObject[] fisheriesList;
+    public GameObject[] forgesList;
+    public GameObject[] MineralQuarry;
+    public GameObject[] windMillsList;
+    public GameObject[] henHousesList;
+    public GameObject[] cowPensList;
+    public GameObject[] pigPensList;
+
     public int wood;
     public int stone;
     public int berry;
@@ -19,39 +27,38 @@ public class RessourceManager : MonoBehaviour
     {
         wood = getTotalWood();
         stone = getTotalStone();
-        EventManager.TriggerResourceChanged(); 
+        EventManager.TriggerResourceChanged();
     }
 
     public int getNbInventory()
     {
         return inventoriesList.Length;
     }
-    public int getTotalWood(){
+
+    public int getTotalWood()
+    {
         int totalWood = 0;
-        foreach (GameObject building in woodCuttersList)
-        {
-            BuildingInstance buildingInstance = building.GetComponent<BuildingInstance>();
-            totalWood += buildingInstance.InventoryStorage[ResourceType.Wood];
-        }
         return totalWood;
+    }
+
+    public int getTotalWoodCutter()
+    {
+        return woodCuttersList.Length;
     }
 
     public int getTotalWoodStorage()
     {
-        
         int totalWood = 0;
         foreach (GameObject building in woodCuttersList)
         {
             BuildingInstance buildingInstance = building.GetComponent<BuildingInstance>();
             totalWood += buildingInstance.maxWoodStorage;
         }
-
         return totalWood;
     }
-    
+
     public int getTotalStone()
     {
-        
         int totalStone = 0;
         foreach (GameObject building in stoneQuarriesList)
         {
@@ -60,9 +67,9 @@ public class RessourceManager : MonoBehaviour
         }
         return totalStone;
     }
+
     public int getTotalStoneStore()
     {
-        
         int totalStone = 0;
         foreach (GameObject building in stoneQuarriesList)
         {
@@ -71,7 +78,4 @@ public class RessourceManager : MonoBehaviour
         }
         return totalStone;
     }
-    
-    
-
 }

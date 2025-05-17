@@ -28,6 +28,7 @@ public class buildingPlacement : MonoBehaviour
     private MarketPlacePlacer marketPlacePlacer;
     private HousePlacer housePlacer;
     private WoodCutterPlacer woodCutterPlacer;
+    private StoneQuarryPlacer stoneQuarryPlacer;
     private FarmBerryPlacer farmBerryPlacer;
     private WellPlacer wellPlacer;
     private FishingHutPlacer fishingHutPlacer;
@@ -70,89 +71,137 @@ public class buildingPlacement : MonoBehaviour
         _ressourceManager = FindObjectOfType<RessourceManager>();
         _icones = FindObjectOfType<icones>();
         buildingManager = FindObjectOfType<BuildingManager>();
-        
+
         marketPlacePlacer = new MarketPlacePlacer(surfaceBelow, surface, surfaceTop);
         housePlacer = new HousePlacer(surfaceBelow, surface, surfaceTop);
         woodCutterPlacer = new WoodCutterPlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
+        stoneQuarryPlacer = new StoneQuarryPlacer(surfaceBelow, surface, surfaceTop);
+
         farmBerryPlacer = new FarmBerryPlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
-        
-        wellPlacer = new WellPlacer(surfaceBelow,surface, surfaceTop);
-        forgeryPlacer = new ForgeryPlacer(surface, surfaceBelow,surfaceTop, surfaceTop2);
+
+        wellPlacer = new WellPlacer(surfaceBelow, surface, surfaceTop);
+        forgeryPlacer = new ForgeryPlacer(surface, surfaceBelow, surfaceTop, surfaceTop2);
         inConstructionPlacer = new inConstructionPlacer(surfaceBelow, surface, surfaceTop);
         mineralQuerryPlacer = new MineralQuerryPlacer(surfaceBelow, surface, surfaceTop);
-        windMillPlacer = new WindMillPlacer(surfaceBelow, surface, surfaceTop);
-        HenHousePlacer = new HenHousePlacer(surfaceBelow, surface, surfaceTop);
+        windMillPlacer = new WindMillPlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
+        HenHousePlacer = new HenHousePlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
         CowPenPlacer = new CowPenPlacer(surfaceBelow, surface, surfaceTop);
         PigPenPlacer = new PigPenPlacer(surfaceBelow, surface, surfaceTop);
-        
+
 
         buildingTypeActions = new Dictionary<BuildingType, Action<Tilemap, Vector3Int, Building>>
         {
             {
                 BuildingType.MarketPlace,
-                (grid, gridPosition, buildingData) => marketPlacePlacer.PlaceMarketPlace(gridPosition, buildingData.marketPlaceSprite)
+                (grid, gridPosition, buildingData) =>
+                {
+                    marketPlacePlacer.PlaceMarketPlace(gridPosition, buildingData.marketPlaceSprite);
+                    AddBuildingToRessourceManager(ref _ressourceManager.marketPlace, buildingPrefab);
+                }
             },
             {
                 BuildingType.House,
-                (grid, gridPosition, buildingData) => housePlacer.PlaceHouse(gridPosition, buildingData.houseSprite)
+                (grid, gridPosition, buildingData) =>
+                {
+                    housePlacer.PlaceHouse(gridPosition, buildingData.houseSprite);
+                    AddBuildingToRessourceManager(ref _ressourceManager.housesList, buildingPrefab);
+                }
             },
             {
                 BuildingType.WoodCutter,
-                (grid, gridPosition, buildingData) => woodCutterPlacer.PlaceWoodCutter(gridPosition, buildingData.woodCutterSprite)
+                (grid, gridPosition, buildingData) =>
+                {
+                    woodCutterPlacer.PlaceWoodCutter(gridPosition, buildingData.woodCutterSprite);
+                    AddBuildingToRessourceManager(ref _ressourceManager.woodCuttersList, buildingPrefab);
+                }
             },
             {
                 BuildingType.FarmBerry,
-                (grid, gridPosition, buildingData) => farmBerryPlacer.PlaceFarmBerry(gridPosition, buildingData.berryFarmSprite)
+                (grid, gridPosition, buildingData) =>
+                {
+                    farmBerryPlacer.PlaceFarmBerry(gridPosition, buildingData.berryFarmSprite);
+                    AddBuildingToRessourceManager(ref _ressourceManager.berryFarmsList, buildingPrefab);
+                }
             },
             {
                 BuildingType.StoneQuarry,
-                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.stoneQuarrySprite)
+                (grid, gridPosition, buildingData) =>
+                {
+                    stoneQuarryPlacer.PlaceStoneQuarry(gridPosition, buildingData.stoneQuarrySprite);
+                    AddBuildingToRessourceManager(ref _ressourceManager.stoneQuarriesList, buildingPrefab);
+                }
             },
             {
                 BuildingType.Inventory,
-                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.inventorySprite)
-            },
-            {
-                BuildingType.Campfire,
-                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.campfireSprite)
-            },
-            {
-                BuildingType.Well,
-                (grid, gridPosition, buildingData) => wellPlacer.PlaceWell(gridPosition, buildingData.wellSprite)
+                (grid, gridPosition, buildingData) =>
+                {
+                    AddTile(grid, gridPosition, buildingData.inventorySprite);
+                    AddBuildingToRessourceManager(ref _ressourceManager.inventoriesList, buildingPrefab);
+                }
             },
             {
                 BuildingType.FishingHut,
-                (grid, gridPosition, buildingData) => fishingHutPlacer.PlaceFishingHut(gridPosition, buildingData.wellSprite)
+                (grid, gridPosition, buildingData) =>
+                {
+                    fishingHutPlacer.PlaceFishingHut(gridPosition, buildingData.wellSprite);
+                    AddBuildingToRessourceManager(ref _ressourceManager.fisheriesList, buildingPrefab);
+                }
             },
             {
                 BuildingType.Forgery,
-                (grid, gridPosition, buildingData) => forgeryPlacer.PlaceForgery(gridPosition, buildingData.forgingSprite)
-            },
-            {
-                BuildingType.inConstruction,
-                (grid, gridPosition, buildingData) => inConstructionPlacer.PlaceInConstruction(gridPosition, buildingData.inConstructionSprite)
+                (grid, gridPosition, buildingData) =>
+                {
+                    forgeryPlacer.PlaceForgery(gridPosition, buildingData.forgingSprite);
+                    AddBuildingToRessourceManager(ref _ressourceManager.forgesList, buildingPrefab);
+                }
             },
             {
                 BuildingType.MineralQuerry,
-                (grid, gridPosition, buildingData) => mineralQuerryPlacer.PlaceMineralQuerry(gridPosition, buildingData.mineralQuarrySprite)
+                (grid, gridPosition, buildingData) =>
+                {
+                    mineralQuerryPlacer.PlaceMineralQuerry(gridPosition, buildingData.mineralQuarrySprite);
+                    AddBuildingToRessourceManager(ref _ressourceManager.MineralQuarry, buildingPrefab);
+                }
             },
             {
                 BuildingType.WindMill,
-                (grid, gridPosition, buildingData) => windMillPlacer.PlaceWindMill(gridPosition, buildingData.windMillSprite)
+                (grid, gridPosition, buildingData) =>
+                {
+                    windMillPlacer.PlaceWindMill(gridPosition, buildingData.windMillSprite);
+                    AddBuildingToRessourceManager(ref _ressourceManager.windMillsList, buildingPrefab);
+                }
             },
             {
                 BuildingType.HenHouse,
-                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.henHouseSprite)
+                (grid, gridPosition, buildingData) =>
+                {
+                    HenHousePlacer.PlaceHenHouse(gridPosition, buildingData.henHouseSprite);
+                    AddBuildingToRessourceManager(ref _ressourceManager.henHousesList, buildingPrefab);
+                }
             },
             {
                 BuildingType.CowPen,
-                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.cowPenSprite)
+                (grid, gridPosition, buildingData) =>
+                {
+                    CowPenPlacer.PlaceCowPen(gridPosition, buildingData.cowPenSprite);
+                    AddBuildingToRessourceManager(ref _ressourceManager.cowPensList, buildingPrefab);
+                }
             },
             {
                 BuildingType.PigPen,
-                (grid, gridPosition, buildingData) => AddTile(grid, gridPosition, buildingData.pigPenSprite)
+                (grid, gridPosition, buildingData) =>
+                {
+                    PigPenPlacer.PlacePigPen(gridPosition, buildingData.pigPenSprite);
+                    AddBuildingToRessourceManager(ref _ressourceManager.pigPensList, buildingPrefab);
+                }
             }
         };
+    }
+
+    private void AddBuildingToRessourceManager(ref GameObject[] buildingList, GameObject building)
+    {
+         Array.Resize(ref buildingList, buildingList.Length + 1);
+         buildingList[^1] = building;
     }
     
     
@@ -229,8 +278,6 @@ public class buildingPlacement : MonoBehaviour
             }
             
             addGameObject(buildingData, grid, gridPosition);
-            addTilemap(buildingData, grid, gridPosition, instance);
-            //buildBuilding.CompleteBuildingConstruction(instance);
             
             Debug.Log(instance.building.type);
         }

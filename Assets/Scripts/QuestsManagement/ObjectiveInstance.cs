@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Scripts;
+using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
 
 public class ObjectiveInstance : MonoBehaviour
@@ -11,90 +12,124 @@ public class ObjectiveInstance : MonoBehaviour
     public int progress;
     public int target;
 
-    private RessourceManager ressourceManager; 
+    private RessourceManager ressourceManager;
     private Dictionary<ObjectiveType, Func<bool>> validationMethods;
-    
-    // Afin de créer un nouvelle objectif il suffit de créer la fonction correspondante tout en bas (attention à bien les ranger)
-    // Ensuite ajouter la fonction dans le dictionnaire de validationMethods dans la fonction Awake
-    // et enfin ajouter le type d'objectif dans l'enum ObjectiveType
-    // et dans le scriptableObject Objective
-    // Et voilà
 
     private void Awake()
     {
         isCompleted = false;
         progress = 0;
+
         validationMethods = new Dictionary<ObjectiveType, Func<bool>>
         {
-            { ObjectiveType.CollectResources, CheckResourceCollection },
-            { ObjectiveType.BuildHouses, CheckHouseBuildings },
-            { ObjectiveType.ReachPopulation, CheckPopulation },
-            { ObjectiveType.BuildBerryFarms, CheckBerryFarms },
-            { ObjectiveType.BuildWoodCuters, CheckWoodCutter }
+            { ObjectiveType.buildingMP, CheckBuildingMarketPlace },
+            { ObjectiveType.buildingWoodCutters, CheckWoodCutter },
+            { ObjectiveType.buildingInventorys, CheckBuildingInventorys },
+            { ObjectiveType.buildingHouses, CheckBuildingHouses },
+            { ObjectiveType.buildingStoneQuarry, CheckBuildingStoneQuarry },
+            { ObjectiveType.buildingBerryFarms, CheckBuildingBerryFarms },
+            { ObjectiveType.buildingFisheries, CheckBuildingFisheries },
+            { ObjectiveType.buildingForge, CheckBuildingForge },
+            { ObjectiveType.buildingWell, CheckBuildingWell },
+            { ObjectiveType.buildingMineralQuarry, CheckBuildingMineralQuarry },
+            { ObjectiveType.getRessourceIron, CheckGetRessourceIron },
+            { ObjectiveType.levelUpWC, CheckLevelUpWC }
         };
     }
 
     public void Initialize(RessourceManager ressourceManager)
     {
-        this.ressourceManager = ressourceManager; 
+        this.ressourceManager = ressourceManager;
     }
 
-    public bool CheckCompletion()
+    public bool CheckCompletion(RessourceManager ressourceManager)
     {
+        this.ressourceManager = ressourceManager;
+        if (ressourceManager == null)
+        {
+            Debug.LogError("RessourceManager non initialisé. Impossible de vérifier l'achèvement de l'objectif.");
+            return false;
+        }
+
         if (isCompleted) return true;
 
         if (validationMethods.TryGetValue(objectiveType, out var validationMethod))
-        {isCompleted = validationMethod.Invoke(); }
-        return isCompleted;
-    }
-
-    private bool CheckResourceCollection()
-    {
-        if (ressourceManager.wood >= target)
-        { isCompleted = true; }
-        return isCompleted;
-    }
-
-    private bool CheckHouseBuildings()
-    {
-        if (ressourceManager.housesList.Length >= target)
-        { isCompleted = true; }
-        return isCompleted;
-    }
-
-    private bool CheckPopulation()
-    {
-        int totalPopulation = 0;
-        foreach (var house in ressourceManager.housesList)
         {
-            var buildingInstance = house.GetComponent<BuildingInstance>();
-            totalPopulation += buildingInstance.currentPopulation;
+            isCompleted = validationMethod.Invoke();
         }
 
-        if (totalPopulation >= target)
-        {
-            isCompleted = true;
-        }
-        return isCompleted;
-    }
-
-    private bool CheckBerryFarms()
-    {
-        progress = ressourceManager.berryFarmsList.Length;
-
-        if (progress >= target)
-        {
-            isCompleted = true;
-        }
         return isCompleted;
     }
 
     private bool CheckWoodCutter()
     {
-        if (ressourceManager.woodCuttersList.Length >= target)
-        {
-            isCompleted = true;
-        }
-        return isCompleted;
+        progress = ressourceManager.woodCuttersList.Length;
+        return (isCompleted = progress >= target);
+    }
+
+    private bool CheckBuildingStoneQuarry()
+    {
+        progress = ressourceManager.stoneQuarriesList.Length;
+        return (isCompleted = progress >= target);
+    }
+
+    private bool CheckBuildingFisheries()
+    {
+        progress = ressourceManager.fisheriesList.Length;
+        return (isCompleted = progress >= target);
+    }
+
+    private bool CheckBuildingForge()
+    {
+        progress = ressourceManager.forgesList.Length;
+        return (isCompleted = progress >= target);
+    }
+
+    private bool CheckBuildingWell()
+    {
+        progress = ressourceManager.windMillsList.Length;
+        return (isCompleted = progress >= target);
+    }
+
+    private bool CheckBuildingMarketPlace()
+    {
+        progress = ressourceManager.marketPlace.Length;
+        return (isCompleted = progress >= target);
+    }
+
+    private bool CheckBuildingInventorys()
+    {
+        progress = ressourceManager.inventoriesList.Length;
+        return (isCompleted = progress >= target);
+    }
+
+    private bool CheckBuildingHouses()
+    {
+        progress = ressourceManager.housesList.Length;
+        return (isCompleted = progress >= target);
+    }
+
+    private bool CheckBuildingBerryFarms()
+    {
+        progress = ressourceManager.berryFarmsList.Length;
+        return (isCompleted = progress >= target);
+    }
+
+    private bool CheckBuildingMineralQuarry()
+    {
+        progress = ressourceManager.MineralQuarry.Length;
+        return (isCompleted = progress >= target);
+    }
+
+    private bool CheckGetRessourceIron()
+    {
+        //progress = ressourceManager.GetResourceCount(ressourceType.Iron);
+        return (isCompleted = progress >= target);
+    }
+
+    private bool CheckLevelUpWC()
+    {
+        //progress = ressourceManager.GetLevelUpCount(BuildingType.WoodCutter);
+        return (isCompleted = progress >= target);
     }
 }

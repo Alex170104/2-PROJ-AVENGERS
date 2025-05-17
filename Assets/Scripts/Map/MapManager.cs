@@ -45,6 +45,9 @@ public class MapManager : MonoBehaviour
     [SerializeField] private Building mineralQuerryData;
     [SerializeField] private Building windMillData;
     [SerializeField] private Building henHouseData;
+    [SerializeField] private Building cowData;
+    [SerializeField] private Building pigPenData;
+    
 
     public GameObject naturalElementPrefab;
     [SerializeField] public NaturalElement treeData;
