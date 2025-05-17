@@ -15,5 +15,8 @@ public enum ObjectiveType
     buildingBerryFarms,
     buildingFisheries,
     buildingForge,
-    buildingWell
+    buildingWell,
+    buildingMineralQuarry,
+    getRessourceIron,
+    levelUpWC
 }

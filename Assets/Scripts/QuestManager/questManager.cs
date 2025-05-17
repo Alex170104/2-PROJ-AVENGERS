@@ -117,6 +117,7 @@ public class QuestManager : MonoBehaviour
             {
                 completedQuests.Add(quest);
                 Debug.Log($"Quête '{quest.questName}' complétée !");
+                quest.ApplyRewards(ressourceManager);
             }
         }
 
@@ -143,4 +144,7 @@ public class QuestManager : MonoBehaviour
             }
         }
     }
+    
+    
+    
 }

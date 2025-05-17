@@ -184,7 +184,18 @@ private bool CheckBuildingWell()
     }
     return isCompleted;
 }
-	
 
- 
+private bool CheckBuildingMineralQuarry()
+{
+    if (ressourceManager.MineralQuarry.Length >= target)
+    {
+        isCompleted = true;
+    }
+
+    return isCompleted;
+}
+
+
+
+
 }
