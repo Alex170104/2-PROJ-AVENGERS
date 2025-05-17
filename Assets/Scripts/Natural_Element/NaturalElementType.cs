@@ -5,6 +5,9 @@ namespace Scripts.Natural_Element
         Tree,
         Rock,
         Well,
-        BerryBush
+        BerryBush,
+        Iron,
+        Gold,
+        Diamond,
     }
 }

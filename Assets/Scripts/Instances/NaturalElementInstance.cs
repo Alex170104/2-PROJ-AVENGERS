@@ -60,10 +60,14 @@ namespace Scripts
             naturalElement.woodYield = elementData.woodYield;
             naturalElement.berryYield = elementData.berryYield;
             naturalElement.stoneYield = elementData.stoneYield;
+            naturalElement.ironYield = elementData.ironYield;
+            naturalElement.goldYield = elementData.goldYield;
+            naturalElement.diamondYield = elementData.diamondYield;
 
             naturalElement.treeSprite = elementData.treeSprite;
             naturalElement.rockSprite = elementData.rockSprite;
             naturalElement.berrySprite = elementData.berrySprite;
+            
             
             // Les coordonées ne sont pas les mêmes en focntion du type
             if (naturalElement.Type == NaturalElementType.BerryBush || naturalElement.Type == NaturalElementType.Tree)

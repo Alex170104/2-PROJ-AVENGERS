@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using ResourcesManagement;
 using Scripts;
 using Scripts.PRODUCTION_Buildings;
 using Unity.VisualScripting;
@@ -271,6 +272,10 @@ public class buildingPlacement : MonoBehaviour
             
             buildingManager.AddBuilding(instance);
             buildingManager.TakeResources(instance);
+            if (buildingData.type == BuildingType.MarketPlace)
+            {
+                instance.InventoryStorage[ResourceType.Wood] = 100;
+            }
             
             addGameObject(buildingData, grid, gridPosition);
             
