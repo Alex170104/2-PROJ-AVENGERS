@@ -6,11 +6,10 @@ public static class JobRegistry
 {
     public static readonly Dictionary<BuildingType, Type> JobBehavioursByType = new()
     {
-        { BuildingType.WoodCutter, typeof(JobWoodCutter) },
-        { BuildingType.StoneQuarry, typeof(JobStoneQuarry) },
-        { BuildingType.FarmBerry, typeof(JobBerryFarm) },
+        { BuildingType.WoodCutter, typeof(JobCollectorWoodCutter) },
+        { BuildingType.StoneQuarry, typeof(JobCollectorStoneQuarry) },
+        { BuildingType.FarmBerry, typeof(JobCollectorBerryFarm) },
         { BuildingType.House, typeof(JobHouse) },
-        { BuildingType.Well, typeof(JobWaterCollector) },
         { BuildingType.MarketPlace, typeof(JobMarketPlace) },
         { BuildingType.Forgery, typeof(JobForge) }
         // Ajoute ici d’autres mappings

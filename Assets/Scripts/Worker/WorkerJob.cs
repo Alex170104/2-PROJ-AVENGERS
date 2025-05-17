@@ -15,7 +15,7 @@ namespace Worker
         private Building building;
         
         private JobMarketPlace jobMarketPlace;
-        private JobWoodCutter jobWoodCutter;
+        private JobCollectorWoodCutter jobCollectorWoodCutter;
         // private JobStoneQuarry jobStoneQuarry;
         
         private JobHouse jobHouse;
@@ -35,9 +35,9 @@ namespace Worker
                 jobMarketPlace = FindObjectOfType<JobMarketPlace>();
             }
 
-            if (jobWoodCutter == null)
+            if (jobCollectorWoodCutter == null)
             {
-                jobWoodCutter = FindObjectOfType<JobWoodCutter>();
+                jobCollectorWoodCutter = FindObjectOfType<JobCollectorWoodCutter>();
             }
 
             if (buildingInstance == null)

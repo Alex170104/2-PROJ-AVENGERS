@@ -69,6 +69,7 @@ namespace Scripts
             agent = GetComponent<NavMeshAgent>();
             agent.updateRotation = false;
             agent.updateUpAxis = false;
+            agent.obstacleAvoidanceType = ObstacleAvoidanceType.NoObstacleAvoidance;
             agent.stoppingDistance = 1f;
         }
         
