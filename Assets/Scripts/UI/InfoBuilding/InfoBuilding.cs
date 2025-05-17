@@ -108,7 +108,6 @@ public class InfoBuilding : MonoBehaviour
 		        break;
 	        case BuildingType.WoodCutter :
 		        descriptionBuilding.text = "Ici, le bois chante… ou plutôt crie sous les lames affûtées des travailleurs. La scierie transforme les troncs bruts en planches bien droites, prêtes à bâtir l’avenir. Ça cogne, ça scie, ça sent bon le pin et la sueur. Sans elle, pas de maisons, pas de meubles, pas de progrès — juste des arbres très intimidants.";
-		        Vector2 center = new Vector2(buildingAtPosition.positions[2][0], buildingAtPosition.positions[2][1]); 
 		        
 		        break;
 	        case BuildingType.StoneQuarry :
@@ -123,31 +122,7 @@ public class InfoBuilding : MonoBehaviour
         // etc.
     }
     
-    List<Vector2Int> GetTilePositionsInRange(Vector2 buildingPosition, float radius)
-    {
-	    List<Vector2Int> positionsInRange = new List<Vector2Int>();
-
-	    int minX = Mathf.FloorToInt(buildingPosition.x - radius);
-	    int maxX = Mathf.CeilToInt(buildingPosition.x + radius);
-	    int minY = Mathf.FloorToInt(buildingPosition.y - radius);
-	    int maxY = Mathf.CeilToInt(buildingPosition.y + radius);
-
-	    for (int x = minX; x <= maxX; x++)
-	    {
-		    for (int y = minY; y <= maxY; y++)
-		    {
-			    Vector2 tilePos = new Vector2(x, y);
-			    float distance = Vector2.Distance(buildingPosition, tilePos);
-
-			    if (distance <= radius)
-			    {
-				    positionsInRange.Add(new Vector2Int(x, y));
-			    }
-		    }
-	    }
-
-	    return positionsInRange;
-    }
+    
    
 
 
