@@ -7,7 +7,7 @@ using ResourcesManagement;
 using Scripts.Natural_Element;
 using Scripts.PRODUCTION_Buildings;
 
-public abstract class BaseJobBehaviour : MonoBehaviour, IJobBehaviour
+public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
 {
     protected abstract NaturalElementType TargetResourceType { get; }
     protected abstract ResourceType HarvestedResourceType { get; }
