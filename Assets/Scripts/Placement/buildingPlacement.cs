@@ -298,7 +298,7 @@ public class buildingPlacement : MonoBehaviour
                 }
             }
         }
-    }
+    }   
 
     private void addTilemap(Building buildingData, Tilemap grid, Vector3Int gridPosition, BuildingInstance instance)
     {

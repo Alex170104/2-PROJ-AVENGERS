@@ -80,7 +80,7 @@ public class JobHouse : MonoBehaviour
 
          if (availableBushes.Count == 0)
          {
-             worker.state = WorkerState.Idle;
+             // worker.state = WorkerState.Idle;
              yield break;
          }
 
@@ -102,7 +102,7 @@ public class JobHouse : MonoBehaviour
 
          GoToMarketPlace(worker, marketPlace);
 
-         yield return new WaitUntil(() => worker.state == WorkerState.Idle);
+         // yield return new WaitUntil(() => worker.state == WorkerState.Idle);
 
          // 🧹 Nettoyage du bush dans la liste (il a été récolté + destroy)
          reservedBushes.Remove(berryBush);
@@ -141,7 +141,7 @@ public class JobHouse : MonoBehaviour
          w.gameObject.SetActive(false);
          yield return new WaitForSeconds(w.stayDuration);
          w.gameObject.SetActive(true);
-         w.state = WorkerState.Idle;
+         // w.state = WorkerState.Idle;
          marketPlace.InventoryStorage[ResourceType.Berry] += w.resourceStorage[ResourceType.Berry];
          w.capacityResource = 0;
      }

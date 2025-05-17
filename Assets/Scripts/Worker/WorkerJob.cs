@@ -94,11 +94,11 @@ namespace Worker
                 {
                     break;
                 }
-                if (worker.job == null && worker.state == WorkerState.Idle)
+                if (worker.job == null)
                 {
                     worker.job = buildingInstance;
                     worker.assignedBuilding = buildingInstance;
-                    worker.targetPosition = buildingInstance.positions[0];
+                    worker.target = buildingInstance.GetComponent<Transform>();                    
                     
                     if (buildingInstance.building.type == BuildingType.WoodCutter || 
                         buildingInstance.building.type == BuildingType.StoneQuarry ||
