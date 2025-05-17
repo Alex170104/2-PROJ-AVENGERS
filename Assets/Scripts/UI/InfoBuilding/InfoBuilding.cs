@@ -22,8 +22,7 @@ public class InfoBuilding : MonoBehaviour
     public TextMeshProUGUI descriptionBuilding;
     public TextMeshProUGUI specialInfoBuilding;
 	
-    public Tilemap tilemap;
-    public Color highlightColor = Color.cyan;
+    
 
     
     public void Start()
@@ -64,7 +63,7 @@ public class InfoBuilding : MonoBehaviour
     public void InfoBuildingHUC()
     {
         nameBuilding.text = buildingAtPosition.building.name;
-        levelBuilding.text=buildingAtPosition.level.ToString();
+        levelBuilding.text="niv."+buildingAtPosition.level.ToString();
         switch (buildingAtPosition.building.type)
         {
 	        case BuildingType.House:
@@ -110,8 +109,7 @@ public class InfoBuilding : MonoBehaviour
 	        case BuildingType.WoodCutter :
 		        descriptionBuilding.text = "Ici, le bois chante… ou plutôt crie sous les lames affûtées des travailleurs. La scierie transforme les troncs bruts en planches bien droites, prêtes à bâtir l’avenir. Ça cogne, ça scie, ça sent bon le pin et la sueur. Sans elle, pas de maisons, pas de meubles, pas de progrès — juste des arbres très intimidants.";
 		        Vector2 center = new Vector2(buildingAtPosition.positions[2][0], buildingAtPosition.positions[2][1]); 
-		        float radius = 8f; 
-		        HighlightTilesInRange(center, radius);
+		        
 		        break;
 	        case BuildingType.StoneQuarry :
 		        descriptionBuilding.text = "Un lieu de travail où la sueur et la poussière se mêlent à la détermination. La carrière de pierre est le cœur battant de votre ville, fournissant les matériaux nécessaires pour bâtir des structures solides. Les travailleurs s’affairent, brisant les roches avec des outils rudimentaires, transformant la nature brute en ressources précieuses. Chaque bloc extrait est un pas vers l’avenir.";
@@ -150,25 +148,7 @@ public class InfoBuilding : MonoBehaviour
 
 	    return positionsInRange;
     }
-    public void HighlightTilesInRange(Vector2 center, float radius)
-    {
-	    List<Vector2Int> positionsInRange = GetTilePositionsInRange(center, radius);
-
-	    foreach (Vector2Int pos in positionsInRange)
-	    {
-		    tilemap.SetColor(new Vector3Int(pos.x, pos.y, 0), highlightColor);
-	    }
-    }
-    public void UnhighlightAllTiles()
-    {
-	    foreach (var pos in tilemap.cellBounds.allPositionsWithin)
-	    {
-		    if (tilemap.HasTile(pos))
-		    {
-			    tilemap.SetColor(pos, Color.white); // Ou ta couleur normale
-		    }
-	    }
-    }
+   
 
 
 

@@ -16,7 +16,6 @@ public class CameraMovements : MonoBehaviour
         {
             clickOrigin = cam.ScreenToWorldPoint(Input.mousePosition);
         }
-        
         // Si click droit enfoncé, déplace la caméra en fonction de la différence de position
         if (Input.GetMouseButton(1))
         {
