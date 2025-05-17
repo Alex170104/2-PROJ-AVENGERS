@@ -31,12 +31,6 @@ namespace Scripts
                     EditorGUILayout.LabelField("🪨 Rock Settings", EditorStyles.boldLabel);
                     EditorGUILayout.IntField("stoneYield", naturalElementInstance.naturalElement.stoneYield);
                     break;
-                
-                case NaturalElementType.Well:
-                    EditorGUILayout.Space();
-                    EditorGUILayout.LabelField("💧 Well Settings", EditorStyles.boldLabel);
-                    EditorGUILayout.IntField("waterYield", naturalElementInstance.naturalElement.waterYield);
-                    break;
             }
         }
     }

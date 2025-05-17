@@ -10,23 +10,34 @@ namespace Scripts
     [CustomEditor(typeof(BuildingInstance))]
     public class BuildingInstanceEditor : Editor
     {
-        private SerializedProperty workerWoodCutterList;
-        private SerializedProperty workerStoneQuarryList;
-        private SerializedProperty workerInventoryList;
-        private SerializedProperty workerFarmBerryList;
+        // private SerializedProperty workerWoodCutterList;
+        // private SerializedProperty workerStoneQuarryList;
+        // private SerializedProperty workerInventoryList;
+        // private SerializedProperty workerFarmBerryList;
 
         private Dictionary<BuildingType, System.Action<BuildingInstance>> buildingTypeActions;
 
         private void OnEnable()
         {
-            workerWoodCutterList = serializedObject.FindProperty("workerWoodCutterList");
-            workerStoneQuarryList = serializedObject.FindProperty("workerStoneQuarryList");
-            workerInventoryList = serializedObject.FindProperty("workerInventoryList");
-            workerFarmBerryList = serializedObject.FindProperty("workerFarmBerryList");
+            // workerWoodCutterList = serializedObject.FindProperty("workerWoodCutterList");
+            // workerStoneQuarryList = serializedObject.FindProperty("workerStoneQuarryList");
+            // workerInventoryList = serializedObject.FindProperty("workerInventoryList");
+            // workerFarmBerryList = serializedObject.FindProperty("workerFarmBerryList");
             
 
             buildingTypeActions = new Dictionary<BuildingType, System.Action<BuildingInstance>>
             {
+                {
+                    BuildingType.MarketPlace, buildingInstance =>
+                    {
+                        EditorGUILayout.LabelField("Market Place Settings", EditorStyles.boldLabel);
+                        buildingInstance.InventoryStorage[ResourceType.Wood] = EditorGUILayout.IntField("Wood Storage", buildingInstance.InventoryStorage[ResourceType.Wood]);
+                        buildingInstance.InventoryStorage[ResourceType.Stone] = EditorGUILayout.IntField("Stone Storage", buildingInstance.InventoryStorage[ResourceType.Stone]);
+                        buildingInstance.InventoryStorage[ResourceType.Berry] = EditorGUILayout.IntField("Berry Storage", buildingInstance.InventoryStorage[ResourceType.Berry]);
+                        buildingInstance.maxInventoryStorage = EditorGUILayout.IntField("Max Inventory Storage", buildingInstance.maxInventoryStorage);
+                    }
+                },
+                
                 {
                     BuildingType.WoodCutter, buildingInstance =>
                     {
