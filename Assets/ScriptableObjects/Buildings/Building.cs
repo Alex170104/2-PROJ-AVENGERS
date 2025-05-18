@@ -184,6 +184,6 @@ public class Building : ScriptableObject
     [Header("In Construction Settings")]
     [SerializeField, HideInInspector] public TileBase[] inConstructionSprite;
         
-    
-    
+    [Header("Path Settings")]
+    [SerializeField, HideInInspector] public TileBase[] pathSprite;
 }

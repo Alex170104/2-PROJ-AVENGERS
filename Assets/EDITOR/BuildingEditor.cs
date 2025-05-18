@@ -213,6 +213,13 @@ namespace Scripts
                     }
                 },
                 {
+                    BuildingType.Path, buildingInstance =>
+                    {
+                        EditorGUILayout.LabelField("🛤️ Path Settings", EditorStyles.boldLabel);
+                        DisplayTileBaseArray("Sprite Path", ref buildingInstance.pathSprite);
+                    }
+                },
+                {
                     BuildingType.Campfire, buildingInstance =>
                     {
                         EditorGUILayout.LabelField("🔥 Campfire Settings", EditorStyles.boldLabel);
