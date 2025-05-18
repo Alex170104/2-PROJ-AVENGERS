@@ -33,44 +33,45 @@ public class BuildingManager : MonoBehaviour
     {
         foreach (var b in buildings)
         {
-            if (b.building.type != BuildingType.Inventory && b.building.type != BuildingType.MarketPlace)
-            {
-                // Collecter les clés à modifier
-                var keysToModify = new List<ResourceType>(b.InventoryStorage.Keys);
+            // Collecter les clés à modifier
+            var keysToModify = new List<ResourceType>(b.InventoryStorage.Keys);
 
-                foreach (var resourceKey in keysToModify)
+            foreach (var resourceKey in keysToModify)
+            {
+                int resourceValue = b.InventoryStorage[resourceKey];
+                if (resourceValue > 0)
                 {
-                    int resourceValue = b.InventoryStorage[resourceKey];
-                    if (resourceValue > 0)
-                    {
-                        b.InventoryStorage[resourceKey] -= resourceValue;
-                        instance.InventoryStorage[resourceKey] += resourceValue;
-                    }
+                    b.InventoryStorage[resourceKey] -= resourceValue;
+                    instance.InventoryStorage[resourceKey] += resourceValue;
                 }
             }
         }
     }
     
-    public bool HasRequiredResources(BuildingInstance buildingInstance)
+    public void DestroyBuilding(BuildingInstance buildingInstance)
     {
         if (buildingInstance == null)
         {
-            Debug.Log("Building instance is null.");
-            return false;
+            Debug.LogError("Aucun batiment fourni pour la destruction !");
+            return;
         }
-
-        foreach (var resource in buildingInstance.ResourcesRequiredForConstruction)
+            
+        buildings.Remove(buildingInstance);
+        ResetTile(buildingInstance);
+    }
+    
+    public void ResetTile(BuildingInstance buildingInstance)
+    {
+        foreach (var pos in buildingInstance.positions)
         {
-            ResourceType resourceType = resource.Key;
-            int requiredAmount = resource.Value;
-            int inventoryAmount = buildingInstance.InventoryStorage.ContainsKey(resourceType) ? buildingInstance.InventoryStorage[resourceType] : 0;
-        
-            if (inventoryAmount < requiredAmount)
-            {
-                return false;
-            }
+            var surface = GameObject.Find("Surface")?.GetComponent<UnityEngine.Tilemaps.Tilemap>();
+            var surfaceTop = GameObject.Find("SurfaceTop")?.GetComponent<UnityEngine.Tilemaps.Tilemap>();
+            var surfaceBelow = GameObject.Find("SurfaceBelow")?.GetComponent<UnityEngine.Tilemaps.Tilemap>();
+
+            if (surface != null) surface.SetTile(pos, null);
+            if (surfaceTop != null) surfaceTop.SetTile(pos, null);
+            if (surfaceBelow != null) surfaceBelow.SetTile(pos, null);
         }
-        return true;
     }
     
     public void AddXP(BuildingInstance buildingInstance, int amount)

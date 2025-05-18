@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using ResourcesManagement;
 using Scripts;
 using Scripts.PRODUCTION_Buildings;
@@ -228,7 +229,7 @@ public class buildingPlacement : MonoBehaviour
     }
     
     
-    public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Tilemap grid)
+    public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Building inConstructionData, Tilemap grid)
     {
         if (buildingPrefab == null)
         {
@@ -307,21 +308,38 @@ public class buildingPlacement : MonoBehaviour
         if (buildingData.type == BuildingType.MarketPlace)
         {
             newBuilding.name = $"{buildingData.name}_{buildingCounter++}";
+            instance.Init(buildingData, gridPosition);
+            instance.isUnderConstruction = false;
+            buildingManager.AddBuilding(instance);
+            instance.InventoryStorage[ResourceType.Wood] = 100;
+            addGameObject(buildingData, grid, gridPosition);
+            addTilemap(buildingData, grid, gridPosition, instance);
+            return;
         }
         
-        newBuilding.name = $"InConstruction_{buildingCounter++}";
+        newBuilding.name = $"{inConstructionData.name}_{buildingCounter++}";
         
-        // BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
         if (instance != null)
         {
             // Initialisez le bâtiment "InConstruction" avec les données du bâtiment cible
-            instance.Init(buildingData, gridPosition);
+            instance.Init(inConstructionData, gridPosition);
             instance.isUnderConstruction = true;
-        
-            buildingManager.AddBuilding(instance);
-        
-            // Ajoutez une logique pour surveiller les ressources
-            // StartCoroutine(HandleConstruction(instance, grid, gridPosition));
+
+            if (AddResourcesToBuilding(buildingData, instance))
+            {
+                buildingManager.AddBuilding(instance);
+                addGameObject(inConstructionData, grid, gridPosition);
+                addTilemap(inConstructionData, grid, gridPosition, instance);
+                
+                // Démarrez la coroutine pour gérer la construction
+                StartCoroutine(HandleConstruction(instance, buildingData, grid, gridPosition));
+            }
+            else
+            {
+                Debug.LogError("Pas assez de ressources pour construire le bâtiment.");
+                Destroy(newBuilding);
+                return;
+            }
         }
         else
         {
@@ -329,29 +347,68 @@ public class buildingPlacement : MonoBehaviour
         }
     }
     
-    private IEnumerator HandleConstruction(BuildingInstance inConstructionInstance, Tilemap grid, Vector3Int gridPosition)
+    private bool AddResourcesToBuilding(Building buildingData, BuildingInstance instance)
     {
-        Building targetBuilding = inConstructionInstance.building;
-
-        // Attendez que les ressources soient apportées
-        while (!buildingManager.HasRequiredResources(inConstructionInstance))
+        var marketPlace = buildingManager.buildings.FirstOrDefault(b => b.building.type == BuildingType.MarketPlace);
+        if (marketPlace != null)
         {
-            yield return null;
+            foreach (var resource in buildingData.ResourcesRequiredForConstruction)
+            {
+                ResourceType resourceType = resource.Key;
+                int requiredAmount = resource.Value;
+    
+                if (!marketPlace.InventoryStorage.ContainsKey(resourceType) || marketPlace.InventoryStorage[resourceType] < requiredAmount)
+                {
+                    Debug.LogError("Le MarketPlace n'a pas assez de ressources pour construire ce bâtiment.");
+                    return false;
+                }
+            }
+    
+            // Transférez les ressources du MarketPlace vers le bâtiment en construction
+            foreach (var resource in buildingData.ResourcesRequiredForConstruction)
+            {
+                ResourceType resourceType = resource.Key;
+                int requiredAmount = resource.Value;
+    
+                marketPlace.InventoryStorage[resourceType] -= requiredAmount;
+                instance.InventoryStorage[resourceType] += requiredAmount;
+            }
+            return true;
         }
+        else
+        {
+            Debug.LogError("Aucun MarketPlace trouvé pour fournir les ressources.");
+            return false;
+        }
+    }
+    
+    private IEnumerator HandleConstruction(BuildingInstance inConstructionInstance, Building buildingData, Tilemap grid, Vector3Int gridPosition)
+    {
+        
+        // Attendez 5 secondes avant de remplacer le bâtiment
+        yield return new WaitForSeconds(5);
 
         // Détruisez le bâtiment "InConstruction"
+        buildingManager.DestroyBuilding(inConstructionInstance);
         Destroy(inConstructionInstance.gameObject);
+        
 
         // Placez le bâtiment final
         GameObject finalBuilding = Instantiate(buildingPrefab, grid.CellToWorld(gridPosition), Quaternion.identity);
-        finalBuilding.name = $"{targetBuilding.name}_{buildingCounter++}";
+        finalBuilding.name = $"{buildingData.name}_{buildingCounter++}";
 
         BuildingInstance finalInstance = finalBuilding.GetComponent<BuildingInstance>();
         if (finalInstance != null)
         {
-            finalInstance.Init(targetBuilding, gridPosition);
+            finalInstance.Init(buildingData, gridPosition);
+            finalInstance.isUnderConstruction = false;
             buildingManager.AddBuilding(finalInstance);
-            
+            if (finalInstance.building.type == BuildingType.Inventory)
+            {
+                buildingManager.TakeResources(finalInstance);
+            }
+            addGameObject(buildingData, grid, gridPosition);
+            addTilemap(buildingData, grid, gridPosition, finalInstance);
         }
     }
     

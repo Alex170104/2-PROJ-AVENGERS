@@ -191646,7 +191646,7 @@ MonoBehaviour:
   wellData: {fileID: 11400000, guid: 485df5cf14bd31e4a9369cae2c2b0d66, type: 2}
   fishingHutData: {fileID: 11400000, guid: 4f891d27e27efca498a58a108c173d5c, type: 2}
   forgeryData: {fileID: 11400000, guid: 995312eda2b5cc741bd06805e39da51a, type: 2}
-  inConstruction: {fileID: 11400000, guid: f4fff157d96539346a74085eedaaf2bd, type: 2}
+  inConstructionData: {fileID: 11400000, guid: f4fff157d96539346a74085eedaaf2bd, type: 2}
   mineralQuerryData: {fileID: 11400000, guid: b255019a37505944fbbb9a73f124ca54, type: 2}
   windMillData: {fileID: 11400000, guid: f0841725e9f53cf448bad6b2bd3b2d8e, type: 2}
   henHouseData: {fileID: 11400000, guid: 98758e63ee059434980b175b96a2c22e, type: 2}
@@ -196742,7 +196742,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -0.000009941466}
+  m_AnchoredPosition: {x: 0, y: 0.006168629}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &1024527048
@@ -227880,7 +227880,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 84679800}
   m_Direction: 0
   m_Value: 0
-  m_Size: 0.8000001
+  m_Size: 0.8
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -394606,8 +394606,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 66849585}
   m_HandleRect: {fileID: 66849584}
   m_Direction: 2
-  m_Value: 1
-  m_Size: 1
+  m_Value: 0
+  m_Size: 0.99996954
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
