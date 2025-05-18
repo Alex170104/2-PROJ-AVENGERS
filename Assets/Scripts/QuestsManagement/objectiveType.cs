@@ -11,5 +11,8 @@ public enum ObjectiveType
     buildingWell,
     buildingMineralQuarry,
     getRessourceIron,
-    levelUpWC
+    getRessourceWood,
+    getRessourceStone,
+    getRessourceBerry,
+    levelUpWC,
 }

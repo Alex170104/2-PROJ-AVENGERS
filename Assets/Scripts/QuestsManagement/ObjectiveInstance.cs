@@ -33,7 +33,11 @@ public class ObjectiveInstance : MonoBehaviour
             { ObjectiveType.buildingWell, CheckBuildingWell },
             { ObjectiveType.buildingMineralQuarry, CheckBuildingMineralQuarry },
             { ObjectiveType.getRessourceIron, CheckGetRessourceIron },
-            { ObjectiveType.levelUpWC, CheckLevelUpWC }
+            { ObjectiveType.levelUpWC, CheckLevelUpWC },
+            {ObjectiveType.getRessourceWood, CheckGetRessourceWood },
+            {ObjectiveType.getRessourceStone, CheckGetRessourceStone },
+            {ObjectiveType.getRessourceBerry, CheckGetRessourceBerry },
+            
         };
     }
 
@@ -130,6 +134,22 @@ public class ObjectiveInstance : MonoBehaviour
     private bool CheckLevelUpWC()
     {
         //progress = ressourceManager.GetLevelUpCount(BuildingType.WoodCutter);
+        return (isCompleted = progress >= target);
+    }
+    
+    private bool CheckGetRessourceWood()
+    {
+        progress = ressourceManager.GetResourceCount(ressourceType.Wood);
+        return (isCompleted = progress >= target);
+    }
+    private bool CheckGetRessourceStone()
+    {
+        progress = ressourceManager.GetResourceCount(ressourceType.Stone);
+        return (isCompleted = progress >= target);
+    }
+    private bool CheckGetRessourceBerry()
+    {
+        progress = ressourceManager.GetResourceCount(ressourceType.Berry);
         return (isCompleted = progress >= target);
     }
 }

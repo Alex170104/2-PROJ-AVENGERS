@@ -39,23 +39,25 @@ public class QuestDetailsUI : MonoBehaviour
 
     private string FormatObjective(Objective obj)
     {
-        switch (obj.objectiveType)
-        {
-            case ObjectiveType.CollectResources:
-                return $"🪵 Collecter {obj.target} ressources";
-            case ObjectiveType.BuildHouses:
-                return $"🏠 Construire {obj.target} maison(s)";
-            case ObjectiveType.ReachPopulation:
-                return $"👪 Atteindre une population de {obj.target}";
-            case ObjectiveType.BuildBerryFarms:
-                return $"🍓 Construire {obj.target} ferme(s) à baies";
-            case ObjectiveType.BuildWoodCuters:
-                return $"🪓 Construire {obj.target} coupeur(s) de bois";
-            case ObjectiveType.CustomCondition:
-                return $"❓ Condition spéciale (x{obj.target})";
-            default:
-                return $"Objectif inconnu ({obj.objectiveType})";
-        }
+        Debug.Log("test");
+        // switch (obj.objectiveType)
+        // {
+        //     case ObjectiveType.CollectResources:
+        //         return $"🪵 Collecter {obj.target} ressources";
+        //     case ObjectiveType.BuildHouses:
+        //         return $"🏠 Construire {obj.target} maison(s)";
+        //     case ObjectiveType.ReachPopulation:
+        //         return $"👪 Atteindre une population de {obj.target}";
+        //     case ObjectiveType.BuildBerryFarms:
+        //         return $"🍓 Construire {obj.target} ferme(s) à baies";
+        //     case ObjectiveType.BuildWoodCuters:
+        //         return $"🪓 Construire {obj.target} coupeur(s) de bois";
+        //     case ObjectiveType.CustomCondition:
+        //         return $"❓ Condition spéciale (x{obj.target})";
+        //     default:
+        //         return $"Objectif inconnu ({obj.objectiveType})";
+        // }
+        return "test";
     }
 
     public void Hide()

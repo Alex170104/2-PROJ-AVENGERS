@@ -138,6 +138,7 @@ public class MapManager : MonoBehaviour
         {
             editNaturalElementMode = false;
             selectedBuildingData = inventoryData;
+            preview.SetPreviewSprite(inventoryData.screenBuilding);
             editMod = true;
             // Debug.Log("📦 Mode placement: Inventory");
         }
@@ -218,6 +219,8 @@ public class MapManager : MonoBehaviour
             {
                 Debug.Log("Placement d'un bâtiment");
                 buildingsPlacement.PlaceBuilding(gridPos, selectedBuildingData, surfaceTilemap);
+                
+                
             }
             else if (lvlUPMod)
             {

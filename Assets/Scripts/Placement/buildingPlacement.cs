@@ -39,6 +39,7 @@ public class buildingPlacement : MonoBehaviour
     private HenHousePlacer HenHousePlacer;
     private CowPenPlacer CowPenPlacer;
     private PigPenPlacer PigPenPlacer;
+    private inventoryPlacer inventoryPlacer;
     
     
     
@@ -76,6 +77,7 @@ public class buildingPlacement : MonoBehaviour
         housePlacer = new HousePlacer(surfaceBelow, surface, surfaceTop);
         woodCutterPlacer = new WoodCutterPlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
         stoneQuarryPlacer = new StoneQuarryPlacer(surfaceBelow, surface, surfaceTop);
+        inventoryPlacer = new inventoryPlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
 
         farmBerryPlacer = new FarmBerryPlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
 
@@ -87,6 +89,7 @@ public class buildingPlacement : MonoBehaviour
         HenHousePlacer = new HenHousePlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
         CowPenPlacer = new CowPenPlacer(surfaceBelow, surface, surfaceTop);
         PigPenPlacer = new PigPenPlacer(surfaceBelow, surface, surfaceTop);
+        
 
 
         buildingTypeActions = new Dictionary<BuildingType, Action<Tilemap, Vector3Int, Building>>
@@ -135,7 +138,7 @@ public class buildingPlacement : MonoBehaviour
                 BuildingType.Inventory,
                 (grid, gridPosition, buildingData) =>
                 {
-                    AddTile(grid, gridPosition, buildingData.inventorySprite);
+                    inventoryPlacer.PlaceInventory(gridPosition, buildingData.inventorySprite);
                     AddBuildingToRessourceManager(ref _ressourceManager.inventoriesList, buildingPrefab);
                 }
             },
@@ -254,7 +257,7 @@ public class buildingPlacement : MonoBehaviour
         grid.SetTile(gridPosition, null);
         Vector2 worldPosition = grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
         GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
-
+        SFXManager.Instance?.PlayPlaceBuildingSFX();
         newBuilding.name = $"{_icones.GetBuildingIcon(buildingData.name)}{buildingData.name}_{buildingCounter++}";
 
         BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
