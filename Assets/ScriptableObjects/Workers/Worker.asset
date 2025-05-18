@@ -14,11 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   workerName: worker
   workerType: 
-  health: 10
-  hunger: 10
-  thirst: 10
+  health: 100
+  hunger: 60
+  thirst: 100
   age: 10
-  speed: 2
+  speed: 1
+  happiness: 100
   workerSprite:
   - {fileID: 4774605761260637296, guid: 4d67a2c526acd074ea58e9f356c28b80, type: 3}
   capacityResource: 0

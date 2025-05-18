@@ -37,6 +37,7 @@ namespace Scripts
         public int birthDay;
         public int birthHour;
         public int speed;
+        public int happiness;
         public int capacityResource;
         public Dictionary<ResourceType, int> resourceStorage = new Dictionary<ResourceType, int>();
         public Dictionary<ToolType, int> ToolStorage = new Dictionary<ToolType, int>();
@@ -55,13 +56,14 @@ namespace Scripts
         public bool isArrived;
         
         public Vector3 targetPosition;
-        public float moveSpeed;
+        
         
         [SerializeField] public Transform target;
         public NavMeshAgent agent;
 
         private void Start()
         {
+            StartCoroutine(DecreaseHungerOverTime());
             foreach (ResourceType resource in Enum.GetValues(typeof(ResourceType)))
             {
                 resourceStorage[resource] = 0;
@@ -94,13 +96,13 @@ namespace Scripts
             health = workerdata.health;
             hunger = workerdata.hunger;
             thirst = workerdata.thirst;
+            happiness = workerdata.happiness;
             stayDuration = workerdata.stayDuration;
             birthDay = gameTimeManager.days;
             birthHour = gameTimeManager.hours;
-            Debug.Log("DAY " + birthDay + ": HOUR " + birthHour);
+            
+            
             maxCapacityResource = workerdata.maxCapacityResource;
-            speed = workerdata.speed;
-            moveSpeed = speed * 2;
             isBusy = false;
             isArrived = false;
             
@@ -119,6 +121,10 @@ namespace Scripts
 
         public void Update()
         {
+            
+            UpdateHapiness();   
+            UpdateSpeed();
+            Death();
             if (target != null)
             {
                 agent.SetDestination(target.position);
@@ -129,15 +135,93 @@ namespace Scripts
                     if (!isArrived)
                     {
                         isArrived = true;
-                        state = WorkerState.Idle; // ou autre état selon ton système
-
-                        // Exécute une action à l’arrivée s’il y en a une
+                        state = WorkerState.Idle; 
                         OnArrivalAction?.Invoke(this);
                     }
                 }
                 else
                 {
                     isArrived = false;
+                }
+            }
+        }
+        
+        public void UpdateHapiness()
+        {
+            if (hunger > 90 && thirst > 90)
+            {
+                happiness = 100;
+            }
+            else if (hunger > 80 && thirst > 80)
+            {
+                happiness = 90;
+            }
+            else if (hunger > 70 && thirst > 70)
+            {
+                happiness = 80;
+            }
+            else if (hunger > 60 && thirst > 60)
+            {
+                happiness = 70;
+            }
+            else if (hunger > 50 && thirst > 50)
+            {
+                happiness = 60;
+            }
+            else if (hunger > 40 && thirst > 40)
+            {
+                happiness = 50;
+            }
+            else if (hunger < 20 || thirst < 20)
+            {
+                happiness = 10;
+            }
+            else if (hunger < 10 || thirst < 10)
+            {
+                happiness = 0;
+            }
+            else
+            {
+                happiness = (int)((hunger + thirst) / 2);
+            }
+        }
+
+        public void UpdateSpeed()
+        {
+            if (happiness > 90)
+            { SetSpeed(5f); }
+            else if (happiness >50)
+            { SetSpeed(3f);}
+            else if (happiness > 20)
+            { SetSpeed(1f); }
+            else
+            { SetSpeed(0f); }
+        }
+        
+        public void Death()
+        {
+            if (happiness == 0)
+            { Debug.Log("Worker is dead"); 
+                Destroy(gameObject); }
+        }
+        public void SetSpeed(float newSpeed)
+        {
+            if (agent != null)
+            {
+                agent.speed = newSpeed;
+            }
+        }
+        
+        
+        private System.Collections.IEnumerator DecreaseHungerOverTime()
+        {
+            while (true)
+            {
+                yield return new WaitForSeconds(5f); // toutes les secondes
+                if (hunger > 0 && thirst > 0)
+                {
+                    hunger -= 1;
+                    thirst -= 1;
                 }
             }
         }

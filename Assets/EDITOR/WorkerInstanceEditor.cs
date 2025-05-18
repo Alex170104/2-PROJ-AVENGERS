@@ -21,6 +21,7 @@ namespace Scripts
             EditorGUILayout.IntField("Thirst", workerInstance.thirst);
             
             EditorGUILayout.LabelField("BirthDay", EditorStyles.boldLabel);
+            EditorGUILayout.IntField("Hapiness", workerInstance.happiness);
             EditorGUILayout.LabelField("Day", EditorStyles.boldLabel);
             EditorGUILayout.IntField(workerInstance.birthDay);
             EditorGUILayout.LabelField("at Hour", EditorStyles.boldLabel);

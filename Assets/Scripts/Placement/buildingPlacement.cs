@@ -39,7 +39,7 @@ public class buildingPlacement : MonoBehaviour
     private HenHousePlacer HenHousePlacer;
     private CowPenPlacer CowPenPlacer;
     private PigPenPlacer PigPenPlacer;
-    private inventoryPlacer inventoryPlacer;
+    private InventoryPlacer inventoryPlacer;
     
     
     
@@ -47,6 +47,8 @@ public class buildingPlacement : MonoBehaviour
     private int buildingCounter = 0;
     
     private Dictionary<BuildingType, Action<Tilemap, Vector3Int, Building>> buildingTypeActions;
+    private Dictionary<BuildingType, Func<RessourceManager, GameObject[]>> buildingListByType;
+
 
     private void Start()
     {
@@ -77,7 +79,7 @@ public class buildingPlacement : MonoBehaviour
         housePlacer = new HousePlacer(surfaceBelow, surface, surfaceTop);
         woodCutterPlacer = new WoodCutterPlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
         stoneQuarryPlacer = new StoneQuarryPlacer(surfaceBelow, surface, surfaceTop);
-        inventoryPlacer = new inventoryPlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
+        inventoryPlacer = new InventoryPlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
 
         farmBerryPlacer = new FarmBerryPlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
 
@@ -99,7 +101,6 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     marketPlacePlacer.PlaceMarketPlace(gridPosition, buildingData.marketPlaceSprite);
-                    AddBuildingToRessourceManager(ref _ressourceManager.marketPlace, buildingPrefab);
                 }
             },
             {
@@ -107,7 +108,7 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     housePlacer.PlaceHouse(gridPosition, buildingData.houseSprite);
-                    AddBuildingToRessourceManager(ref _ressourceManager.housesList, buildingPrefab);
+                    
                 }
             },
             {
@@ -115,7 +116,6 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     woodCutterPlacer.PlaceWoodCutter(gridPosition, buildingData.woodCutterSprite);
-                    AddBuildingToRessourceManager(ref _ressourceManager.woodCuttersList, buildingPrefab);
                 }
             },
             {
@@ -123,7 +123,6 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     farmBerryPlacer.PlaceFarmBerry(gridPosition, buildingData.berryFarmSprite);
-                    AddBuildingToRessourceManager(ref _ressourceManager.berryFarmsList, buildingPrefab);
                 }
             },
             {
@@ -131,7 +130,6 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     stoneQuarryPlacer.PlaceStoneQuarry(gridPosition, buildingData.stoneQuarrySprite);
-                    AddBuildingToRessourceManager(ref _ressourceManager.stoneQuarriesList, buildingPrefab);
                 }
             },
             {
@@ -139,7 +137,12 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     inventoryPlacer.PlaceInventory(gridPosition, buildingData.inventorySprite);
-                    AddBuildingToRessourceManager(ref _ressourceManager.inventoriesList, buildingPrefab);
+                }
+            },
+            {
+                BuildingType.inConstruction,(grid, gridPosition, buildingData) =>
+                {
+                    inConstructionPlacer.PlaceInConstruction(gridPosition, buildingData.inConstructionSprite);
                 }
             },
             {
@@ -147,7 +150,6 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     fishingHutPlacer.PlaceFishingHut(gridPosition, buildingData.wellSprite);
-                    AddBuildingToRessourceManager(ref _ressourceManager.fisheriesList, buildingPrefab);
                 }
             },
             {
@@ -155,7 +157,6 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     forgeryPlacer.PlaceForgery(gridPosition, buildingData.forgingSprite);
-                    AddBuildingToRessourceManager(ref _ressourceManager.forgesList, buildingPrefab);
                 }
             },
             {
@@ -163,7 +164,6 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     mineralQuerryPlacer.PlaceMineralQuerry(gridPosition, buildingData.mineralQuarrySprite);
-                    AddBuildingToRessourceManager(ref _ressourceManager.MineralQuarry, buildingPrefab);
                 }
             },
             {
@@ -171,7 +171,6 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     windMillPlacer.PlaceWindMill(gridPosition, buildingData.windMillSprite);
-                    AddBuildingToRessourceManager(ref _ressourceManager.windMillsList, buildingPrefab);
                 }
             },
             {
@@ -179,7 +178,6 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     HenHousePlacer.PlaceHenHouse(gridPosition, buildingData.henHouseSprite);
-                    AddBuildingToRessourceManager(ref _ressourceManager.henHousesList, buildingPrefab);
                 }
             },
             {
@@ -187,7 +185,6 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     CowPenPlacer.PlaceCowPen(gridPosition, buildingData.cowPenSprite);
-                    AddBuildingToRessourceManager(ref _ressourceManager.cowPensList, buildingPrefab);
                 }
             },
             {
@@ -195,16 +192,33 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     PigPenPlacer.PlacePigPen(gridPosition, buildingData.pigPenSprite);
-                    AddBuildingToRessourceManager(ref _ressourceManager.pigPensList, buildingPrefab);
                 }
             }
         };
+        
+        
+        buildingListByType = new Dictionary<BuildingType, Func<RessourceManager, GameObject[]>>
+        {
+            { BuildingType.MarketPlace, rm => rm.marketPlace },
+            { BuildingType.House, rm => rm.housesList },
+            { BuildingType.WoodCutter, rm => rm.woodCuttersList },
+            { BuildingType.FarmBerry, rm => rm.berryFarmsList },
+            { BuildingType.StoneQuarry, rm => rm.stoneQuarriesList },
+            { BuildingType.Inventory, rm => rm.inventoriesList },
+            { BuildingType.FishingHut, rm => rm.fisheriesList },
+            { BuildingType.Forgery, rm => rm.forgesList },
+            { BuildingType.MineralQuerry, rm => rm.MineralQuarry },
+            { BuildingType.WindMill, rm => rm.windMillsList },
+            { BuildingType.HenHouse, rm => rm.henHousesList },
+            { BuildingType.CowPen, rm => rm.cowPensList },
+            { BuildingType.PigPen, rm => rm.pigPensList }
+        };
     }
 
-    private void AddBuildingToRessourceManager(ref GameObject[] buildingList, GameObject building)
+    private void AddBuildingToRessourceManager(ref GameObject[] buildingList, GameObject buildingInstance)
     {
-         Array.Resize(ref buildingList, buildingList.Length + 1);
-         buildingList[^1] = building;
+        Array.Resize(ref buildingList, buildingList.Length + 1);
+        buildingList[^1] = buildingInstance;
     }
     
     
@@ -223,6 +237,7 @@ public class buildingPlacement : MonoBehaviour
     
     public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Tilemap grid)
     {
+        Debug.Log("BITEEEEEEEEEEEEEE");
         if (buildingPrefab == null)
         {
             Debug.LogError("Aucun prefab assigné à 'buildingPrefab' !");
@@ -281,8 +296,30 @@ public class buildingPlacement : MonoBehaviour
             }
             
             addGameObject(buildingData, grid, gridPosition);
+            if (buildingListByType.TryGetValue(buildingData.type, out var listGetter))
+            {
+                var list = listGetter(_ressourceManager);
+                AddBuildingToRessourceManager(ref list, newBuilding);
+                // Remet à jour la référence dans le RessourceManager
+                switch (buildingData.type)
+                {
+                    case BuildingType.MarketPlace: _ressourceManager.marketPlace = list; break;
+                    case BuildingType.House: _ressourceManager.housesList = list; break;
+                    case BuildingType.WoodCutter: _ressourceManager.woodCuttersList = list; break;
+                    case BuildingType.FarmBerry: _ressourceManager.berryFarmsList = list; break;
+                    case BuildingType.StoneQuarry: _ressourceManager.stoneQuarriesList = list; break;
+                    case BuildingType.Inventory: _ressourceManager.inventoriesList = list; break;
+                    case BuildingType.FishingHut: _ressourceManager.fisheriesList = list; break;
+                    case BuildingType.Forgery: _ressourceManager.forgesList = list; break;
+                    case BuildingType.MineralQuerry: _ressourceManager.MineralQuarry = list; break;
+                    case BuildingType.WindMill: _ressourceManager.windMillsList = list; break;
+                    case BuildingType.HenHouse: _ressourceManager.henHousesList = list; break;
+                    case BuildingType.CowPen: _ressourceManager.cowPensList = list; break;
+                    case BuildingType.PigPen: _ressourceManager.pigPensList = list; break;
+                }
+            }
             
-            Debug.Log(instance.building.type);
+           
         }
         else
         {
@@ -304,25 +341,4 @@ public class buildingPlacement : MonoBehaviour
             }
         }
     }   
-
-    private void addTilemap(Building buildingData, Tilemap grid, Vector3Int gridPosition, BuildingInstance instance)
-    {
-        if (buildingTypeActions.TryGetValue(buildingData.type, out var action))
-        {
-            action.Invoke(grid, gridPosition, buildingData);
-        }
-        else
-        {
-            Debug.LogError($"Building type '{buildingData.type}' is not supported!");
-        }
-    }
-    
-    
-    private void AddTile(Tilemap grid, Vector3Int gridPosition, TileBase[] sprites)
-    {
-        if (sprites != null && sprites.Length > 0)
-        {
-            grid.SetTile(gridPosition, sprites[0]);
-        }
-    }
 }

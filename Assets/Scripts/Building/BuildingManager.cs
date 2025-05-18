@@ -8,6 +8,9 @@ using Scripts.Population;
 using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
     
+
+
+    
 public class BuildingManager : MonoBehaviour
 {
     private MapManager mapManager;
@@ -18,6 +21,7 @@ public class BuildingManager : MonoBehaviour
     private infoTiles infoTiles;
     
     private Worker.WorkerManager workerManager;
+    public List<Building> allBuildings; // À remplir dans l'inspecteur ou dynamiquement
     
     private void Start()
     {
@@ -114,5 +118,20 @@ public class BuildingManager : MonoBehaviour
         closestInventory.InventoryStorage[ResourceType.Stone] -= buildingInstance.requiredStone;
         
         buildingInstance.InventoryStorage[ResourceType.Wood] += Mathf.RoundToInt(buildingInstance.InventoryStorage[ResourceType.Wood] * 0.1f);
+    }
+
+    
+
+    public Building GetBuildingByType(BuildingType type)
+    {
+     
+        foreach (var building in allBuildings)
+        {
+            Debug.Log("buildingType: " + building.type);
+            if (building.type == type)
+                
+                return building;
+        }
+        return null;
     }
 }
