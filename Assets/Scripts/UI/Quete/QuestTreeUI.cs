@@ -143,9 +143,7 @@ public class QuestTreeUI : MonoBehaviour
 
         content.sizeDelta = new Vector2(width, height);
     }
-
-
-
+    
 
 }
     
