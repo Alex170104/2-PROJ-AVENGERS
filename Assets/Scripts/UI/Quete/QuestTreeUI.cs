@@ -8,6 +8,8 @@ public class QuestTreeUI : MonoBehaviour
     public GameObject questNodePrefab;
     public QuestManager questManager;
     public QuestDetailsUI questDetailsUI;
+    public QuestBranchDrawer branchDrawer;
+
     private Dictionary<Quest, GameObject> questNodes = new();
 
     void Start()
@@ -20,7 +22,7 @@ public class QuestTreeUI : MonoBehaviour
         float x = 0;
         float y = 0;
         float offsetX = 300;
-        float offsetY = -150;
+        float offsetY = 0;
 
         foreach (Quest quest in questManager.allQuests)
         {
@@ -33,6 +35,41 @@ public class QuestTreeUI : MonoBehaviour
             y += offsetY;
         }
 
-        // Tu peux ensuite tracer les flèches entre les nodes via LineRenderer ou un système UI
+        // 🔁 Dessiner les branches selon le nombre de prérequis
+        foreach (Quest quest in questManager.allQuests)
+        {
+            if (quest.prerequisites != null && quest.prerequisites.Count > 0)
+            {
+                RectTransform toRect = questNodes[quest].GetComponent<RectTransform>();
+                Vector2 toCenter = toRect.anchoredPosition + toRect.sizeDelta * toRect.pivot;
+
+                if (quest.prerequisites.Count == 1)
+                {
+                    // ➤ 1 seul prérequis → branche directe
+                    Quest pre = quest.prerequisites[0];
+                    if (questNodes.ContainsKey(pre))
+                    {
+                        RectTransform from = questNodes[pre].GetComponent<RectTransform>();
+                        branchDrawer.DrawBranchBetween(from, toRect);
+                    }
+                }
+                else
+                {
+                    // ➤ Plusieurs prérequis → branches convergentes
+                    foreach (Quest pre in quest.prerequisites)
+                    {
+                        if (questNodes.ContainsKey(pre))
+                        {
+                            RectTransform from = questNodes[pre].GetComponent<RectTransform>();
+                            branchDrawer.DrawBranchToPoint(from, toCenter);
+                        }
+                    }
+                }
+            }
+        }
     }
+
+
+
 }
+    
