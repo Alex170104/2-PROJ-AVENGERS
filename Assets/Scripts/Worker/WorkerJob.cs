@@ -14,7 +14,7 @@ namespace Worker
         private BuildingInstance buildingInstance;
         private Building building;
         
-        private JobMarketPlace jobMarketPlace;
+        private JobMarketPlace jobTransfertMarketPlace;
         private JobCollectorWoodCutter jobCollectorWoodCutter;
         // private JobStoneQuarry jobStoneQuarry;
         
@@ -30,9 +30,9 @@ namespace Worker
                 workerManager = FindObjectOfType<WorkerManager>();
             }
             
-            if (jobMarketPlace == null)
+            if (jobTransfertMarketPlace == null)
             {
-                jobMarketPlace = FindObjectOfType<JobMarketPlace>();
+                jobTransfertMarketPlace = FindObjectOfType<JobMarketPlace>();
             }
 
             if (jobCollectorWoodCutter == null)
@@ -105,7 +105,7 @@ namespace Worker
                 {
                     worker.job = buildingInstance;
                     worker.assignedBuilding = buildingInstance;
-                    worker.target = buildingInstance.transform;                   
+                    worker.target = buildingInstance.transform;  
                     
                     buildingInstance.assignedWorkers.Add(worker);
                 }

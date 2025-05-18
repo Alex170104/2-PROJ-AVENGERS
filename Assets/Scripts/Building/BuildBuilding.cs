@@ -7,12 +7,12 @@ using UnityEngine;
 public class BuildBuilding : MonoBehaviour
 {
     private BuildingManager buildingManager;
-    private JobMarketPlace jobMarketPlace;
+    private JobMarketPlace jobTransfertMarketPlace;
 
     private void Start()
     {
         buildingManager = FindObjectOfType<BuildingManager>();
-        jobMarketPlace = FindObjectOfType<JobMarketPlace>();
+        jobTransfertMarketPlace = FindObjectOfType<JobMarketPlace>();
     }
 
     public void CompleteBuildingConstruction(BuildingInstance instance)
@@ -33,7 +33,6 @@ public class BuildBuilding : MonoBehaviour
                 Debug.LogError("Pas assez de ressources pour construire ce bâtiment !");
             }
         }
-        
     }
     
     private bool HasEnoughResources(BuildingInstance instance, BuildingInstance marketPlace)

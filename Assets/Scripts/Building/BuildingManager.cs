@@ -51,6 +51,28 @@ public class BuildingManager : MonoBehaviour
         }
     }
     
+    public bool HasRequiredResources(BuildingInstance buildingInstance)
+    {
+        if (buildingInstance == null)
+        {
+            Debug.Log("Building instance is null.");
+            return false;
+        }
+
+        foreach (var resource in buildingInstance.ResourcesRequiredForConstruction)
+        {
+            ResourceType resourceType = resource.Key;
+            int requiredAmount = resource.Value;
+            int inventoryAmount = buildingInstance.InventoryStorage.ContainsKey(resourceType) ? buildingInstance.InventoryStorage[resourceType] : 0;
+        
+            if (inventoryAmount < requiredAmount)
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+    
     public void AddXP(BuildingInstance buildingInstance, int amount)
     {
         buildingInstance.currentXP += amount;

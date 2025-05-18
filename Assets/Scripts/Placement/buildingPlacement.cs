@@ -129,7 +129,7 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) => forgeryPlacer.PlaceForgery(gridPosition, buildingData.forgingSprite)
             },
             {
-                BuildingType.inConstruction,
+                BuildingType.InConstruction,
                 (grid, gridPosition, buildingData) => inConstructionPlacer.PlaceInConstruction(gridPosition, buildingData.inConstructionSprite)
             },
             {
@@ -202,41 +202,97 @@ public class buildingPlacement : MonoBehaviour
             }
         }
         
+        // grid.SetTile(gridPosition, null);
+        // Vector2 worldPosition = grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
+        // GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
+        //
+        // newBuilding.name = $"{_icones.GetBuildingIcon(buildingData.name)}{buildingData.name}_{buildingCounter++}";
+        //
+        // BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
+        // if (instance != null)
+        // {
+        //     instance.Init(buildingData, gridPosition);
+        //     
+        //     if (JobRegistry.JobBehavioursByType.TryGetValue(buildingData.type, out var jobType))
+        //     {
+        //         if (newBuilding.GetComponent(jobType) == null)
+        //         {
+        //             newBuilding.AddComponent(jobType);
+        //         }
+        //     }
+        //     
+        //     buildingManager.AddBuilding(instance);
+        //     buildingManager.TakeResources(instance);
+        //     if (buildingData.type == BuildingType.MarketPlace)
+        //     {
+        //         instance.InventoryStorage[ResourceType.Wood] = 100;
+        //     }
+        //     
+        //     addGameObject(buildingData, grid, gridPosition);
+        //     addTilemap(buildingData, grid, gridPosition, instance);
+        //     //buildBuilding.CompleteBuildingConstruction(instance);
+        //     
+        //     Debug.Log(instance.building.type);
+        // }
+        // else
+        // {
+        //     Debug.LogError("Le prefab n'a pas de composant BuildingInstance !");
+        // }
+        
+        
         grid.SetTile(gridPosition, null);
         Vector2 worldPosition = grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
         GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
-
-        newBuilding.name = $"{_icones.GetBuildingIcon(buildingData.name)}{buildingData.name}_{buildingCounter++}";
-
         BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
+        
+        if (buildingData.type == BuildingType.MarketPlace)
+        {
+            newBuilding.name = $"{buildingData.name}_{buildingCounter++}";
+        }
+        
+        newBuilding.name = $"InConstruction_{buildingCounter++}";
+        
+        // BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
         if (instance != null)
         {
+            // Initialisez le bâtiment "InConstruction" avec les données du bâtiment cible
             instance.Init(buildingData, gridPosition);
-            
-            if (JobRegistry.JobBehavioursByType.TryGetValue(buildingData.type, out var jobType))
-            {
-                if (newBuilding.GetComponent(jobType) == null)
-                {
-                    newBuilding.AddComponent(jobType);
-                }
-            }
-            
+            instance.isUnderConstruction = true;
+        
             buildingManager.AddBuilding(instance);
-            buildingManager.TakeResources(instance);
-            if (buildingData.type == BuildingType.MarketPlace)
-            {
-                instance.InventoryStorage[ResourceType.Wood] = 100;
-            }
-            
-            addGameObject(buildingData, grid, gridPosition);
-            addTilemap(buildingData, grid, gridPosition, instance);
-            //buildBuilding.CompleteBuildingConstruction(instance);
-            
-            Debug.Log(instance.building.type);
+        
+            // Ajoutez une logique pour surveiller les ressources
+            // StartCoroutine(HandleConstruction(instance, grid, gridPosition));
         }
         else
         {
             Debug.LogError("Le prefab n'a pas de composant BuildingInstance !");
+        }
+    }
+    
+    private IEnumerator HandleConstruction(BuildingInstance inConstructionInstance, Tilemap grid, Vector3Int gridPosition)
+    {
+        Building targetBuilding = inConstructionInstance.building;
+
+        // Attendez que les ressources soient apportées
+        while (!buildingManager.HasRequiredResources(inConstructionInstance))
+        {
+            yield return null;
+        }
+
+        // Détruisez le bâtiment "InConstruction"
+        Destroy(inConstructionInstance.gameObject);
+
+        // Placez le bâtiment final
+        GameObject finalBuilding = Instantiate(buildingPrefab, grid.CellToWorld(gridPosition), Quaternion.identity);
+        finalBuilding.name = $"{targetBuilding.name}_{buildingCounter++}";
+
+        BuildingInstance finalInstance = finalBuilding.GetComponent<BuildingInstance>();
+        if (finalInstance != null)
+        {
+            finalInstance.Init(targetBuilding, gridPosition);
+            buildingManager.AddBuilding(finalInstance);
+            
         }
     }
     

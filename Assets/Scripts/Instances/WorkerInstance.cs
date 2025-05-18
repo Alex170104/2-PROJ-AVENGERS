@@ -53,6 +53,8 @@ namespace Scripts
         public NaturalElementInstance currentNaturalElementTarget;
         public BuildingInstance currentBuildingTarget;
         public bool isArrived;
+        public IJobBehaviour currentJobBehaviour;
+
         
         public Vector3 targetPosition;
         public float moveSpeed;
