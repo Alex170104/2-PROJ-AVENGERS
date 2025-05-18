@@ -8,14 +8,24 @@ public class Quest : ScriptableObject
     public string questName;
     public string description;
     public int age;
-    public string questType;
+
 
     [Header("Quest Conditions")]
     public List<Objective> objectives; 
     public List<Quest> prerequisites;
-    public int requiredLevel;
+
 
     [Header("Quest Rewards")]
-    public int questReward;
-    public int questRewardType;
+    public List<Reward> rewards;
+
+    
+    public void ApplyRewards(RessourceManager ressourceManager, GameObject Bridge)
+    {
+        foreach (var reward in rewards)
+        {
+            reward.ApplyReward(ressourceManager, Bridge);
+        }
+    }
+   
+    
 }

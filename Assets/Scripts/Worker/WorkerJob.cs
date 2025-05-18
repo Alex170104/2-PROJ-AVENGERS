@@ -140,6 +140,25 @@ namespace Worker
             }
         }
         
+        // public void HandleWorkerJob(WorkerInstance worker)
+        // {
+        //     switch (worker.job.building.type)
+        //     {
+        //         case BuildingType.MarketPlace:
+        //             jobMarketPlace.AssignTaskToWorker(worker);
+        //             break;
+        //         case BuildingType.WoodCutter:
+        //             jobWoodCutter.HandleWoodcutterJob(worker);
+        //             break;
+        //         // case BuildingType.StoneQuarry:
+        //         //     jobStoneQuarry.HandleStoneQuarryJob(worker);
+        //         //     break;
+        //         case BuildingType.FarmBerry:
+        //             HandleFarmerJob(worker);
+        //             break;
+        //     }
+        // }
+        
         private void AssignTemporaryTasksLoop()
         {
             foreach (var worker in workerManager.workers)

@@ -45,6 +45,9 @@ public class MapManager : MonoBehaviour
     [SerializeField] private Building mineralQuerryData;
     [SerializeField] private Building windMillData;
     [SerializeField] private Building henHouseData;
+    [SerializeField] private Building cowData;
+    [SerializeField] private Building pigPenData;
+    
 
     public GameObject naturalElementPrefab;
     [SerializeField] public NaturalElement treeData;
@@ -117,7 +120,7 @@ public class MapManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha1) || buildingChoose == "woodcutter")
         {
             editNaturalElementMode = false;
-            selectedBuildingData = woodCutterData;
+            selectedBuildingData = inConstruction;
             editMod = true;
             preview.SetPreviewSprite(woodCutterData.screenBuilding);
             // Debug.Log("🔨 Mode placement: WoodCutter");
@@ -135,6 +138,7 @@ public class MapManager : MonoBehaviour
         {
             editNaturalElementMode = false;
             selectedBuildingData = inventoryData;
+            preview.SetPreviewSprite(inventoryData.screenBuilding);
             editMod = true;
             // Debug.Log("📦 Mode placement: Inventory");
         }
@@ -215,6 +219,8 @@ public class MapManager : MonoBehaviour
             {
                 Debug.Log("Placement d'un bâtiment");
                 buildingsPlacement.PlaceBuilding(gridPos, selectedBuildingData, surfaceTilemap);
+                
+                
             }
             else if (lvlUPMod)
             {

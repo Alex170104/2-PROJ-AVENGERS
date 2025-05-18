@@ -15,69 +15,69 @@ public class MineralQuerryPlacer
     }
 
     public void PlaceMineralQuerry(Vector3Int gridPosition, TileBase[] sprites)
-    {
+    {   
+        Matrix4x4 rotation90 = Matrix4x4.Rotate(Quaternion.Euler(0, 0, 90));
         if (sprites != null )
         {
             
-            // Stone 
-            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 3 + Vector3Int.right * 0, sprites[8]);
-            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 4 + Vector3Int.right * 0, sprites[9]);
-            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 0, sprites[9]);
-            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * 3, sprites[9]);
+            // Rail 
+            surface.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 1, sprites[0]);
+            surface.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 2, sprites[1]);
+            surface.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 3, sprites[2]);
+            surface.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 4, sprites[2]);
             
-            // Anvil 
-            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 3 + Vector3Int.right * 2, sprites[0]);
-            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 3 + Vector3Int.right * 3, sprites[1]);
+            surface.SetTransformMatrix(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 3, rotation90);
+            surface.SetTransformMatrix(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 4, rotation90);
             
+            // Wagon
+            surfaceTop.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 4, sprites[3]);
+            surfaceTop.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 4, sprites[4]);
             
-            // Stone wall
-            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 3, sprites[6]);
-            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 4, sprites[2]);
-            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 4, sprites[3]);
-            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * 4, sprites[3]);
-            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 3 + Vector3Int.right * 4, sprites[3]);
-            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 4 + Vector3Int.right * 4, sprites[4]);
-            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 4 + Vector3Int.right * 3, sprites[5]);
-            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 4 + Vector3Int.right * 2, sprites[6]);
-            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 4 + Vector3Int.right * 1, sprites[7]);
+            // Wall Left
+            surface.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 0, sprites[5]);
+            surface.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * 0, sprites[5]);
+            surface.SetTile(gridPosition + Vector3Int.up * 3 + Vector3Int.right * 0, sprites[6]);
+            surface.SetTile(gridPosition + Vector3Int.up * 4 + Vector3Int.right * 0, sprites[7]);
             
-            // Table 
-            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 0, sprites[12]);
-            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * 0, sprites[11]);
+            // Roof Left
+            surface.SetTile(gridPosition + Vector3Int.up * 3 + Vector3Int.right * 1, sprites[8]);
+            surface.SetTile(gridPosition + Vector3Int.up * 4 + Vector3Int.right * 1, sprites[8]);
             
-            // Pickaxe 
-            surfaceTop.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * 2, sprites[13]);
+            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 3 + Vector3Int.right * 1, sprites[9]);
             
+            // Roof mid 
+            surfaceTop.SetTile(gridPosition + Vector3Int.up * 3 + Vector3Int.right * 2, sprites[10]);
+            surfaceTop.SetTile(gridPosition + Vector3Int.up * 4 + Vector3Int.right * 2, sprites[11]);
             
-            //Wall Left
-            surface.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 0, sprites[14]);
-            surface.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 0, sprites[15]);
-            surface.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * 0, sprites[16]);
-            surface.SetTile(gridPosition + Vector3Int.up * 3 + Vector3Int.right * 0, sprites[17]);
+            // Roof Right
+            surfaceTop.SetTile(gridPosition + Vector3Int.up * 3 + Vector3Int.right * 3, sprites[8]);
+            surface.SetTile(gridPosition + Vector3Int.up * 3 + Vector3Int.right * 3, sprites[9]);
+            surface.SetTile(gridPosition + Vector3Int.up * 4 + Vector3Int.right * 3, sprites[8]);
             
-            // Wall Right
-            surface.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 3, sprites[18]);
-            surface.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 3, sprites[19]);
-            surface.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * 3, sprites[20]);
-            surface.SetTile(gridPosition + Vector3Int.up * 3 + Vector3Int.right * 3, sprites[21]);
+            // Wall Right 
+            surface.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 4, sprites[12]);
+            surface.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * 4, sprites[12]);
+            surface.SetTile(gridPosition + Vector3Int.up * 3 + Vector3Int.right * 4, sprites[13]);
+            surface.SetTile(gridPosition + Vector3Int.up * 4 + Vector3Int.right * 4, sprites[14]);
             
-            //Roof
-            surface.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 1, sprites[22]);
-            surface.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * 1, sprites[23]);
-            surface.SetTile(gridPosition + Vector3Int.up * 3 + Vector3Int.right * 1, sprites[24]);
+            // Wall mid
             
-            // Roof 
-            surface.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 2, sprites[27]);
-            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 2, sprites[26]);
-            surface.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * 2, sprites[26]);
-            surface.SetTile(gridPosition + Vector3Int.up * 3 + Vector3Int.right * 2, sprites[27]);
+            surface.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 1, sprites[15]);
+            surface.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * 1, sprites[15]);
+            surface.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * 2, sprites[15]);
+            surface.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * 3, sprites[15]);
+            surface.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 3, sprites[15]);
             
-            // Front
-            surface.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 1, sprites[28]);
-            surface.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 2, sprites[29]);
+            surfaceTop.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 1, sprites[5]);
+            surfaceTop.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * 1, sprites[7]);
+            surfaceTop.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * 2, sprites[8]);
+            surfaceTop.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * 3, sprites[14]);
             
+            surfaceTop.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 3, sprites[12]);
             
+            surface.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 2, sprites[16]);
             
+  
         }
         else {
             Debug.LogError("Le nombre de sprites du SO House est différent de 19 !");
