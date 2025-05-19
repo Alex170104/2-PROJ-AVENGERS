@@ -191876,7 +191876,7 @@ MonoBehaviour:
   cowData: {fileID: 0}
   pigPenData: {fileID: 0}
   pathData: {fileID: 11400000, guid: c9b2efef26604e34f87dc54e247a67ed, type: 2}
-  ladderData: {fileID: 11400000, guid: 73972638e14888448a6dc6c1aae8b727, type: 2}
+  ladderData: {fileID: 11400000, guid: 5514c134379d77f4e852e8d42389684b, type: 2}
   naturalElementPrefab: {fileID: 566453334010159534, guid: d2856bb88f34a45419578f21a676ac54, type: 3}
   treeData: {fileID: 11400000, guid: 31e7d047c62778243a2d8ff9e7bf662d, type: 2}
   rockData: {fileID: 11400000, guid: dad41689d7da77f48ade81615f1e9d4f, type: 2}
@@ -191909,6 +191909,8 @@ MonoBehaviour:
   surface: {fileID: 930443864}
   surfaceTop: {fileID: 151281457}
   surfaceTop2: {fileID: 1836264657}
+  grotte: {fileID: 2098685703}
+  walkable: {fileID: 1824482103}
 --- !u!114 &531942016
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -228904,7 +228906,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 84679801}
   m_HandleRect: {fileID: 84679800}
   m_Direction: 0
-  m_Value: 0
+  m_Value: 0.00000013871626
   m_Size: 0.6857143
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -396800,8 +396802,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   questTitleText: {fileID: 421295864}
-  questDescriptionText: {fileID: 2057774794}
-  questDetailsPanel: {fileID: 2045192179}
+  questDescriptionText: {fileID: 0}
+  questDetailsPanel: {fileID: 0}
 --- !u!224 &2045192181
 RectTransform:
   m_ObjectHideFlags: 0

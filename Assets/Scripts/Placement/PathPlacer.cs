@@ -14,10 +14,10 @@ public class PathPlacer
     {
         if (sprites.Length == 1)
         {
-            surface.SetTile(gridPosition, sprites[0]);    
+            surface.SetTile(gridPosition, sprites[0]);
         }
         else {
             Debug.LogError("Le nombre de sprites du GO Path est différent de 1 !");
         }
     }
-}   
+}

@@ -21,6 +21,8 @@ public class buildingPlacement : MonoBehaviour
     [SerializeField] private Tilemap surface;
     [SerializeField] private Tilemap surfaceTop;
     [SerializeField] private Tilemap surfaceTop2;
+    [SerializeField] private Tilemap grotte;
+    [SerializeField] private Tilemap walkable;
     private NaturalElementManager naturalElementManager;
     
     
@@ -88,7 +90,7 @@ public class buildingPlacement : MonoBehaviour
         CowPenPlacer = new CowPenPlacer(surfaceBelow, surface, surfaceTop);
         PigPenPlacer = new PigPenPlacer(surfaceBelow, surface, surfaceTop);
         PathPlacer = new PathPlacer(surface);
-        LadderPlacer = new LadderPlacer(surface);
+        LadderPlacer = new LadderPlacer(surface, grotte, walkable);
 
         buildingTypeActions = new Dictionary<BuildingType, Action<Tilemap, Vector3Int, Building>>
         {
@@ -242,30 +244,40 @@ public class buildingPlacement : MonoBehaviour
             Debug.LogError("Aucun prefab assigné à 'buildingPrefab' !");
             return;
         }
-        
-        for (int i = 0; i < buildingData.height; i++)
+
+        if (buildingData.type != BuildingType.Ladder)
         {
-            for (int j = 0; j < buildingData.width; j++)
+            for (int i = 0; i < buildingData.height; i++)
             {
-                Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
-                if (!infoTiles.AvailableZone(positionTest, false))
+                for (int j = 0; j < buildingData.width; j++)
                 {
-                    Debug.Log("Le bâtiment ne peut pas être placé ici, la zone n'est pas disponible !");
-                    return;
+                    Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
+                    if (!infoTiles.AvailableZone(positionTest, false))
+                    {
+                        Debug.Log("Le bâtiment ne peut pas être placé ici, la zone n'est pas disponible !");
+                        return;
+                    }
+                }
+            }
+            for (int i = 0; i < buildingData.height; i++)
+            {
+                for (int j = 0; j < buildingData.width; j++)
+                {
+                    Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
+                    NaturalElementInstance naturalElementInstance = infoTiles.GetNaturalElementAtPosition(positionTest);
+                    if (naturalElementInstance != null)
+                    {
+                        naturalElementInstance.DestroyNaturalElement(positionTest, naturalElementInstance.naturalElement);
+                    }
                 }
             }
         }
-        for (int i = 0; i < buildingData.height; i++)
+
+        // Si c'est une échelle, on vérifie la zone différemment
+        else
         {
-            for (int j = 0; j < buildingData.width; j++)
-            {
-                Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
-                NaturalElementInstance naturalElementInstance = infoTiles.GetNaturalElementAtPosition(positionTest);
-                if (naturalElementInstance != null)
-                {
-                    naturalElementInstance.DestroyNaturalElement(positionTest, naturalElementInstance.naturalElement);
-                }
-            }
+            String nameSprite = surface.GetTile(gridPosition)?.name;
+            Debug.Log(nameSprite);
         }
         
         grid.SetTile(gridPosition, null);
@@ -295,8 +307,6 @@ public class buildingPlacement : MonoBehaviour
             }
             
             addGameObject(buildingData, grid, gridPosition);
-            
-            Debug.Log(instance.building.type);
         }
         else
         {

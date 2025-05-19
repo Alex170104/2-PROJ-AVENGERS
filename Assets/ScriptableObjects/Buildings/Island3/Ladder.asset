@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Ladder
   m_EditorClassIdentifier: 
   name: Ladder
-  description: "Permet d'acc\xE9der \xE0 des endroits innacesibles"
-  age: 2
+  description: Permet d'atteindre des endroits auparavant innacesible
+  age: 3
   type: 17
   height: 3
   width: 2
@@ -33,8 +33,7 @@ MonoBehaviour:
   stonePerSecond: 0
   stoneStorage: 0
   maxStoneStorage: 0
-  stoneQuarrySprite:
-  - {fileID: 0}
+  stoneQuarrySprite: []
   workerInventory: 0
   workerInventoryRequired: 0
   totalWood: 0
@@ -83,25 +82,8 @@ MonoBehaviour:
   workerMineralQuarryRequired: 0
   mineralsPerSecond: 0
   mineralStorage: 0
-  maxMineralStorage: 100
-  mineralQuarrySprite:
-  - {fileID: 11400000, guid: cf9b5b92fdb054f4c948156d0d8a8f5a, type: 2}
-  - {fileID: 11400000, guid: 44459952175606b4cbf3867a9bc9dc5b, type: 2}
-  - {fileID: 11400000, guid: 0f8fb325045ab9248a764186627a87d4, type: 2}
-  - {fileID: 11400000, guid: 5c5e9bf03f89395448817df0937f4bd3, type: 2}
-  - {fileID: 11400000, guid: 9cd24ce3d8f996e4683a94db4a592599, type: 2}
-  - {fileID: 11400000, guid: 95a2851a9f320d945b1327894209da9a, type: 2}
-  - {fileID: 11400000, guid: 56d483a586feb044dbc89aa741585170, type: 2}
-  - {fileID: 11400000, guid: e3c65bf72a5b77e42820fd2a5fe26fea, type: 2}
-  - {fileID: 11400000, guid: 9acf97d829239d64ea1876dd84464222, type: 2}
-  - {fileID: 11400000, guid: a963603e6bb96aa4e9b7a78d9565ee4e, type: 2}
-  - {fileID: 11400000, guid: 3ea61902189f8dc4ab441e69fca51bee, type: 2}
-  - {fileID: 11400000, guid: 1593d86565028db45ba0179fd670478c, type: 2}
-  - {fileID: 11400000, guid: eaa9d2d51299faa4babe5a7da3548328, type: 2}
-  - {fileID: 11400000, guid: 40fe80b5e6763f24bb775970a68d7bbc, type: 2}
-  - {fileID: 11400000, guid: 6a278161f1dee1a4e99e039b27b5e19f, type: 2}
-  - {fileID: 11400000, guid: 2cbeb29d7bfa88b4d93599334346b117, type: 2}
-  - {fileID: 11400000, guid: b877d4c5bc0580d4b951664a78ca18c6, type: 2}
+  maxMineralStorage: 0
+  mineralQuarrySprite: []
   workerWheatFarm: 0
   workerWheatFarmRequired: 0
   wheatPerSecond: 0
@@ -134,10 +116,26 @@ MonoBehaviour:
   meatPerSecond: 0
   meatStorage: 0
   maxMeatStorage: 0
-  pigPenSprite: []
+  pigPenSprite:
+  - {fileID: 11400000, guid: 23928a8689063bd4f99d96ef43289ba7, type: 2}
+  - {fileID: 11400000, guid: 43440f08e41374e4ebc0a7bf28bf41cc, type: 2}
+  - {fileID: 11400000, guid: aa0849d059635814d9a29fd83f75363c, type: 2}
+  - {fileID: 11400000, guid: bec3aec999326bd40a9385a51fc22f3d, type: 2}
+  - {fileID: 11400000, guid: 4fd3aad17bd35ed428fcb4447ab3cb93, type: 2}
+  - {fileID: 11400000, guid: 486c9da4a45614f4eae18ca143b6edee, type: 2}
+  - {fileID: 11400000, guid: af165eb2251195248b22f08f7c73e747, type: 2}
+  - {fileID: 11400000, guid: 0f6558d9a45015242a5242d57c21eac2, type: 2}
+  - {fileID: 11400000, guid: 2991257c2d7e7964abed63f68ffed01c, type: 2}
+  - {fileID: 11400000, guid: 471ef23962977a946a6749279407b7c6, type: 2}
+  - {fileID: 11400000, guid: 3d9ad6dc48c94d145b84bbb72403570b, type: 2}
+  - {fileID: 11400000, guid: a18deae9ed22749458c852259f079f59, type: 2}
+  - {fileID: 11400000, guid: 41fb65e1e3a7752479c6a3c98962311d, type: 2}
+  - {fileID: 11400000, guid: 216ce3330fa89914296128c62d96d97e, type: 2}
+  - {fileID: 11400000, guid: 755d03de789ecd14cb280bd3ed11d7f6, type: 2}
   inConstructionSprite: []
   pathSprite: []
   ladderSprite:
   - {fileID: 11400000, guid: 44631e36e91e92d438031a71e09e49ba, type: 2}
   - {fileID: 11400000, guid: 4b7be0ab187e1504ba2a56b3afd56f2e, type: 2}
   - {fileID: 11400000, guid: 3df1ef9c11b917f4cb0fe4662cb69b54, type: 2}
+  - {fileID: 11400000, guid: 9d19bc0171abd2040aedef098ffee151, type: 2}
