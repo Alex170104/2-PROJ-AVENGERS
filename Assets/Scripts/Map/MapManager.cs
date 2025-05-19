@@ -48,7 +48,7 @@ public class MapManager : MonoBehaviour
     [SerializeField] private Building cowData;
     [SerializeField] private Building pigPenData;
     [SerializeField] private Building pathData;
-    [SerializeField] private Building ladderPlacer;
+    [SerializeField] private Building ladderData;
 
     public GameObject naturalElementPrefab;
     [SerializeField] public NaturalElement treeData;
@@ -202,7 +202,7 @@ public class MapManager : MonoBehaviour
         if (buildingChoose == "ladder")
         {
             editNaturalElementMode = false;
-            selectedBuildingData = ladderPlacer;
+            selectedBuildingData = ladderData;
             editMod = true;
             preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
         }
