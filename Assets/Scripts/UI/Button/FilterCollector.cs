@@ -94,7 +94,7 @@ public class FilterCollector : MonoBehaviour {
     {
         foreach (var building in allBuildingButtons)
         {
-            
+             
             if (building.filter.ToLower() == selectedFilter.ToLower() || building.buildingChoose.ToLower() == "souris" )
             {
                 building.gameObject.SetActive(true); 
