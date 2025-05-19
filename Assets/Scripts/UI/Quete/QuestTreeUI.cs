@@ -9,6 +9,10 @@ public class QuestTreeUI : MonoBehaviour
     public QuestManager questManager;
     public QuestDetailsUI questDetailsUI;
     public QuestBranchDrawer branchDrawer;
+    public float zoomSpeed = 0.1f;
+    public float minZoom = 0.5f;
+    public float maxZoom = 2f;
+    private Vector3 lastMousePosition;
 
     private Dictionary<Quest, GameObject> questNodes = new();
 
@@ -143,6 +147,7 @@ public class QuestTreeUI : MonoBehaviour
 
         content.sizeDelta = new Vector2(width, height);
     }
+   
     
 
 }
