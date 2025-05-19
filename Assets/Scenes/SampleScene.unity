@@ -191562,7 +191562,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 8.5, y: -389.99994}
+  m_AnchoredPosition: {x: 8.500122, y: -389.99994}
   m_SizeDelta: {x: 100, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &519420028
@@ -191911,6 +191911,8 @@ MonoBehaviour:
   surfaceTop2: {fileID: 1836264657}
   grotte: {fileID: 2098685703}
   walkable: {fileID: 1824482103}
+  ground: {fileID: 440339560}
+  falaise: {fileID: 322852144}
 --- !u!114 &531942016
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -228906,7 +228908,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 84679801}
   m_HandleRect: {fileID: 84679800}
   m_Direction: 0
-  m_Value: 0.00000013871626
+  m_Value: 0
   m_Size: 0.6857143
   m_NumberOfSteps: 0
   m_OnValueChanged:
