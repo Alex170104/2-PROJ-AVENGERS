@@ -198409,7 +198409,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   buildingChoose: marketplace
-  filter: ile1
+  filter: ile 1
 --- !u!114 &1197011825
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -227379,6 +227379,9 @@ MonoBehaviour:
   questManager: {fileID: 976693810}
   questDetailsUI: {fileID: 2045192180}
   branchDrawer: {fileID: 516475133}
+  zoomSpeed: 0.1
+  minZoom: 0.5
+  maxZoom: 2
 --- !u!4 &1482310208
 Transform:
   m_ObjectHideFlags: 0
