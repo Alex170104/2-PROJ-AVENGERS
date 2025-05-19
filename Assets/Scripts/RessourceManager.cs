@@ -18,6 +18,8 @@ public class RessourceManager : MonoBehaviour
     public GameObject[] henHousesList;
     public GameObject[] cowPensList;
     public GameObject[] pigPensList;
+    public GameObject[] laddersList;
+    public GameObject[] pathsList;
 
     public int wood;
     public int stone;

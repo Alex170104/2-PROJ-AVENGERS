@@ -47,7 +47,8 @@ public class MapManager : MonoBehaviour
     [SerializeField] private Building henHouseData;
     [SerializeField] private Building cowData;
     [SerializeField] private Building pigPenData;
-    
+    [SerializeField] private Building pathData;
+    [SerializeField] private Building ladderData;
 
     public GameObject naturalElementPrefab;
     [SerializeField] public NaturalElement treeData;
@@ -186,8 +187,24 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = farmBerryData;
             editMod = true;
-            preview.SetPreviewSprite(farmBerryData.screenBuilding);
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
             // Debug.Log("🍓 Mode placement: FarmBerry");
+        }
+
+        if (buildingChoose == "path")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = pathData;
+            editMod = true;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+        }
+        
+        if (buildingChoose == "ladder")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = ladderData;
+            editMod = true;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
         }
         
         if (Input.GetKeyDown(KeyCode.LeftShift))
@@ -207,7 +224,7 @@ public class MapManager : MonoBehaviour
             preview.UpdatePreview(gridPos, selectedBuildingData);
         }
         
-        if ((editMod && Input.GetMouseButtonDown(0) && !InputBlocker.IsPointerOverUI()) || (editNaturalElementMode && Input.GetMouseButtonDown(0) && !InputBlocker.IsPointerOverUI()) || (lvlUPMod && Input.GetMouseButtonDown(0)))
+        if ((editMod && Input.GetMouseButton(0) && !InputBlocker.IsPointerOverUI()) || (editNaturalElementMode && Input.GetMouseButton(0) && !InputBlocker.IsPointerOverUI()) || (lvlUPMod && Input.GetMouseButton(0)))
         {
             if (editNaturalElementMode)
             {
@@ -231,9 +248,6 @@ public class MapManager : MonoBehaviour
 			BuildingInstance buildingAtPosition = infoTiles.GetBuildingInstanceAtPosition(gridPos);
             
 			infoBuilding.SetCurrentBuilding(buildingAtPosition);
-            
         }
     }
 }
-
-    
