@@ -87,7 +87,7 @@ public class QuestManager : MonoBehaviour
                 var objectiveInstance = FindObjectiveInstance(objective);
                 if (objectiveInstance != null)
                 {   
-                    Debug.Log(ressourceManager.woodCuttersList.Length);
+                    
                     if (!objectiveInstance.CheckCompletion(ressourceManager))
                     {
                         allObjectivesCompleted = false;

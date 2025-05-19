@@ -21,7 +21,7 @@ namespace Scripts.PRODUCTION_Buildings
         PigPen,
         Ladder,
         Path,
-        inConstruction,
+        InConstruction,
         Nothing
     }
 }

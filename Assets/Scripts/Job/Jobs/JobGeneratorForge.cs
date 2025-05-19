@@ -11,7 +11,7 @@ using UnityEngine;
 
 
 
-public class JobForge : MonoBehaviour, IJobBehaviour
+public class JobGeneratorForge : MonoBehaviour, IJobBehaviour
 {
     private BuildingManager buildingManager;
     

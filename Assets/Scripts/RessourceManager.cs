@@ -27,57 +27,35 @@ public class RessourceManager : MonoBehaviour
 
     public void Update()
     {
-        wood = getTotalWood();
-        stone = getTotalStone();
         EventManager.TriggerResourceChanged();
     }
 
-    public int getNbInventory()
+    public int GetResourceCount(ressourceType type)
     {
-        return inventoriesList.Length;
-    }
+        if (marketPlace == null || marketPlace.Length == 0 || marketPlace[0] == null)
+            return 0;
 
-    public int getTotalWood()
-    {
-        int totalWood = 0;
-        return totalWood;
-    }
+        var marketPlaceGO = marketPlace[0];
+        var buildingInstance = marketPlaceGO.GetComponent<BuildingInstance>();
+        if (buildingInstance == null)
+            return 0;
 
-    public int getTotalWoodCutter()
-    {
-        return woodCuttersList.Length;
-    }
 
-    public int getTotalWoodStorage()
-    {
-        int totalWood = 0;
-        foreach (GameObject building in woodCuttersList)
+        Debug.Log(buildingInstance.InventoryStorage.ContainsKey(ResourceType.Wood) ? buildingInstance.InventoryStorage[ResourceType.Wood] : 0);
+        switch (type)
         {
-            BuildingInstance buildingInstance = building.GetComponent<BuildingInstance>();
-            totalWood += buildingInstance.maxWoodStorage;
+            case ressourceType.Wood:
+                return buildingInstance.InventoryStorage.ContainsKey(ResourceType.Wood) ? buildingInstance.InventoryStorage[ResourceType.Wood] : 0;
+            case ressourceType.Stone:
+                return buildingInstance.InventoryStorage.ContainsKey(ResourceType.Stone) ? buildingInstance.InventoryStorage[ResourceType.Stone] : 0;
+            case ressourceType.Berry:
+                return buildingInstance.InventoryStorage.ContainsKey(ResourceType.Berry) ? buildingInstance.InventoryStorage[ResourceType.Berry] : 0;
+            case ressourceType.Iron:
+                return buildingInstance.InventoryStorage.ContainsKey(ResourceType.Iron) ? buildingInstance.InventoryStorage[ResourceType.Iron] : 0;
+            case ressourceType.Food:
+                return buildingInstance.InventoryStorage.ContainsKey(ResourceType.Food) ? buildingInstance.InventoryStorage[ResourceType.Food] : 0;
+            default:
+                return 0;
         }
-        return totalWood;
-    }
-
-    public int getTotalStone()
-    {
-        int totalStone = 0;
-        foreach (GameObject building in stoneQuarriesList)
-        {
-            BuildingInstance buildingInstance = building.GetComponent<BuildingInstance>();
-            totalStone += buildingInstance.stoneStorage;
-        }
-        return totalStone;
-    }
-
-    public int getTotalStoneStore()
-    {
-        int totalStone = 0;
-        foreach (GameObject building in stoneQuarriesList)
-        {
-            BuildingInstance buildingInstance = building.GetComponent<BuildingInstance>();
-            totalStone += buildingInstance.maxStoneStorage;
-        }
-        return totalStone;
     }
 }

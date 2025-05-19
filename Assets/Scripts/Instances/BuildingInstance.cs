@@ -26,6 +26,7 @@ namespace Scripts
         // public Dictionary<ResourceType, int> ResourcesRequiredForConstruction = new Dictionary<ResourceType, int>();
 
         public Dictionary<ResourceType, int> ResourcesRequiredForConstruction = new Dictionary<ResourceType, int>();
+        public Dictionary<ResourceType, int> ResourcesRequiredForUpgrade = new Dictionary<ResourceType, int>();
         public Dictionary<ResourceType, int> InventoryStorage = new Dictionary<ResourceType, int>();
         public Dictionary<ToolType, int> ToolStorage = new Dictionary<ToolType, int>();
 

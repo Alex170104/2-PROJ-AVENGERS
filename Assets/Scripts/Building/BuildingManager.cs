@@ -33,21 +33,44 @@ public class BuildingManager : MonoBehaviour
     {
         foreach (var b in buildings)
         {
-            if (b.building.type != BuildingType.Inventory && b.building.type != BuildingType.MarketPlace)
-            {
-                // Collecter les clés à modifier
-                var keysToModify = new List<ResourceType>(b.InventoryStorage.Keys);
+            // Collecter les clés à modifier
+            var keysToModify = new List<ResourceType>(b.InventoryStorage.Keys);
 
-                foreach (var resourceKey in keysToModify)
+            foreach (var resourceKey in keysToModify)
+            {
+                int resourceValue = b.InventoryStorage[resourceKey];
+                if (resourceValue > 0)
                 {
-                    int resourceValue = b.InventoryStorage[resourceKey];
-                    if (resourceValue > 0)
-                    {
-                        b.InventoryStorage[resourceKey] -= resourceValue;
-                        instance.InventoryStorage[resourceKey] += resourceValue;
-                    }
+                    b.InventoryStorage[resourceKey] -= resourceValue;
+                    instance.InventoryStorage[resourceKey] += resourceValue;
                 }
             }
+        }
+    }
+    
+    public void DestroyBuilding(BuildingInstance buildingInstance)
+    {
+        if (buildingInstance == null)
+        {
+            Debug.LogError("Aucun batiment fourni pour la destruction !");
+            return;
+        }
+            
+        buildings.Remove(buildingInstance);
+        ResetTile(buildingInstance);
+    }
+    
+    public void ResetTile(BuildingInstance buildingInstance)
+    {
+        foreach (var pos in buildingInstance.positions)
+        {
+            var surface = GameObject.Find("Surface")?.GetComponent<UnityEngine.Tilemaps.Tilemap>();
+            var surfaceTop = GameObject.Find("SurfaceTop")?.GetComponent<UnityEngine.Tilemaps.Tilemap>();
+            var surfaceBelow = GameObject.Find("SurfaceBelow")?.GetComponent<UnityEngine.Tilemaps.Tilemap>();
+
+            if (surface != null) surface.SetTile(pos, null);
+            if (surfaceTop != null) surfaceTop.SetTile(pos, null);
+            if (surfaceBelow != null) surfaceBelow.SetTile(pos, null);
         }
     }
     
@@ -62,21 +85,10 @@ public class BuildingManager : MonoBehaviour
         
         if (buildingAtPosition != null)
         {
-            var closestInventory = buildings
-                .Where(b => b.building.type == BuildingType.Inventory)
-                .OrderBy(b => Vector3.Distance(buildingAtPosition.transform.position, b.transform.position))
-                .FirstOrDefault();
-            if (closestInventory != null)
+            BuildingInstance marketPlace = buildings.FirstOrDefault(b => b.building.type == BuildingType.MarketPlace);
+            if (CanLevelUp(buildingAtPosition, marketPlace))
             {
-                bool canLevelUp = CanLevelUp(buildingAtPosition, closestInventory);
-                if (canLevelUp)
-                {
-                    LevelUp(buildingAtPosition, closestInventory);
-                }
-            }
-            else
-            {
-                Debug.Log("Aucun inventaire trouvé à proximité.");
+                LevelUp(buildingAtPosition, marketPlace);
             }
         }
         else
@@ -85,21 +97,15 @@ public class BuildingManager : MonoBehaviour
         }
     }
     
-    public bool CanLevelUp(BuildingInstance buildingInstance, BuildingInstance closestInventory)
+    public bool CanLevelUp(BuildingInstance buildingInstance, BuildingInstance marketPlace)
     {
-        if (closestInventory == null)
-        {
-            Debug.Log("Aucun inventory disponible pour vérifier les ressources.");
-            return false;
-        }
-
-        bool hasRequiredResources = closestInventory.InventoryStorage[ResourceType.Wood] >= buildingInstance.requiredWood;
-        hasRequiredResources &= closestInventory.InventoryStorage[ResourceType.Stone] >= buildingInstance.requiredStone;
+        bool hasRequiredResources = buildingInstance.ResourcesRequiredForUpgrade.All(req =>
+            marketPlace.InventoryStorage.ContainsKey(req.Key) && marketPlace.InventoryStorage[req.Key] >= req.Value);
         
         return buildingInstance.currentXP >= buildingInstance.xpToNextLevel && hasRequiredResources;
     }
     
-    private void LevelUp(BuildingInstance buildingInstance, BuildingInstance closestInventory)
+    private void LevelUp(BuildingInstance buildingInstance, BuildingInstance marketPlace)
     {
         buildingInstance.level++;
         buildingInstance.currentXP -= buildingInstance.xpToNextLevel;
@@ -110,8 +116,8 @@ public class BuildingManager : MonoBehaviour
         buildingInstance.workerStoneQuarryRequired += 1;
         buildingInstance.workerFarmBerryRequired += 1;
         
-        closestInventory.InventoryStorage[ResourceType.Wood] -= buildingInstance.requiredWood;
-        closestInventory.InventoryStorage[ResourceType.Stone] -= buildingInstance.requiredStone;
+        marketPlace.InventoryStorage[ResourceType.Wood] -= buildingInstance.requiredWood;
+        marketPlace.InventoryStorage[ResourceType.Stone] -= buildingInstance.requiredStone;
         
         buildingInstance.InventoryStorage[ResourceType.Wood] += Mathf.RoundToInt(buildingInstance.InventoryStorage[ResourceType.Wood] * 0.1f);
     }

@@ -206,7 +206,7 @@ namespace Scripts
                     }
                 },
                 {
-                    BuildingType.inConstruction, buildingInstance =>
+                    BuildingType.InConstruction, buildingInstance =>
                     {
                         EditorGUILayout.LabelField("in Construction Settings", EditorStyles.boldLabel);
                         DisplayTileBaseArray("In Construction tiles", ref buildingInstance.inConstructionSprite);

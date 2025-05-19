@@ -172,7 +172,7 @@ namespace Scripts
                     }
                 },
                 {
-                    BuildingType.inConstruction, buildingInstance =>
+                    BuildingType.InConstruction, buildingInstance =>
                     {
                         EditorGUILayout.LabelField("🏗️ In Construction Settings", EditorStyles.boldLabel);
                 
