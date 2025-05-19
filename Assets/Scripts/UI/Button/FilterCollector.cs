@@ -99,7 +99,7 @@ public class FilterCollector : MonoBehaviour {
             {
                 building.gameObject.SetActive(true); 
             }
-            else
+            else 
             {
                 building.gameObject.SetActive(false); 
             }
