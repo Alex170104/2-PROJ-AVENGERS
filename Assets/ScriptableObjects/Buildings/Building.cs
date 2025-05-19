@@ -186,4 +186,7 @@ public class Building : ScriptableObject
         
     [Header("Path Settings")]
     [SerializeField, HideInInspector] public TileBase[] pathSprite;
+    
+    [Header("Ladder Settings")]
+    [SerializeField, HideInInspector] public TileBase[] ladderSprite;
 }

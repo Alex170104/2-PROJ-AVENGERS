@@ -40,7 +40,7 @@ public class buildingPlacement : MonoBehaviour
     private CowPenPlacer CowPenPlacer;
     private PigPenPlacer PigPenPlacer;
     private PathPlacer PathPlacer;
-    
+    private LadderPlacer LadderPlacer;
     
     private int availableWood = 100;
     private int buildingCounter = 0;
@@ -88,6 +88,7 @@ public class buildingPlacement : MonoBehaviour
         CowPenPlacer = new CowPenPlacer(surfaceBelow, surface, surfaceTop);
         PigPenPlacer = new PigPenPlacer(surfaceBelow, surface, surfaceTop);
         PathPlacer = new PathPlacer(surface);
+        LadderPlacer = new LadderPlacer(surface);
 
         buildingTypeActions = new Dictionary<BuildingType, Action<Tilemap, Vector3Int, Building>>
         {
@@ -196,11 +197,19 @@ public class buildingPlacement : MonoBehaviour
                 }
             },
             {
+                BuildingType.Ladder,
+                (grid, gridPosition, buildingData) =>
+                {
+                    LadderPlacer.PlaceLadder(gridPosition, buildingData.ladderSprite);
+                    AddBuildingToRessourceManager(ref _ressourceManager.laddersList, buildingPrefab);
+                }
+            },
+            {
                 BuildingType.Path,
                 (grid, gridPosition, buildingData) =>
                 {
                     PathPlacer.PlacePath(gridPosition, buildingData.pathSprite);
-                    AddBuildingToRessourceManager(ref _ressourceManager.pathList, buildingPrefab);
+                    AddBuildingToRessourceManager(ref _ressourceManager.pathsList, buildingPrefab);
                 }
             }
         };

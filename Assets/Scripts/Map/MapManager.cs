@@ -48,6 +48,7 @@ public class MapManager : MonoBehaviour
     [SerializeField] private Building cowData;
     [SerializeField] private Building pigPenData;
     [SerializeField] private Building pathData;
+    [SerializeField] private Building ladderPlacer;
 
     public GameObject naturalElementPrefab;
     [SerializeField] public NaturalElement treeData;
@@ -198,6 +199,14 @@ public class MapManager : MonoBehaviour
             preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
         }
         
+        if (buildingChoose == "ladder")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = ladderPlacer;
+            editMod = true;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+        }
+        
         if (Input.GetKeyDown(KeyCode.LeftShift))
         {
             editMod = false;
@@ -239,9 +248,6 @@ public class MapManager : MonoBehaviour
 			BuildingInstance buildingAtPosition = infoTiles.GetBuildingInstanceAtPosition(gridPos);
             
 			infoBuilding.SetCurrentBuilding(buildingAtPosition);
-            
         }
     }
 }
-
-    
