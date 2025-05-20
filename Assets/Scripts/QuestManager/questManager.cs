@@ -12,9 +12,24 @@ public class QuestManager : MonoBehaviour
 
     [SerializeField]private RessourceManager ressourceManager;
     [SerializeField] private GameObject bridgeGameObject;
+    
+    [Header("Links Quests - Buttons")]
+    public List<QuestButtonLink> questButtonLinks;
 
     private void Start()    
     {
+        foreach (var link in questButtonLinks)
+        {
+            if (link.buttons != null)
+            {
+                foreach (var btn in link.buttons)
+                {
+                    if (btn != null)
+                        btn.SetActive(false);
+                }
+            }
+        }
+        
         ressourceManager = FindObjectOfType<RessourceManager>();
         if (ressourceManager == null)
         {
@@ -142,6 +157,17 @@ public class QuestManager : MonoBehaviour
                 activeQuests.Add(quest);
                 InitializeQuestObjectives(quest);
                 Debug.Log($"Quête '{quest.questName}' ajoutée aux quêtes actives.");
+                
+                var link = questButtonLinks.Find(qb => qb.quest == quest);
+                if (link != null && link.buttons != null)
+                {
+                    foreach (var btn in link.buttons)
+                    {
+                        if (btn != null)
+                            btn.SetActive(true);
+                    }
+                }
+                
             }
         }
     }

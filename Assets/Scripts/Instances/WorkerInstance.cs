@@ -60,7 +60,7 @@ namespace Scripts
         public float moveSpeed;
         
         [SerializeField] public Transform target;
-        NavMeshAgent agent;
+        public NavMeshAgent agent;
 
         private void Start()
         {
