@@ -97,6 +97,11 @@ public class MapManager : MonoBehaviour
     
     private void Update()
     {
+        foreach (var building in buildingManager.buildings)
+        {
+            buildingManager.LvlUpCheck(building);
+        }
+        
         if (Input.GetKeyDown(KeyCode.Escape) || buildingChoose == "souris")
         {
             buildingChoose="souris";
@@ -240,7 +245,7 @@ public class MapManager : MonoBehaviour
             else if (lvlUPMod)
             {
                 Debug.Log("Vérification de la possibilité de monter de niveau");
-                buildingManager.LvlUpCheck(gridPos);
+                // buildingManager.LvlUpCheck(gridPos);
                 infoMod = false;
             }
         }

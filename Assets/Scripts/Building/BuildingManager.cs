@@ -79,26 +79,18 @@ public class BuildingManager : MonoBehaviour
         buildingInstance.currentXP += amount;
     }
     
-    public void LvlUpCheck(Vector3Int gridPos)
+    public void LvlUpCheck(BuildingInstance buildingInstance)
     {
-        BuildingInstance buildingAtPosition = infoTiles.GetBuildingInstanceAtPosition(gridPos);
-        
-        if (buildingAtPosition != null)
+        BuildingInstance marketPlace = buildings.FirstOrDefault(b => b.building.type == BuildingType.MarketPlace);
+        if (CanLevelUp(buildingInstance, marketPlace))
         {
-            BuildingInstance marketPlace = buildings.FirstOrDefault(b => b.building.type == BuildingType.MarketPlace);
-            if (CanLevelUp(buildingAtPosition, marketPlace))
-            {
-                LevelUp(buildingAtPosition, marketPlace);
-            }
-        }
-        else
-        {
-            Debug.Log("Aucun bâtiment trouvé à cette position.");
+            LevelUp(buildingInstance, marketPlace);
         }
     }
     
     public bool CanLevelUp(BuildingInstance buildingInstance, BuildingInstance marketPlace)
     {
+        Debug.Log("Vérification de niveau supérieur");
         bool hasRequiredResources = buildingInstance.ResourcesRequiredForUpgrade.All(req =>
             marketPlace.InventoryStorage.ContainsKey(req.Key) && marketPlace.InventoryStorage[req.Key] >= req.Value);
         
@@ -107,10 +99,11 @@ public class BuildingManager : MonoBehaviour
     
     private void LevelUp(BuildingInstance buildingInstance, BuildingInstance marketPlace)
     {
+        Debug.Log("Niveau supérieur !");
         buildingInstance.level++;
         buildingInstance.currentXP -= buildingInstance.xpToNextLevel;
         
-        buildingInstance.xpToNextLevel = Mathf.RoundToInt(buildingInstance.xpToNextLevel * 1.5f);
+        buildingInstance.xpToNextLevel = Mathf.RoundToInt(buildingInstance.xpToNextLevel * 5);
         // Retirer les ressources requises du MarketPlace
         foreach (var req in buildingInstance.ResourcesRequiredForUpgrade)
         {
@@ -119,5 +112,7 @@ public class BuildingManager : MonoBehaviour
                 marketPlace.InventoryStorage[req.Key] -= req.Value;
             }
         }
+        buildingInstance.ResourcesPerSecond *= 2;
+        buildingInstance.maxPopulation += 1;
     }
 }
