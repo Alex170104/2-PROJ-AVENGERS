@@ -127,8 +127,6 @@ public class SpawnWorkers : MonoBehaviour
 
             GameObject newWorker = Instantiate(workerPrefab, spawnPosition, Quaternion.identity, parent);
             WorkerInstance instance = newWorker.GetComponent<WorkerInstance>();
-
-            NavMeshAgent agent = newWorker.AddComponent<NavMeshAgent>();
             
             if (nameData != null)
             {

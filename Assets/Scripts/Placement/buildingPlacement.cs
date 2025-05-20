@@ -22,6 +22,10 @@ public class buildingPlacement : MonoBehaviour
     [SerializeField] private Tilemap surface;
     [SerializeField] private Tilemap surfaceTop;
     [SerializeField] private Tilemap surfaceTop2;
+    [SerializeField] private Tilemap grotte;
+    [SerializeField] private Tilemap walkable;
+    [SerializeField] private Tilemap ground;
+    [SerializeField] private Tilemap falaise;
     private NaturalElementManager naturalElementManager;
     
     
@@ -41,8 +45,6 @@ public class buildingPlacement : MonoBehaviour
     private CowPenPlacer CowPenPlacer;
     private PigPenPlacer PigPenPlacer;
     private InventoryPlacer inventoryPlacer;
-    
-    
     private PathPlacer PathPlacer;
     private LadderPlacer LadderPlacer;
     
@@ -93,9 +95,7 @@ public class buildingPlacement : MonoBehaviour
         CowPenPlacer = new CowPenPlacer(surfaceBelow, surface, surfaceTop);
         PigPenPlacer = new PigPenPlacer(surfaceBelow, surface, surfaceTop);
         PathPlacer = new PathPlacer(surface);
-        LadderPlacer = new LadderPlacer(surface);
-        
-
+        LadderPlacer = new LadderPlacer(surface, grotte, walkable);
 
         buildingTypeActions = new Dictionary<BuildingType, Action<Tilemap, Vector3Int, Building>>
         {
@@ -256,69 +256,49 @@ public class buildingPlacement : MonoBehaviour
             Debug.LogError("Aucun prefab assigné à 'buildingPrefab' !");
             return;
         }
-        
-        for (int i = 0; i < buildingData.height; i++)
+
+        if (buildingData.type != BuildingType.Ladder)
         {
-            for (int j = 0; j < buildingData.width; j++)
+            for (int i = 0; i < buildingData.height; i++)
             {
-                Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
-                if (!infoTiles.AvailableZone(positionTest, false))
+                for (int j = 0; j < buildingData.width; j++)
                 {
-                    Debug.Log("Le bâtiment ne peut pas être placé ici, la zone n'est pas disponible !");
-                    return;
+                    Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
+                    if (!infoTiles.AvailableZone(positionTest, false))
+                    {
+                        Debug.Log("Le bâtiment ne peut pas être placé ici, la zone n'est pas disponible !");
+                        return;
+                    }
+                }
+            }
+            for (int i = 0; i < buildingData.height; i++)
+            {
+                for (int j = 0; j < buildingData.width; j++)
+                {
+                    Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
+                    NaturalElementInstance naturalElementInstance = infoTiles.GetNaturalElementAtPosition(positionTest);
+                    if (naturalElementInstance != null)
+                    {
+                        naturalElementInstance.DestroyNaturalElement(positionTest, naturalElementInstance.naturalElement);
+                    }
                 }
             }
         }
-        for (int i = 0; i < buildingData.height; i++)
+
+        // Si c'est une échelle, on vérifie la zone différemment
+        else
         {
-            for (int j = 0; j < buildingData.width; j++)
+            if (ground.GetTile(gridPosition).name != "grass_2"
+                || ground.GetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right).name != "grass_2"
+                || falaise.GetTile(gridPosition + Vector3Int.up * 1).name != "falaise11"
+                || falaise.GetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right).name != "falaise11"
+                || falaise.GetTile(gridPosition + Vector3Int.up * 2).name != "falaise2"
+                || falaise.GetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right).name != "falaise2")
             {
-                Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
-                NaturalElementInstance naturalElementInstance = infoTiles.GetNaturalElementAtPosition(positionTest);
-                if (naturalElementInstance != null)
-                {
-                    naturalElementInstance.DestroyNaturalElement(positionTest, naturalElementInstance.naturalElement);
-                }
+                Debug.Log("L'échelle ne peut pas être placée ici, la zone n'est pas disponible !");
+                return;
             }
         }
-        
-        // grid.SetTile(gridPosition, null);
-        // Vector2 worldPosition = grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
-        // GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
-        //
-        // newBuilding.name = $"{_icones.GetBuildingIcon(buildingData.name)}{buildingData.name}_{buildingCounter++}";
-        //
-        // BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
-        // if (instance != null)
-        // {
-        //     instance.Init(buildingData, gridPosition);
-        //     
-        //     if (JobRegistry.JobBehavioursByType.TryGetValue(buildingData.type, out var jobType))
-        //     {
-        //         if (newBuilding.GetComponent(jobType) == null)
-        //         {
-        //             newBuilding.AddComponent(jobType);
-        //         }
-        //     }
-        //     
-        //     buildingManager.AddBuilding(instance);
-        //     buildingManager.TakeResources(instance);
-        //     if (buildingData.type == BuildingType.MarketPlace)
-        //     {
-        //         instance.InventoryStorage[ResourceType.Wood] = 100;
-        //     }
-        //     
-        //     addGameObject(buildingData, grid, gridPosition);
-        //     addTilemap(buildingData, grid, gridPosition, instance);
-        //     //buildBuilding.CompleteBuildingConstruction(instance);
-        //     
-        //     Debug.Log(instance.building.type);
-        // }
-        // else
-        // {
-        //     Debug.LogError("Le prefab n'a pas de composant BuildingInstance !");
-        // }
-        
         
         grid.SetTile(gridPosition, null);
         Vector2 worldPosition = grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);

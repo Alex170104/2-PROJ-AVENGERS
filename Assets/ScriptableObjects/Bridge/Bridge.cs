@@ -26,11 +26,6 @@ public class Bridge : MonoBehaviour
     [SerializeField] private TileBase shadow;
     
     private NavMeshSurface navMesh;
-    
-    private void Awake()
-    {
-        navMesh = FindFirstObjectByType<NavMeshSurface>();
-    }
 
     public void ConstructBridge1()
     {
