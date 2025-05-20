@@ -111,14 +111,13 @@ public class BuildingManager : MonoBehaviour
         buildingInstance.currentXP -= buildingInstance.xpToNextLevel;
         
         buildingInstance.xpToNextLevel = Mathf.RoundToInt(buildingInstance.xpToNextLevel * 1.5f);
-        
-        buildingInstance.workerWoodCutterRequired += 1;
-        buildingInstance.workerStoneQuarryRequired += 1;
-        buildingInstance.workerFarmBerryRequired += 1;
-        
-        marketPlace.InventoryStorage[ResourceType.Wood] -= buildingInstance.requiredWood;
-        marketPlace.InventoryStorage[ResourceType.Stone] -= buildingInstance.requiredStone;
-        
-        buildingInstance.InventoryStorage[ResourceType.Wood] += Mathf.RoundToInt(buildingInstance.InventoryStorage[ResourceType.Wood] * 0.1f);
+        // Retirer les ressources requises du MarketPlace
+        foreach (var req in buildingInstance.ResourcesRequiredForUpgrade)
+        {
+            if (marketPlace.InventoryStorage.ContainsKey(req.Key))
+            {
+                marketPlace.InventoryStorage[req.Key] -= req.Value;
+            }
+        }
     }
 }

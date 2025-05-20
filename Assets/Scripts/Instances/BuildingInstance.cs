@@ -7,6 +7,20 @@ using UnityEngine.Serialization;
 
 namespace Scripts
 {
+    [Serializable]
+    public class ResourceAmount
+    {
+        public ResourceType resourceType;
+        public int amount;
+    }
+
+    [Serializable]
+    public class ToolAmount
+    {
+        public ToolType toolType;
+        public int amount;
+    }
+    
     public class BuildingInstance : MonoBehaviour
     {
         public Building building;
@@ -20,9 +34,6 @@ namespace Scripts
         [Header("Leveling Settings")] public int level;
         public int currentXP;
         public int xpToNextLevel;
-        public int requiredWood;
-        public int requiredStone;
-        // public Dictionary<ResourceType, int> ResourcesRequiredForConstruction = new Dictionary<ResourceType, int>();
 
         public Dictionary<ResourceType, int> ResourcesRequiredForConstruction = new Dictionary<ResourceType, int>();
         public Dictionary<ResourceType, int> ResourcesRequiredForUpgrade = new Dictionary<ResourceType, int>();
