@@ -288,12 +288,12 @@ public class buildingPlacement : MonoBehaviour
         // Si c'est une échelle, on vérifie la zone différemment
         else
         {
-            if (ground.GetTile(gridPosition).name != "grass_2"
-                || ground.GetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right).name != "grass_2"
-                || falaise.GetTile(gridPosition + Vector3Int.up * 1).name != "falaise11"
-                || falaise.GetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right).name != "falaise11"
-                || falaise.GetTile(gridPosition + Vector3Int.up * 2).name != "falaise2"
-                || falaise.GetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right).name != "falaise2")
+            if (ground.GetTile(gridPosition) is null || ground.GetTile(gridPosition).name != "grass_2"
+                || ground.GetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right) is null || ground.GetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right).name != "grass_2"
+                || falaise.GetTile(gridPosition + Vector3Int.up * 1) is null || falaise.GetTile(gridPosition + Vector3Int.up * 1).name != "falaise11"
+                || falaise.GetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right) is null || falaise.GetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right).name != "falaise11"
+                || falaise.GetTile(gridPosition + Vector3Int.up * 2) is null || falaise.GetTile(gridPosition + Vector3Int.up * 2).name != "falaise2"
+                || falaise.GetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right) is null || falaise.GetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right).name != "falaise2")
             {
                 Debug.Log("L'échelle ne peut pas être placée ici, la zone n'est pas disponible !");
                 return;
