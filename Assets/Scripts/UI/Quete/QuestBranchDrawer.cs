@@ -1,10 +1,17 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class QuestBranchDrawer : MonoBehaviour
 {
-    public RectTransform container; // Doit être le parent des QuestNodes
-    public GameObject branchPrefab; // Une simple Image UI avec une taille fine
+    public RectTransform branchContainer; // Le container dédié aux branches
+    public GameObject branchPrefab;
+
+    public void ClearBranches()
+    {
+        foreach (Transform child in branchContainer)
+        {
+            Destroy(child.gameObject);
+        }
+    }
 
     public void DrawBranchBetween(RectTransform from, RectTransform to)
     {
@@ -21,7 +28,7 @@ public class QuestBranchDrawer : MonoBehaviour
 
     private void CreateBranch(Vector2 start, Vector2 end)
     {
-        GameObject branch = Instantiate(branchPrefab, container);
+        GameObject branch = Instantiate(branchPrefab, branchContainer);
         RectTransform rt = branch.GetComponent<RectTransform>();
 
         Vector2 direction = end - start;
@@ -33,8 +40,4 @@ public class QuestBranchDrawer : MonoBehaviour
         rt.sizeDelta = new Vector2(distance, 3f);
         rt.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
     }
-
-
-
-
 }

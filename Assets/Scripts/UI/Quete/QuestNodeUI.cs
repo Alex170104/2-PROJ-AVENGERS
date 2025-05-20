@@ -1,22 +1,24 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public class QuestNodeUI : MonoBehaviour
 {
-    public TextMeshProUGUI questNameText;
+    public TextMeshProUGUI questTitle;
     private Quest quest;
-    private QuestDetailsUI detailsUI;
+    private QuestDetailsUI questDetailsUI;
 
-    public void Setup(Quest q, QuestDetailsUI ui)
+    public void Setup(Quest quest, QuestDetailsUI questDetailsUI)
     {
-        quest = q;
-        questNameText.text = q.questName;
-        detailsUI = ui;
+        this.quest = quest;
+        this.questDetailsUI = questDetailsUI;
+        questTitle.text = quest.name;
+        GetComponent<Button>().onClick.AddListener(OnClick);
     }
 
     public void OnClick()
     {
-        detailsUI.ShowDetails(quest);
+        questDetailsUI.ShowDetails(quest);
     }
 }
 

@@ -4,122 +4,157 @@ using System.Collections.Generic;
 
 public class QuestTreeUI : MonoBehaviour
 {
-    public RectTransform content;
-    public GameObject questNodePrefab;
-    public QuestManager questManager;
-    public QuestDetailsUI questDetailsUI;
+    public RectTransform content;         // Parent qui contient les nœuds
+    public GameObject questNodePrefab;    // Préfab nœud UI avec un RectTransform
+    public QuestManager questManager;     // Script qui contient la liste allQuests
+    public QuestDetailsUI questDetailsUI; // UI pour afficher détails de quête
     public QuestBranchDrawer branchDrawer;
+
     public float zoomSpeed = 0.1f;
     public float minZoom = 0.5f;
     public float maxZoom = 2f;
-    private Vector3 lastMousePosition;
 
     private Dictionary<Quest, GameObject> questNodes = new();
 
     void Start()
     {
+        Debug.Log("Start QuestTreeUI");
+
+        if (questNodePrefab == null) Debug.LogWarning("questNodePrefab manquant !");
+        if (content == null) Debug.LogWarning("content manquant !");
+        if (questManager == null) Debug.LogWarning("questManager manquant !");
+        if (branchDrawer == null) Debug.LogWarning("branchDrawer manquant !");
+
+        Debug.Log($"Nombre de quêtes : {questManager.allQuests?.Count ?? 0}");
+
+        if (questManager.allQuests == null || questManager.allQuests.Count == 0)
+            return;
+
+        // Test instanciation directe
+        GameObject testNode = Instantiate(questNodePrefab, content);
+        RectTransform rt = testNode.GetComponent<RectTransform>();
+        rt.anchoredPosition = Vector2.zero;
+        rt.localScale = Vector3.one;
+        Debug.Log("Node test créé");
+
         GenerateTree();
     }
 
-    void GenerateTree()
+    void Update()
     {
-        // Regroupe les quêtes par prérequis
-        Dictionary<Quest, List<Quest>> parallelBranches = new();
+        HandleZoom();
+    }
+
+    private void HandleZoom()
+    {
+        float scroll = Input.mouseScrollDelta.y;
+        if (scroll != 0)
+        {
+            Vector3 scale = content.localScale;
+            scale += Vector3.one * scroll * zoomSpeed;
+            scale.x = Mathf.Clamp(scale.x, minZoom, maxZoom);
+            scale.y = Mathf.Clamp(scale.y, minZoom, maxZoom);
+            scale.z = 1f;
+            content.localScale = scale;
+        }
+    }
+
+    private void GenerateTree()
+    {
+        float offsetX = 300f;
+        float offsetY = 120f;
+        Vector2 startPos = new Vector2(50f, 0f);
+
+        questNodes.Clear();
+        branchDrawer.ClearBranches();
+
+        // Calcule profondeur (layer) de chaque quête
+        Dictionary<Quest, int> depthMap = new();
+        Dictionary<int, List<Quest>> layers = new();
 
         foreach (Quest quest in questManager.allQuests)
         {
-            if (quest.prerequisites != null)
-            {
-                foreach (Quest pre in quest.prerequisites)
-                {
-                    if (!parallelBranches.ContainsKey(pre))
-                        parallelBranches[pre] = new List<Quest>();
+            int depth = GetQuestDepth(quest, depthMap);
+            if (!layers.ContainsKey(depth))
+                layers[depth] = new List<Quest>();
+            layers[depth].Add(quest);
+        }
 
-                    parallelBranches[pre].Add(quest);
+        // Crée nœuds UI et place-les
+        foreach (var layer in layers)
+        {
+            int depth = layer.Key;
+            List<Quest> questsAtDepth = layer.Value;
+            float mid = (questsAtDepth.Count - 1) / 2f;
+
+            for (int i = 0; i < questsAtDepth.Count; i++)
+            {
+                Quest quest = questsAtDepth[i];
+                Vector2 pos = startPos + new Vector2(depth * offsetX, (i - mid) * offsetY);
+
+                if (!questNodes.ContainsKey(quest))
+                {
+                    GameObject node = Instantiate(questNodePrefab, content);
+                    RectTransform rt = node.GetComponent<RectTransform>();
+                    rt.anchoredPosition = pos;
+                    rt.localScale = Vector3.one;
+
+                    questNodes[quest] = node;
+
+                    QuestNodeUI nodeUI = node.GetComponent<QuestNodeUI>();
+                    if (nodeUI != null)
+                        nodeUI.Setup(quest, questDetailsUI);
                 }
             }
         }
 
-        float x = 0;
-        float y = 0;
-        float offsetX = 400f;
-        float offsetY = 150f;
-        int layer = 0;
-
-        HashSet<Quest> placed = new();
-
-        foreach (var pair in parallelBranches)
+        // Dessine les branches entre nœuds
+        foreach (Quest quest in questManager.allQuests)
         {
-            Quest prerequisite = pair.Key;
-            List<Quest> children = pair.Value;
+            if (quest.prerequisites == null || !questNodes.ContainsKey(quest)) continue;
 
-            // Place le prérequis si pas encore placé
-            if (!questNodes.ContainsKey(prerequisite))
+            RectTransform toRect = questNodes[quest].GetComponent<RectTransform>();
+
+            foreach (Quest pre in quest.prerequisites)
             {
-                GameObject node = Instantiate(questNodePrefab, content);
-                RectTransform rt = node.GetComponent<RectTransform>();
-                rt.anchoredPosition = new Vector2(layer * offsetX, 0);
-                questNodes[prerequisite] = node;
-                node.GetComponent<QuestNodeUI>().Setup(prerequisite, questDetailsUI);
+                if (questNodes.ContainsKey(pre))
+                {
+                    RectTransform fromRect = questNodes[pre].GetComponent<RectTransform>();
+                    branchDrawer.DrawBranchBetween(fromRect, toRect);
+                }
             }
-
-            RectTransform preRT = questNodes[prerequisite].GetComponent<RectTransform>();
-
-            // Place les enfants autour verticalement
-            for (int i = 0; i < children.Count; i++)
-            {
-                Quest child = children[i];
-                if (questNodes.ContainsKey(child)) continue;
-
-                float yOffset = (i - (children.Count - 1) / 2f) * offsetY;
-                GameObject node = Instantiate(questNodePrefab, content);
-                RectTransform rt = node.GetComponent<RectTransform>();
-                rt.anchoredPosition = preRT.anchoredPosition + new Vector2(offsetX, yOffset);
-                questNodes[child] = node;
-                node.GetComponent<QuestNodeUI>().Setup(child, questDetailsUI);
-            }
-
-            layer++;
         }
 
         ResizeContentToFitNodes();
-
-        
-        foreach (Quest quest in questManager.allQuests)
-        {
-            if (quest.prerequisites != null && quest.prerequisites.Count > 0)
-            {
-                RectTransform toRect = questNodes[quest].GetComponent<RectTransform>();
-                Vector2 toCenter = toRect.anchoredPosition + toRect.sizeDelta * toRect.pivot;
-
-                if (quest.prerequisites.Count == 1)
-                {
-                    // ➤ 1 seul prérequis → branche directe
-                    Quest pre = quest.prerequisites[0];
-                    if (questNodes.ContainsKey(pre))
-                    {
-                        RectTransform from = questNodes[pre].GetComponent<RectTransform>();
-                        branchDrawer.DrawBranchBetween(from, toRect);
-                    }
-                }
-                else
-                {
-                    // ➤ Plusieurs prérequis → branches convergentes
-                    foreach (Quest pre in quest.prerequisites)
-                    {
-                        if (questNodes.ContainsKey(pre))
-                        {
-                            RectTransform from = questNodes[pre].GetComponent<RectTransform>();
-                            branchDrawer.DrawBranchToPoint(from, toCenter);
-                        }
-                    }
-                }
-            }
-        }
     }
-    
-    void ResizeContentToFitNodes()
+
+    private int GetQuestDepth(Quest quest, Dictionary<Quest, int> depthMap)
     {
+        if (depthMap.ContainsKey(quest))
+            return depthMap[quest];
+
+        if (quest.prerequisites == null || quest.prerequisites.Count == 0)
+        {
+            depthMap[quest] = 0;
+            return 0;
+        }
+
+        int maxDepth = 0;
+        foreach (Quest pre in quest.prerequisites)
+        {
+            int d = GetQuestDepth(pre, depthMap) + 1;
+            if (d > maxDepth)
+                maxDepth = d;
+        }
+
+        depthMap[quest] = maxDepth;
+        return maxDepth;
+    }
+
+    private void ResizeContentToFitNodes()
+    {
+        if (questNodes.Count == 0) return;
+
         float minX = float.MaxValue;
         float maxX = float.MinValue;
         float minY = float.MaxValue;
@@ -131,24 +166,21 @@ public class QuestTreeUI : MonoBehaviour
             Vector2 pos = rt.anchoredPosition;
             Vector2 size = rt.sizeDelta;
 
-            float left = pos.x;
-            float right = pos.x + size.x;
-            float top = pos.y;
-            float bottom = pos.y - size.y;
+            float left = pos.x - size.x * rt.pivot.x;
+            float right = pos.x + size.x * (1 - rt.pivot.x);
+            float bottom = pos.y - size.y * rt.pivot.y;
+            float top = pos.y + size.y * (1 - rt.pivot.y);
 
             if (left < minX) minX = left;
             if (right > maxX) maxX = right;
-            if (top > maxY) maxY = top;
             if (bottom < minY) minY = bottom;
+            if (top > maxY) maxY = top;
         }
 
-        float width = maxX - minX + 200;  // marge de sécurité
+        float width = maxX - minX + 200;
         float height = maxY - minY + 200;
 
         content.sizeDelta = new Vector2(width, height);
+        content.anchoredPosition = new Vector2(-minX + 100, -minY + 100);
     }
-   
-    
-
 }
-    
