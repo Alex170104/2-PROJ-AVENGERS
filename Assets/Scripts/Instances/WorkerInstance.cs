@@ -39,7 +39,6 @@ namespace Scripts
         public int speed;
         public int capacityResource;
         public Dictionary<ResourceType, int> resourceStorage = new Dictionary<ResourceType, int>();
-        public Dictionary<ToolType, int> ToolStorage = new Dictionary<ToolType, int>();
         public int maxCapacityResource;
         public BuildingInstance assignedBuilding;
         public BuildingInstance assignedHouse;

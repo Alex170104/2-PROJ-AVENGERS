@@ -13,13 +13,6 @@ namespace Scripts
         public ResourceType resourceType;
         public int amount;
     }
-
-    [Serializable]
-    public class ToolAmount
-    {
-        public ToolType toolType;
-        public int amount;
-    }
     
     public class BuildingInstance : MonoBehaviour
     {
@@ -38,7 +31,8 @@ namespace Scripts
         public Dictionary<ResourceType, int> ResourcesRequiredForConstruction = new Dictionary<ResourceType, int>();
         public Dictionary<ResourceType, int> ResourcesRequiredForUpgrade = new Dictionary<ResourceType, int>();
         public Dictionary<ResourceType, int> InventoryStorage = new Dictionary<ResourceType, int>();
-        public Dictionary<ToolType, int> ToolStorage = new Dictionary<ToolType, int>();
+        
+        public int ResourcesPerSecond;
 
         public List<WorkerInstance> assignedWorkers = new List<WorkerInstance>();
 
@@ -115,15 +109,6 @@ namespace Scripts
 
         [Header("In Construction")] private Dictionary<BuildingType, Action> buildingTypeInitializers;
 
-        // private void Start()
-        // {
-        //     foreach (ResourceType resource in Enum.GetValues(typeof(ResourceType)))
-        //     {
-        //         InventoryStorage[resource] = 0;
-        //         // ResourcesRequiredForConstruction[resource] = 0;
-        //     }
-        // }
-
         private void Awake()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
@@ -149,6 +134,7 @@ namespace Scripts
             level = 1;
             currentXP = 0;
             xpToNextLevel = 10;
+            ResourcesPerSecond = 1;
 
             currentPopulation = 0;
             maxPopulation = buildingData.maxPopulation;
@@ -208,25 +194,6 @@ namespace Scripts
             if (!InventoryStorage.ContainsKey(resourceType))
                 InventoryStorage[resourceType] = 0;
             InventoryStorage[resourceType] += amount;
-        }
-
-        public void AddTool(ToolType toolType, int amount)
-        {
-            if (!ToolStorage.ContainsKey(toolType))
-                ToolStorage[toolType] = 0;
-            ToolStorage[toolType] += amount;
-        }
-
-        public void RemoveTool(ToolType toolType, int amount)
-        {
-            if (ToolStorage.ContainsKey(toolType))
-                ToolStorage[toolType] -= amount;
-        }
-
-        public bool HasTool(ToolType toolType, int amount)
-        {
-            isUnderConstruction = false;
-            return isUnderConstruction;
         }
     }
 }
