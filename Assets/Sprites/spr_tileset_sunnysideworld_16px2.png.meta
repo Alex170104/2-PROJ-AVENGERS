@@ -8713,7 +8713,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_tileset_sunnysideworld_16px_28
+      name: ladder_1
       rect:
         serializedVersion: 2
         x: 672
@@ -8735,7 +8735,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_tileset_sunnysideworld_16px_29
+      name: ladder_2
       rect:
         serializedVersion: 2
         x: 672
@@ -8779,7 +8779,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: spr_tileset_sunnysideworld_16px_31
+      name: ladder_3
       rect:
         serializedVersion: 2
         x: 672
@@ -9856,160 +9856,6 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: spr_tileset_sunnysideworld_16px2_13
-      rect:
-        serializedVersion: 2
-        x: 368
-        y: 576
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b7410e19ae2a52e43acb4b0906997c2d
-      internalID: -443147606
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spr_tileset_sunnysideworld_16px2_14
-      rect:
-        serializedVersion: 2
-        x: 352
-        y: 544
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: fba9eaa3764a7a34f91b3e1cfc0b795f
-      internalID: -1506686896
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spr_tileset_sunnysideworld_16px2_15
-      rect:
-        serializedVersion: 2
-        x: 528
-        y: 560
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f068dac4ae891c94ca7dfd2a67df71f4
-      internalID: 1842510739
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spr_tileset_sunnysideworld_16px2_16
-      rect:
-        serializedVersion: 2
-        x: 528
-        y: 608
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 0c3a0e2632dfb374685aae1b8f882a5c
-      internalID: 234392821
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spr_tileset_sunnysideworld_16px2_17
-      rect:
-        serializedVersion: 2
-        x: 512
-        y: 608
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: dd693e9e3b4bfe847a5f09ba11be95d9
-      internalID: -2104016784
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spr_tileset_sunnysideworld_16px2_18
-      rect:
-        serializedVersion: 2
-        x: 544
-        y: 608
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9f79a15c431ad4148ba266a393490093
-      internalID: -733488360
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: spr_tileset_sunnysideworld_16px2_19
-      rect:
-        serializedVersion: 2
-        x: 568
-        y: 848
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8fb0b82c836eb68419da666d9868cc8a
-      internalID: 460354804
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -10209,6 +10055,9 @@ TextureImporter:
       lac7: -1661088366
       lac8: 744092791
       lac9: -1078656794
+      ladder_1: -155269444
+      ladder_2: 1370602507
+      ladder_3: 922354535
       mine1: 60834604
       mine2: 1249438486
       mine3: 605267155
@@ -10298,13 +10147,7 @@ TextureImporter:
       spr_tileset_sunnysideworld_16px2_10: -323670811
       spr_tileset_sunnysideworld_16px2_11: 356437916
       spr_tileset_sunnysideworld_16px2_12: 1247961456
-      spr_tileset_sunnysideworld_16px2_13: -443147606
-      spr_tileset_sunnysideworld_16px2_14: -1506686896
-      spr_tileset_sunnysideworld_16px2_15: 1842510739
-      spr_tileset_sunnysideworld_16px2_16: 234392821
-      spr_tileset_sunnysideworld_16px2_17: -2104016784
-      spr_tileset_sunnysideworld_16px2_18: -733488360
-      spr_tileset_sunnysideworld_16px2_19: 460354804
+      spr_tileset_sunnysideworld_16px2_13: -1935599058
       spr_tileset_sunnysideworld_16px2_2: 641918007
       spr_tileset_sunnysideworld_16px2_3: 1335734656
       spr_tileset_sunnysideworld_16px2_4: 2100469024
@@ -10514,7 +10357,6 @@ TextureImporter:
       spr_tileset_sunnysideworld_16px_277: -84577732
       spr_tileset_sunnysideworld_16px_278: -53022722
       spr_tileset_sunnysideworld_16px_279: -114802551
-      spr_tileset_sunnysideworld_16px_28: -155269444
       spr_tileset_sunnysideworld_16px_280: -850238829
       spr_tileset_sunnysideworld_16px_281: 1426825886
       spr_tileset_sunnysideworld_16px_282: -179360135
@@ -10525,7 +10367,6 @@ TextureImporter:
       spr_tileset_sunnysideworld_16px_287: -1126854590
       spr_tileset_sunnysideworld_16px_288: 231311428
       spr_tileset_sunnysideworld_16px_289: 1364016743
-      spr_tileset_sunnysideworld_16px_29: 1370602507
       spr_tileset_sunnysideworld_16px_290: 1302715529
       spr_tileset_sunnysideworld_16px_291: -1812963318
       spr_tileset_sunnysideworld_16px_292: 801646960
@@ -10548,7 +10389,6 @@ TextureImporter:
       spr_tileset_sunnysideworld_16px_307: -1758814666
       spr_tileset_sunnysideworld_16px_308: 1407680726
       spr_tileset_sunnysideworld_16px_309: 1117193142
-      spr_tileset_sunnysideworld_16px_31: 922354535
       spr_tileset_sunnysideworld_16px_310: -1544302327
       spr_tileset_sunnysideworld_16px_311: -180769421
       spr_tileset_sunnysideworld_16px_312: 1839161456

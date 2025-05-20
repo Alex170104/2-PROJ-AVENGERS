@@ -4,6 +4,7 @@ using ResourcesManagement;
 using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
 using UnityEngine.Serialization;
+using UnityEngine.Tilemaps;
 
 namespace Scripts
 {
@@ -55,13 +56,11 @@ namespace Scripts
         public int maxBerryStorage;
 
         [Header("Well")] public int workerWell;
-        public int workerWellRequired;
         public int waterStorage;
         public int maxWaterStorage;
         public int waterPerSecond;
 
         [Header("Forging")] public int workerForging;
-        public int workerForgingRequired;
         public int forgingStorage;
         public int maxForgingStorage;
         public int forgingPerSecond;
@@ -69,18 +68,15 @@ namespace Scripts
         public int workerForgeRequired;
 
         [Header("Fishing Hut")] public int workerFishingHut;
-        public int workerFishingHutRequired;
         public int fishStorage;
         public int maxFishStorage;
         public int fishPerSecond;
 
         [Header("Mineral Quarry")] public int workerMineralQuarry;
-        public int workerMineralQuarryRequired;
         public int mineralStorage;
         public int maxMineralStorage;
 
         [Header("Wheat Farm")] public int workerWheatFarm;
-        public int workerWheatFarmRequired;
         public int wheatStorage;
         public int maxWheatStorage;
 
@@ -88,25 +84,21 @@ namespace Scripts
         public int maxWheatCapacity;
 
         [Header("Wind Mill")] public int workerWindMill;
-        public int workerWindMillRequired;
         public int flourStorage;
         public int maxFlourStorage;
 
         [Header("Cow Pen")] public int workerCowPen;
-        public int workerCowPenRequired;
         public int milkStorage;
         public int maxMilkStorage;
 
         [Header("Hen House")] public int workerHenHouse;
-        public int workerHenHouseRequired;
         public int eggStorage;
         public int maxEggStorage;
 
         [Header("Pig Pen")] public int workerPigPen;
-        public int workerPigPenRequired;
         public int meatStorage;
         public int maxMeatStorage;
-
+        
         [Header("In Construction")] private Dictionary<BuildingType, Action> buildingTypeInitializers;
 
         private void Awake()
@@ -138,11 +130,6 @@ namespace Scripts
 
             currentPopulation = 0;
             maxPopulation = buildingData.maxPopulation;
-            workerMarketPlaceRequired = buildingData.workerMarketPlaceRequired;
-            workerWoodCutterRequired = buildingData.workerWoodCutterRequired;
-            workerStoneQuarryRequired = buildingData.workerStoneQuarryRequired;
-            workerFarmBerryRequired = buildingData.workerFarmBerryRequired;
-            workerForgeRequired = buildingData.workerForgingRequired;
             
             foreach (ResourceType resource in Enum.GetValues(typeof(ResourceType)))
             {

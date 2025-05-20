@@ -43,6 +43,8 @@ public class buildingPlacement : MonoBehaviour
     private InventoryPlacer inventoryPlacer;
     
     
+    private PathPlacer PathPlacer;
+    private LadderPlacer LadderPlacer;
     
     private int availableWood = 100;
     private int buildingCounter = 0;
@@ -90,6 +92,8 @@ public class buildingPlacement : MonoBehaviour
         HenHousePlacer = new HenHousePlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
         CowPenPlacer = new CowPenPlacer(surfaceBelow, surface, surfaceTop);
         PigPenPlacer = new PigPenPlacer(surfaceBelow, surface, surfaceTop);
+        PathPlacer = new PathPlacer(surface);
+        LadderPlacer = new LadderPlacer(surface);
         
 
 
@@ -205,6 +209,22 @@ public class buildingPlacement : MonoBehaviour
                     PigPenPlacer.PlacePigPen(gridPosition, buildingData.pigPenSprite);
                     AddBuildingToRessourceManager(ref _ressourceManager.pigPensList, buildingPrefab);
                 }
+            },
+            {
+                BuildingType.Ladder,
+                (grid, gridPosition, buildingData) =>
+                {
+                    LadderPlacer.PlaceLadder(gridPosition, buildingData.ladderSprite);
+                    AddBuildingToRessourceManager(ref _ressourceManager.laddersList, buildingPrefab);
+                }
+            },
+            {
+                BuildingType.Path,
+                (grid, gridPosition, buildingData) =>
+                {
+                    PathPlacer.PlacePath(gridPosition, buildingData.pathSprite);
+                    AddBuildingToRessourceManager(ref _ressourceManager.pathsList, buildingPrefab);
+                }
             }
         };
     }
@@ -244,7 +264,7 @@ public class buildingPlacement : MonoBehaviour
                 Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
                 if (!infoTiles.AvailableZone(positionTest, false))
                 {
-                    Debug.LogError("Le bâtiment ne peut pas être placé ici, la zone n'est pas disponible !");
+                    Debug.Log("Le bâtiment ne peut pas être placé ici, la zone n'est pas disponible !");
                     return;
                 }
             }

@@ -19,6 +19,8 @@ namespace Scripts.PRODUCTION_Buildings
         CowPen,
         HenHouse,
         PigPen,
+        Ladder,
+        Path,
         InConstruction,
         Nothing
     }
