@@ -127,6 +127,19 @@ namespace Scripts
             currentXP = 0;
             xpToNextLevel = 10;
             ResourcesPerSecond = 1;
+            workerMarketPlaceRequired = buildingData.workerMarketPlaceRequired;
+            workerWoodCutterRequired = buildingData.workerWoodCutterRequired;
+            workerStoneQuarryRequired = buildingData.workerStoneQuarryRequired;
+            workerFarmBerryRequired = buildingData.workerFarmBerryRequired;
+            workerWindMill = buildingData.workerWindMillRequired;
+            workerCowPen = buildingData.workerCowPenRequired;
+            workerHenHouse = buildingData.workerHenHouseRequired;
+            workerPigPen = buildingData.workerPigPenRequired;
+            workerMineralQuarry = buildingData.workerMineralQuarryRequired;
+            workerFishingHut = buildingData.workerFishingHutRequired;
+            workerWheatFarm = buildingData.workerWheatFarmRequired;
+            workerForging = buildingData.workerForgingRequired;
+            workerWell = buildingData.workerWellRequired;
 
             currentPopulation = 0;
             maxPopulation = buildingData.maxPopulation;
