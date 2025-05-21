@@ -237,13 +237,11 @@ public class buildingPlacement : MonoBehaviour
     
     public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Tilemap grid)
     {
-        Debug.Log("BITEEEEEEEEEEEEEE");
         if (buildingPrefab == null)
         {
             Debug.LogError("Aucun prefab assigné à 'buildingPrefab' !");
             return;
         }
-        
         for (int i = 0; i < buildingData.height; i++)
         {
             for (int j = 0; j < buildingData.width; j++)

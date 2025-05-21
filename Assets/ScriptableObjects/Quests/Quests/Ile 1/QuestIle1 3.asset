@@ -14,13 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   questName: 'Du bois ! '
   description: Construire 2 wood cutter et planter 10 arbres
-  age: 0
-  questType: 
+  age: 1
   objectives:
   - {fileID: 11400000, guid: 40f0d3a6939bbd24580817420824cb5d, type: 2}
-  - {fileID: 11400000, guid: 03cc3c027bcf43948bf5c3c5f29972d6, type: 2}
   prerequisites:
   - {fileID: 11400000, guid: 10aab83c21844114db3ef499aee097d2, type: 2}
-  requiredLevel: 0
-  questReward: 0
-  questRewardType: 0
+  rewards: []

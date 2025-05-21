@@ -19,11 +19,11 @@ public class Quest : ScriptableObject
     public List<Reward> rewards;
 
     
-    public void ApplyRewards(RessourceManager ressourceManager, GameObject Bridge)
+    public void ApplyRewards(RessourceManager ressourceManager, GameObject Bridge, Camera camera)
     {
         foreach (var reward in rewards)
         {
-            reward.ApplyReward(ressourceManager, Bridge);
+            reward.ApplyReward(ressourceManager, Bridge, camera);
         }
     }
    

@@ -11,6 +11,7 @@ public class SaveLoader : MonoBehaviour
     public buildingPlacement buildingPlacement;
     public BuildingManager buildingManager;
     public Tilemap grid;
+    public QuestManager questManager;
 
       
 
@@ -37,7 +38,8 @@ public class SaveLoader : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.L))
         {
-            ReloadBuildingsFromJson();
+            //ReloadBuildingsFromJson();
+            ReloadQuestsFromJson();
         }
         if (Input.GetKeyDown(KeyCode.B))
         {
@@ -91,6 +93,55 @@ public class SaveLoader : MonoBehaviour
 
         Debug.Log("Réintégration des bâtiments terminée !");
     }
+    
+    
+    
+    public void ReloadQuestsFromJson()
+    {
+        string path = Application.persistentDataPath + "/quests_save.json";
+        if (!File.Exists(path))
+        {
+            Debug.LogWarning("Aucune sauvegarde de quêtes trouvée !");
+            return;
+        }
+
+        string json = File.ReadAllText(path);
+        QuestsSaveWrapper saveWrapper = JsonUtility.FromJson<QuestsSaveWrapper>(json);
+
+        questManager.activeQuests.Clear();
+        questManager.completedQuests.Clear();
+
+        // Retirer les quêtes complétées de allQuests
+        foreach (var completedQuestData in saveWrapper.completedQuests)
+        {
+            Quest quest = questManager.GetQuestByName(completedQuestData.questName);
+            if (quest != null)
+            {
+                questManager.completedQuests.Add(quest);
+                questManager.allQuests.Remove(quest);
+            }
+        }
+
+        // Charger les quêtes actives et restantes
+        foreach (var questData in saveWrapper.allQuests)
+        {
+            Quest quest = questManager.GetQuestByName(questData.questName);
+            if (quest == null) continue;
+
+            if (questData.isActive)
+            {
+                questManager.activeQuests.Add(quest);
+                questManager.allQuests.Remove(quest);
+            }
+            // Les autres restent dans allQuests
+        }
+
+        Debug.Log("Réintégration des quêtes terminée !");
+    }
+    
+    
+    
+    
 
 
     public void DebugLogAllBuildingsDataFromJson()

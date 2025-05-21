@@ -31,7 +31,25 @@ public class BuildingSaveData
     public bool isActive;
     public List<ResourceEntry> inventoryStorage = new List<ResourceEntry>();
     public List<ToolEntry> toolStorage = new List<ToolEntry>();
-    // Ajoute d'autres champs si besoin
+}
+
+// --- Ajout pour la sauvegarde des quêtes ---
+
+
+[Serializable]
+public class QuestSaveData
+{
+    public string questName;
+    public bool isActive;
+    public bool isCompleted;
+}
+
+[Serializable]
+
+public class QuestsSaveWrapper
+{
+    public List<QuestSaveData> allQuests = new List<QuestSaveData>();
+    public List<QuestSaveData> completedQuests = new List<QuestSaveData>();
 }
 
 [Serializable]

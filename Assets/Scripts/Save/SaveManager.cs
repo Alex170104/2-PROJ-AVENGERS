@@ -6,12 +6,14 @@ using UnityEngine;
 public class SaveManager : MonoBehaviour
 {
     public RessourceManager ressourceManager;
+    public QuestManager questManager; // Assigner dans l’inspecteur
 
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.S))
         {
             SaveBuildingsToJson();
+            SaveQuestsToJson();
         }
     }
 
@@ -72,5 +74,42 @@ public class SaveManager : MonoBehaviour
         string json = JsonUtility.ToJson(saveWrapper, true);
         File.WriteAllText(Application.persistentDataPath + "/buildings_save.json", json);
         Debug.Log("Sauvegarde des bâtiments terminée !");
+    }
+
+    // --- Ajout de la sauvegarde des quêtes ---
+
+    public void SaveQuestsToJson()
+    {
+        var saveWrapper = new QuestsSaveWrapper();
+
+        // 1. Sauvegarder les quêtes complétées
+        foreach (var quest in questManager.completedQuests)
+        {
+            var data = new QuestSaveData
+            {
+                questName = quest.questName,
+                isActive = false,
+                isCompleted = true
+            };
+            saveWrapper.completedQuests.Add(data);
+        }
+
+        // 2. Sauvegarder toutes les quêtes (état réel)
+        foreach (var quest in questManager.allQuests)
+        {
+            bool isActive = questManager.activeQuests.Contains(quest);
+            bool isCompleted = questManager.completedQuests.Contains(quest);
+            var data = new QuestSaveData
+            {
+                questName = quest.questName,
+                isActive = isActive,
+                isCompleted = isCompleted
+            };
+            saveWrapper.allQuests.Add(data);
+        }
+
+        string json = JsonUtility.ToJson(saveWrapper, true);
+        File.WriteAllText(Application.persistentDataPath + "/quests_save.json", json);
+        Debug.Log("Sauvegarde des quêtes terminée !");
     }
 }

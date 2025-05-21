@@ -10,6 +10,6 @@ public class buttonBuilding : MonoBehaviour
                 MapManager infoButton = FindObjectOfType<MapManager>(); 
                 infoButton.Initialize(buildingChoose.ToLower());
     
-                Debug.Log("Le bouton campfire a été cliqué !");
+               
         }
 }

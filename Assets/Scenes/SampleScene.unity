@@ -191355,6 +191355,7 @@ GameObject:
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
   - component: {fileID: 519420033}
+  - component: {fileID: 519420034}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -191496,6 +191497,19 @@ MonoBehaviour:
   zoomSpeed: 25
   minCamSize: 5
   maxCamSize: 40
+--- !u!114 &519420034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a52b56975769c42458c1a3b3fb90a749, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  duration: 3
 --- !u!1 &521505883
 GameObject:
   m_ObjectHideFlags: 0
@@ -192575,6 +192589,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ressourceManager: {fileID: 1567662710}
+  questManager: {fileID: 1904249692}
 --- !u!4 &654630971
 Transform:
   m_ObjectHideFlags: 0
@@ -192606,6 +192621,7 @@ MonoBehaviour:
   buildingPlacement: {fileID: 531942015}
   buildingManager: {fileID: 4261979431035070662}
   grid: {fileID: 930443864}
+  questManager: {fileID: 1904249692}
 --- !u!1 &694552162
 GameObject:
   m_ObjectHideFlags: 0
@@ -193106,7 +193122,7 @@ AudioSource:
   m_GameObject: {fileID: 768599766}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 24300002, guid: a78aaf839777a444db20807377ae6793, type: 2}
+  OutputAudioMixerGroup: {fileID: 24300002, guid: ad3dd0bf7f2cf74498541f557fcad34a, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
@@ -196810,7 +196826,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.000075334465}
+  m_AnchoredPosition: {x: 0, y: 0.00003160445}
   m_SizeDelta: {x: 0, y: 300}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &1024527048
@@ -368134,6 +368150,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 6281a6ae7ebf6c349bb0147714cec051, type: 2}
   - {fileID: 11400000, guid: 10aab83c21844114db3ef499aee097d2, type: 2}
   - {fileID: 11400000, guid: 11da3065466f34d4a9120578f51d32ec, type: 2}
+  - {fileID: 11400000, guid: 47dc3ea944e9b594baa14dac278347a7, type: 2}
   - {fileID: 11400000, guid: 8b85bbd69a3a8354b9d7eb7cb55aa16b, type: 2}
   - {fileID: 11400000, guid: 98f4ca7ce6bc3824ea617c23cad120d4, type: 2}
   - {fileID: 11400000, guid: 644fdee49dba2bf4ebf27951300315ff, type: 2}
@@ -368146,6 +368163,7 @@ MonoBehaviour:
   objectivePrefab: {fileID: 6599856473645800784, guid: 7d3b1375fd6fc04489bc7561e330e51b, type: 3}
   ressourceManager: {fileID: 1567662710}
   bridgeGameObject: {fileID: 771785851}
+  mainCamera: {fileID: 519420031}
 --- !u!4 &1904249693
 Transform:
   m_ObjectHideFlags: 0
@@ -394676,7 +394694,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 66849584}
   m_Direction: 2
   m_Value: 0
-  m_Size: 0.9999793
+  m_Size: 0.9999435
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:

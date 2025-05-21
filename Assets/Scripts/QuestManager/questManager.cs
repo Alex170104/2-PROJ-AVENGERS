@@ -12,6 +12,8 @@ public class QuestManager : MonoBehaviour
 
     [SerializeField]private RessourceManager ressourceManager;
     [SerializeField] private GameObject bridgeGameObject;
+    public Camera mainCamera; // à assigner dans l’inspecteur
+
 
     private void Start()    
     {
@@ -118,7 +120,7 @@ public class QuestManager : MonoBehaviour
             {
                 completedQuests.Add(quest);
                 Debug.Log($"Quête '{quest.questName}' complétée !");
-                quest.ApplyRewards(ressourceManager, bridgeGameObject);
+                quest.ApplyRewards(ressourceManager, bridgeGameObject, mainCamera);
             }
         }
 
@@ -144,6 +146,11 @@ public class QuestManager : MonoBehaviour
                 Debug.Log($"Quête '{quest.questName}' ajoutée aux quêtes actives.");
             }
         }
+    }
+    
+    public Quest GetQuestByName(string questName)
+    {
+        return allQuests.FirstOrDefault(q => q.questName == questName);
     }
     
     

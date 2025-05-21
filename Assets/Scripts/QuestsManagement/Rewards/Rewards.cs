@@ -9,12 +9,13 @@ public class Reward : ScriptableObject
     public int resourceAmount;
     public rewardType rewardType;
     public ressourceType rewardRessourceType;
+    
 
-    private Dictionary<rewardType, Action<RessourceManager, GameObject>> rewardActions;
+    private Dictionary<rewardType, Action<RessourceManager, GameObject, Camera>> rewardActions;
 
     private void OnEnable()
     {
-        rewardActions = new Dictionary<rewardType, Action<RessourceManager, GameObject>>
+        rewardActions = new Dictionary<rewardType, Action<RessourceManager, GameObject, Camera>>
         {
             { rewardType.Ressource, ApplyResourceReward },
             { rewardType.Upgrade, ApplyUpgradeReward },
@@ -22,11 +23,11 @@ public class Reward : ScriptableObject
         };
     }
 
-    public void ApplyReward(RessourceManager ressourceManager, GameObject bridge)
+    public void ApplyReward(RessourceManager ressourceManager, GameObject bridge, Camera camera)
     {
         if (rewardActions.TryGetValue(rewardType, out var action))
         {
-            action.Invoke(ressourceManager, bridge);
+            action.Invoke(ressourceManager, bridge, camera);
         }
         else
         {
@@ -34,7 +35,7 @@ public class Reward : ScriptableObject
         }
     }
 
-    private void ApplyResourceReward(RessourceManager ressourceManager, GameObject bridge)
+    private void ApplyResourceReward(RessourceManager ressourceManager, GameObject bridge, Camera camera)
     {
         if (ressourceManager != null)
         {
@@ -42,18 +43,31 @@ public class Reward : ScriptableObject
         }
     }
 
-    private void ApplyUpgradeReward(RessourceManager ressourceManager, GameObject bridge)
+    private void ApplyUpgradeReward(RessourceManager ressourceManager, GameObject bridge, Camera camera)
     {
         Debug.Log("Amélioration appliquée !");
     }
 
-    private void ApplyBridgeConstructionReward(RessourceManager ressourceManager, GameObject bridge)
-    { 
-        Debug.Log("testeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee");
+    private void ApplyBridgeConstructionReward(RessourceManager ressourceManager, GameObject bridge, Camera camera)
+    {
         if (bridge.TryGetComponent<Bridge>(out var bridgeComponent))
         {
-            bridgeComponent.ConstructBridge1();
+            
             Debug.Log("Construction du pont 1 terminée !");
+            if (camera != null)
+            {
+                Vector3 bridgePos = bridge.transform.position;
+                Vector3 camPos = camera.transform.position;
+                Vector3 target = new Vector3(bridgePos.x, bridgePos.y, camPos.z);
+                var mover = camera.GetComponent<CameraMover>();
+                if (mover == null) mover = camera.gameObject.AddComponent<CameraMover>();
+                mover.MoveTo(target);
+                bridgeComponent.ConstructBridge1();
+            }
+            else
+            {
+                Debug.LogError("Caméra non fournie !");
+            }
         }
         else
         {
