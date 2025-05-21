@@ -64,8 +64,8 @@ public class SaveManager : MonoBehaviour
                 foreach (var kvp in instance.InventoryStorage)
                     data.inventoryStorage.Add(new ResourceEntry { resourceType = kvp.Key.ToString(), amount = kvp.Value });
 
-                foreach (var kvp in instance.ToolStorage)
-                    data.toolStorage.Add(new ToolEntry { toolType = kvp.Key.ToString(), amount = kvp.Value });
+                // foreach (var kvp in instance.ToolStorage)
+                //     data.toolStorage.Add(new ToolEntry { toolType = kvp.Key.ToString(), amount = kvp.Value });
 
                 saveWrapper.buildings.Add(data);
             }

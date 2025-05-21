@@ -135,7 +135,7 @@ public class QuestManager : MonoBehaviour
             {
                 completedQuests.Add(quest);
                 Debug.Log($"Quête '{quest.questName}' complétée !");
-                quest.ApplyRewards(ressourceManager, bridgeGameObject);
+                quest.ApplyRewards(ressourceManager, bridgeGameObject, mainCamera);
             }
         }
 

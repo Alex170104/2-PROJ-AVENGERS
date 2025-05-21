@@ -100,8 +100,8 @@ public class RessourceManager : MonoBehaviour
                     $"- Population: {instance.currentPopulation}/{instance.maxPopulation}\n" +
                     $"- En construction: {instance.isUnderConstruction}\n" +
                     $"- Actif: {instance.isActive}\n" +
-                    $"- Stock ressources: {string.Join(", ", instance.InventoryStorage)}\n" +
-                    $"- Stock outils: {string.Join(", ", instance.ToolStorage)}"
+                    $"- Stock ressources: {string.Join(", ", instance.InventoryStorage)}\n" 
+             
                 );
             }
         }

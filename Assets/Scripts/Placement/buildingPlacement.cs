@@ -54,7 +54,6 @@ public class buildingPlacement : MonoBehaviour
     private Dictionary<BuildingType, Action<Tilemap, Vector3Int, Building>> buildingTypeActions;
     private Dictionary<BuildingType, Func<RessourceManager, GameObject[]>> buildingListByType;
 
-
     private void Start()
     {
         workerJob = FindObjectOfType<WorkerJob>();
@@ -106,6 +105,7 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     marketPlacePlacer.PlaceMarketPlace(gridPosition, buildingData.marketPlaceSprite);
+
                 }
             },
             {
@@ -113,7 +113,7 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     housePlacer.PlaceHouse(gridPosition, buildingData.houseSprite);
-                    
+             
                 }
             },
             {
@@ -121,6 +121,7 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     woodCutterPlacer.PlaceWoodCutter(gridPosition, buildingData.woodCutterSprite);
+           
                 }
             },
             {
@@ -128,6 +129,7 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     farmBerryPlacer.PlaceFarmBerry(gridPosition, buildingData.berryFarmSprite);
+                
                 }
             },
             {
@@ -135,6 +137,7 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     stoneQuarryPlacer.PlaceStoneQuarry(gridPosition, buildingData.stoneQuarrySprite);
+        
                 }
             },
             {
@@ -142,12 +145,7 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     inventoryPlacer.PlaceInventory(gridPosition, buildingData.inventorySprite);
-                }
-            },
-            {
-                BuildingType.inConstruction,(grid, gridPosition, buildingData) =>
-                {
-                    inConstructionPlacer.PlaceInConstruction(gridPosition, buildingData.inConstructionSprite);
+ 
                 }
             },
             {
@@ -155,6 +153,7 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     fishingHutPlacer.PlaceFishingHut(gridPosition, buildingData.wellSprite);
+     
                 }
             },
             {
@@ -162,6 +161,7 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     forgeryPlacer.PlaceForgery(gridPosition, buildingData.forgingSprite);
+              
                 }
             },
             {
@@ -169,6 +169,7 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     mineralQuerryPlacer.PlaceMineralQuerry(gridPosition, buildingData.mineralQuarrySprite);
+        
                 }
             },
             {
@@ -176,6 +177,7 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     windMillPlacer.PlaceWindMill(gridPosition, buildingData.windMillSprite);
+               
                 }
             },
             {
@@ -183,6 +185,7 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     HenHousePlacer.PlaceHenHouse(gridPosition, buildingData.henHouseSprite);
+           
                 }
             },
             {
@@ -197,6 +200,7 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     CowPenPlacer.PlaceCowPen(gridPosition, buildingData.cowPenSprite);
+               
                 }
             },
             {
@@ -204,6 +208,7 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     PigPenPlacer.PlacePigPen(gridPosition, buildingData.pigPenSprite);
+            
                 }
             },
             {
@@ -211,6 +216,7 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     LadderPlacer.PlaceLadder(gridPosition, buildingData.ladderSprite);
+            
                 }
             },
             {
@@ -218,11 +224,10 @@ public class buildingPlacement : MonoBehaviour
                 (grid, gridPosition, buildingData) =>
                 {
                     PathPlacer.PlacePath(gridPosition, buildingData.pathSprite);
-                    }
+                   
+                }
             }
         };
-        
-        
         buildingListByType = new Dictionary<BuildingType, Func<RessourceManager, GameObject[]>>
         {
             { BuildingType.MarketPlace, rm => rm.marketPlace },
@@ -261,118 +266,139 @@ public class buildingPlacement : MonoBehaviour
     }
     
     
+        // Fonction principale
     public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Building inConstructionData, Tilemap grid)
+    {
+        if (!IsPrefabAssigned()) return;
+
+        if (!IsPlacementValid(gridPosition, buildingData))
+            return;
+
+        RemoveNaturalElements(gridPosition, buildingData);
+
+        if (buildingData.type == BuildingType.Ladder && !IsLadderPlacementValid(gridPosition))
+            return;
+
+        grid.SetTile(gridPosition, null);
+
+        if (buildingData.type == BuildingType.MarketPlace)
+        {
+            PlaceMarketPlace(gridPosition, buildingData, grid);
+            return;
+        }
+
+        PlaceOtherBuilding(gridPosition, buildingData, inConstructionData, grid);
+    }
+
+    // Vérifie que le prefab est assigné
+    private bool IsPrefabAssigned()
     {
         if (buildingPrefab == null)
         {
             Debug.LogError("Aucun prefab assigné à 'buildingPrefab' !");
+            return false;
+        }
+        return true;
+    }
+
+    // Validation de la zone de placement
+    private bool IsPlacementValid(Vector3Int gridPosition, Building buildingData)
+    {
+        if (buildingData.type == BuildingType.Ladder)
+            return true;
+
+        for (int i = 0; i < buildingData.height; i++)
+        {
+            for (int j = 0; j < buildingData.width; j++)
+            {
+                Vector3Int pos = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
+                if (!infoTiles.AvailableZone(pos, false))
+                {
+                    Debug.Log("Le bâtiment ne peut pas être placé ici, la zone n'est pas disponible !");
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    // Supprime les éléments naturels sur la zone
+    private void RemoveNaturalElements(Vector3Int gridPosition, Building buildingData)
+    {
+        if (buildingData.type == BuildingType.Ladder)
             return;
-        }
 
-        if (buildingData.type != BuildingType.Ladder)
+        for (int i = 0; i < buildingData.height; i++)
         {
-            for (int i = 0; i < buildingData.height; i++)
+            for (int j = 0; j < buildingData.width; j++)
             {
-                for (int j = 0; j < buildingData.width; j++)
-                {
-                    Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
-                    if (!infoTiles.AvailableZone(positionTest, false))
-                    {
-                        Debug.Log("Le bâtiment ne peut pas être placé ici, la zone n'est pas disponible !");
-                        return;
-                    }
-                }
-            }
-            for (int i = 0; i < buildingData.height; i++)
-            {
-                for (int j = 0; j < buildingData.width; j++)
-                {
-                    Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
-                    NaturalElementInstance naturalElementInstance = infoTiles.GetNaturalElementAtPosition(positionTest);
-                    if (naturalElementInstance != null)
-                    {
-                        naturalElementInstance.DestroyNaturalElement(positionTest, naturalElementInstance.naturalElement);
-                    }
-                }
+                Vector3Int pos = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
+                NaturalElementInstance naturalElementInstance = infoTiles.GetNaturalElementAtPosition(pos);
+                if (naturalElementInstance != null)
+                    naturalElementInstance.DestroyNaturalElement(pos, naturalElementInstance.naturalElement);
             }
         }
+    }
 
-        // Si c'est une échelle, on vérifie la zone différemment
-        else
+    // Validation spécifique pour l'échelle
+    private bool IsLadderPlacementValid(Vector3Int gridPosition)
+    {
+        if (ground.GetTile(gridPosition) is null || ground.GetTile(gridPosition).name != "grass_2"
+            || ground.GetTile(gridPosition + Vector3Int.right) is null || ground.GetTile(gridPosition + Vector3Int.right).name != "grass_2"
+            || falaise.GetTile(gridPosition + Vector3Int.up * 1) is null || falaise.GetTile(gridPosition + Vector3Int.up * 1).name != "falaise11"
+            || falaise.GetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right) is null || falaise.GetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right).name != "falaise11"
+            || falaise.GetTile(gridPosition + Vector3Int.up * 2) is null || falaise.GetTile(gridPosition + Vector3Int.up * 2).name != "falaise2"
+            || falaise.GetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right) is null || falaise.GetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right).name != "falaise2")
         {
-            if (ground.GetTile(gridPosition) is null || ground.GetTile(gridPosition).name != "grass_2"
-                || ground.GetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right) is null || ground.GetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right).name != "grass_2"
-                || falaise.GetTile(gridPosition + Vector3Int.up * 1) is null || falaise.GetTile(gridPosition + Vector3Int.up * 1).name != "falaise11"
-                || falaise.GetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right) is null || falaise.GetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right).name != "falaise11"
-                || falaise.GetTile(gridPosition + Vector3Int.up * 2) is null || falaise.GetTile(gridPosition + Vector3Int.up * 2).name != "falaise2"
-                || falaise.GetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right) is null || falaise.GetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right).name != "falaise2")
-            {
-                Debug.Log("L'échelle ne peut pas être placée ici, la zone n'est pas disponible !");
-                return;
-            }
+            Debug.Log("L'échelle ne peut pas être placée ici, la zone n'est pas disponible !");
+            return false;
         }
-        
-        grid.SetTile(gridPosition, null);
-        Vector2 worldPosition = grid != null ? grid.CellToWorld(gridPosition) : new Vector3(gridPosition.x, gridPosition.y);
+        return true;
+    }
+
+    // Placement du MarketPlace
+    private void PlaceMarketPlace(Vector3Int gridPosition, Building buildingData, Tilemap grid)
+    {
+        Vector2 worldPosition = grid.CellToWorld(gridPosition);
         GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
+        newBuilding.name = $"{buildingData.name}_{buildingCounter++}";
         BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
+        instance.Init(buildingData, gridPosition);
+        instance.isUnderConstruction = false;
+        buildingManager.AddBuilding(instance);
+        instance.InventoryStorage[ResourceType.Wood] = 100;
         
-        if (buildingData.type == BuildingType.MarketPlace)
-        {
-            newBuilding.name = $"{buildingData.name}_{buildingCounter++}";
-            instance.Init(buildingData, gridPosition);
-            instance.isUnderConstruction = false;
-            buildingManager.AddBuilding(instance);
-            instance.InventoryStorage[ResourceType.Wood] = 100;
-            addGameObject(buildingData, grid, gridPosition);
-            addTilemap(buildingData, grid, gridPosition, instance);
-            return;
-        }
+        AddBuildingToRessourceManager(ref _ressourceManager.marketPlace, newBuilding);
+
         
+        addGameObject(buildingData, grid, gridPosition);
+        addTilemap(buildingData, grid, gridPosition, instance);
+    }
+
+    // Placement des autres bâtiments (hors MarketPlace)
+    private void PlaceOtherBuilding(Vector3Int gridPosition, Building buildingData, Building inConstructionData, Tilemap grid)
+    {
+        Vector2 worldPosition = grid.CellToWorld(gridPosition);
+        GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
         newBuilding.name = $"{inConstructionData.name}_{buildingCounter++}";
-        
+        BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
+
         if (instance != null)
         {
-            // Initialisez le bâtiment "InConstruction" avec les données du bâtiment cible
             instance.Init(inConstructionData, gridPosition);
             instance.isUnderConstruction = true;
 
             if (AddResourcesToBuilding(buildingData, instance))
             {
                 buildingManager.AddBuilding(instance);
-                if (buildingListByType.TryGetValue(buildingData.type, out var listGetter))
-                {
-                    var list = listGetter(_ressourceManager);
-                    AddBuildingToRessourceManager(ref list, newBuilding);
-                    // Remet à jour la référence dans le RessourceManager
-                    switch (buildingData.type)
-                    {
-                        case BuildingType.MarketPlace: _ressourceManager.marketPlace = list; break;
-                        case BuildingType.House: _ressourceManager.housesList = list; break;
-                        case BuildingType.WoodCutter: _ressourceManager.woodCuttersList = list; break;
-                        case BuildingType.FarmBerry: _ressourceManager.berryFarmsList = list; break;
-                        case BuildingType.StoneQuarry: _ressourceManager.stoneQuarriesList = list; break;
-                        case BuildingType.Inventory: _ressourceManager.inventoriesList = list; break;
-                        case BuildingType.FishingHut: _ressourceManager.fisheriesList = list; break;
-                        case BuildingType.Forgery: _ressourceManager.forgesList = list; break;
-                        case BuildingType.MineralQuerry: _ressourceManager.MineralQuarry = list; break;
-                        case BuildingType.WindMill: _ressourceManager.windMillsList = list; break;
-                        case BuildingType.HenHouse: _ressourceManager.henHousesList = list; break;
-                        case BuildingType.CowPen: _ressourceManager.cowPensList = list; break;
-                        case BuildingType.PigPen: _ressourceManager.pigPensList = list; break;
-                    }
-                }
                 addGameObject(inConstructionData, grid, gridPosition);
                 addTilemap(inConstructionData, grid, gridPosition, instance);
-                
-                // Démarrez la coroutine pour gérer la construction
                 StartCoroutine(HandleConstruction(instance, buildingData, grid, gridPosition));
             }
             else
             {
                 Debug.LogError("Pas assez de ressources pour construire le bâtiment.");
                 Destroy(newBuilding);
-                return;
             }
         }
         else
@@ -416,18 +442,14 @@ public class buildingPlacement : MonoBehaviour
         }
     }
     
+        
     private IEnumerator HandleConstruction(BuildingInstance inConstructionInstance, Building buildingData, Tilemap grid, Vector3Int gridPosition)
     {
-        
-        // Attendez 5 secondes avant de remplacer le bâtiment
         yield return new WaitForSeconds(5);
 
-        // Détruisez le bâtiment "InConstruction"
         buildingManager.DestroyBuilding(inConstructionInstance);
         Destroy(inConstructionInstance.gameObject);
-        
 
-        // Placez le bâtiment final
         GameObject finalBuilding = Instantiate(buildingPrefab, grid.CellToWorld(gridPosition), Quaternion.identity);
         finalBuilding.name = $"{buildingData.name}_{buildingCounter++}";
 
@@ -437,6 +459,31 @@ public class buildingPlacement : MonoBehaviour
             finalInstance.Init(buildingData, gridPosition);
             finalInstance.isUnderConstruction = false;
             buildingManager.AddBuilding(finalInstance);
+
+            // Ajout à la bonne liste du RessourceManager selon le type
+            if (buildingListByType.TryGetValue(buildingData.type, out var getList))
+            {
+                var list = getList(_ressourceManager);
+                AddBuildingToRessourceManager(ref list, finalBuilding);
+
+                // Réaffecte la liste modifiée au RessourceManager
+                switch (buildingData.type)
+                {
+                    case BuildingType.House: _ressourceManager.housesList = list; break;
+                    case BuildingType.WoodCutter: _ressourceManager.woodCuttersList = list; break;
+                    case BuildingType.FarmBerry: _ressourceManager.berryFarmsList = list; break;
+                    case BuildingType.StoneQuarry: _ressourceManager.stoneQuarriesList = list; break;
+                    case BuildingType.Inventory: _ressourceManager.inventoriesList = list; break;
+                    case BuildingType.FishingHut: _ressourceManager.fisheriesList = list; break;
+                    case BuildingType.Forgery: _ressourceManager.forgesList = list; break;
+                    case BuildingType.MineralQuerry: _ressourceManager.MineralQuarry = list; break;
+                    case BuildingType.WindMill: _ressourceManager.windMillsList = list; break;
+                    case BuildingType.HenHouse: _ressourceManager.henHousesList = list; break;
+                    case BuildingType.CowPen: _ressourceManager.cowPensList = list; break;
+                    case BuildingType.PigPen: _ressourceManager.pigPensList = list; break;
+                }
+            }
+
             if (finalInstance.building.type == BuildingType.Inventory)
             {
                 buildingManager.TakeResources(finalInstance);
@@ -460,6 +507,7 @@ public class buildingPlacement : MonoBehaviour
             }
         }
     }   
+
     private void addTilemap(Building buildingData, Tilemap grid, Vector3Int gridPosition, BuildingInstance instance)
     {
         if (buildingTypeActions.TryGetValue(buildingData.type, out var action))
@@ -469,6 +517,15 @@ public class buildingPlacement : MonoBehaviour
         else
         {
             Debug.LogError($"Building type '{buildingData.type}' is not supported!");
+        }
+    }
+    
+    
+    private void AddTile(Tilemap grid, Vector3Int gridPosition, TileBase[] sprites)
+    {
+        if (sprites != null && sprites.Length > 0)
+        {
+            grid.SetTile(gridPosition, sprites[0]);
         }
     }
 }

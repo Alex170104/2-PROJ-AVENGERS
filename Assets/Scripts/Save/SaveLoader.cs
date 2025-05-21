@@ -12,6 +12,8 @@ public class SaveLoader : MonoBehaviour
     public BuildingManager buildingManager;
     public Tilemap grid;
     public QuestManager questManager;
+    
+    public Building inConstructionData;
 
       
 
@@ -88,7 +90,7 @@ public class SaveLoader : MonoBehaviour
             }
             // Conversion position monde -> position grille
             Vector3Int gridPos = grid.WorldToCell(data.position);
-            buildingPlacement.PlaceBuilding(gridPos, buildingData, grid);
+            buildingPlacement.PlaceBuilding(gridPos, buildingData, inConstructionData,grid);
         }
 
         Debug.Log("Réintégration des bâtiments terminée !");
