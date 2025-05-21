@@ -97,10 +97,10 @@ public class MapManager : MonoBehaviour
     
     private void Update()
     {
-        foreach (var building in buildingManager.buildings)
-        {
-            buildingManager.LvlUpCheck(building);
-        }
+        // foreach (var building in buildingManager.buildings)
+        // {
+        //     buildingManager.LvlUpCheck(building);
+        // }
         
         if (Input.GetKeyDown(KeyCode.Escape) || buildingChoose == "souris")
         {
@@ -126,7 +126,7 @@ public class MapManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha1) || buildingChoose == "woodcutter")
         {
             editNaturalElementMode = false;
-            selectedBuildingData = inConstructionData;
+            selectedBuildingData = woodCutterData;
             editMod = true;
             preview.SetPreviewSprite(woodCutterData.screenBuilding);
             // Debug.Log("🔨 Mode placement: WoodCutter");

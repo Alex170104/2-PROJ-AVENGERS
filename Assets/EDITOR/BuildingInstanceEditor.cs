@@ -61,13 +61,6 @@ namespace Scripts
                         buildingInstance.InventoryStorage[ResourceType.Stone] = EditorGUILayout.IntField("Inventory Stone", buildingInstance.InventoryStorage[ResourceType.Stone]);
                         buildingInstance.InventoryStorage[ResourceType.Berry] = EditorGUILayout.IntField("Inventory Berry", buildingInstance.InventoryStorage[ResourceType.Berry]);
                         buildingInstance.maxInventoryStorage = EditorGUILayout.IntField("Max Inventory Storage", buildingInstance.maxInventoryStorage);
-                        foreach (ToolType toolType in System.Enum.GetValues(typeof(ToolType)))
-                        {
-                            int toolValue = buildingInstance.ToolStorage.ContainsKey(toolType)
-                                ? buildingInstance.ToolStorage[toolType]
-                                : 0;
-                            buildingInstance.ToolStorage[toolType] = EditorGUILayout.IntField($"{toolType} Tool Storage", toolValue);
-                        }
                     }
                 },
                 {
@@ -98,14 +91,6 @@ namespace Scripts
                     BuildingType.Forgery, buildingInstance =>
                     {
                         EditorGUILayout.LabelField("Forging Settings", EditorStyles.boldLabel);
-                        foreach (ToolType toolType in System.Enum.GetValues(typeof(ToolType)))
-                        {
-                            int toolValue = buildingInstance.ToolStorage.ContainsKey(toolType)
-                                ? buildingInstance.ToolStorage[toolType]
-                                : 0;
-                            buildingInstance.ToolStorage[toolType] = EditorGUILayout.IntField($"{toolType} Tool Storage", toolValue);
-                        }
-                        // Add any specific settings for Forgery here
                     }
                 },
                 {

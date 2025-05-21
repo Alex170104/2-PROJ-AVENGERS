@@ -15,5 +15,6 @@ namespace ResourcesManagement
         ToolIron,
         ToolGold,
         ToolDiamond,
+        ToolAvengers,
     }
 }
