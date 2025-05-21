@@ -129,7 +129,7 @@ namespace Scripts
             if (target != null)
             {
                 agent.SetDestination(target.position);
-        
+            
                 // Vérifie si le worker est arrivé
                 if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
                 {
@@ -218,7 +218,7 @@ namespace Scripts
         {
             while (true)
             {
-                yield return new WaitForSeconds(1f); // toutes les secondes
+                yield return new WaitForSeconds(120f); // toutes les secondes
                 if (hunger > 0 && thirst > 0)
                 {
                     hunger -= 1;

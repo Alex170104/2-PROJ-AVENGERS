@@ -43,7 +43,7 @@ MonoBehaviour:
   maxStorage: 1000
   productionWorkerArrived: 0
   inventorySprite:
-  - {fileID: 11400000, guid: e30691ed567cf8d459e055209c4d72a6, type: 2}
+  - {fileID: 11400000, guid: 5f9ad403d67b87843885cc09995ea3e2, type: 2}
   - {fileID: 11400000, guid: 127faf6bf7bbeee40b1b678e47627cc0, type: 2}
   - {fileID: 11400000, guid: 90fd8279a78658843afe5389970490a6, type: 2}
   - {fileID: 11400000, guid: b84b9fc311bc64447abea1796c0a05b2, type: 2}
@@ -147,3 +147,5 @@ MonoBehaviour:
   maxMeatStorage: 0
   pigPenSprite: []
   inConstructionSprite: []
+  pathSprite: []
+  ladderSprite: []

@@ -266,24 +266,7 @@ public class buildingPlacement : MonoBehaviour
     }
     
     
-    private void PlacePath(Vector3Int gridPosition, Building buildingData, Tilemap grid)
-    {
-        Vector2 worldPosition = grid.CellToWorld(gridPosition);
-        GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
-        newBuilding.name = $"{buildingData.name}_{buildingCounter++}";
-        BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
-        instance.Init(buildingData, gridPosition);
-        instance.isUnderConstruction = false;
-        buildingManager.AddBuilding(instance);
-
-        // Ajout à la liste du RessourceManager
-        AddBuildingToRessourceManager(ref _ressourceManager.pathsList, newBuilding);
-
-        addGameObject(buildingData, grid, gridPosition);
-        addTilemap(buildingData, grid, gridPosition, instance);
-    }
-
-// Modifie la fonction principale :
+        // Fonction principale
     public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Building inConstructionData, Tilemap grid)
     {
         if (!IsPrefabAssigned()) return;
@@ -303,38 +286,30 @@ public class buildingPlacement : MonoBehaviour
             PlaceMarketPlace(gridPosition, buildingData, grid);
             return;
         }
-        if (buildingData.type == BuildingType.Path)
-        {
-            PlacePath(gridPosition, buildingData, grid);
-            return;
-        }
 
         PlaceOtherBuilding(gridPosition, buildingData, inConstructionData, grid);
     }
-
-    // Vérifie que le prefab est assigné
-    private bool IsPrefabAssigned()
-    {
-        if (!IsPrefabAssigned()) return;
-
-        if (!IsPlacementValid(gridPosition, buildingData))
-            return;
-
-        RemoveNaturalElements(gridPosition, buildingData);
-
-        if (buildingData.type == BuildingType.Ladder && !IsLadderPlacementValid(gridPosition))
-            return;
-
-        grid.SetTile(gridPosition, null);
-
-        if (buildingData.type == BuildingType.MarketPlace)
-        {
-            PlaceMarketPlace(gridPosition, buildingData, grid);
-            return;
-        }
-
-        PlaceOtherBuilding(gridPosition, buildingData, inConstructionData, grid);
-    }
+    
+    // private void AssignJobToBuilding(BuildingInstance buildingInstance)
+    // {
+    //     if (JobRegistry.JobBehavioursByType.TryGetValue(buildingInstance.building.type, out var jobType))
+    //     {
+    //         var job = Activator.CreateInstance(jobType) as BaseJobBehaviour; // Assurez-vous que tous les jobs héritent de BaseJobBehaviour
+    //         if (job != null)
+    //         {
+    //             job.Initialize(buildingInstance); // Méthode d'initialisation spécifique au job
+    //             buildingInstance.AssignedJob = job; // Associez le job à l'instance
+    //         }
+    //         else
+    //         {
+    //             Debug.LogError($"Impossible de créer une instance de job pour le type {jobType}");
+    //         }
+    //     }
+    //     else
+    //     {
+    //         Debug.LogError($"Aucun job trouvé pour le type de bâtiment {buildingInstance.building.type}");
+    //     }
+    // }
 
     // Vérifie que le prefab est assigné
     private bool IsPrefabAssigned()
@@ -415,24 +390,6 @@ public class buildingPlacement : MonoBehaviour
         instance.InventoryStorage[ResourceType.Wood] = 100;
         
         AddBuildingToRessourceManager(ref _ressourceManager.marketPlace, newBuilding);
-        
-        addGameObject(buildingData, grid, gridPosition);
-        addTilemap(buildingData, grid, gridPosition, instance);
-    }
-
-    // Placement des autres bâtiments (hors MarketPlace)
-    private void PlaceOtherBuilding(Vector3Int gridPosition, Building buildingData, Building inConstructionData, Tilemap grid)
-    {
-        Vector2 worldPosition = grid.CellToWorld(gridPosition);
-        GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
-        newBuilding.name = $"{buildingData.name}_{buildingCounter++}";
-        BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
-        instance.Init(buildingData, gridPosition);
-        instance.isUnderConstruction = false;
-        buildingManager.AddBuilding(instance);
-        instance.InventoryStorage[ResourceType.Wood] = 100;
-        
-        AddBuildingToRessourceManager(ref _ressourceManager.marketPlace, newBuilding);
 
         
         addGameObject(buildingData, grid, gridPosition);
@@ -495,6 +452,7 @@ public class buildingPlacement : MonoBehaviour
                 int requiredAmount = resource.Value;
     
                 marketPlace.InventoryStorage[resourceType] -= requiredAmount;
+                instance.InventoryStorage[resourceType] += requiredAmount;
             }
             return true;
         }
@@ -560,8 +518,10 @@ public class buildingPlacement : MonoBehaviour
     {
         foreach (var building in buildingManager.buildings)
         {
+            
             if (building.building.type != BuildingType.House && building.building.type != BuildingType.Inventory && workerJob.requiredWorker(building) > 0)
             {
+                Debug.Log("test3");
                 int maxWorkers = workerJob.requiredWorker(building);
                 if (building.assignedWorkers.Count < maxWorkers)
                 {
