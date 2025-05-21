@@ -287,6 +287,7 @@ public class buildingPlacement : MonoBehaviour
 // Modifie la fonction principale :
         public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Building inConstructionData, Tilemap grid)
         {
+
             if (!IsPrefabAssigned()) return;
 
             if (!IsPlacementValid(gridPosition, buildingData))
@@ -520,7 +521,7 @@ public class buildingPlacement : MonoBehaviour
     {
         foreach (var building in buildingManager.buildings)
         {
-            Debug.Log(workerJob.requiredWorker(building));
+
             if (building.building.type != BuildingType.House && building.building.type != BuildingType.Inventory && workerJob.requiredWorker(building) > 0)
             {
                 Debug.Log("test3");

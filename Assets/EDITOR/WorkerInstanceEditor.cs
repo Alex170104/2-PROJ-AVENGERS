@@ -16,6 +16,7 @@ namespace Scripts
             // workerInstance.worker.Type = (BuildingType)EditorGUILayout.EnumPopup("Building Type", buildingInstance.building.Type);
             
             EditorGUILayout.LabelField("Worker Settings", EditorStyles.boldLabel);
+            workerInstance.workerName = EditorGUILayout.TextField("Worker Name", workerInstance.workerName);
             EditorGUILayout.IntField("Health", workerInstance.health);
             EditorGUILayout.IntField("Hunger", workerInstance.hunger);
             EditorGUILayout.IntField("Thirst", workerInstance.thirst);

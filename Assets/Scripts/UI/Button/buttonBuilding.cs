@@ -29,8 +29,6 @@ public class buttonBuilding : MonoBehaviour
         { 
                 MapManager infoButton = FindObjectOfType<MapManager>(); 
                 infoButton.Initialize(buildingChoose.ToLower());
-    
-               
         }
         public void SetActive(bool active)
         {

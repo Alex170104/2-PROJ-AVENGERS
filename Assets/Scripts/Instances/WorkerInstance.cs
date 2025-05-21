@@ -31,6 +31,7 @@ namespace Scripts
         private GameTimeManager gameTimeManager;
         
         [Header("Worker Settings")]
+        public string workerName;
         public int health;
         public int hunger;
         public int thirst;
@@ -64,6 +65,7 @@ namespace Scripts
 
         private void Start()
         {
+            
             StartCoroutine(DecreaseHungerOverTime());
             foreach (ResourceType resource in Enum.GetValues(typeof(ResourceType)))
             {
@@ -212,8 +214,6 @@ namespace Scripts
                 agent.speed = newSpeed;
             }
         }
-        
-        
         private System.Collections.IEnumerator DecreaseHungerOverTime()
         {
             while (true)
