@@ -267,28 +267,51 @@ public class buildingPlacement : MonoBehaviour
     
     
         // Fonction principale
-    public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Building inConstructionData, Tilemap grid)
-    {
-        if (!IsPrefabAssigned()) return;
-
-        if (!IsPlacementValid(gridPosition, buildingData))
-            return;
-
-        RemoveNaturalElements(gridPosition, buildingData);
-
-        if (buildingData.type == BuildingType.Ladder && !IsLadderPlacementValid(gridPosition))
-            return;
-
-        grid.SetTile(gridPosition, null);
-
-        if (buildingData.type == BuildingType.MarketPlace)
+        private void PlacePath(Vector3Int gridPosition, Building buildingData, Tilemap grid)
         {
-            PlaceMarketPlace(gridPosition, buildingData, grid);
-            return;
+            Vector2 worldPosition = grid.CellToWorld(gridPosition);
+            GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
+            newBuilding.name = $"{buildingData.name}_{buildingCounter++}";
+            BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
+            instance.Init(buildingData, gridPosition);
+            instance.isUnderConstruction = false;
+            buildingManager.AddBuilding(instance);
+
+            // Ajout à la liste du RessourceManager
+            AddBuildingToRessourceManager(ref _ressourceManager.pathsList, newBuilding);
+
+            addGameObject(buildingData, grid, gridPosition);
+            addTilemap(buildingData, grid, gridPosition, instance);
         }
 
-        PlaceOtherBuilding(gridPosition, buildingData, inConstructionData, grid);
-    }
+// Modifie la fonction principale :
+        public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Building inConstructionData, Tilemap grid)
+        {
+            if (!IsPrefabAssigned()) return;
+
+            if (!IsPlacementValid(gridPosition, buildingData))
+                return;
+
+            RemoveNaturalElements(gridPosition, buildingData);
+
+            if (buildingData.type == BuildingType.Ladder && !IsLadderPlacementValid(gridPosition))
+                return;
+
+            grid.SetTile(gridPosition, null);
+
+            if (buildingData.type == BuildingType.MarketPlace)
+            {
+                PlaceMarketPlace(gridPosition, buildingData, grid);
+                return;
+            }
+            if (buildingData.type == BuildingType.Path)
+            {
+                PlacePath(gridPosition, buildingData, grid);
+                return;
+            }
+
+            PlaceOtherBuilding(gridPosition, buildingData, inConstructionData, grid);
+        }
 
     // Vérifie que le prefab est assigné
     private bool IsPrefabAssigned()
@@ -497,7 +520,7 @@ public class buildingPlacement : MonoBehaviour
     {
         foreach (var building in buildingManager.buildings)
         {
-            
+            Debug.Log(workerJob.requiredWorker(building));
             if (building.building.type != BuildingType.House && building.building.type != BuildingType.Inventory && workerJob.requiredWorker(building) > 0)
             {
                 Debug.Log("test3");

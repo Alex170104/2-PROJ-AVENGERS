@@ -25,7 +25,7 @@ public class Bridge : MonoBehaviour
     [SerializeField] private TileBase footBridgeUp;
     [SerializeField] private TileBase shadow;
     
-    private NavMeshSurface navMesh;
+    [SerializeField] private NavMeshSurface navMesh;
 
     public void ConstructBridge1()
     {

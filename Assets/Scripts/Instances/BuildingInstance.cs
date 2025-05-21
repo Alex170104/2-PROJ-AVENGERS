@@ -140,7 +140,6 @@ namespace Scripts
             workerWheatFarm = buildingData.workerWheatFarmRequired;
             workerForging = buildingData.workerForgingRequired;
             workerWell = buildingData.workerWellRequired;
-
             currentPopulation = 0;
             maxPopulation = buildingData.maxPopulation;
             

@@ -15,11 +15,8 @@ MonoBehaviour:
   questName: 'Premier marketPlace '
   description: Construire un marketPlace
   age: 1
-  questType: Building
   objectives:
   - {fileID: 11400000, guid: d32a7f7d7f3fe034ba3552c2092d8639, type: 2}
   prerequisites: []
-  requiredLevel: 0
   rewards:
   - {fileID: 11400000, guid: b985764b2b7c0cf4489634c13632f2d7, type: 2}
-  questRewardType: 0

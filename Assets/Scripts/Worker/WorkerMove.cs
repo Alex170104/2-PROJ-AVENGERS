@@ -148,7 +148,7 @@ namespace Worker
     {
         private WorkerManager workerManager;
         private infoTiles infoTiles;
-        public int speed=1;
+        public int speed=100;
         
         public void setSpeed(int newSpeed) {
             speed = newSpeed;
@@ -197,7 +197,7 @@ namespace Worker
             else
             {
                 Vector3 direction = (worker.targetPosition - worker.transform.position).normalized;
-                worker.transform.position += direction * worker.speed * Time.deltaTime * 2 *speed;
+                worker.transform.position += direction * worker.speed * Time.deltaTime * 2 * speed;
                 
                 Debug.DrawLine(worker.transform.position, worker.targetPosition, Color.green);
             }
