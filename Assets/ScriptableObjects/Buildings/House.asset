@@ -16,8 +16,8 @@ MonoBehaviour:
   description: Maison
   age: 1
   type: 3
-  height: 4
-  width: 4
+  height: 5
+  width: 5
   screenBuilding: {fileID: 21300000, guid: 3caa1089dab20e34c82d21da59430816, type: 3}
   constructionSprite: []
   resourceRequirements:
@@ -89,6 +89,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: edfb79aa19d35ce4e8c3dfe1f606daa2, type: 2}
   - {fileID: 11400000, guid: 50e89c598b6ddc44a8325ba4ec8b7723, type: 2}
   - {fileID: 11400000, guid: 58ac04ab3d501c94aacf9b8c0055b0a6, type: 2}
+  - {fileID: 11400000, guid: a488575b055a0ef45b56054ed87d5e88, type: 2}
+  - {fileID: 11400000, guid: 2d737015107c72249a8ef15b3cfda242, type: 2}
+  - {fileID: 11400000, guid: fcefd47df5dcef94fad5e2a466901073, type: 2}
+  - {fileID: 11400000, guid: b0ae02f769e493f43b16946527d0ee57, type: 2}
+  - {fileID: 11400000, guid: 1bfecd02dea346943b78653d5844c8b2, type: 2}
+  - {fileID: 11400000, guid: 91c4957a3e2867143b14926fd2378d98, type: 2}
   campfireSprite:
   - {fileID: 11400000, guid: 4035447e824b92945a0c9146e9be10da, type: 2}
   marketPlaceSprite: []
@@ -161,3 +167,5 @@ MonoBehaviour:
   maxMeatStorage: 0
   pigPenSprite: []
   inConstructionSprite: []
+  pathSprite: []
+  ladderSprite: []

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using ResourcesManagement;
 using Scripts;
 using UnityEngine;
@@ -27,7 +28,13 @@ public class RessourceManager : MonoBehaviour
 
     public void Update()
     {
+        
         EventManager.TriggerResourceChanged();
+        
+        if (Input.GetKeyDown(KeyCode.I))
+        {
+            AfficherInfosBatiments();
+        }
     }
 
     public int GetResourceCount(ressourceType type)
@@ -39,9 +46,6 @@ public class RessourceManager : MonoBehaviour
         var buildingInstance = marketPlaceGO.GetComponent<BuildingInstance>();
         if (buildingInstance == null)
             return 0;
-
-
-        Debug.Log(buildingInstance.InventoryStorage.ContainsKey(ResourceType.Wood) ? buildingInstance.InventoryStorage[ResourceType.Wood] : 0);
         switch (type)
         {
             case ressourceType.Wood:
@@ -56,6 +60,50 @@ public class RessourceManager : MonoBehaviour
                 return buildingInstance.InventoryStorage.ContainsKey(ResourceType.Food) ? buildingInstance.InventoryStorage[ResourceType.Food] : 0;
             default:
                 return 0;
+        }
+    }
+    
+    public void AfficherInfosBatiments()
+    {
+        List<GameObject[]> allBuildingLists = new List<GameObject[]>
+        {
+            marketPlace,
+            woodCuttersList,
+            stoneQuarriesList,
+            inventoriesList,
+            housesList,
+            berryFarmsList,
+            fisheriesList,
+            forgesList,
+            MineralQuarry,
+            windMillsList,
+            henHousesList,
+            cowPensList,
+            pigPensList
+        };
+
+        foreach (var buildingArray in allBuildingLists)
+        {
+            if (buildingArray == null) continue;
+            foreach (var go in buildingArray)
+            {
+                if (go == null) continue;
+                var instance = go.GetComponent<BuildingInstance>();
+                if (instance == null) continue;
+
+                Debug.Log(
+                    $"Bâtiment: {go.name}\n" +
+                    $"- Type: {(instance.building != null ? instance.building.type.ToString() : "N/A")}\n" +
+                    $"- Position: {go.transform.position}\n" +
+                    $"- Niveau: {instance.level}\n" +
+                    $"- XP: {instance.currentXP}/{instance.xpToNextLevel}\n" +
+                    $"- Population: {instance.currentPopulation}/{instance.maxPopulation}\n" +
+                    $"- En construction: {instance.isUnderConstruction}\n" +
+                    $"- Actif: {instance.isActive}\n" +
+                    $"- Stock ressources: {string.Join(", ", instance.InventoryStorage)}\n" 
+             
+                );
+            }
         }
     }
 }

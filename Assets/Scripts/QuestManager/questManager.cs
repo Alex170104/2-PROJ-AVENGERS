@@ -12,6 +12,8 @@ public class QuestManager : MonoBehaviour
 
     [SerializeField]private RessourceManager ressourceManager;
     [SerializeField] private GameObject bridgeGameObject;
+    public Camera mainCamera; // à assigner dans l’inspecteur
+
     
     [Header("Links Quests - Buttons")]
     public List<QuestButtonLink> questButtonLinks;
@@ -133,7 +135,7 @@ public class QuestManager : MonoBehaviour
             {
                 completedQuests.Add(quest);
                 Debug.Log($"Quête '{quest.questName}' complétée !");
-                quest.ApplyRewards(ressourceManager, bridgeGameObject);
+                quest.ApplyRewards(ressourceManager, bridgeGameObject, mainCamera);
             }
         }
 
@@ -170,6 +172,11 @@ public class QuestManager : MonoBehaviour
                 
             }
         }
+    }
+    
+    public Quest GetQuestByName(string questName)
+    {
+        return allQuests.FirstOrDefault(q => q.questName == questName);
     }
     
     
