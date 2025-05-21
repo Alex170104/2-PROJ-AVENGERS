@@ -7,9 +7,13 @@ namespace ResourcesManagement
         Stone,
         Berry,
         Iron,
-        Tool,
         Gold,
         Diamond,
         Food,
+        ToolWood,
+        ToolStone,
+        ToolIron,
+        ToolGold,
+        ToolDiamond,
     }
 }

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 [CreateAssetMenu(fileName = "NewQuest", menuName = "Quests/Quest")]
 public class Quest : ScriptableObject
@@ -8,7 +9,6 @@ public class Quest : ScriptableObject
     public string questName;
     public string description;
     public int age;
-
 
     [Header("Quest Conditions")]
     public List<Objective> objectives; 

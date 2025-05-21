@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using Scripts.Natural_Element;
 using ResourcesManagement;
 using Scripts;
+using Scripts.Natural_Element;
 
 // public class JobCollectorWoodCutter : BaseJobCollectorBehaviour
 // {
@@ -13,8 +13,6 @@ using Scripts;
 //         return instance.naturalElement.woodYield;
 //     }
 // }
-
-using ResourcesManagement;
 
 public class JobCollectorWoodCutter : BaseJobGeneratorBehaviour
 {

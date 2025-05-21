@@ -41,13 +41,14 @@ public class MapManager : MonoBehaviour
     [SerializeField] private Building wellData;
     [SerializeField] private Building fishingHutData;
     [SerializeField] private Building forgeryData;
-    [SerializeField] private Building inConstruction;
+    [SerializeField] private Building inConstructionData;
     [SerializeField] private Building mineralQuerryData;
     [SerializeField] private Building windMillData;
     [SerializeField] private Building henHouseData;
     [SerializeField] private Building cowData;
     [SerializeField] private Building pigPenData;
-    
+    [SerializeField] private Building pathData;
+    [SerializeField] private Building ladderData;
 
     public GameObject naturalElementPrefab;
     [SerializeField] public NaturalElement treeData;
@@ -96,6 +97,11 @@ public class MapManager : MonoBehaviour
     
     private void Update()
     {
+        foreach (var building in buildingManager.buildings)
+        {
+            buildingManager.LvlUpCheck(building);
+        }
+        
         if (Input.GetKeyDown(KeyCode.Escape) || buildingChoose == "souris")
         {
             buildingChoose="souris";
@@ -120,7 +126,7 @@ public class MapManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha1) || buildingChoose == "woodcutter")
         {
             editNaturalElementMode = false;
-            selectedBuildingData = woodCutterData;
+            selectedBuildingData = inConstructionData;
             editMod = true;
             preview.SetPreviewSprite(woodCutterData.screenBuilding);
             // Debug.Log("🔨 Mode placement: WoodCutter");
@@ -187,8 +193,24 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = farmBerryData;
             editMod = true;
-            preview.SetPreviewSprite(farmBerryData.screenBuilding);
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
             // Debug.Log("🍓 Mode placement: FarmBerry");
+        }
+
+        if (buildingChoose == "path")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = pathData;
+            editMod = true;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+        }
+        
+        if (buildingChoose == "ladder")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = ladderData;
+            editMod = true;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
         }
         
         if (Input.GetKeyDown(KeyCode.LeftShift))
@@ -208,7 +230,7 @@ public class MapManager : MonoBehaviour
             preview.UpdatePreview(gridPos, selectedBuildingData);
         }
         
-        if ((editMod && Input.GetMouseButtonDown(0) && !InputBlocker.IsPointerOverUI()) || (editNaturalElementMode && Input.GetMouseButtonDown(0) && !InputBlocker.IsPointerOverUI()) || (lvlUPMod && Input.GetMouseButtonDown(0)))
+        if ((editMod && Input.GetMouseButton(0) && !InputBlocker.IsPointerOverUI()) || (editNaturalElementMode && Input.GetMouseButton(0) && !InputBlocker.IsPointerOverUI()) || (lvlUPMod && Input.GetMouseButton(0)))
         {
             if (editNaturalElementMode)
             {
@@ -217,14 +239,13 @@ public class MapManager : MonoBehaviour
             }
             else if (editMod)
             {
-                buildingsPlacement.PlaceBuilding(gridPos, selectedBuildingData, surfaceTilemap);
-                
-                
+                Debug.Log("Placement d'un bâtiment");
+                buildingsPlacement.PlaceBuilding(gridPos, selectedBuildingData, inConstructionData, surfaceTilemap);
             }
             else if (lvlUPMod)
             {
                 Debug.Log("Vérification de la possibilité de monter de niveau");
-                buildingManager.LvlUpCheck(gridPos);
+                // buildingManager.LvlUpCheck(gridPos);
                 infoMod = false;
             }
         }
@@ -233,9 +254,6 @@ public class MapManager : MonoBehaviour
 			BuildingInstance buildingAtPosition = infoTiles.GetBuildingInstanceAtPosition(gridPos);
             
 			infoBuilding.SetCurrentBuilding(buildingAtPosition);
-            
         }
     }
 }
-
-    

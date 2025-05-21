@@ -206,10 +206,24 @@ namespace Scripts
                     }
                 },
                 {
-                    BuildingType.inConstruction, buildingInstance =>
+                    BuildingType.InConstruction, buildingInstance =>
                     {
                         EditorGUILayout.LabelField("in Construction Settings", EditorStyles.boldLabel);
                         DisplayTileBaseArray("In Construction tiles", ref buildingInstance.inConstructionSprite);
+                    }
+                },
+                {
+                    BuildingType.Path, buildingInstance =>
+                    {
+                        EditorGUILayout.LabelField("🛤️ Path Settings", EditorStyles.boldLabel);
+                        DisplayTileBaseArray("Sprite Path", ref buildingInstance.pathSprite);
+                    }
+                },
+                {
+                    BuildingType.Ladder, buildingInstance =>
+                    {
+                        EditorGUILayout.LabelField("🪜 Ladder Settings", EditorStyles.boldLabel);
+                        DisplayTileBaseArray("Sprite Ladder", ref buildingInstance.ladderSprite);
                     }
                 },
                 {

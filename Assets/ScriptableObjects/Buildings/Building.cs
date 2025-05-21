@@ -16,13 +16,6 @@ public class Building : ScriptableObject
     public int width;
     [SerializeField] public Sprite screenBuilding;
     public TileBase[] constructionSprite;
-    
-    [Serializable]
-    public class ToolResourceRequirement
-    {
-        public ToolType toolType; // Type d'outil
-        public List<ResourceRequirement> resourceRequirements = new List<ResourceRequirement>();
-    }
 
     [Serializable]
     public class ResourceRequirement
@@ -184,6 +177,9 @@ public class Building : ScriptableObject
     [Header("In Construction Settings")]
     [SerializeField, HideInInspector] public TileBase[] inConstructionSprite;
         
+    [Header("Path Settings")]
+    [SerializeField, HideInInspector] public TileBase[] pathSprite;
     
-    
+    [Header("Ladder Settings")]
+    [SerializeField, HideInInspector] public TileBase[] ladderSprite;
 }

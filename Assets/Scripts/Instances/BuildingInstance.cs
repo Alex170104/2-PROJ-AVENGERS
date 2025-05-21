@@ -4,9 +4,17 @@ using ResourcesManagement;
 using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
 using UnityEngine.Serialization;
+using UnityEngine.Tilemaps;
 
 namespace Scripts
 {
+    [Serializable]
+    public class ResourceAmount
+    {
+        public ResourceType resourceType;
+        public int amount;
+    }
+    
     public class BuildingInstance : MonoBehaviour
     {
         public Building building;
@@ -20,13 +28,12 @@ namespace Scripts
         [Header("Leveling Settings")] public int level;
         public int currentXP;
         public int xpToNextLevel;
-        public int requiredWood;
-        public int requiredStone;
-        // public Dictionary<ResourceType, int> ResourcesRequiredForConstruction = new Dictionary<ResourceType, int>();
 
         public Dictionary<ResourceType, int> ResourcesRequiredForConstruction = new Dictionary<ResourceType, int>();
+        public Dictionary<ResourceType, int> ResourcesRequiredForUpgrade = new Dictionary<ResourceType, int>();
         public Dictionary<ResourceType, int> InventoryStorage = new Dictionary<ResourceType, int>();
-        public Dictionary<ToolType, int> ToolStorage = new Dictionary<ToolType, int>();
+        
+        public int ResourcesPerSecond;
 
         public List<WorkerInstance> assignedWorkers = new List<WorkerInstance>();
 
@@ -49,13 +56,11 @@ namespace Scripts
         public int maxBerryStorage;
 
         [Header("Well")] public int workerWell;
-        public int workerWellRequired;
         public int waterStorage;
         public int maxWaterStorage;
         public int waterPerSecond;
 
         [Header("Forging")] public int workerForging;
-        public int workerForgingRequired;
         public int forgingStorage;
         public int maxForgingStorage;
         public int forgingPerSecond;
@@ -63,18 +68,15 @@ namespace Scripts
         public int workerForgeRequired;
 
         [Header("Fishing Hut")] public int workerFishingHut;
-        public int workerFishingHutRequired;
         public int fishStorage;
         public int maxFishStorage;
         public int fishPerSecond;
 
         [Header("Mineral Quarry")] public int workerMineralQuarry;
-        public int workerMineralQuarryRequired;
         public int mineralStorage;
         public int maxMineralStorage;
 
         [Header("Wheat Farm")] public int workerWheatFarm;
-        public int workerWheatFarmRequired;
         public int wheatStorage;
         public int maxWheatStorage;
 
@@ -82,35 +84,22 @@ namespace Scripts
         public int maxWheatCapacity;
 
         [Header("Wind Mill")] public int workerWindMill;
-        public int workerWindMillRequired;
         public int flourStorage;
         public int maxFlourStorage;
 
         [Header("Cow Pen")] public int workerCowPen;
-        public int workerCowPenRequired;
         public int milkStorage;
         public int maxMilkStorage;
 
         [Header("Hen House")] public int workerHenHouse;
-        public int workerHenHouseRequired;
         public int eggStorage;
         public int maxEggStorage;
 
         [Header("Pig Pen")] public int workerPigPen;
-        public int workerPigPenRequired;
         public int meatStorage;
         public int maxMeatStorage;
-
+        
         [Header("In Construction")] private Dictionary<BuildingType, Action> buildingTypeInitializers;
-
-        // private void Start()
-        // {
-        //     foreach (ResourceType resource in Enum.GetValues(typeof(ResourceType)))
-        //     {
-        //         InventoryStorage[resource] = 0;
-        //         // ResourcesRequiredForConstruction[resource] = 0;
-        //     }
-        // }
 
         private void Awake()
         {
@@ -137,14 +126,10 @@ namespace Scripts
             level = 1;
             currentXP = 0;
             xpToNextLevel = 10;
+            ResourcesPerSecond = 1;
 
             currentPopulation = 0;
             maxPopulation = buildingData.maxPopulation;
-            workerMarketPlaceRequired = buildingData.workerMarketPlaceRequired;
-            workerWoodCutterRequired = buildingData.workerWoodCutterRequired;
-            workerStoneQuarryRequired = buildingData.workerStoneQuarryRequired;
-            workerFarmBerryRequired = buildingData.workerFarmBerryRequired;
-            workerForgeRequired = buildingData.workerForgingRequired;
             
             foreach (ResourceType resource in Enum.GetValues(typeof(ResourceType)))
             {
@@ -196,25 +181,6 @@ namespace Scripts
             if (!InventoryStorage.ContainsKey(resourceType))
                 InventoryStorage[resourceType] = 0;
             InventoryStorage[resourceType] += amount;
-        }
-
-        public void AddTool(ToolType toolType, int amount)
-        {
-            if (!ToolStorage.ContainsKey(toolType))
-                ToolStorage[toolType] = 0;
-            ToolStorage[toolType] += amount;
-        }
-
-        public void RemoveTool(ToolType toolType, int amount)
-        {
-            if (ToolStorage.ContainsKey(toolType))
-                ToolStorage[toolType] -= amount;
-        }
-
-        public bool HasTool(ToolType toolType, int amount)
-        {
-            isUnderConstruction = false;
-            return isUnderConstruction;
         }
     }
 }

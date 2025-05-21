@@ -40,7 +40,6 @@ namespace Scripts
         public int happiness;
         public int capacityResource;
         public Dictionary<ResourceType, int> resourceStorage = new Dictionary<ResourceType, int>();
-        public Dictionary<ToolType, int> ToolStorage = new Dictionary<ToolType, int>();
         public int maxCapacityResource;
         public BuildingInstance assignedBuilding;
         public BuildingInstance assignedHouse;
@@ -54,6 +53,8 @@ namespace Scripts
         public NaturalElementInstance currentNaturalElementTarget;
         public BuildingInstance currentBuildingTarget;
         public bool isArrived;
+        public IJobBehaviour currentJobBehaviour;
+
         
         public Vector3 targetPosition;
         

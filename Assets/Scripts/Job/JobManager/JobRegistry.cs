@@ -11,7 +11,7 @@ public static class JobRegistry
         { BuildingType.FarmBerry, typeof(JobCollectorBerryFarm) },
         { BuildingType.House, typeof(JobHouse) },
         { BuildingType.MarketPlace, typeof(JobMarketPlace) },
-        { BuildingType.Forgery, typeof(JobForge) }
+        { BuildingType.Forgery, typeof(JobGeneratorForge) }
         // Ajoute ici d’autres mappings
     };
 }
