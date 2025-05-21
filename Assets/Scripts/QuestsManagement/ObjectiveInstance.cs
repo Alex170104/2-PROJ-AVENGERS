@@ -139,8 +139,10 @@ public class ObjectiveInstance : MonoBehaviour
     
     private bool CheckGetRessourceWood()
     {
-        progress = ressourceManager.GetResourceCount(ressourceType.Wood);
-        return (isCompleted = progress >= target);
+        //progress = ressourceManager.GetResourceCount(ressourceType.Wood);
+        //return (isCompleted = progress >= target);
+        isCompleted = false;
+        return isCompleted;
     }
     private bool CheckGetRessourceStone()
     {

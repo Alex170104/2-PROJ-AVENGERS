@@ -14,6 +14,7 @@ namespace ScriptableObjects.Workers
         public int thirst;
         public int age;
         public int speed;
+        public int happiness;
         public Sprite[] workerSprite;
         public int capacityResource;
         public int berryResource;

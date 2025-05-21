@@ -284,7 +284,7 @@ public class buildingPlacement : MonoBehaviour
             addTilemap(buildingData, grid, gridPosition, instance);
         }
 
-        // Modifie la fonction principale :
+// Modifie la fonction principale :
         public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Building inConstructionData, Tilemap grid)
         {
             if (!IsPrefabAssigned()) return;

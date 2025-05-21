@@ -36,7 +36,7 @@ public class MapManager : MonoBehaviour
     [SerializeField] private Building farmBerryData;
     [SerializeField] private Building inventoryData;
     [SerializeField] private Building houseData;
-    [SerializeField] private Building campfireData;
+    //[SerializeField] private Building campfireData;
     [SerializeField] private Building marketPlaceData;
     [SerializeField] private Building wellData;
     [SerializeField] private Building fishingHutData;
