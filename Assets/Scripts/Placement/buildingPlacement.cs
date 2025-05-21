@@ -284,7 +284,7 @@ public class buildingPlacement : MonoBehaviour
             addTilemap(buildingData, grid, gridPosition, instance);
         }
 
-// Modifie la fonction principale :
+        // Modifie la fonction principale :
         public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Building inConstructionData, Tilemap grid)
         {
             if (!IsPrefabAssigned()) return;
@@ -367,11 +367,8 @@ public class buildingPlacement : MonoBehaviour
     private bool IsLadderPlacementValid(Vector3Int gridPosition)
     {
         if (ground.GetTile(gridPosition) is null || ground.GetTile(gridPosition).name != "grass_2"
-            || ground.GetTile(gridPosition + Vector3Int.right) is null || ground.GetTile(gridPosition + Vector3Int.right).name != "grass_2"
             || falaise.GetTile(gridPosition + Vector3Int.up * 1) is null || falaise.GetTile(gridPosition + Vector3Int.up * 1).name != "falaise11"
-            || falaise.GetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right) is null || falaise.GetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right).name != "falaise11"
-            || falaise.GetTile(gridPosition + Vector3Int.up * 2) is null || falaise.GetTile(gridPosition + Vector3Int.up * 2).name != "falaise2"
-            || falaise.GetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right) is null || falaise.GetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right).name != "falaise2")
+            || falaise.GetTile(gridPosition + Vector3Int.up * 2) is null || ground.GetTile(gridPosition + Vector3Int.up * 2).name != "grass_2")
         {
             Debug.Log("L'échelle ne peut pas être placée ici, la zone n'est pas disponible !");
             return false;
