@@ -45,11 +45,12 @@ public class SaveLoader : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.L))
         {
+            questManager.RemoveAllObjectiveInstances();
             ReloadQuestsFromJson();
             LoadAdvancementFromJson();
+            advancement.reloadAllAdvancement();
             questManager.updateAllButtons();
             ReloadBuildingsFromJson();
-            advancement.buildFirstBridgeExecution();
             ReloadWorkersFromJson();
         }
     }
@@ -93,7 +94,6 @@ public class SaveLoader : MonoBehaviour
                 Debug.Log($"Aucun Building trouvé pour le type {type}");
                 continue;
             }
-            Debug.Log("Appel de PlaceBuilding pour " + type);
             Vector3Int gridPos = grid.WorldToCell(data.position);
             buildingPlacement.PlaceBuilding(gridPos, buildingData, inConstructionData, grid);
         }

@@ -54,4 +54,9 @@ public class Advancement : MonoBehaviour
             }
         }
     }
+
+    public void reloadAllAdvancement()
+    {
+        buildFirstBridgeExecution();
+    }
 }
