@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -27,6 +28,9 @@ namespace Job.JobManager
             toolManager = FindObjectOfType<ToolManager>();
             marketplace = buildingManager.buildings
                 .FirstOrDefault(b => b.building.type == BuildingType.MarketPlace);
+            InputCosts = Enum.GetValues(typeof(ResourceType))
+                .Cast<ResourceType>()
+                .ToDictionary(resourceType => resourceType, resourceType => 0);
         }
 
         public void HandleJob(WorkerInstance worker)
@@ -34,14 +38,10 @@ namespace Job.JobManager
             if (worker == null || activeWorkers.Contains(worker)) return;
 
             activeWorkers.Add(worker);
-
-            if (worker.assignedBuilding.building.type == BuildingType.Forgery)
-            {
-                ResourceType = toolManager.GetToolTypeForBuilding(worker.assignedBuilding);
-                InputCosts = toolManager.GetInputCostsForBuilding(worker.assignedBuilding, ResourceType);
-                
-                Debug.Log($"InputCosts pour {ResourceType}: " + string.Join(", ", InputCosts.Select(kv => $"{kv.Key}={kv.Value}")));
-            }
+            ResourceType = toolManager.GetToolTypeForBuilding(worker.assignedBuilding);
+            InputCosts = toolManager.GetInputCostsForBuilding(worker.assignedBuilding);
+            
+            Debug.Log($"InputCosts: {string.Join(", ", InputCosts.Select(kv => $"{kv.Key}={kv.Value}"))}");
 
             // Démarrer la production passive si ce n'est pas encore fait
             if (!productionStarted)
@@ -74,6 +74,7 @@ namespace Job.JobManager
                 // Si pas de ressources en entrée, produire librement (ex : eau)
                 if (InputCosts.Count == 0)
                 {
+                    Debug.Log("Pas de ressources d'entrée, production libre !");
                     worker.assignedBuilding.InventoryStorage[ResourceType] += GenerationAmount;
                     continue;
                 }
@@ -82,6 +83,8 @@ namespace Job.JobManager
                 bool hasAll = InputCosts.All(entry =>
                     marketplace.InventoryStorage.TryGetValue(entry.Key, out var amount) && amount >= entry.Value);
 
+                Debug.Log("HAS ALL" + hasAll);
+                
                 if (!hasAll)
                 {
                     Debug.Log("Pas assez de ressources dans le marketplace pour produire !");
@@ -91,11 +94,14 @@ namespace Job.JobManager
                 // Déduire les ressources d’entrée
                 foreach (var entry in InputCosts)
                 {
+                    Debug.Log($"Ressources restantes AVANT dans le marketplace: {entry.Key} = {marketplace.InventoryStorage[entry.Key]}");
                     marketplace.InventoryStorage[entry.Key] -= entry.Value;
+                    Debug.Log($"Ressources restantes APRES dans le marketplace: {entry.Key} = {marketplace.InventoryStorage[entry.Key]}");
                 }
 
                 // Produire
                 worker.assignedBuilding.InventoryStorage[ResourceType] += GenerationAmount;
+                Debug.Log($"Production de {GenerationAmount} de {ResourceType} dans le bâtiment {worker.assignedBuilding.name}");
             }
         }
 

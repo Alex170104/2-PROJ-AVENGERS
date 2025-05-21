@@ -370,6 +370,7 @@ public class buildingPlacement : MonoBehaviour
         
         buildingManager.AddBuilding(instance);
         instance.InventoryStorage[ResourceType.Wood] = 100;
+        instance.InventoryStorage[ResourceType.Stone] = 100;
         
         AddBuildingToRessourceManager(ref _ressourceManager.marketPlace, newBuilding);
         

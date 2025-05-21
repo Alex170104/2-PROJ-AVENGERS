@@ -59,13 +59,40 @@ public class ToolManager : MonoBehaviour
         }
     }
     
-    public Dictionary<ResourceType, int> GetInputCostsForBuilding(BuildingInstance building, ResourceType toolType)
+    public Dictionary<ResourceType, int> GetInputCostsForBuilding(BuildingInstance building)
     {
+        Dictionary<ResourceType, int> result = new Dictionary<ResourceType, int>();
+
+        ResourceType toolType = GetToolTypeForBuilding(building);
         var key = Tuple.Create(building.level, toolType);
-        if (toolCostsDict.TryGetValue(key, out var inputCosts))
+
+        Debug.Log($"Recherche des coûts pour la clé: ({key.Item1}, {key.Item2})");
+
+        if (toolCostsDict.TryGetValue(key, out List<ResourceCost> costs))
         {
-            return inputCosts.ToDictionary(rc => rc.Resource, rc => rc.Amount);
+            foreach (var cost in costs)
+            {
+                if (result.ContainsKey(cost.Resource))
+                    result[cost.Resource] += cost.Amount;
+                else
+                    result[cost.Resource] = cost.Amount;
+            }
         }
-        return new Dictionary<ResourceType, int>();
+        else
+        {
+            Debug.LogWarning($"Aucun coût trouvé pour la clé: ({building.level}, {toolType})");
+        }
+
+        // Debug du résultat
+        foreach (var kvp in result)
+        {
+            Debug.Log($"Ressource: {kvp.Key} => Quantité: {kvp.Value}");
+        }
+
+        return result;
     }
+
+
+
+
 }

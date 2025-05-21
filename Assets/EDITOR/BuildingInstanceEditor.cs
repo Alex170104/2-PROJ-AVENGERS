@@ -91,6 +91,12 @@ namespace Scripts
                     BuildingType.Forgery, buildingInstance =>
                     {
                         EditorGUILayout.LabelField("Forging Settings", EditorStyles.boldLabel);
+                        buildingInstance.InventoryStorage[ResourceType.ToolWood] = EditorGUILayout.IntField("ToowWood", buildingInstance.InventoryStorage[ResourceType.ToolWood]);
+                        buildingInstance.InventoryStorage[ResourceType.ToolStone] = EditorGUILayout.IntField("ToolStone", buildingInstance.InventoryStorage[ResourceType.ToolStone]);
+                        buildingInstance.InventoryStorage[ResourceType.ToolIron] = EditorGUILayout.IntField("ToolIron", buildingInstance.InventoryStorage[ResourceType.ToolIron]);
+                        buildingInstance.InventoryStorage[ResourceType.ToolGold] = EditorGUILayout.IntField("ToolGold", buildingInstance.InventoryStorage[ResourceType.ToolGold]);
+                        buildingInstance.InventoryStorage[ResourceType.ToolDiamond] = EditorGUILayout.IntField("ToolDiamond", buildingInstance.InventoryStorage[ResourceType.ToolDiamond]);
+                        buildingInstance.InventoryStorage[ResourceType.ToolAvengers] = EditorGUILayout.IntField("ToolAvengers", buildingInstance.InventoryStorage[ResourceType.ToolAvengers]);
                     }
                 },
                 {

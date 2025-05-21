@@ -139,6 +139,13 @@ public class MapManager : MonoBehaviour
             editMod = true;
             // Debug.Log("🪨 Mode placement: StoneQuarry");
         }
+        
+        if (Input.GetKeyDown(KeyCode.Alpha2) || buildingChoose == "wrought")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = forgeryData;
+            editMod = true;
+        }
 
         if (Input.GetKeyDown(KeyCode.Alpha3) || buildingChoose == "inventory")
         {

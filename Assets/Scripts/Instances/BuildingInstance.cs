@@ -124,6 +124,11 @@ namespace Scripts
             }
 
             level = 1;
+            if (buildingData.type == BuildingType.Forgery)
+            {
+                level = 2;
+            }
+            
             currentXP = 0;
             xpToNextLevel = 10;
             ResourcesPerSecond = 1;
@@ -139,7 +144,7 @@ namespace Scripts
             workerMineralQuarry = buildingData.workerMineralQuarryRequired;
             workerFishingHut = buildingData.workerFishingHutRequired;
             workerWheatFarm = buildingData.workerWheatFarmRequired;
-            workerForging = buildingData.workerForgingRequired;
+            workerForgeRequired = buildingData.workerForgingRequired;
             workerWell = buildingData.workerWellRequired;
             
 
