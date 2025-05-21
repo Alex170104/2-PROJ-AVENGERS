@@ -155,6 +155,7 @@ namespace Scripts
             switch (buildingData.type)
             {
                 case BuildingType.WoodCutter:
+                    
                     maxWoodStorage = buildingData.maxWoodStorage;
                     break;
 

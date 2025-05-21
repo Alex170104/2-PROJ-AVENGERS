@@ -289,27 +289,6 @@ public class buildingPlacement : MonoBehaviour
 
         PlaceOtherBuilding(gridPosition, buildingData, inConstructionData, grid);
     }
-    
-    // private void AssignJobToBuilding(BuildingInstance buildingInstance)
-    // {
-    //     if (JobRegistry.JobBehavioursByType.TryGetValue(buildingInstance.building.type, out var jobType))
-    //     {
-    //         var job = Activator.CreateInstance(jobType) as BaseJobBehaviour; // Assurez-vous que tous les jobs héritent de BaseJobBehaviour
-    //         if (job != null)
-    //         {
-    //             job.Initialize(buildingInstance); // Méthode d'initialisation spécifique au job
-    //             buildingInstance.AssignedJob = job; // Associez le job à l'instance
-    //         }
-    //         else
-    //         {
-    //             Debug.LogError($"Impossible de créer une instance de job pour le type {jobType}");
-    //         }
-    //     }
-    //     else
-    //     {
-    //         Debug.LogError($"Aucun job trouvé pour le type de bâtiment {buildingInstance.building.type}");
-    //     }
-    // }
 
     // Vérifie que le prefab est assigné
     private bool IsPrefabAssigned()
@@ -386,11 +365,13 @@ public class buildingPlacement : MonoBehaviour
         BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
         instance.Init(buildingData, gridPosition);
         instance.isUnderConstruction = false;
+        
+        IJobBehaviour job = JobFactory.AttachJobBehaviourToBuilding(instance);
+        
         buildingManager.AddBuilding(instance);
         instance.InventoryStorage[ResourceType.Wood] = 100;
         
         AddBuildingToRessourceManager(ref _ressourceManager.marketPlace, newBuilding);
-
         
         addGameObject(buildingData, grid, gridPosition);
         addTilemap(buildingData, grid, gridPosition, instance);
@@ -479,6 +460,9 @@ public class buildingPlacement : MonoBehaviour
         {
             finalInstance.Init(buildingData, gridPosition);
             finalInstance.isUnderConstruction = false;
+            
+            IJobBehaviour job = JobFactory.AttachJobBehaviourToBuilding(finalInstance);
+            
             buildingManager.AddBuilding(finalInstance);
 
             // Ajout à la bonne liste du RessourceManager selon le type
