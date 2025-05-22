@@ -126,7 +126,7 @@ public class MapManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha1) || buildingChoose == "woodcutter")
         {
             editNaturalElementMode = false;
-            selectedBuildingData = inConstructionData;
+            selectedBuildingData = woodCutterData;
             editMod = true;
             preview.SetPreviewSprite(woodCutterData.screenBuilding);
             // Debug.Log("🔨 Mode placement: WoodCutter");
@@ -209,6 +209,14 @@ public class MapManager : MonoBehaviour
         {
             editNaturalElementMode = false;
             selectedBuildingData = ladderData;
+            editMod = true;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+        }
+        
+        if (buildingChoose == "well")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = wellData;
             editMod = true;
             preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
         }
