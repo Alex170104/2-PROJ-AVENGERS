@@ -1,6 +1,8 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class QuestManager : MonoBehaviour
 {
@@ -17,6 +19,8 @@ public class QuestManager : MonoBehaviour
     
     [Header("Links Quests - Buttons")]
     public List<QuestButtonLink> questButtonLinks;
+    
+    
 
     private void Start()    
     {
@@ -157,7 +161,6 @@ public class QuestManager : MonoBehaviour
             if (prerequisitesMet && !activeQuests.Contains(quest))
             {
                 activeQuests.Add(quest);
-                InitializeQuestObjectives(quest);
                 Debug.Log($"Quête '{quest.questName}' ajoutée aux quêtes actives.");
                 
                 var link = questButtonLinks.Find(qb => qb.quest == quest);
@@ -179,6 +182,10 @@ public class QuestManager : MonoBehaviour
         return allQuests.FirstOrDefault(q => q.questName == questName);
     }
     
+
+    
+
+
     
     
 }

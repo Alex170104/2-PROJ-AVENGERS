@@ -7,10 +7,12 @@ public class ButtonQuete : MonoBehaviour
     public GameObject windowQuete;
     public GameObject windowDetailsQuete;
     private bool isWindowOpen = false;
-    
+    private QuestManager questManager;
+
         
     void Start()
     {
+        questManager = FindObjectOfType<QuestManager>();
         windowQuete.SetActive(isWindowOpen);
         windowDetailsQuete.SetActive(isWindowOpen);
     }
@@ -25,6 +27,7 @@ public class ButtonQuete : MonoBehaviour
         {
             child.gameObject.SetActive(isWindowOpen);
         }
+        
         
             
     }

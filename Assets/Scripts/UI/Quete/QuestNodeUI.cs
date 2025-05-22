@@ -7,7 +7,7 @@ public class QuestNodeUI : MonoBehaviour
     public TextMeshProUGUI questTitle;
     private Quest quest;
     private QuestDetailsUI questDetailsUI;
-
+    public Quest Quest => quest;
     public void Setup(Quest quest, QuestDetailsUI questDetailsUI)
     {
         this.quest = quest;
@@ -19,6 +19,9 @@ public class QuestNodeUI : MonoBehaviour
     public void OnClick()
     {
         questDetailsUI.ShowDetails(quest);
+        
+
     }
+    
 }
 

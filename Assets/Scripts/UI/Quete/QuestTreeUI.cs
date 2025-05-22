@@ -1,80 +1,106 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class QuestTreeUI : MonoBehaviour
 {
-    public QuestManager questManager;
+    [Header("Setup")]
     public GameObject questNodePrefab;
-    public RectTransform container; // Le panel pour placer les noeuds
+    public RectTransform contentParent;
+    public QuestDetailsUI questDetailsUI;
 
-    public float horizontalSpacing = 250f;
-    public float verticalSpacing = 100f;
+    [Header("Tree Data")]
+    public List<QuestLevel> questLevels = new List<QuestLevel>();
 
-    private Dictionary<Quest, GameObject> questNodes = new Dictionary<Quest, GameObject>();
+    [Header("Layout")]
+    public float verticalSpacing = 150f;
+    public float horizontalSpacing = 200f;
+
+    [Header("Option Node")]
+    public float nodeHeight = 200f;
+    public float padding = 100f;
 
     void Start()
     {
         GenerateTree();
     }
 
-    void GenerateTree()
+    public void GenerateTree()
     {
-        // Supprime les anciens noeuds
-        foreach (Transform child in container)
+        if (questNodePrefab == null || contentParent == null || questDetailsUI == null)
         {
-            Destroy(child.gameObject);
+            Debug.LogError("QuestTreeUI: Un ou plusieurs objets de setup ne sont pas assignés.");
+            return;
         }
 
-        questNodes.Clear();
+        ClearContent();
 
-        // Calcul des niveaux
-        Dictionary<Quest, int> questLevels = new Dictionary<Quest, int>();
-        foreach (var quest in questManager.allQuests)
-        {
-            int level = GetQuestLevel(quest);
-            questLevels[quest] = level;
-        }
+        int maxQuestsInRow = 0;
+        int levelsCount = questLevels.Count;
 
-        // Groupement par niveau
-        var groupedByLevel = new Dictionary<int, List<Quest>>();
-        foreach (var kvp in questLevels)
+        for (int y = 0; y < levelsCount; y++)
         {
-            if (!groupedByLevel.ContainsKey(kvp.Value))
-                groupedByLevel[kvp.Value] = new List<Quest>();
-            groupedByLevel[kvp.Value].Add(kvp.Key);
-        }
+            var level = questLevels[y]?.questsInLevel;
+            if (level == null || level.Count == 0)
+                continue;
 
-        // Création des boutons et positionnement
-        foreach (var level in groupedByLevel.Keys)
-        {
-            var quests = groupedByLevel[level];
-            for (int i = 0; i < quests.Count; i++)
+            if (level.Count > maxQuestsInRow)
+                maxQuestsInRow = level.Count;
+
+            float totalWidth = (level.Count - 1) * horizontalSpacing;
+
+            for (int x = 0; x < level.Count; x++)
             {
-                var quest = quests[i];
-                var go = Instantiate(questNodePrefab, container);
-                var nodeUI = go.GetComponent<QuestNodeUI>();
-                nodeUI.Setup(quest, null); // tu peux mettre ton QuestDetailsUI ici si tu veux
-
-                RectTransform rt = go.GetComponent<RectTransform>();
-                rt.anchoredPosition = new Vector2(level * horizontalSpacing, -i * verticalSpacing);
-
-                questNodes.Add(quest, go);
+                Vector2 position = new Vector2((x * horizontalSpacing) - (totalWidth / 2), -y * verticalSpacing);
+                CreateNode(level[x], position);
             }
         }
+
+        AdjustContentSize(maxQuestsInRow, levelsCount);
     }
 
-    int GetQuestLevel(Quest quest)
+    private void ClearContent()
     {
-        if (quest.prerequisites == null || quest.prerequisites.Count == 0)
-            return 0;
+        foreach (Transform child in contentParent)
+            Destroy(child.gameObject);
+    }
 
-        int maxLevel = -1;
-        foreach (var pre in quest.prerequisites)
-        {
-            int lvl = GetQuestLevel(pre);
-            if (lvl > maxLevel)
-                maxLevel = lvl;
-        }
-        return maxLevel + 1;
+    private void CreateNode(Quest quest, Vector2 position)
+    {
+        GameObject nodeGO = Instantiate(questNodePrefab, contentParent);
+        RectTransform nodeRect = nodeGO.GetComponent<RectTransform>();
+        nodeRect.anchoredPosition = position;
+
+        QuestNodeUI nodeUI = nodeGO.GetComponent<QuestNodeUI>();
+        if (nodeUI != null)
+            nodeUI.Setup(quest, questDetailsUI);
+        else
+            Debug.LogWarning("QuestTreeUI: QuestNodeUI manquant sur le prefab.");
+    }
+
+    private void AdjustContentSize(int maxQuestsInRow, int levelsCount)
+    {
+        float width = (maxQuestsInRow - 1) * horizontalSpacing + 200f;
+        float contentHeight = (levelsCount - 1) * verticalSpacing + nodeHeight + padding;
+
+        var scrollRect = contentParent.GetComponentInParent<ScrollRect>();
+        float viewportHeight = scrollRect != null && scrollRect.viewport != null
+            ? scrollRect.viewport.rect.height
+            : 0f;
+
+        float finalHeight = Mathf.Max(contentHeight, viewportHeight);
+
+        // Configuration du RectTransform du content
+        contentParent.anchorMin = new Vector2(0f, 1f);
+        contentParent.anchorMax = new Vector2(1f, 1f);
+        contentParent.pivot = new Vector2(0.5f, 1f);
+        contentParent.sizeDelta = new Vector2(0f, finalHeight);
+        contentParent.anchoredPosition = Vector2.zero;
+
+        // Remettre le scroll en haut
+        if (scrollRect != null)
+            scrollRect.verticalNormalizedPosition = 1f;
+
+        Debug.Log($"Viewport height: {viewportHeight}, Content height: {finalHeight}");
     }
 }
