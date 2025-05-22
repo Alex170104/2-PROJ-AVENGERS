@@ -41,6 +41,7 @@ public class MapManager : MonoBehaviour
     [SerializeField] private Building wellData;
     [SerializeField] private Building fishingHutData;
     [SerializeField] private Building forgeryData;
+    [SerializeField] private Building wheatquarryData;
     [SerializeField] private Building inConstructionData;
     [SerializeField] private Building mineralQuerryData;
     [SerializeField] private Building windMillData;
@@ -49,11 +50,12 @@ public class MapManager : MonoBehaviour
     [SerializeField] private Building pigPenData;
     [SerializeField] private Building pathData;
     [SerializeField] private Building ladderData;
+    [SerializeField] private Building millData;
+    [SerializeField] private Building chickencoopData;
 
     public GameObject naturalElementPrefab;
     [SerializeField] public NaturalElement treeData;
     [SerializeField] public NaturalElement rockData;
-    [SerializeField] public NaturalElement waterData;
     [SerializeField] public NaturalElement berryData;
 
     [SerializeField] private placementNaturalElement _placementNaturalElements;
@@ -137,6 +139,7 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = stoneQuarryData;
             editMod = true;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
             // Debug.Log("🪨 Mode placement: StoneQuarry");
         }
 
@@ -213,13 +216,71 @@ public class MapManager : MonoBehaviour
             preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
         }
         
-        if (buildingChoose == "well")
+        if (buildingChoose == "water")
         {
             editNaturalElementMode = false;
             selectedBuildingData = wellData;
             editMod = true;
             preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
         }
+        
+        if (buildingChoose == "forge")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = forgeryData;
+            editMod = true;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+        }
+        
+        if (buildingChoose == "wheatquarry")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = wheatquarryData;
+            editMod = true;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+        }
+        
+        if (buildingChoose == "mill")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = millData;
+            editMod = true;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+        }
+        
+        if (buildingChoose == "chickencoop")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = chickencoopData;
+            editMod = true;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+        }
+        
+        if (buildingChoose == "cowpen")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = cowData;
+            editMod = true;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+        }
+        
+        if (buildingChoose == "pigpen")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = pigPenData;
+            editMod = true;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+        }
+        
+        /*
+        if (buildingChoose == "wheat")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = wheatData;
+            editMod = true;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+        }
+        */
         
         if (Input.GetKeyDown(KeyCode.LeftShift))
         {

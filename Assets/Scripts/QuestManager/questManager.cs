@@ -161,6 +161,7 @@ public class QuestManager : MonoBehaviour
             if (prerequisitesMet && !activeQuests.Contains(quest))
             {
                 activeQuests.Add(quest);
+                InitializeQuestObjectives(quest);
                 Debug.Log($"Quête '{quest.questName}' ajoutée aux quêtes actives.");
                 
                 var link = questButtonLinks.Find(qb => qb.quest == quest);

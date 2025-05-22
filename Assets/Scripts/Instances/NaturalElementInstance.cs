@@ -112,7 +112,7 @@ namespace Scripts
                     break;
                 case NaturalElementType.BerryBush:
                     surfaceBelow.SetTile(gridPosition, null);
-                    surface.SetTile(gridPosition + Vector3Int.up, null);
+                    surface.SetTile(gridPosition, null);
                     break;
                 default:
                     Debug.LogError($"Type d'élément naturel '{elementData.Type}' non pris en charge pour la destruction !");

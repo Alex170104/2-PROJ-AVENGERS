@@ -309,6 +309,11 @@ public class buildingPlacement : MonoBehaviour
                 PlacePath(gridPosition, buildingData, grid);
                 return;
             }
+            if (buildingData.type == BuildingType.Ladder)
+            {
+                PlaceLadder(gridPosition, buildingData, grid);
+                return;
+            }
 
             PlaceOtherBuilding(gridPosition, buildingData, inConstructionData, grid);
         }
@@ -395,6 +400,23 @@ public class buildingPlacement : MonoBehaviour
         addTilemap(buildingData, grid, gridPosition, instance);
     }
 
+    //Placement Ladder
+    private void PlaceLadder(Vector3Int gridPosition, Building buildingData, Tilemap grid)
+    {
+        Vector2 worldPosition = grid.CellToWorld(gridPosition);
+        GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
+        newBuilding.name = $"{buildingData.name}_{buildingCounter++}";
+        BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
+        instance.Init(buildingData, gridPosition);
+        instance.isUnderConstruction = false;
+        buildingManager.AddBuilding(instance);
+
+        AddBuildingToRessourceManager(ref _ressourceManager.laddersList, newBuilding);
+
+        addGameObject(buildingData, grid, gridPosition);
+        addTilemap(buildingData, grid, gridPosition, instance);
+    }
+    
     // Placement des autres bâtiments (hors MarketPlace)
     private void PlaceOtherBuilding(Vector3Int gridPosition, Building buildingData, Building inConstructionData, Tilemap grid)
     {
@@ -517,10 +539,8 @@ public class buildingPlacement : MonoBehaviour
     {
         foreach (var building in buildingManager.buildings)
         {
-            Debug.Log(workerJob.requiredWorker(building));
             if (building.building.type != BuildingType.House && building.building.type != BuildingType.Inventory && workerJob.requiredWorker(building) > 0)
             {
-                Debug.Log("test3");
                 int maxWorkers = workerJob.requiredWorker(building);
                 if (building.assignedWorkers.Count < maxWorkers)
                 {
