@@ -213,6 +213,14 @@ public class MapManager : MonoBehaviour
             preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
         }
         
+        if (buildingChoose == "well")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = wellData;
+            editMod = true;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+        }
+        
         if (Input.GetKeyDown(KeyCode.LeftShift))
         {
             editMod = false;
