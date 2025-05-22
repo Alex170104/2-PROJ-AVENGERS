@@ -27,6 +27,7 @@ public class ButtonQuete : MonoBehaviour
         {
             child.gameObject.SetActive(isWindowOpen);
         }
+        windowDetailsQuete.gameObject.SetActive(false);
         
         
             

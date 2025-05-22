@@ -21,10 +21,39 @@ public class InfoBuilding : MonoBehaviour
     public TextMeshProUGUI levelBuilding;
     public TextMeshProUGUI descriptionBuilding;
     public TextMeshProUGUI specialInfoBuilding;
-	
+
+    public void ButtonDestroyBuilding()
+    {
+        BuildingManager manager = FindObjectOfType<BuildingManager>();
+        if (manager != null)
+        {
+            manager.DestroyBuilding(buildingAtPosition);
+            isPanelOpen = false;
+            infoBuildingPrefab.SetActive(isPanelOpen);
+        }
+        else
+        {
+            Debug.LogError("BuildingManager introuvable dans la scène.");
+        }
+    }
+    
+    public void ButtonLevelUpBuilding()
+    {
+	    BuildingManager manager = FindObjectOfType<BuildingManager>();
+	    if (manager != null)
+	    {
+		    manager.LvlUpCheck(buildingAtPosition);
+		    
+	    }
+	    else
+	    {
+		    Debug.LogError("BuildingManager introuvable dans la scène.");
+	    }
+    }
+    
     
 
-    
+
     public void Start()
     {
 	    infoBuildingPrefab.SetActive(isPanelOpen);

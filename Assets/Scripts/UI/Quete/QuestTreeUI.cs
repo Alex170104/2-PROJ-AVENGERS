@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -19,11 +20,24 @@ public class QuestTreeUI : MonoBehaviour
     [Header("Option Node")]
     public float nodeHeight = 200f;
     public float padding = 100f;
+    
+    [Header("Connection Line")]
+    public GameObject linePrefab;
+    public float epaisseur = 3f;
+    private Dictionary<Quest, RectTransform> questToNodeMap = new();
+    private Dictionary<Quest, QuestNodeUI> questToNodeUIMap = new();
+
+    
+    [Header("Managers")]
+    public QuestManager questManager;
 
     void Start()
     {
         GenerateTree();
+
+
     }
+    
 
     public void GenerateTree()
     {
@@ -52,11 +66,28 @@ public class QuestTreeUI : MonoBehaviour
             for (int x = 0; x < level.Count; x++)
             {
                 Vector2 position = new Vector2((x * horizontalSpacing) - (totalWidth / 2), -y * verticalSpacing);
-                CreateNode(level[x], position);
+
+                string displayName;
+                if (level.Count == 1)
+                {
+                    displayName = (y + 1).ToString(); // Niveau seul → "1", "2", etc.
+                }
+                else
+                {
+                    displayName = (y + 1).ToString()+"."+(x + 1).ToString(); // Niveau avec plusieurs quêtes → "2.1", "2.2", etc.
+                }
+
+                CreateNode(level[x], position, displayName);
             }
         }
 
+
         AdjustContentSize(maxQuestsInRow, levelsCount);
+        MarkCompletedQuests();
+
+        DrawLevelConnections();
+        
+
     }
 
     private void ClearContent()
@@ -65,7 +96,8 @@ public class QuestTreeUI : MonoBehaviour
             Destroy(child.gameObject);
     }
 
-    private void CreateNode(Quest quest, Vector2 position)
+    private void CreateNode(Quest quest, Vector2 position, string displayName)
+
     {
         GameObject nodeGO = Instantiate(questNodePrefab, contentParent);
         RectTransform nodeRect = nodeGO.GetComponent<RectTransform>();
@@ -73,10 +105,98 @@ public class QuestTreeUI : MonoBehaviour
 
         QuestNodeUI nodeUI = nodeGO.GetComponent<QuestNodeUI>();
         if (nodeUI != null)
-            nodeUI.Setup(quest, questDetailsUI);
+        {
+            nodeUI.Setup(quest, questDetailsUI, displayName);
+            questToNodeUIMap[quest] = nodeUI;
+        }
         else
+        {
             Debug.LogWarning("QuestTreeUI: QuestNodeUI manquant sur le prefab.");
+        }
+
+        questToNodeMap[quest] = nodeRect;
     }
+
+    private void DrawBranches()
+    {
+        foreach (var kvp in questToNodeMap)
+        {
+            Quest quest = kvp.Key;
+            RectTransform targetRect = kvp.Value;
+
+            if (quest.prerequisites == null) continue;
+
+            foreach (Quest prereq in quest.prerequisites)
+            {
+                if (!questToNodeMap.ContainsKey(prereq)) continue;
+
+                RectTransform sourceRect = questToNodeMap[prereq];
+                DrawLineBetweenNodes(sourceRect, targetRect);
+            }
+        }
+    }
+    private void DrawLineBetweenNodes(RectTransform from, RectTransform to)
+    {
+        GameObject lineGO = Instantiate(linePrefab, contentParent);
+        lineGO.transform.SetAsFirstSibling();
+
+        RectTransform lineRect = lineGO.GetComponent<RectTransform>();
+
+        Vector2 start = from.anchoredPosition;
+        Vector2 end = to.anchoredPosition;
+        Vector2 direction = end - start;
+        float distance = direction.magnitude;
+
+        lineRect.sizeDelta = new Vector2(distance, epaisseur); // 3 pixels d'épaisseur
+        lineRect.anchoredPosition = start + direction / 2;
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        lineRect.localRotation = Quaternion.Euler(0, 0, angle);
+    }
+    private void DrawLevelConnections()
+    {
+        for (int i = 0; i < questLevels.Count - 1; i++)
+        {
+            var currentLevel = questLevels[i]?.questsInLevel;
+            var nextLevel = questLevels[i + 1]?.questsInLevel;
+
+            if (currentLevel == null || nextLevel == null) continue;
+
+            foreach (var fromQuest in currentLevel)
+            {
+                if (!questToNodeMap.ContainsKey(fromQuest)) continue;
+
+                RectTransform fromRect = questToNodeMap[fromQuest];
+
+                foreach (var toQuest in nextLevel)
+                {
+                    if (!questToNodeMap.ContainsKey(toQuest)) continue;
+
+                    RectTransform toRect = questToNodeMap[toQuest];
+                    DrawLineBetweenNodes(fromRect, toRect);
+                }
+            }
+        }
+    }
+    private void MarkCompletedQuests()
+    {
+        if (questManager == null || questManager.completedQuests == null)
+        {
+            Debug.LogWarning("QuestTreeUI: QuestManager ou CompletedQuests non assigné.");
+            return;
+        }
+
+        foreach (var completedQuest in questManager.completedQuests)
+        {
+            if (questToNodeUIMap.TryGetValue(completedQuest, out var nodeUI))
+            {
+                nodeUI.SetQuestCompleted();
+            }
+        }
+    }
+
+
+
+
 
     private void AdjustContentSize(int maxQuestsInRow, int levelsCount)
     {
