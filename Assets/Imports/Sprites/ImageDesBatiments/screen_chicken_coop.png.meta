@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 5e9ae5856bcea444a962bc0433ef4b0e
+guid: 493c655456e9769428f6ae1974fb2fab
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3792967495716161595
-    second: "Capture_d_\xE9cran_2025-05-19_163227-removebg-preview_0"
+      213: 8500428138895602227
+    second: screen_chicken_coop_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -75,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -96,30 +96,17 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: "Capture_d_\xE9cran_2025-05-19_163227-removebg-preview_0"
+      name: screen_chicken_coop_0
       rect:
         serializedVersion: 2
-        x: 23
+        x: 3
         y: 0
-        width: 376
-        height: 382
+        width: 71
+        height: 72
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b38c3c267d353a430800000000000000
-      internalID: 3792967495716161595
+      spriteID: 3327b99ea5697f570800000000000000
+      internalID: 8500428138895602227
       vertices: []
       indices: 
       edges: []
@@ -148,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      "Capture_d_\xE9cran_2025-05-19_163227-removebg-preview_0": 3792967495716161595
+      screen_chicken_coop_0: 8500428138895602227
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -19,7 +19,7 @@ public class WheatFarmPlacer
     {
         if (sprites != null)
         {
-            surface.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 0, sprites[0]);
+                surface.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 0, sprites[0]);
         }
         else {
             Debug.LogError("Le nombre de sprites du SO House est différent de 19 !");

@@ -48,6 +48,7 @@ public class buildingPlacement : MonoBehaviour
     private InventoryPlacer inventoryPlacer;
     private PathPlacer PathPlacer;
     private LadderPlacer LadderPlacer;
+    private WheatFarmPlacer WheatFarmPlacer;
     
     private int availableWood = 100;
     private int buildingCounter = 0;
@@ -98,6 +99,7 @@ public class buildingPlacement : MonoBehaviour
         PigPenPlacer = new PigPenPlacer(surfaceBelow, surface, surfaceTop);
         PathPlacer = new PathPlacer(surface);
         LadderPlacer = new LadderPlacer(surface, grotte, walkable);
+        WheatFarmPlacer = new WheatFarmPlacer(surfaceBelow, surface, surfaceTop);
 
         buildingTypeActions = new Dictionary<BuildingType, Action<Tilemap, Vector3Int, Building>>
         {
@@ -182,6 +184,14 @@ public class buildingPlacement : MonoBehaviour
                 }
             },
             {
+                BuildingType.Well,
+                (grid, gridPosition, buildingData) =>
+                {
+                    wellPlacer.PlaceWell(gridPosition, buildingData.wellSprite);
+           
+                }
+            },
+            {
                 BuildingType.HenHouse,
                 (grid, gridPosition, buildingData) =>
                 {
@@ -227,7 +237,14 @@ public class buildingPlacement : MonoBehaviour
                     PathPlacer.PlacePath(gridPosition, buildingData.pathSprite);
                    
                 }
-            }
+            },
+            {
+                BuildingType.WheatFarm,
+                (grid, gridPosition, buildingData) =>
+                {
+                    WheatFarmPlacer.PlaceWheatFarm(gridPosition, buildingData.wheatFarmSprite);
+                }
+            }   
         };
         buildingListByType = new Dictionary<BuildingType, Func<RessourceManager, GameObject[]>>
         {
@@ -243,7 +260,11 @@ public class buildingPlacement : MonoBehaviour
             { BuildingType.WindMill, rm => rm.windMillsList },
             { BuildingType.HenHouse, rm => rm.henHousesList },
             { BuildingType.CowPen, rm => rm.cowPensList },
-            { BuildingType.PigPen, rm => rm.pigPensList }
+            { BuildingType.PigPen, rm => rm.pigPensList },
+            { BuildingType.Path, rm => rm.pathsList },
+            { BuildingType.Ladder, rm => rm.laddersList },
+            { BuildingType.Well, rm => rm.wellsList },
+            { BuildingType.WheatFarm, rm => rm.wheatFarmsList }
         };
     }
 
@@ -288,7 +309,6 @@ public class buildingPlacement : MonoBehaviour
         // Modifie la fonction principale :
         public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Building inConstructionData, Tilemap grid)
         {
-
             if (!IsPrefabAssigned()) return;
 
             if (!IsPlacementValid(gridPosition, buildingData))
@@ -309,6 +329,11 @@ public class buildingPlacement : MonoBehaviour
             if (buildingData.type == BuildingType.Path)
             {
                 PlacePath(gridPosition, buildingData, grid);
+                return;
+            }
+            if (buildingData.type == BuildingType.Ladder)
+            {
+                PlaceLadder(gridPosition, buildingData, grid);
                 return;
             }
 
@@ -397,6 +422,23 @@ public class buildingPlacement : MonoBehaviour
         addTilemap(buildingData, grid, gridPosition, instance);
     }
 
+    //Placement Ladder
+    private void PlaceLadder(Vector3Int gridPosition, Building buildingData, Tilemap grid)
+    {
+        Vector2 worldPosition = grid.CellToWorld(gridPosition);
+        GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
+        newBuilding.name = $"{buildingData.name}_{buildingCounter++}";
+        BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
+        instance.Init(buildingData, gridPosition);
+        instance.isUnderConstruction = false;
+        buildingManager.AddBuilding(instance);
+
+        AddBuildingToRessourceManager(ref _ressourceManager.laddersList, newBuilding);
+
+        addGameObject(buildingData, grid, gridPosition);
+        addTilemap(buildingData, grid, gridPosition, instance);
+    }
+    
     // Placement des autres bâtiments (hors MarketPlace)
     private void PlaceOtherBuilding(Vector3Int gridPosition, Building buildingData, Building inConstructionData, Tilemap grid)
     {
@@ -520,7 +562,6 @@ public class buildingPlacement : MonoBehaviour
     {
         foreach (var building in buildingManager.buildings)
         {
-
             if (building.building.type != BuildingType.House && building.building.type != BuildingType.Inventory && workerJob.requiredWorker(building) > 0)
             {
                 int maxWorkers = workerJob.requiredWorker(building);
