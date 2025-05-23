@@ -14,9 +14,21 @@ public class QuestManager : MonoBehaviour
 
     [SerializeField]private RessourceManager ressourceManager;
     [SerializeField] private GameObject bridgeGameObject;
-    public Camera mainCamera; // à assigner dans l’inspecteur
+    public Camera mainCamera; 
+    public Advancement advancement;
 
-    
+
+    public void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            RemoveAllObjectiveInstances();
+        }
+        if (Input.GetKeyDown(KeyCode.F))
+        {
+            ForceInstantiateQuestObjectives(GetQuestByName("Du bois !"));
+        }
+    }
     [Header("Links Quests - Buttons")]
     public List<QuestButtonLink> questButtonLinks;
     
@@ -139,7 +151,8 @@ public class QuestManager : MonoBehaviour
             {
                 completedQuests.Add(quest);
                 Debug.Log($"Quête '{quest.questName}' complétée !");
-                quest.ApplyRewards(ressourceManager, bridgeGameObject, mainCamera);
+                
+                quest.ApplyRewards(ressourceManager, bridgeGameObject, mainCamera, advancement);
             }
         }
 
@@ -183,10 +196,64 @@ public class QuestManager : MonoBehaviour
         return allQuests.FirstOrDefault(q => q.questName == questName);
     }
     
-
+    public void RemoveAllObjectiveInstances()
+    {
+        foreach (var obj in FindObjectsOfType<ObjectiveInstance>())
+        {
+            Destroy(obj.gameObject);
+        }
+    }
     
+    public void ForceInstantiateQuestObjectives(Quest quest)
+    {
+        if (quest == null)
+        {
+            Debug.LogError("Aucune quête fournie !");
+            return;
+        }
 
+        foreach (var objectiveData in quest.objectives)
+        {
+            var objectiveInstance = Instantiate(objectivePrefab);
+            if (objectiveInstance.TryGetComponent<ObjectiveInstance>(out var objectiveComponent))
+            {
+                objectiveComponent.objectiveType = objectiveData.objectiveType;
+                objectiveComponent.target = objectiveData.target;
+                objectiveComponent.isCompleted = false;
+                objectiveComponent.progress = 0;
+                objectiveComponent.Initialize(ressourceManager);
+            }
+            else
+            {
+                Debug.LogError("ObjectiveInstance prefab est manquant ou mal configuré !");
+            }
+        }
+    }
 
+    public void updateAllButtons()
+    {
+        foreach (var link in questButtonLinks)
+        {
+            // On considère la quête complétée si elle est dans completedQuests
+            bool isCompleted = completedQuests.Contains(link.quest);
+            // On considère la quête active si elle est dans activeQuests
+            bool isActive = activeQuests.Contains(link.quest);
+
+            if (link.buttons != null)
+            {
+                foreach (var btn in link.buttons)
+                {
+                    if (btn != null)
+                    {
+                        // Affiche le bouton seulement si la quête est active et non complétée
+                        btn.SetActive(isActive || isCompleted);
+                    }
+                }
+            }
+        }
+    }
+    
+    
     
     
 }

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ResourcesManagement;
 using Scripts;
+using Scripts.GameTime;
 using Scripts.PRODUCTION_Buildings;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -287,6 +288,7 @@ public class buildingPlacement : MonoBehaviour
         // Modifie la fonction principale :
         public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Building inConstructionData, Tilemap grid)
         {
+
             if (!IsPrefabAssigned()) return;
 
             if (!IsPlacementValid(gridPosition, buildingData))
@@ -465,7 +467,8 @@ public class buildingPlacement : MonoBehaviour
         
     private IEnumerator HandleConstruction(BuildingInstance inConstructionInstance, Building buildingData, Tilemap grid, Vector3Int gridPosition)
     {
-        yield return new WaitForSeconds(5);
+        
+        yield return new WaitForSeconds(10);
 
         buildingManager.DestroyBuilding(inConstructionInstance);
         Destroy(inConstructionInstance.gameObject);
@@ -517,10 +520,9 @@ public class buildingPlacement : MonoBehaviour
     {
         foreach (var building in buildingManager.buildings)
         {
-            Debug.Log(workerJob.requiredWorker(building));
+
             if (building.building.type != BuildingType.House && building.building.type != BuildingType.Inventory && workerJob.requiredWorker(building) > 0)
             {
-                Debug.Log("test3");
                 int maxWorkers = workerJob.requiredWorker(building);
                 if (building.assignedWorkers.Count < maxWorkers)
                 {

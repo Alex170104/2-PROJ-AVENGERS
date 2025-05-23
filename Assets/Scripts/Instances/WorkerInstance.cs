@@ -31,6 +31,7 @@ namespace Scripts
         private GameTimeManager gameTimeManager;
         
         [Header("Worker Settings")]
+        public string workerName;
         public int health;
         public int hunger;
         public int thirst;
@@ -218,7 +219,7 @@ namespace Scripts
         {
             while (true)
             {
-                yield return new WaitForSeconds(120f); // toutes 2mins
+                yield return new WaitForSeconds(5f); // toutes les secondes
                 if (hunger > 0 && thirst > 0)
                 {
                     hunger -= 1;

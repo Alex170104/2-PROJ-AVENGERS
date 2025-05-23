@@ -12,16 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32bd0c924528d6f489965177a345ea83, type: 3}
   m_Name: QuestIle1 6
   m_EditorClassIdentifier: 
-  questName: Pierre feuille ciseau
-  description: "Construire 2 carri\xE8res de pierres et r\xE9colter 100 de pierres"
-  age: 1
-  questType: 
+  questName: 'Deshydratation '
+  description: 'Construire 2 puits '
   objectives:
-  - {fileID: 11400000, guid: 65d95f6c8a2214841885af737ae6b37d, type: 2}
-  - {fileID: 11400000, guid: 305f821669f31b84e83bba61c12b7304, type: 2}
+  - {fileID: 11400000, guid: e2bfa82bea4fd0e4d9681dc281199b51, type: 2}
   prerequisites:
   - {fileID: 11400000, guid: 98f4ca7ce6bc3824ea617c23cad120d4, type: 2}
-  - {fileID: 11400000, guid: 644fdee49dba2bf4ebf27951300315ff, type: 2}
-  requiredLevel: 0
-  questReward: 0
-  questRewardType: 0
+  rewards: []

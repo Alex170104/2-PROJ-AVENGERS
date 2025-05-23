@@ -8,7 +8,7 @@ public class Quest : ScriptableObject
     [Header("Quest Settings")]
     public string questName;
     public string description;
-    public int age;
+
 
     [Header("Quest Conditions")]
     public List<Objective> objectives; 
@@ -19,11 +19,12 @@ public class Quest : ScriptableObject
     public List<Reward> rewards;
 
     
-    public void ApplyRewards(RessourceManager ressourceManager, GameObject Bridge, Camera camera)
+    // Dans Quest.cs
+    public void ApplyRewards(RessourceManager ressourceManager, GameObject bridge, Camera camera, Advancement advancement)
     {
         foreach (var reward in rewards)
         {
-            reward.ApplyReward(ressourceManager, Bridge, camera);
+            reward.ApplyReward(ressourceManager, bridge, camera, advancement);
         }
     }
    

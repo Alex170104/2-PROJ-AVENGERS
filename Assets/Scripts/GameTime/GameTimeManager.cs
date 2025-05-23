@@ -10,10 +10,6 @@ namespace Scripts.GameTime
         public int minutes = 0;
         public int days = 1;
         
-        public int speed = 1; 
-        
-        public void setSpeed(int newSpeed){speed=newSpeed;}
-
         private void Start()
         {
             StartCoroutine(UpdateGameTime());
@@ -30,7 +26,7 @@ namespace Scripts.GameTime
         
         private void UpdateTime()
         {
-            minutes += 10*speed;
+            minutes += 10;
             if (minutes >= 60)
             {
                 hours += 1;
@@ -42,5 +38,22 @@ namespace Scripts.GameTime
                 }
             }
         }
+        public void SetTimeToTripleSpeed()
+        {
+            Time.timeScale = 3;
+        }
+        public void SetTimeToDoubleSpeed()
+        {
+            Time.timeScale = 2;
+        }
+        public void SetTimeToNormalSpeed()
+        {
+            Time.timeScale = 1;
+        }
+        public void SetTimeToPause()
+        {
+            Time.timeScale = 0;
+        }
+        
     }
 }

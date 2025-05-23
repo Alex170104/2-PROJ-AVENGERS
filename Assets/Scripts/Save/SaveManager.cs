@@ -1,19 +1,23 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Scripts;
 using UnityEngine;
+using Worker;
 
 public class SaveManager : MonoBehaviour
 {
     public RessourceManager ressourceManager;
-    public QuestManager questManager; // Assigner dans l’inspecteur
-
+    public QuestManager questManager;
+    public WorkerManager workerManager; 
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.S))
         {
             SaveBuildingsToJson();
             SaveQuestsToJson();
+            SaveAdvancementToJson();
+            SaveWorkersToJson();
         }
     }
 
@@ -111,5 +115,67 @@ public class SaveManager : MonoBehaviour
         string json = JsonUtility.ToJson(saveWrapper, true);
         File.WriteAllText(Application.persistentDataPath + "/quests_save.json", json);
         Debug.Log("Sauvegarde des quêtes terminée !");
+    }
+
+    public void SaveAdvancementToJson()
+    {
+        if (questManager == null || questManager.advancement == null)
+        {
+            Debug.LogError("Advancement non trouvé !");
+            return;
+        }
+
+        var advancement = questManager.advancement;
+        var data = new AdvancementSaveData
+        {
+            isFirstBridgeBuild = advancement.isFirstBridgeBuild,
+            isSecondBridgeBuild = advancement.isSecondBridgeBuild,
+            isFirstIlsandDiscoverd = advancement.isFirstIlsandDiscoverd,
+            isSecondIslandDiscovered = advancement.isSecondIslandDiscovered
+        };
+
+        string json = JsonUtility.ToJson(data, true);
+        File.WriteAllText(Application.persistentDataPath + "/advancement_save.json", json);
+        Debug.Log("Sauvegarde des advancements terminée !");
+    }
+    
+    
+
+    public void SaveWorkersToJson()
+    {
+        var saveWrapper = new WorkersSaveWrapper();
+        foreach (var worker in workerManager.workers)
+        {
+            var data = new WorkerSaveData
+            {
+                workerName = worker.name,
+                workerType = worker.worker != null ? worker.worker.name : "",
+                position = worker.transform.position,
+                health = worker.health,
+                hunger = worker.hunger,
+                thirst = worker.thirst,
+                happiness = worker.happiness,
+                birthDay = worker.birthDay,
+                birthHour = worker.birthHour,
+                speed = worker.speed,
+                capacityResource = worker.capacityResource,
+                maxCapacityResource = worker.maxCapacityResource,
+                stayDuration = worker.stayDuration,
+                isBusy = worker.isBusy,
+                isTransporter = worker.isTransporter,
+                isWorker = worker.isWorker,
+                assignedBuildingId = worker.assignedBuilding != null ? worker.assignedBuilding.name : null,
+                assignedHouseId = worker.assignedHouse != null ? worker.assignedHouse.name : null,
+                jobId = worker.job != null ? worker.job.name : null,
+                state = worker.state,
+                targetPosition = worker.targetPosition,
+                resourceStorage = worker.resourceStorage.ToDictionary(kvp => kvp.Key.ToString(), kvp => kvp.Value)
+            };
+            saveWrapper.workers.Add(data);
+        }
+
+        string json = JsonUtility.ToJson(saveWrapper, true);
+        File.WriteAllText(Application.persistentDataPath + "/workers_save.json", json);
+        Debug.Log("Sauvegarde des workers terminée !");
     }
 }
