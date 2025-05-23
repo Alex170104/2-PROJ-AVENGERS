@@ -20,8 +20,6 @@ public class SaveLoader : MonoBehaviour
     public Advancement advancement;
     public WorkerManager workerManager;
 
-      
-
     void Start()
     {
         if (ressourceManager == null)

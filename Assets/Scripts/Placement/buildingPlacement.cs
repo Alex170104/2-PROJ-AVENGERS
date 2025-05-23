@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ResourcesManagement;
 using Scripts;
+using Scripts.GameTime;
 using Scripts.PRODUCTION_Buildings;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -469,7 +470,8 @@ public class buildingPlacement : MonoBehaviour
         
     private IEnumerator HandleConstruction(BuildingInstance inConstructionInstance, Building buildingData, Tilemap grid, Vector3Int gridPosition)
     {
-        yield return new WaitForSeconds(5);
+        
+        yield return new WaitForSeconds(10);
 
         buildingManager.DestroyBuilding(inConstructionInstance);
         Destroy(inConstructionInstance.gameObject);
