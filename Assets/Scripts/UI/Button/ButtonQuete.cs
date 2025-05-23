@@ -19,18 +19,29 @@ public class ButtonQuete : MonoBehaviour
         
     public void OpenQuete()
     {
-        isWindowOpen = !isWindowOpen; 
-        windowQuete.SetActive(isWindowOpen); 
+        windowQuete.SetActive(true); 
         Debug.Log("Le bouton 1 a été cliqué !");
             
         foreach (Transform child in windowQuete.transform)
         {
-            child.gameObject.SetActive(isWindowOpen);
+            child.gameObject.SetActive(true);
         }
         windowDetailsQuete.gameObject.SetActive(false);
         
-        
+    
             
+    }
+	public void CloseQuete()
+    {
+        windowQuete.SetActive(false);  
+        Debug.Log("Le bouton 2 a été cliqué !");
+            
+        foreach (Transform child in windowQuete.transform)
+        {
+            child.gameObject.SetActive(false);
+        }
+        
+        
     }
         
     //si vous voulez rajoutez des boutons specifiques
