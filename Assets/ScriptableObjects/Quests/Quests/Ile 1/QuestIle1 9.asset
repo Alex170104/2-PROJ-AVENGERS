@@ -14,12 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   questName: 'Etendre la colonie ! '
   description: 'Construire 10 maisons '
-  age: 1
-  questType: 
   objectives:
   - {fileID: 11400000, guid: 94e8a6586720a4341a06acf07cb16a6d, type: 2}
   prerequisites:
-  - {fileID: 11400000, guid: e8e0932fd80dc3f4894f1debfb8145be, type: 2}
-  requiredLevel: 0
-  questReward: 0
-  questRewardType: 0
+  - {fileID: 11400000, guid: 733fa1bced93ec34481283ac302dbc07, type: 2}
+  rewards: []

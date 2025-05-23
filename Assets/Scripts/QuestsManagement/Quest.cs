@@ -8,7 +8,7 @@ public class Quest : ScriptableObject
     [Header("Quest Settings")]
     public string questName;
     public string description;
-    public int age;
+
 
     [Header("Quest Conditions")]
     public List<Objective> objectives; 

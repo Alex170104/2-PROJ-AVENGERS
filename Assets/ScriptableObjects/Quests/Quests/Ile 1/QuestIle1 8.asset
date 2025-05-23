@@ -12,15 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32bd0c924528d6f489965177a345ea83, type: 3}
   m_Name: QuestIle1 8
   m_EditorClassIdentifier: 
-  questName: Du poissons pour tout le monde
-  description: "Construire une maison de p\xEAche et p\xEAcher 10 poissons"
-  age: 1
-  questType: 
+  questName: 'Des nouveaux outils ! '
+  description: 'Construire une forge '
   objectives:
-  - {fileID: 11400000, guid: 0363b3111efbf9842b6448bfce56b9cf, type: 2}
-  - {fileID: 11400000, guid: 8ab943662688621438fbcf791defe4d8, type: 2}
+  - {fileID: 11400000, guid: 6d4121b6f89770d40b5bfadd84b8699d, type: 2}
   prerequisites:
-  - {fileID: 11400000, guid: 733fa1bced93ec34481283ac302dbc07, type: 2}
-  requiredLevel: 0
-  questReward: 0
-  questRewardType: 0
+  - {fileID: 11400000, guid: d54a597394e1ecd4da661d65e1c352b2, type: 2}
+  - {fileID: 11400000, guid: c0f1aea86b8873447bc5abdbfbc53263, type: 2}
+  rewards: []
