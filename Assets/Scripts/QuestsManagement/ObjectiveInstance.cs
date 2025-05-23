@@ -93,7 +93,7 @@ public class ObjectiveInstance : MonoBehaviour
 
     private bool CheckBuildingWell()
     {
-        progress = ressourceManager.windMillsList.Length;
+        progress = ressourceManager.wellList.Length;
         return (isCompleted = progress >= target);
     }
 
@@ -156,7 +156,7 @@ public class ObjectiveInstance : MonoBehaviour
     }
     private bool CheckGetRessourceWater()
     {
-        progress = ressourceManager.GetResourceCount(ressourceType.water);
+        progress = ressourceManager.GetResourceCount(ressourceType.Water);
         return (isCompleted = progress >= target);
     }
 

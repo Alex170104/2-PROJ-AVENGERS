@@ -150,10 +150,10 @@ public class buildingPlacement : MonoBehaviour
                 }
             },
             {
-                BuildingType.FishingHut,
+                BuildingType.Well,
                 (grid, gridPosition, buildingData) =>
                 {
-                    fishingHutPlacer.PlaceFishingHut(gridPosition, buildingData.wellSprite);
+                    wellPlacer.PlaceWell(gridPosition, buildingData.wellSprite);
      
                 }
             },
@@ -243,7 +243,10 @@ public class buildingPlacement : MonoBehaviour
             { BuildingType.WindMill, rm => rm.windMillsList },
             { BuildingType.HenHouse, rm => rm.henHousesList },
             { BuildingType.CowPen, rm => rm.cowPensList },
-            { BuildingType.PigPen, rm => rm.pigPensList }
+            { BuildingType.PigPen, rm => rm.pigPensList },
+            { BuildingType.Well, rm => rm.wellList },
+            { BuildingType.Path, rm => rm.pathsList },
+            { BuildingType.Ladder, rm => rm.laddersList }
         };
     }
 
@@ -507,6 +510,9 @@ public class buildingPlacement : MonoBehaviour
                     case BuildingType.HenHouse: _ressourceManager.henHousesList = list; break;
                     case BuildingType.CowPen: _ressourceManager.cowPensList = list; break;
                     case BuildingType.PigPen: _ressourceManager.pigPensList = list; break;
+                    case BuildingType.Well: _ressourceManager.wellList = list; break;
+                    case BuildingType.Path: _ressourceManager.pathsList = list; break;
+                    case BuildingType.Ladder: _ressourceManager.laddersList = list; break;
                 }
             }
 

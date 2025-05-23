@@ -5,6 +5,6 @@ public enum ressourceType
     Stone,
     Berry,
     Iron,
-    water,
+    Water,
     Food
 }

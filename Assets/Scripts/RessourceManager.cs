@@ -21,6 +21,7 @@ public class RessourceManager : MonoBehaviour
     public GameObject[] cowPensList;
     public GameObject[] pigPensList;
     public GameObject[] laddersList;
+    public GameObject[] wellList;
     public GameObject[] pathsList;
 
     public int wood;
@@ -78,21 +79,13 @@ public class RessourceManager : MonoBehaviour
         var buildingInstance = marketPlaceGO.GetComponent<BuildingInstance>();
         if (buildingInstance == null)
             return 0;
-        switch (type)
+
+        // Conversion automatique si les enums ont les mêmes noms
+        if (Enum.TryParse(type.ToString(), out ResourceType resourceType))
         {
-            case ressourceType.Wood:
-                return buildingInstance.InventoryStorage.ContainsKey(ResourceType.Wood) ? buildingInstance.InventoryStorage[ResourceType.Wood] : 0;
-            case ressourceType.Stone:
-                return buildingInstance.InventoryStorage.ContainsKey(ResourceType.Stone) ? buildingInstance.InventoryStorage[ResourceType.Stone] : 0;
-            case ressourceType.Berry:
-                return buildingInstance.InventoryStorage.ContainsKey(ResourceType.Berry) ? buildingInstance.InventoryStorage[ResourceType.Berry] : 0;
-            case ressourceType.Iron:
-                return buildingInstance.InventoryStorage.ContainsKey(ResourceType.Iron) ? buildingInstance.InventoryStorage[ResourceType.Iron] : 0;
-            case ressourceType.Food:
-                return buildingInstance.InventoryStorage.ContainsKey(ResourceType.Food) ? buildingInstance.InventoryStorage[ResourceType.Food] : 0;
-            default:
-                return 0;
+            return buildingInstance.InventoryStorage.ContainsKey(resourceType) ? buildingInstance.InventoryStorage[resourceType] : 0;
         }
+        return 0;
     }
     
     public void AfficherInfosBatiments()

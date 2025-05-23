@@ -30,9 +30,11 @@ namespace Scripts
                     BuildingType.MarketPlace, buildingInstance =>
                     {
                         EditorGUILayout.LabelField("Market Place Settings", EditorStyles.boldLabel);
-                        buildingInstance.InventoryStorage[ResourceType.Wood] = EditorGUILayout.IntField("Wood Storage", buildingInstance.InventoryStorage[ResourceType.Wood]);
-                        buildingInstance.InventoryStorage[ResourceType.Stone] = EditorGUILayout.IntField("Stone Storage", buildingInstance.InventoryStorage[ResourceType.Stone]);
-                        buildingInstance.InventoryStorage[ResourceType.Berry] = EditorGUILayout.IntField("Berry Storage", buildingInstance.InventoryStorage[ResourceType.Berry]);
+                        foreach (ResourceType resource in System.Enum.GetValues(typeof(ResourceType)))
+                        {
+                            int value = buildingInstance.InventoryStorage.ContainsKey(resource) ? buildingInstance.InventoryStorage[resource] : 0;
+                            buildingInstance.InventoryStorage[resource] = EditorGUILayout.IntField(resource.ToString() + " Storage", value);
+                        }
                         buildingInstance.maxInventoryStorage = EditorGUILayout.IntField("Max Inventory Storage", buildingInstance.maxInventoryStorage);
                     }
                 },
