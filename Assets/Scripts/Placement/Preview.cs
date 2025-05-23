@@ -1,4 +1,4 @@
-﻿using Unity.VisualScripting;
+﻿using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -6,16 +6,28 @@ public class Preview : MonoBehaviour
 {
     [SerializeField] private SpriteRenderer spriteRenderer;
     
-    private Tilemap tilemap;
+    private Tilemap surface;
+    private Tilemap ground;
+    private Tilemap falaise;
     private infoTiles infoTiles;
 
     private void Awake()
     {
-        tilemap = GameObject.Find("Surface").GetComponent<Tilemap>();
+        surface = GameObject.Find("Surface").GetComponent<Tilemap>();
+        ground = GameObject.Find("Ground").GetComponent<Tilemap>();
+        falaise = GameObject.Find("Falaise").GetComponent<Tilemap>();
         infoTiles = GameObject.Find("infoTiles").GetComponent<infoTiles>();
-        if (tilemap == null)
+        if (surface == null)
         {
-            Debug.LogError("Tilemap not found in the scene.");
+            Debug.LogError("Surface not found in the scene.");
+        }
+        if (ground == null)
+        {
+            Debug.LogError("Ground not found in the scene.");
+        }
+        if (falaise == null)
+        {
+            Debug.LogError("Falaise not found in the scene.");
         }
         if (spriteRenderer == null)
         {
@@ -41,24 +53,37 @@ public class Preview : MonoBehaviour
 
     public void UpdatePreview(Vector3Int gridPosition, Building buildingData)
     {
-        Vector3 worldPosition = tilemap.CellToWorld(gridPosition);
-        float offsetX = (buildingData.width) * tilemap.cellSize.x / 2;
-        float offsetY = (buildingData.height) * tilemap.cellSize.y / 2;
+        Vector3 worldPosition = surface.CellToWorld(gridPosition);
+        float offsetX = (buildingData.width) * surface.cellSize.x / 2;
+        float offsetY = (buildingData.height) * surface.cellSize.y / 2;
         transform.position = new Vector3(worldPosition.x + offsetX, worldPosition.y + offsetY, worldPosition.z);
-        
-        Color color = new Color(1f, 1f, 1f, 0.5f);
-        for (int i = 0; i < buildingData.height; i++)
+        if (buildingData.type != BuildingType.Ladder)
         {
-            for (int j = 0; j < buildingData.width; j++)
+            Color color = new Color(1f, 1f, 1f, 0.5f);
+            for (int i = 0; i < buildingData.height; i++)
             {
-                Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
-                if (!infoTiles.AvailableZone(positionTest, false))
+                for (int j = 0; j < buildingData.width; j++)
                 {
-                    color = new Color(1f, 0f, 0f, 0.5f);
+                    Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
+                    if (!infoTiles.AvailableZone(positionTest, false))
+                    {
+                        color = new Color(1f, 0f, 0f, 0.5f);
+                    }
                 }
             }
+            spriteRenderer.color = color;
         }
-        spriteRenderer.color = color;
+        else
+        {
+            if (buildingPlacement.IsLadderPlacementValid(gridPosition, ground, falaise))
+            {
+                spriteRenderer.color = new Color(1f, 1f, 1f, 0.5f);
+            }
+            else
+            {
+                spriteRenderer.color = new Color(1f, 0f, 0f, 0.5f);
+            }
+        }
     }
 
     public void ShowPreview()

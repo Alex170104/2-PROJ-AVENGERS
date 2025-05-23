@@ -316,7 +316,7 @@ public class buildingPlacement : MonoBehaviour
 
             RemoveNaturalElements(gridPosition, buildingData);
 
-            if (buildingData.type == BuildingType.Ladder && !IsLadderPlacementValid(gridPosition))
+            if (buildingData.type == BuildingType.Ladder && !IsLadderPlacementValid(gridPosition, ground, falaise))
                 return;
 
             grid.SetTile(gridPosition, null);
@@ -391,7 +391,7 @@ public class buildingPlacement : MonoBehaviour
     }
 
     // Validation spécifique pour l'échelle
-    private bool IsLadderPlacementValid(Vector3Int gridPosition)
+    public static bool IsLadderPlacementValid(Vector3Int gridPosition, Tilemap ground, Tilemap falaise)
     {
         if (ground.GetTile(gridPosition) is null || ground.GetTile(gridPosition).name != "grass_2"
             || falaise.GetTile(gridPosition + Vector3Int.up * 1) is null || falaise.GetTile(gridPosition + Vector3Int.up * 1).name != "falaise11"
