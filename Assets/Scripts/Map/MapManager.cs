@@ -232,7 +232,15 @@ public class MapManager : MonoBehaviour
             preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
         }
         
-        if (buildingChoose == "wheatquarry")
+        if (buildingChoose == "mineralquarry")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = mineralQuerryData;
+            editMod = true;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+        }
+        
+        if (buildingChoose == "farm")
         {
             editNaturalElementMode = false;
             selectedBuildingData = wheatquarryData;
