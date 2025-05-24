@@ -19,6 +19,8 @@ namespace ScriptableObjects.Natural_Elements
         public int goldYield;
         public int diamondYield;
         
+        [SerializeField] public Sprite screenNaturalElement;
+        
         [Header("Tree Settings")]
         [SerializeField, HideInInspector] public TileBase[] treeSprite;
         
