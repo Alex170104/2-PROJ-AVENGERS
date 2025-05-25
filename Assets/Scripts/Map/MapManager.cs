@@ -122,6 +122,7 @@ public class MapManager : MonoBehaviour
             selectedBuildingData = marketPlaceData;
             editMod = true;
             preview.SetPreviewSprite(marketPlaceData.screenBuilding);
+            selectedNaturalElementData = null;
             // Debug.Log("🏪 Mode placement: MarketPlace");
         }
 
@@ -131,6 +132,7 @@ public class MapManager : MonoBehaviour
             selectedBuildingData = woodCutterData;
             editMod = true;
             preview.SetPreviewSprite(woodCutterData.screenBuilding);
+            selectedNaturalElementData = null;
             // Debug.Log("🔨 Mode placement: WoodCutter");
         }
 
@@ -140,6 +142,7 @@ public class MapManager : MonoBehaviour
             selectedBuildingData = stoneQuarryData;
             editMod = true;
             preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+            selectedNaturalElementData = null;
             // Debug.Log("🪨 Mode placement: StoneQuarry");
         }
 
@@ -149,6 +152,7 @@ public class MapManager : MonoBehaviour
             selectedBuildingData = inventoryData;
             preview.SetPreviewSprite(inventoryData.screenBuilding);
             editMod = true;
+            selectedNaturalElementData = null;
             // Debug.Log("📦 Mode placement: Inventory");
         }
 
@@ -158,6 +162,7 @@ public class MapManager : MonoBehaviour
             selectedBuildingData = houseData;
             editMod = true;
             preview.SetPreviewSprite(houseData.screenBuilding);
+            selectedNaturalElementData = null;
             // Debug.Log("🏠 Mode placement: House");
         }
 
@@ -172,6 +177,8 @@ public class MapManager : MonoBehaviour
             editMod = false;
             selectedNaturalElementData = treeData;
             editNaturalElementMode = true;
+            preview.SetPreviewSprite(selectedNaturalElementData.screenNaturalElement);
+            selectedBuildingData = null;
             // Debug.Log("🌳 Mode placement: Tree");
         }
 
@@ -180,7 +187,19 @@ public class MapManager : MonoBehaviour
             editMod = false;
             selectedNaturalElementData = rockData;
             editNaturalElementMode = true;
+            preview.SetPreviewSprite(selectedNaturalElementData.screenNaturalElement);
+            selectedBuildingData = null;
             // Debug.Log("🪨 Mode placement: Rock");
+        }
+        
+        if (buildingChoose=="berry")
+        {
+            editMod = false;
+            selectedNaturalElementData = berryData;
+            editNaturalElementMode = true;
+            preview.SetPreviewSprite(selectedNaturalElementData.screenNaturalElement);
+            selectedBuildingData = null;
+            // Debug.Log("🍓 Mode placement: Berry");
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha8) || buildingChoose=="water")
@@ -197,6 +216,7 @@ public class MapManager : MonoBehaviour
             selectedBuildingData = farmBerryData;
             editMod = true;
             preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+            selectedNaturalElementData = null;
             // Debug.Log("🍓 Mode placement: FarmBerry");
         }
 
@@ -205,6 +225,7 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = pathData;
             editMod = true;
+            selectedNaturalElementData = null;
             preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
         }
         
@@ -213,6 +234,7 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = ladderData;
             editMod = true;
+            selectedNaturalElementData = null;
             preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
         }
         
@@ -229,6 +251,7 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = forgeryData;
             editMod = true;
+            selectedNaturalElementData = null;
             preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
         }
         
@@ -237,6 +260,7 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = mineralQuerryData;
             editMod = true;
+            selectedNaturalElementData = null;
             preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
         }
         
@@ -245,6 +269,7 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = wheatquarryData;
             editMod = true;
+            selectedNaturalElementData = null;
             preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
         }
         
@@ -253,6 +278,7 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = millData;
             editMod = true;
+            selectedNaturalElementData = null;
             preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
         }
         
@@ -261,6 +287,7 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = chickencoopData;
             editMod = true;
+            selectedNaturalElementData = null;
             preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
         }
         
@@ -269,6 +296,7 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = cowData;
             editMod = true;
+            selectedNaturalElementData = null;
             preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
         }
         
@@ -277,6 +305,7 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = pigPenData;
             editMod = true;
+            selectedNaturalElementData = null;
             preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
         }
         
@@ -301,10 +330,10 @@ public class MapManager : MonoBehaviour
         Vector2 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
         Vector3Int gridPos = surfaceTilemap.WorldToCell(mousePos);
         
-        if (editMod)
+        if (editMod || editNaturalElementMode)
         {
             preview.ShowPreview();
-            preview.UpdatePreview(gridPos, selectedBuildingData);
+            preview.UpdatePreview(gridPos, selectedBuildingData, selectedNaturalElementData);
         }
         
         if ((editMod && Input.GetMouseButton(0) && !InputBlocker.IsPointerOverUI()) || (editNaturalElementMode && Input.GetMouseButton(0) && !InputBlocker.IsPointerOverUI()) || (lvlUPMod && Input.GetMouseButton(0)))

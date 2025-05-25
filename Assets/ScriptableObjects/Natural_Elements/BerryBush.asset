@@ -13,14 +13,20 @@ MonoBehaviour:
   m_Name: BerryBush
   m_EditorClassIdentifier: 
   Type: 3
+  height: 0
+  width: 0
   maxYield: 4
   minYield: 1
   woodYield: 0
   berryYield: 0
   stoneYield: 0
+  ironYield: 0
+  goldYield: 0
+  diamondYield: 0
+  screenNaturalElement: {fileID: 21300000, guid: cdc94e8ac2d242f4a8c4ff0cd81a989c, type: 3}
   treeSprite: []
   rockSprite: []
-  waterSprite: []
+  wellSprite: []
   berrySprite:
   - {fileID: 11400000, guid: 3456a09a143ae7642a5be4801fc40a29, type: 2}
   - {fileID: 11400000, guid: ab8a325af7d004543a0c857d1f178a00, type: 2}
