@@ -5,6 +5,7 @@ using ScriptableObjects.Workers;
 using Scripts.GameTime;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.InputSystem.Processors;
 using UnityEngine.Serialization;
 using Worker;
 
@@ -55,6 +56,7 @@ namespace Scripts
         public BuildingInstance currentBuildingTarget;
         public bool isArrived;
         public IJobBehaviour currentJobBehaviour;
+        public bool isDead;
 
         
         public Vector3 targetPosition;
@@ -191,8 +193,19 @@ namespace Scripts
         public void Death()
         {
             if (happiness == 0)
-            { Debug.Log("Worker is dead"); 
-                Destroy(gameObject); }
+            {
+                Debug.Log("Worker is dead");
+                isDead = true;
+                // if (assignedHouse != null)
+                // {
+                //     assignedHouse.RemoveWorker(this);
+                // }
+                // if (currentJobBehaviour != null)
+                // {
+                //     currentJobBehaviour.OnWorkerDeath(this);
+                // }
+            }
+
         }
         public void SetSpeed(float newSpeed)
         {

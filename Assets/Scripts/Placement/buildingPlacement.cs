@@ -257,7 +257,6 @@ public class buildingPlacement : MonoBehaviour
             { BuildingType.Ladder, rm => rm.laddersList },
             { BuildingType.Well, rm => rm.wellList },
             { BuildingType.WheatFarm, rm => rm.wheatFarmsList },
-            { BuildingType.Ladder, rm => rm.laddersList }
         };
     }
 
