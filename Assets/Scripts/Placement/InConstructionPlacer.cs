@@ -19,7 +19,7 @@ public class inConstructionPlacer
         Matrix4x4 rotation180 = Matrix4x4.Rotate(Quaternion.Euler(0, 0, 180));
         Matrix4x4 rotation90 = Matrix4x4.Rotate(Quaternion.Euler(0, 0, 90));
         Matrix4x4 rotation270 = Matrix4x4.Rotate(Quaternion.Euler(0, 0,270));
-        Debug.Log(sprites.Length);
+
         
         if (sprites != null)
         {

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ResourcesManagement;
 using Scripts;
+using Scripts.GameTime;
 using Scripts.PRODUCTION_Buildings;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -267,9 +268,28 @@ public class buildingPlacement : MonoBehaviour
     
     
         // Fonction principale
-    public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Building inConstructionData, Tilemap grid)
-    {
-        if (!IsPrefabAssigned()) return;
+        private void PlacePath(Vector3Int gridPosition, Building buildingData, Tilemap grid)
+        {
+            Vector2 worldPosition = grid.CellToWorld(gridPosition);
+            GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
+            newBuilding.name = $"{buildingData.name}_{buildingCounter++}";
+            BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
+            instance.Init(buildingData, gridPosition);
+            instance.isUnderConstruction = false;
+            buildingManager.AddBuilding(instance);
+
+            // Ajout à la liste du RessourceManager
+            AddBuildingToRessourceManager(ref _ressourceManager.pathsList, newBuilding);
+
+            addGameObject(buildingData, grid, gridPosition);
+            addTilemap(buildingData, grid, gridPosition, instance);
+        }
+
+        // Modifie la fonction principale :
+        public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Building inConstructionData, Tilemap grid)
+        {
+
+            if (!IsPrefabAssigned()) return;
 
         if (!IsPlacementValid(gridPosition, buildingData))
             return;
@@ -344,11 +364,8 @@ public class buildingPlacement : MonoBehaviour
     private bool IsLadderPlacementValid(Vector3Int gridPosition)
     {
         if (ground.GetTile(gridPosition) is null || ground.GetTile(gridPosition).name != "grass_2"
-            || ground.GetTile(gridPosition + Vector3Int.right) is null || ground.GetTile(gridPosition + Vector3Int.right).name != "grass_2"
             || falaise.GetTile(gridPosition + Vector3Int.up * 1) is null || falaise.GetTile(gridPosition + Vector3Int.up * 1).name != "falaise11"
-            || falaise.GetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right) is null || falaise.GetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right).name != "falaise11"
-            || falaise.GetTile(gridPosition + Vector3Int.up * 2) is null || falaise.GetTile(gridPosition + Vector3Int.up * 2).name != "falaise2"
-            || falaise.GetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right) is null || falaise.GetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right).name != "falaise2")
+            || falaise.GetTile(gridPosition + Vector3Int.up * 2) is null || ground.GetTile(gridPosition + Vector3Int.up * 2).name != "grass_2")
         {
             Debug.Log("L'échelle ne peut pas être placée ici, la zone n'est pas disponible !");
             return false;
@@ -448,7 +465,8 @@ public class buildingPlacement : MonoBehaviour
         
     private IEnumerator HandleConstruction(BuildingInstance inConstructionInstance, Building buildingData, Tilemap grid, Vector3Int gridPosition)
     {
-        yield return new WaitForSeconds(5);
+        
+        yield return new WaitForSeconds(10);
 
         buildingManager.DestroyBuilding(inConstructionInstance);
         Destroy(inConstructionInstance.gameObject);
@@ -503,10 +521,8 @@ public class buildingPlacement : MonoBehaviour
     {
         foreach (var building in buildingManager.buildings)
         {
-            
             if (building.building.type != BuildingType.House && building.building.type != BuildingType.Inventory && workerJob.requiredWorker(building) > 0)
             {
-                Debug.Log("test3");
                 int maxWorkers = workerJob.requiredWorker(building);
                 if (building.assignedWorkers.Count < maxWorkers)
                 {

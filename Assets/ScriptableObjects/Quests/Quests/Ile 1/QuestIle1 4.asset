@@ -15,11 +15,8 @@ MonoBehaviour:
   questName: "Premi\xE8re inventaire "
   description: Construire 1 inventaire
   age: 1
-  questType: 
   objectives:
   - {fileID: 11400000, guid: 35c18b330eeb4864499900cc21e59d8e, type: 2}
   prerequisites:
   - {fileID: 11400000, guid: 11da3065466f34d4a9120578f51d32ec, type: 2}
-  requiredLevel: 0
-  questReward: 0
-  questRewardType: 0
+  rewards: []

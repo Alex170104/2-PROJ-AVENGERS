@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using ResourcesManagement;
 using Scripts;
 using UnityEngine;
@@ -33,8 +34,39 @@ public class RessourceManager : MonoBehaviour
         
         if (Input.GetKeyDown(KeyCode.I))
         {
-            AfficherInfosBatiments();
+            printMarketPlace();
+            
         }
+    }
+    
+    
+    public void printMarketPlace()
+    {
+        if (marketPlace == null || marketPlace.Length == 0 || marketPlace[0] == null)
+        {
+            Debug.LogWarning("Aucune MarketPlace trouvée !");
+            return;
+        }
+
+        var marketPlaceGO = marketPlace[0];
+        var instance = marketPlaceGO.GetComponent<BuildingInstance>();
+        if (instance == null || instance.building == null)
+        {
+            Debug.LogWarning("Aucun BuildingInstance ou Building associé !");
+            return;
+        }
+        
+        string ressources = string.Join(", ", instance.InventoryStorage.Select(kv => $"{kv.Key}: {kv.Value}"));
+        Debug.Log(
+            $"MarketPlace : {marketPlaceGO.name}\n" +
+            $"- Position : {marketPlaceGO.transform.position}\n" +
+            $"- woodStorageMarketPlace : {instance.building.woodStorageMarketPlace}\n" +
+            $"- stoneStorageMarketPlace : {instance.building.stoneStorageMarketPlace}\n" +
+            $"- berryStorageMarketPlace : {instance.building.berryStorageMarketPlace}\n" +
+            $"- Ressources : {ressources}\n"
+        );
+
+        instance.RemoveResource(ResourceType.Wood, 10);
     }
 
     public int GetResourceCount(ressourceType type)

@@ -127,7 +127,7 @@ namespace Scripts
             currentXP = 0;
             xpToNextLevel = 10;
             ResourcesPerSecond = 1;
-
+            
             workerMarketPlaceRequired = buildingData.workerMarketPlaceRequired;
             workerWoodCutterRequired = buildingData.workerWoodCutterRequired;
             workerStoneQuarryRequired = buildingData.workerStoneQuarryRequired;
@@ -142,7 +142,6 @@ namespace Scripts
             workerForgeRequired = buildingData.workerForgingRequired;
             workerWell = buildingData.workerWellRequired;
             
-
             currentPopulation = 0;
             maxPopulation = buildingData.maxPopulation;
             
@@ -155,7 +154,6 @@ namespace Scripts
             switch (buildingData.type)
             {
                 case BuildingType.WoodCutter:
-                    
                     maxWoodStorage = buildingData.maxWoodStorage;
                     break;
 

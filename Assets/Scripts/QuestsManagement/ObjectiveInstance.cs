@@ -37,6 +37,8 @@ public class ObjectiveInstance : MonoBehaviour
             {ObjectiveType.getRessourceWood, CheckGetRessourceWood },
             {ObjectiveType.getRessourceStone, CheckGetRessourceStone },
             {ObjectiveType.getRessourceBerry, CheckGetRessourceBerry },
+            {ObjectiveType.getRessourceWater, CheckGetRessourceWater },
+            {ObjectiveType.buildRoad, CheckRoad },
             
         };
     }
@@ -139,10 +141,8 @@ public class ObjectiveInstance : MonoBehaviour
     
     private bool CheckGetRessourceWood()
     {
-        //progress = ressourceManager.GetResourceCount(ressourceType.Wood);
-        //return (isCompleted = progress >= target);
-        isCompleted = false;
-        return isCompleted;
+        progress = ressourceManager.GetResourceCount(ressourceType.Wood);
+        return (isCompleted = progress >= target);
     }
     private bool CheckGetRessourceStone()
     {
@@ -152,6 +152,17 @@ public class ObjectiveInstance : MonoBehaviour
     private bool CheckGetRessourceBerry()
     {
         progress = ressourceManager.GetResourceCount(ressourceType.Berry);
+        return (isCompleted = progress >= target);
+    }
+    private bool CheckGetRessourceWater()
+    {
+        progress = ressourceManager.GetResourceCount(ressourceType.water);
+        return (isCompleted = progress >= target);
+    }
+
+    private bool CheckRoad()
+    {
+        progress = ressourceManager.pathsList.Length;
         return (isCompleted = progress >= target);
     }
 }

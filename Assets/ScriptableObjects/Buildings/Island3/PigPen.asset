@@ -18,7 +18,7 @@ MonoBehaviour:
   type: 16
   height: 5
   width: 5
-  screenBuilding: {fileID: 0}
+  screenBuilding: {fileID: 21300000, guid: ebfb9f303db36cc43b24a2fae6aeae5c, type: 3}
   constructionSprite: []
   resourceRequirements: []
   workerWoodCutter: 0
@@ -133,3 +133,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 216ce3330fa89914296128c62d96d97e, type: 2}
   - {fileID: 11400000, guid: 755d03de789ecd14cb280bd3ed11d7f6, type: 2}
   inConstructionSprite: []
+  pathSprite: []
+  ladderSprite: []

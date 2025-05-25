@@ -14,5 +14,7 @@ public enum ObjectiveType
     getRessourceWood,
     getRessourceStone,
     getRessourceBerry,
+    getRessourceWater,
+    buildRoad,
     levelUpWC,
 }

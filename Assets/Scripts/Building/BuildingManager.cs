@@ -129,7 +129,6 @@ public class BuildingManager : MonoBehaviour
      
         foreach (var building in allBuildings)
         {
-            Debug.Log("buildingType: " + building.type);
             if (building.type == type)
                 
                 return building;

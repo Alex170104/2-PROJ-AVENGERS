@@ -11,11 +11,11 @@ public class Reward : ScriptableObject
     public ressourceType rewardRessourceType;
     
 
-    private Dictionary<rewardType, Action<RessourceManager, GameObject, Camera>> rewardActions;
+    private Dictionary<rewardType, Action<RessourceManager, GameObject, Camera, Advancement>> rewardActions;
 
     private void OnEnable()
     {
-        rewardActions = new Dictionary<rewardType, Action<RessourceManager, GameObject, Camera>>
+        rewardActions = new Dictionary<rewardType, Action<RessourceManager, GameObject, Camera, Advancement>>
         {
             { rewardType.Ressource, ApplyResourceReward },
             { rewardType.Upgrade, ApplyUpgradeReward },
@@ -23,11 +23,11 @@ public class Reward : ScriptableObject
         };
     }
 
-    public void ApplyReward(RessourceManager ressourceManager, GameObject bridge, Camera camera)
+    public void ApplyReward(RessourceManager ressourceManager, GameObject bridge, Camera camera, Advancement advancement)
     {
         if (rewardActions.TryGetValue(rewardType, out var action))
         {
-            action.Invoke(ressourceManager, bridge, camera);
+            action.Invoke(ressourceManager, bridge, camera, advancement);
         }
         else
         {
@@ -35,7 +35,7 @@ public class Reward : ScriptableObject
         }
     }
 
-    private void ApplyResourceReward(RessourceManager ressourceManager, GameObject bridge, Camera camera)
+    private void ApplyResourceReward(RessourceManager ressourceManager, GameObject bridge, Camera camera,Advancement advancement)
     {
         if (ressourceManager != null)
         {
@@ -43,13 +43,14 @@ public class Reward : ScriptableObject
         }
     }
 
-    private void ApplyUpgradeReward(RessourceManager ressourceManager, GameObject bridge, Camera camera)
+    private void ApplyUpgradeReward(RessourceManager ressourceManager, GameObject bridge, Camera camera,Advancement advancement)
     {
         Debug.Log("Amélioration appliquée !");
     }
 
-    private void ApplyBridgeConstructionReward(RessourceManager ressourceManager, GameObject bridge, Camera camera)
+    private void ApplyBridgeConstructionReward(RessourceManager ressourceManager, GameObject bridge, Camera camera, Advancement advancement)
     {
+        advancement.buildFirstBridge();
         if (bridge.TryGetComponent<Bridge>(out var bridgeComponent))
         {
             
