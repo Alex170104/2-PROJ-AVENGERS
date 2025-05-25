@@ -12,6 +12,7 @@ public class Preview : MonoBehaviour
     private Tilemap ground;
     private Tilemap falaise;
     private infoTiles infoTiles;
+    private Advancement advancement;
 
     private void Awake()
     {
@@ -116,6 +117,7 @@ public class Preview : MonoBehaviour
         {
             Debug.LogError("BuildingData and NaturalElementData are null.");
         }
+        // preview sur une ile innaccessible
     }
 
     public void ShowPreview()
