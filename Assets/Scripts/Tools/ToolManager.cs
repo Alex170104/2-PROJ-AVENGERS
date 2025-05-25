@@ -53,7 +53,7 @@ public class ToolManager : MonoBehaviour
             case 5:
                 return ResourceType.ToolDiamond;
             case 6:
-                return ResourceType.ToolAvengers;
+                return ResourceType.ToolAdamantium;
             default:
                 return ResourceType.ToolWood;
         }

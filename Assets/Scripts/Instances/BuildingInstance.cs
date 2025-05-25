@@ -124,11 +124,6 @@ namespace Scripts
             }
 
             level = 1;
-            if (buildingData.type == BuildingType.Forgery)
-            {
-                level = 2;
-            }
-            
             currentXP = 0;
             xpToNextLevel = 10;
             ResourcesPerSecond = 1;

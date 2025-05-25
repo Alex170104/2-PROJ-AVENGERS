@@ -131,6 +131,8 @@ public class MapManager : MonoBehaviour
             preview.SetPreviewSprite(woodCutterData.screenBuilding);
             // Debug.Log("🔨 Mode placement: WoodCutter");
         }
+        
+        
 
         if (Input.GetKeyDown(KeyCode.Alpha2) || buildingChoose == "stonequarry")
         {

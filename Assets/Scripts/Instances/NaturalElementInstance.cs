@@ -63,6 +63,7 @@ namespace Scripts
             naturalElement.ironYield = elementData.ironYield;
             naturalElement.goldYield = elementData.goldYield;
             naturalElement.diamondYield = elementData.diamondYield;
+            naturalElement.wheatYield = elementData.wheatYield;
 
             naturalElement.treeSprite = elementData.treeSprite;
             naturalElement.rockSprite = elementData.rockSprite;

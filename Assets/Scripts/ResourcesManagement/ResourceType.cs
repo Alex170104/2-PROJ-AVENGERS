@@ -9,12 +9,15 @@ namespace ResourcesManagement
         Iron,
         Gold,
         Diamond,
-        Food,
+        Wheat,
+        Milk,
+        Baccon,
+        Egg,
         ToolWood,
         ToolStone,
         ToolIron,
         ToolGold,
         ToolDiamond,
-        ToolAvengers,
+        ToolAdamantium,
     }
 }
