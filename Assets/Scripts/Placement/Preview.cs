@@ -13,6 +13,7 @@ public class Preview : MonoBehaviour
     private Tilemap falaise;
     private infoTiles infoTiles;
     private Advancement advancement;
+    private buildingPlacement buildingPlacement;
 
     private void Awake()
     {
@@ -20,6 +21,8 @@ public class Preview : MonoBehaviour
         ground = GameObject.Find("Ground").GetComponent<Tilemap>();
         falaise = GameObject.Find("Falaise").GetComponent<Tilemap>();
         infoTiles = GameObject.Find("infoTiles").GetComponent<infoTiles>();
+        advancement = GameObject.Find("Advancement").GetComponent<Advancement>();
+        buildingPlacement = GameObject.Find("MapManager").GetComponent<buildingPlacement>();
         if (surface == null)
         {
             Debug.LogError("Surface not found in the scene.");
@@ -43,6 +46,10 @@ public class Preview : MonoBehaviour
         if (infoTiles == null)
         {
             Debug.LogError("InfoTiles not found in the scene.");
+        }
+        if (advancement == null)
+        {
+            Debug.LogError("Advancement not found in the scene.");
         }
     }
     
@@ -117,7 +124,13 @@ public class Preview : MonoBehaviour
         {
             Debug.LogError("BuildingData and NaturalElementData are null.");
         }
-        // preview sur une ile innaccessible
+        if (!advancement.isFirstBridgeBuildCompleted() && buildingPlacement.GetNumberIsland(gridPosition) == 2 ||
+            !advancement.isSecondBridgeBuildCompleted() && buildingPlacement.GetNumberIsland(gridPosition) == 3)
+        {
+            Color color = new Color(1f, 0f, 0f, 0.5f);
+            spriteRenderer.color = color;
+        }
+    
     }
 
     public void ShowPreview()
