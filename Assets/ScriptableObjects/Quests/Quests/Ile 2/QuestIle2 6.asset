@@ -14,9 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   questName: 'Famine ! '
   description: 'Construire 2 moulins '
-  age: 2
-  objectives: []
+  objectives:
+  - {fileID: 11400000, guid: 9d5f536b1fdf4724a89aaab51c3ae908, type: 2}
   prerequisites: []
-  requiredLevel: 0
   rewards: []
-  questRewardType: 0

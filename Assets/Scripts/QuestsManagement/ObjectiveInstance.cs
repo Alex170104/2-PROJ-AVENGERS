@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using ResourcesManagement;
 using Scripts;
 using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
@@ -8,9 +9,12 @@ public class ObjectiveInstance : MonoBehaviour
 {
     [Header("Objective Settings")]
     public ObjectiveType objectiveType;
+    public BuildingType buildingType;
+    public ResourceType ressource;
     public bool isCompleted;
     public int progress;
     public int target;
+    public int lvlToGo;
 
     private RessourceManager ressourceManager;
     private Dictionary<ObjectiveType, Func<bool>> validationMethods;
@@ -22,24 +26,9 @@ public class ObjectiveInstance : MonoBehaviour
 
         validationMethods = new Dictionary<ObjectiveType, Func<bool>>
         {
-            { ObjectiveType.buildingMP, CheckBuildingMarketPlace },
-            { ObjectiveType.buildingWoodCutters, CheckWoodCutter },
-            { ObjectiveType.buildingInventorys, CheckBuildingInventorys },
-            { ObjectiveType.buildingHouses, CheckBuildingHouses },
-            { ObjectiveType.buildingStoneQuarry, CheckBuildingStoneQuarry },
-            { ObjectiveType.buildingBerryFarms, CheckBuildingBerryFarms },
-            { ObjectiveType.buildingFisheries, CheckBuildingFisheries },
-            { ObjectiveType.buildingForge, CheckBuildingForge },
-            { ObjectiveType.buildingWell, CheckBuildingWell },
-            { ObjectiveType.buildingMineralQuarry, CheckBuildingMineralQuarry },
-            { ObjectiveType.getRessourceIron, CheckGetRessourceIron },
-            { ObjectiveType.levelUpWC, CheckLevelUpWC },
-            {ObjectiveType.getRessourceWood, CheckGetRessourceWood },
-            {ObjectiveType.getRessourceStone, CheckGetRessourceStone },
-            {ObjectiveType.getRessourceBerry, CheckGetRessourceBerry },
-            {ObjectiveType.getRessourceWater, CheckGetRessourceWater },
-            {ObjectiveType.buildRoad, CheckRoad },
-            
+            { ObjectiveType.Build, CheckBuild },
+            { ObjectiveType.LevelUp, CheckLevelUp },
+            { ObjectiveType.GetRessource, CheckGetRessource }
         };
     }
 
@@ -67,102 +56,74 @@ public class ObjectiveInstance : MonoBehaviour
         return isCompleted;
     }
 
-    private bool CheckWoodCutter()
+        private bool CheckBuild()
     {
-        progress = ressourceManager.woodCuttersList.Length;
-        return (isCompleted = progress >= target);
-    }
-
-    private bool CheckBuildingStoneQuarry()
-    {
-        progress = ressourceManager.stoneQuarriesList.Length;
-        return (isCompleted = progress >= target);
-    }
-
-    private bool CheckBuildingFisheries()
-    {
-        progress = ressourceManager.fisheriesList.Length;
-        return (isCompleted = progress >= target);
-    }
-
-    private bool CheckBuildingForge()
-    {
-        progress = ressourceManager.forgesList.Length;
-        return (isCompleted = progress >= target);
-    }
-
-    private bool CheckBuildingWell()
-    {
-        progress = ressourceManager.wellList.Length;
-        return (isCompleted = progress >= target);
-    }
-
-    private bool CheckBuildingMarketPlace()
-    {
-        progress = ressourceManager.marketPlace.Length;
-        return (isCompleted = progress >= target);
-    }
-
-    private bool CheckBuildingInventorys()
-    {
-        progress = ressourceManager.inventoriesList.Length;
-        return (isCompleted = progress >= target);
-    }
-
-    private bool CheckBuildingHouses()
-    {
-        progress = ressourceManager.housesList.Length;
-        return (isCompleted = progress >= target);
-    }
-
-    private bool CheckBuildingBerryFarms()
-    {
-        progress = ressourceManager.berryFarmsList.Length;
-        return (isCompleted = progress >= target);
-    }
-
-    private bool CheckBuildingMineralQuarry()
-    {
-        progress = ressourceManager.MineralQuarry.Length;
-        return (isCompleted = progress >= target);
-    }
-
-    private bool CheckGetRessourceIron()
-    {
-        //progress = ressourceManager.GetResourceCount(ressourceType.Iron);
-        return (isCompleted = progress >= target);
-    }
-
-    private bool CheckLevelUpWC()
-    {
-        //progress = ressourceManager.GetLevelUpCount(BuildingType.WoodCutter);
+        switch (buildingType)
+        {
+            case BuildingType.MarketPlace:
+                progress = ressourceManager.marketPlace.Length;
+                break;
+            case BuildingType.WoodCutter:
+                progress = ressourceManager.woodCuttersList.Length;
+                break;
+            case BuildingType.StoneQuarry:
+                progress = ressourceManager.stoneQuarriesList.Length;
+                break;
+            case BuildingType.Inventory:
+                progress = ressourceManager.inventoriesList.Length;
+                break;
+            case BuildingType.House:
+                progress = ressourceManager.housesList.Length;
+                break;
+            case BuildingType.FarmBerry:
+                progress = ressourceManager.berryFarmsList.Length;
+                break;
+            case BuildingType.Forgery:
+                progress = ressourceManager.forgesList.Length;
+                break;
+            case BuildingType.MineralQuerry:
+                progress = ressourceManager.MineralQuarry.Length;
+                break;
+            case BuildingType.WindMill:
+                progress = ressourceManager.windMillsList.Length;
+                break;
+            case BuildingType.HenHouse:
+                progress = ressourceManager.henHousesList.Length;
+                break;
+            case BuildingType.CowPen:
+                progress = ressourceManager.cowPensList.Length;
+                break;
+            case BuildingType.PigPen:
+                progress = ressourceManager.pigPensList.Length;
+                break;
+            case BuildingType.Ladder:
+                progress = ressourceManager.laddersList.Length;
+                break;
+            case BuildingType.Well:
+                progress = ressourceManager.wellList.Length;
+                break;
+            case BuildingType.Path:
+                progress = ressourceManager.pathsList.Length;
+                break;
+            default:
+                progress = 0;
+                break;
+        }
         return (isCompleted = progress >= target);
     }
     
-    private bool CheckGetRessourceWood()
+
+    private bool CheckLevelUp()
     {
-        progress = ressourceManager.GetResourceCount(ressourceType.Wood);
-        return (isCompleted = progress >= target);
+        isCompleted = ressourceManager.HasEnoughLevelUpBuildings(buildingType,lvlToGo, target);
+        return isCompleted;
     }
-    private bool CheckGetRessourceStone()
+    
+    private bool CheckGetRessource()
     {
-        progress = ressourceManager.GetResourceCount(ressourceType.Stone);
-        return (isCompleted = progress >= target);
-    }
-    private bool CheckGetRessourceBerry()
-    {
-        progress = ressourceManager.GetResourceCount(ressourceType.Berry);
-        return (isCompleted = progress >= target);
-    }
-    private bool CheckGetRessourceWater()
-    {
-        progress = ressourceManager.GetResourceCount(ressourceType.Water);
+        progress = ressourceManager.GetResourceCount(ressource);
         return (isCompleted = progress >= target);
     }
 
-    private bool CheckRoad()
-    {
-        progress = ressourceManager.pathsList.Length;
-        return (isCompleted = progress >= target);
-    }
+ 
 }

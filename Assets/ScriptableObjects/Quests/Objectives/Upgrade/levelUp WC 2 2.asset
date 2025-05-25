@@ -9,14 +9,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 32bd0c924528d6f489965177a345ea83, type: 3}
-  m_Name: QuestIle2 5
+  m_Script: {fileID: 11500000, guid: e9c77892e7f0a5941a042bffa019c26c, type: 3}
+  m_Name: levelUp WC 2 2
   m_EditorClassIdentifier: 
-  questName: 'Hop hop au travail ! '
-  description: 'Construire une mine de fer '
-  age: 2
-  objectives: []
-  prerequisites: []
-  requiredLevel: 0
-  rewards: []
-  questRewardType: 0
+  objectiveType: 1
+  buildingType: 0
+  ressourceType: 0
+  target: 2
+  lvlToGo: 2

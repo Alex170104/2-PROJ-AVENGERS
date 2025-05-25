@@ -159,27 +159,15 @@ namespace Scripts
             {
                 happiness = 90;
             }
-            else if (hunger > 70 && thirst > 70)
-            {
-                happiness = 80;
-            }
-            else if (hunger > 60 && thirst > 60)
-            {
-                happiness = 70;
-            }
-            else if (hunger > 50 && thirst > 50)
-            {
-                happiness = 60;
-            }
             else if (hunger > 40 && thirst > 40)
             {
                 happiness = 50;
             }
-            else if (hunger < 20 || thirst < 20)
+            else if (hunger > 10 || thirst > 10)
             {
                 happiness = 10;
             }
-            else if (hunger < 10 || thirst < 10)
+            else if (hunger > 0 || thirst < 0)
             {
                 happiness = 0;
             }
@@ -218,7 +206,7 @@ namespace Scripts
         {
             while (true)
             {
-                yield return new WaitForSeconds(5f); // toutes les secondes
+                yield return new WaitForSeconds(1f); // toutes les secondes
                 if (hunger > 0 && thirst > 0)
                 {
                     hunger -= 1;
