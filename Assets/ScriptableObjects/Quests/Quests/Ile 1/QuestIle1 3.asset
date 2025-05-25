@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32bd0c924528d6f489965177a345ea83, type: 3}
   m_Name: QuestIle1 3
   m_EditorClassIdentifier: 
-  questName: Du bois !
-  description: Construire 2 wood cutter et planter 10 arbres
+  questName: 'Du bois ! '
+  description: '- Construire 2 woodcutter\n - planter 10 arbres'
+  age: 0
   objectives:
   - {fileID: 11400000, guid: 40f0d3a6939bbd24580817420824cb5d, type: 2}
   prerequisites:
-  - {fileID: 11400000, guid: da76f1244ef2a0143a3e888863b06ac1, type: 2}
+  - {fileID: 11400000, guid: 10aab83c21844114db3ef499aee097d2, type: 2}
   rewards: []

@@ -1,6 +1,8 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 using ResourcesManagement;
 
 public class QuestManager : MonoBehaviour
@@ -30,6 +32,8 @@ public class QuestManager : MonoBehaviour
     }
     [Header("Links Quests - Buttons")]
     public List<QuestButtonLink> questButtonLinks;
+    
+    
 
     private void Start()    
     {
@@ -192,6 +196,7 @@ public class QuestManager : MonoBehaviour
                             btn.SetActive(true);
                     }
                 }
+                
             }
         }
     }

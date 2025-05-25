@@ -20,13 +20,13 @@ public class LadderPlacer
     {
         if (sprites.Length == 4)
         {
-            for (int i = 0; i < 2; i++)
-            {
-                grotte.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * i, sprites[0]);
-                surface.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * i, sprites[1]);
-                grotte.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * i, sprites[2]);
-                walkable.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * i, sprites[3]);
-            }
+            surface.SetTile(gridPosition + Vector3Int.up * 2, sprites[0]);
+            surface.SetTile(gridPosition + Vector3Int.up * 1, sprites[1]);
+            grotte.SetTile(gridPosition + Vector3Int.up * 0, sprites[2]);
+            walkable.SetTile(gridPosition + Vector3Int.up * 1, sprites[3]);
+            walkable.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.left, sprites[3]);
+            walkable.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right, sprites[3]);
+            
             navMesh = Object.FindFirstObjectByType<NavMeshSurface>();
             navMesh.BuildNavMesh();
         }

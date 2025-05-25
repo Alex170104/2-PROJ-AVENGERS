@@ -65,7 +65,6 @@ namespace Scripts
 
         private void Start()
         {
-            
             StartCoroutine(DecreaseHungerOverTime());
             foreach (ResourceType resource in Enum.GetValues(typeof(ResourceType)))
             {
@@ -202,6 +201,8 @@ namespace Scripts
                 agent.speed = newSpeed;
             }
         }
+        
+        
         private System.Collections.IEnumerator DecreaseHungerOverTime()
         {
             while (true)
@@ -214,8 +215,6 @@ namespace Scripts
                 }
             }
         }
-        
-        
 
         
         

@@ -24,6 +24,7 @@ public class RessourceManager : MonoBehaviour
     public GameObject[] laddersList;
     public GameObject[] wellList;
     public GameObject[] pathsList;
+    public GameObject[] wheatFarmsList;
     
     public void Update()
     {
@@ -101,7 +102,10 @@ public class RessourceManager : MonoBehaviour
             windMillsList,
             henHousesList,
             cowPensList,
-            pigPensList
+            pigPensList,
+            laddersList,
+            pathsList,
+            wheatFarmsList
         };
 
         foreach (var buildingArray in allBuildingLists)
