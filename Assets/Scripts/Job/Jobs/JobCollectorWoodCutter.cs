@@ -3,24 +3,24 @@ using ResourcesManagement;
 using Scripts;
 using Scripts.Natural_Element;
 
-// public class JobCollectorWoodCutter : BaseJobCollectorBehaviour
-// {
-//     protected override NaturalElementType TargetResourceType => NaturalElementType.Tree;
-//     protected override ResourceType HarvestedResourceType => ResourceType.Wood;
-//
-//     protected override int GetResourceYield(NaturalElementInstance instance)
-//     {
-//         return instance.naturalElement.woodYield;
-//     }
-// }
-
-public class JobCollectorWoodCutter : BaseJobGeneratorBehaviour
+public class JobCollectorWoodCutter : BaseJobCollectorBehaviour
 {
-    protected override ResourceType GeneratedResourceType => ResourceType.Wood;
-    protected override float GenerationInterval => 1f;
-    protected override int GenerationAmount => 1;
-    protected override Dictionary<ResourceType, int> InputCosts => new()
+    protected override NaturalElementType TargetResourceType => NaturalElementType.Tree;
+    protected override ResourceType HarvestedResourceType => ResourceType.Wood;
+
+    protected override int GetResourceYield(NaturalElementInstance instance)
     {
-        { ResourceType.Wood, 2 }
-    };
+        return instance.naturalElement.woodYield;
+    }
 }
+
+// public class JobCollectorWoodCutter : BaseJobGeneratorBehaviour
+// {
+//     protected override ResourceType GeneratedResourceType => ResourceType.Wood;
+//     protected override float GenerationInterval => 1f;
+//     protected override int GenerationAmount => 1;
+//     protected override Dictionary<ResourceType, int> InputCosts => new()
+//     {
+//         { ResourceType.Wood, 2 }
+//     };
+// }

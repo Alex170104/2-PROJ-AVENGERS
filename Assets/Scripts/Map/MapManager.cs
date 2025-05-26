@@ -99,10 +99,10 @@ public class MapManager : MonoBehaviour
     
     private void Update()
     {
-        foreach (var building in buildingManager.buildings)
-        {
-            buildingManager.LvlUpCheck(building);
-        }
+        // foreach (var building in buildingManager.buildings)
+        // {
+        //     buildingManager.LvlUpCheck(building);
+        // }
         
         if (Input.GetKeyDown(KeyCode.Mouse1) || buildingChoose == "souris")
         {
@@ -135,6 +135,8 @@ public class MapManager : MonoBehaviour
             selectedNaturalElementData = null;
             // Debug.Log("🔨 Mode placement: WoodCutter");
         }
+        
+        
 
         if (Input.GetKeyDown(KeyCode.Alpha2) || buildingChoose == "stonequarry")
         {
@@ -144,6 +146,13 @@ public class MapManager : MonoBehaviour
             preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
             selectedNaturalElementData = null;
             // Debug.Log("🪨 Mode placement: StoneQuarry");
+        }
+        
+        if (Input.GetKeyDown(KeyCode.Alpha2) || buildingChoose == "wrought")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = forgeryData;
+            editMod = true;
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha3) || buildingChoose == "inventory")

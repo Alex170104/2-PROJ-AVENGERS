@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,16 +11,16 @@ namespace Job.JobManager
 {
     public abstract class BaseJobForgeBehaviour : MonoBehaviour, IJobBehaviour
     {
-        protected abstract ResourceType GeneratedResourceType { get; }
-        protected abstract float GenerationInterval { get; } // ex: 1f pour 1 ressource/sec
-        protected abstract int GenerationAmount { get; } // ex: 1
-        protected virtual Dictionary<ResourceType, int> InputCosts => new();
+        protected abstract float GenerationInterval { get; }
+        protected abstract int GenerationAmount { get; }
 
         protected BuildingManager buildingManager;
         private ToolManager toolManager;
         private List<WorkerInstance> activeWorkers = new();
         private bool productionStarted = false;
         private BuildingInstance marketplace;
+        private ResourceType ResourceType;
+        private Dictionary<ResourceType, int> InputCosts = new();
 
         public virtual void Start()
         {
@@ -27,6 +28,9 @@ namespace Job.JobManager
             toolManager = FindObjectOfType<ToolManager>();
             marketplace = buildingManager.buildings
                 .FirstOrDefault(b => b.building.type == BuildingType.MarketPlace);
+            InputCosts = Enum.GetValues(typeof(ResourceType))
+                .Cast<ResourceType>()
+                .ToDictionary(resourceType => resourceType, resourceType => 0);
         }
 
         public void HandleJob(WorkerInstance worker)
@@ -34,28 +38,23 @@ namespace Job.JobManager
             if (worker == null || activeWorkers.Contains(worker)) return;
 
             activeWorkers.Add(worker);
+            ResourceType = toolManager.GetToolTypeForBuilding(worker.assignedBuilding);
+            InputCosts = toolManager.GetInputCostsForBuilding(worker.assignedBuilding);
             
-            var resourceType = GeneratedResourceType;
-            Dictionary<ResourceType, int> inputCosts = new();
-
-            if (worker.assignedBuilding.building.type == BuildingType.Forgery)
-            {
-                resourceType = toolManager.GetToolTypeForBuilding(worker.assignedBuilding);
-                inputCosts = toolManager.GetInputCostsForBuilding(worker.assignedBuilding, resourceType);
-            }
+            Debug.Log($"InputCosts: {string.Join(", ", InputCosts.Select(kv => $"{kv.Key}={kv.Value}"))}");
 
             // Démarrer la production passive si ce n'est pas encore fait
             if (!productionStarted)
             {
                 productionStarted = true;
-                StartCoroutine(ProductionLoop(worker, resourceType));
+                StartCoroutine(ProductionLoop(worker));
             }
 
             // Lancer la coroutine de surveillance/dépôt
-            StartCoroutine(WorkerMonitor(worker, resourceType));
+            StartCoroutine(WorkerMonitor(worker));
         }
 
-        private IEnumerator ProductionLoop(WorkerInstance worker, ResourceType resourceType)
+        private IEnumerator ProductionLoop(WorkerInstance worker)
         {
             while (true)
             {
@@ -75,7 +74,8 @@ namespace Job.JobManager
                 // Si pas de ressources en entrée, produire librement (ex : eau)
                 if (InputCosts.Count == 0)
                 {
-                    worker.assignedBuilding.InventoryStorage[resourceType] += GenerationAmount;
+                    Debug.Log("Pas de ressources d'entrée, production libre !");
+                    worker.assignedBuilding.InventoryStorage[ResourceType] += GenerationAmount;
                     continue;
                 }
 
@@ -83,6 +83,8 @@ namespace Job.JobManager
                 bool hasAll = InputCosts.All(entry =>
                     marketplace.InventoryStorage.TryGetValue(entry.Key, out var amount) && amount >= entry.Value);
 
+                Debug.Log("HAS ALL" + hasAll);
+                
                 if (!hasAll)
                 {
                     Debug.Log("Pas assez de ressources dans le marketplace pour produire !");
@@ -92,16 +94,19 @@ namespace Job.JobManager
                 // Déduire les ressources d’entrée
                 foreach (var entry in InputCosts)
                 {
+                    Debug.Log($"Ressources restantes AVANT dans le marketplace: {entry.Key} = {marketplace.InventoryStorage[entry.Key]}");
                     marketplace.InventoryStorage[entry.Key] -= entry.Value;
+                    Debug.Log($"Ressources restantes APRES dans le marketplace: {entry.Key} = {marketplace.InventoryStorage[entry.Key]}");
                 }
 
                 // Produire
-                worker.assignedBuilding.InventoryStorage[resourceType] += GenerationAmount;
+                worker.assignedBuilding.InventoryStorage[ResourceType] += GenerationAmount;
+                Debug.Log($"Production de {GenerationAmount} de {ResourceType} dans le bâtiment {worker.assignedBuilding.name}");
             }
         }
 
 
-        private IEnumerator WorkerMonitor(WorkerInstance worker, ResourceType resourceType)
+        private IEnumerator WorkerMonitor(WorkerInstance worker)
         {
             // Le worker doit d'abord aller au bâtiment pour activer la prod (déjà fait via HandleJob)
             if (!worker.isArrived)
@@ -110,7 +115,7 @@ namespace Job.JobManager
                 worker.OnArrivalAction = (w) =>
                 {
                     w.OnArrivalAction = null;
-                    StartCoroutine(WorkerMonitor(w, resourceType));
+                    StartCoroutine(WorkerMonitor(w));
                 };
                 yield break;
             }
@@ -118,11 +123,11 @@ namespace Job.JobManager
             while (true)
             {
                 // Attendre qu’il y ait des ressources à déposer
-                yield return new WaitUntil(() => worker.assignedBuilding.InventoryStorage[resourceType] > 0);
+                yield return new WaitUntil(() => worker.assignedBuilding.InventoryStorage[ResourceType] > 0);
 
-                int toTransfer = worker.assignedBuilding.InventoryStorage[resourceType];
-                worker.assignedBuilding.InventoryStorage[resourceType] = 0;
-                worker.resourceStorage[resourceType] += toTransfer;
+                int toTransfer = worker.assignedBuilding.InventoryStorage[ResourceType];
+                worker.assignedBuilding.InventoryStorage[ResourceType] = 0;
+                worker.resourceStorage[ResourceType] += toTransfer;
 
                 // 🔁 Attendre dynamiquement qu’un inventaire existe
                 BuildingInstance inventory = null;
@@ -142,8 +147,8 @@ namespace Job.JobManager
                 worker.OnArrivalAction = (w) =>
                 {
                     w.OnArrivalAction = null;
-                    inventory.InventoryStorage[resourceType] += w.resourceStorage[resourceType];
-                    w.resourceStorage[resourceType] = 0;
+                    inventory.InventoryStorage[ResourceType] += w.resourceStorage[ResourceType];
+                    w.resourceStorage[ResourceType] = 0;
 
                     // Revenir au bâtiment
                     w.target = transform;
@@ -151,7 +156,7 @@ namespace Job.JobManager
                     w.OnArrivalAction = (w2) =>
                     {
                         w2.OnArrivalAction = null;
-                        StartCoroutine(WorkerMonitor(w2, resourceType)); // Restart propre
+                        StartCoroutine(WorkerMonitor(w2)); // Restart propre
                     };
                 };
 

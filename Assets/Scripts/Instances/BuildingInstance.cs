@@ -139,9 +139,9 @@ namespace Scripts
             workerMineralQuarry = buildingData.workerMineralQuarryRequired;
             workerFishingHut = buildingData.workerFishingHutRequired;
             workerWheatFarm = buildingData.workerWheatFarmRequired;
-            workerForging = buildingData.workerForgingRequired;
+            workerForgeRequired = buildingData.workerForgingRequired;
             workerWell = buildingData.workerWellRequired;
-
+            
             currentPopulation = 0;
             maxPopulation = buildingData.maxPopulation;
             

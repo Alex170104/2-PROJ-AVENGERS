@@ -73,10 +73,12 @@ public class BuildingManager : MonoBehaviour
             var surface = GameObject.Find("Surface")?.GetComponent<UnityEngine.Tilemaps.Tilemap>();
             var surfaceTop = GameObject.Find("SurfaceTop")?.GetComponent<UnityEngine.Tilemaps.Tilemap>();
             var surfaceBelow = GameObject.Find("SurfaceBelow")?.GetComponent<UnityEngine.Tilemaps.Tilemap>();
-
+            var surfaceTop2 = GameObject.Find("SurfaceTop2")?.GetComponent<UnityEngine.Tilemaps.Tilemap>();
+            
             if (surface != null) surface.SetTile(pos, null);
             if (surfaceTop != null) surfaceTop.SetTile(pos, null);
             if (surfaceBelow != null) surfaceBelow.SetTile(pos, null);
+            if (surfaceTop2 != null) surfaceTop2.SetTile(pos, null);
         }
     }
     

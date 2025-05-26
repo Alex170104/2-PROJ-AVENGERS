@@ -130,7 +130,7 @@ namespace Scripts
             if (target != null)
             {
                 agent.SetDestination(target.position);
-        
+            
                 // Vérifie si le worker est arrivé
                 if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
                 {

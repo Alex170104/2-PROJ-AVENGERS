@@ -90,8 +90,6 @@ public class RessourceManager : MonoBehaviour
                 return buildingInstance.InventoryStorage.ContainsKey(ResourceType.Berry) ? buildingInstance.InventoryStorage[ResourceType.Berry] : 0;
             case ressourceType.Iron:
                 return buildingInstance.InventoryStorage.ContainsKey(ResourceType.Iron) ? buildingInstance.InventoryStorage[ResourceType.Iron] : 0;
-            case ressourceType.Food:
-                return buildingInstance.InventoryStorage.ContainsKey(ResourceType.Food) ? buildingInstance.InventoryStorage[ResourceType.Food] : 0;
             default:
                 return 0;
         }
