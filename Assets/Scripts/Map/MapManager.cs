@@ -104,7 +104,7 @@ public class MapManager : MonoBehaviour
             buildingManager.LvlUpCheck(building);
         }
         
-        if (Input.GetKeyDown(KeyCode.Escape) || buildingChoose == "souris")
+        if (Input.GetKeyDown(KeyCode.Mouse1) || buildingChoose == "souris")
         {
             buildingChoose="souris";
             editMod = false;

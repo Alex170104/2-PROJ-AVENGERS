@@ -21,7 +21,8 @@ public class InfoBuilding : MonoBehaviour
     public TextMeshProUGUI levelBuilding;
     public TextMeshProUGUI descriptionBuilding;
     public TextMeshProUGUI specialInfoBuilding;
-
+	
+    public GameObject popUpDestroyBuilding;
     public void ButtonDestroyBuilding()
     {
         BuildingManager manager = FindObjectOfType<BuildingManager>();
@@ -36,6 +37,15 @@ public class InfoBuilding : MonoBehaviour
             Debug.LogError("BuildingManager introuvable dans la scène.");
         }
     }
+    public void openPopUpDestroyBuilding()
+	{
+		popUpDestroyBuilding.SetActive(true);
+	}
+
+	public void closePopUpDestroyBuilding()
+	{
+		popUpDestroyBuilding.SetActive(false);
+	}
     
     public void ButtonLevelUpBuilding()
     {
@@ -57,6 +67,7 @@ public class InfoBuilding : MonoBehaviour
     public void Start()
     {
 	    infoBuildingPrefab.SetActive(isPanelOpen);
+	    closePopUpDestroyBuilding();
     }
 
     private void Update()
@@ -88,6 +99,10 @@ public class InfoBuilding : MonoBehaviour
 	{
 		isPanelOpen = open;
 		infoBuildingPrefab.SetActive(isPanelOpen);
+		if (!isPanelOpen)
+		{
+			closePopUpDestroyBuilding();
+		}
 	}
     public void InfoBuildingHUC()
     {
