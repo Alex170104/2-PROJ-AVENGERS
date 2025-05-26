@@ -18,8 +18,6 @@ namespace Worker
         private JobCollectorWoodCutter jobCollectorWoodCutter;
         // private JobStoneQuarry jobStoneQuarry;
         
-        private JobHouse jobHouse;
-        
         
         // private HashSet<WorkerInstance> startedRoutines = new HashSet<WorkerInstance>();
 
@@ -49,11 +47,6 @@ namespace Worker
             // {
             //     jobStoneQuarry = FindObjectOfType<JobStoneQuarry>();
             // }
-            
-            if (jobHouse == null)
-            {
-                jobHouse = FindObjectOfType<JobHouse>();
-            }
             
             // InvokeRepeating(nameof(AssignTemporaryTasksLoop), 0f, 5f);
         }
@@ -159,15 +152,15 @@ namespace Worker
         //     }
         // }
         
-        private void AssignTemporaryTasksLoop()
-        {
-            foreach (var worker in workerManager.workers)
-            {
-                if (worker.job == null && worker.state == WorkerState.Idle && worker.assignedHouse != null)
-                {
-                    jobHouse.StartWorkerRoutine(worker);
-                }
-            }
-        }
+        // private void AssignTemporaryTasksLoop()
+        // {
+        //     foreach (var worker in workerManager.workers)
+        //     {
+        //         if (worker.job == null && worker.state == WorkerState.Idle && worker.assignedHouse != null)
+        //         {
+        //             jobHouse.StartWorkerRoutine(worker);
+        //         }
+        //     }
+        // }
     }
 }

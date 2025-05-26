@@ -9,9 +9,10 @@ public static class JobRegistry
         { BuildingType.WoodCutter, typeof(JobCollectorWoodCutter) },
         { BuildingType.StoneQuarry, typeof(JobCollectorStoneQuarry) },
         { BuildingType.FarmBerry, typeof(JobCollectorBerryFarm) },
-        { BuildingType.House, typeof(JobHouse) },
-        { BuildingType.MarketPlace, typeof(JobMarketPlace) },
-        { BuildingType.Forgery, typeof(JobGeneratorForge) }
+        { BuildingType.MarketPlace, typeof(MarketImporterBehaviour) },
+        { BuildingType.Forgery, typeof(JobGeneratorForge) },
+        // { BuildingType.FishingHut, typeof(JobCollectorFishingHut) },
+        
         // Ajoute ici d’autres mappings
     };
 }

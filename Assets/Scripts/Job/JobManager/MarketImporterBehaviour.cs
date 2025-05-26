@@ -9,6 +9,9 @@ using Scripts.PRODUCTION_Buildings;
 public class MarketImporterBehaviour : BaseJobMarketBehaviour
 {
     private BuildingInstance market;
+    private HashSet<BuildingInstance> targetedInventories = new HashSet<BuildingInstance>();
+    private int priorityWorkersCount = 0;
+    private const int MaxPriorityWorkers = 2;
 
     public override void Start()
     {
@@ -19,12 +22,82 @@ public class MarketImporterBehaviour : BaseJobMarketBehaviour
     protected override IEnumerator JobCycle(WorkerInstance worker)
     {
         workerStates[worker] = true;
+        
+        var toolTypesByLevel = new Dictionary<int, ResourceType[]>
+        {
+            { 1, new[] { ResourceType.ToolWood } },
+            { 2, new[] { ResourceType.ToolStone } },
+            { 3, new[] { ResourceType.ToolIron } },
+            { 4, new[] { ResourceType.ToolGold } },
+            { 5, new[] { ResourceType.ToolDiamond } },
+            { 6, new[] { ResourceType.ToolAdamantium } }
+        };
+        
+        if (priorityWorkersCount < MaxPriorityWorkers)
+        {
+            var productionBuildings = buildingManager.buildings
+                .Where(b => b != market &&
+                            b.building.type != BuildingType.House &&
+                            b.building.type != BuildingType.MarketPlace &&
+                            b.building.type != BuildingType.Inventory &&
+                            b.building.type != BuildingType.Forgery &&
+                            b.InventoryStorage
+                                .Where(kvp => toolTypesByLevel.ContainsKey(b.level) && toolTypesByLevel[b.level].Contains(kvp.Key))
+                                .Sum(kvp => kvp.Value) < b.assignedWorkers.Count)
+                .OrderBy(b => Vector3.Distance(worker.transform.position, b.transform.position))
+                .ToList();
+
+            foreach (var targetBuilding in productionBuildings)
+            {
+                int buildingLevel = targetBuilding.level;
+                if (toolTypesByLevel.TryGetValue(buildingLevel, out var validToolTypes))
+                {
+                    var toolsInStock = market.InventoryStorage
+                        .Where(kvp => validToolTypes.Contains(kvp.Key) && kvp.Value > 0)
+                        .ToList();
+
+                    if (toolsInStock.Count > 0)
+                    {
+                        var selectedTool = toolsInStock.First();
+
+                        // Prend l'outil correspondant
+                        market.InventoryStorage[selectedTool.Key]--;
+                        worker.resourceStorage[selectedTool.Key] = 1;
+
+                        // Va vers le bâtiment
+                        worker.target = targetBuilding.transform;
+                        worker.isArrived = false;
+
+                        priorityWorkersCount++; // Incrémente le compteur
+
+                        worker.OnArrivalAction = (w) =>
+                        {
+                            w.OnArrivalAction = null;
+
+                            // Dépose l'outil
+                            targetBuilding.InventoryStorage[selectedTool.Key] += w.resourceStorage[selectedTool.Key];
+                            w.resourceStorage[selectedTool.Key] = 0;
+
+                            workerStates[w] = false;
+                            priorityWorkersCount--; // Décrémente le compteur
+
+                            // Restart job cycle
+                            HandleJob(w);
+                        };
+
+                        yield return null;
+                        yield break;
+                    }
+                }
+            }
+        }
 
         // Cherche un inventaire qui a des ressources
         var inventories = buildingManager.buildings
             .Where(b => b != market &&
                         b.building.type == BuildingType.Inventory &&
-                        b.InventoryStorage.Any(r => r.Value > 0))
+                        b.InventoryStorage.Any(r => r.Value > 0) &&
+                          !targetedInventories.Contains(b))
             .OrderBy(b => Vector3.Distance(worker.transform.position, b.transform.position))
             .ToList();
 
@@ -36,6 +109,7 @@ public class MarketImporterBehaviour : BaseJobMarketBehaviour
         }
 
         var targetInventory = inventories.First();
+        targetedInventories.Add(targetInventory);
 
         // Va vers l'inventaire
         worker.target = targetInventory.transform;
@@ -54,6 +128,8 @@ public class MarketImporterBehaviour : BaseJobMarketBehaviour
                 w.resourceStorage[kvp.Key] += amount;
                 targetInventory.InventoryStorage[kvp.Key] = 0;
             }
+            
+            targetedInventories.Remove(targetInventory);
 
             // Aller vers le MarketPlace
             w.target = market.transform;
