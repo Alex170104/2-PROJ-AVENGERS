@@ -91,7 +91,7 @@ namespace Worker
         {
             foreach (var worker in workerManager.workers)
             {
-                if (worker.job != null)
+                if (worker.job != null && !worker.isDead)
                 {
                     continue;
                 }
@@ -101,7 +101,7 @@ namespace Worker
                 {
                     break;
                 }
-                if (worker.job == null)
+                if (worker.job == null && !worker.isDead)
                 {
                     worker.job = buildingInstance;
                     worker.assignedBuilding = buildingInstance;

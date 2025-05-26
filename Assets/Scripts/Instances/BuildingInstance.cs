@@ -196,5 +196,20 @@ namespace Scripts
                 InventoryStorage[resourceType] = 0;
             InventoryStorage[resourceType] += amount;
         }
+        // Dans `BuildingInstance.cs`
+        public void RemoveWorker(WorkerInstance worker)
+        {
+            var toRemove = assignedWorkers.Find(w => w == worker || w.workerName == worker.workerName);
+            if (toRemove != null)
+            {
+                assignedWorkers.Remove(toRemove);
+                Debug.Log($"Worker {worker.workerName} retiré du bâtiment {name}.");
+                Debug.Log($"Liste des workers après suppression : {string.Join(", ", assignedWorkers.ConvertAll(w => w.workerName))}");
+            }
+            else
+            {
+                Debug.LogWarning($"Le worker {worker.workerName} n'est pas trouvé dans {name}.");
+            }
+        }
     }
 }

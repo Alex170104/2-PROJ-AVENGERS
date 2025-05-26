@@ -57,6 +57,8 @@ namespace Scripts
         public bool isArrived;
         public IJobBehaviour currentJobBehaviour;
         public bool isDead;
+        public Sprite tombSprite;
+
 
         
         public Vector3 targetPosition;
@@ -102,6 +104,7 @@ namespace Scripts
             thirst = workerdata.thirst;
             happiness = workerdata.happiness;
             stayDuration = workerdata.stayDuration;
+            tombSprite = workerdata.tombSprite;
             birthDay = gameTimeManager.days;
             birthHour = gameTimeManager.hours;
             
@@ -125,27 +128,29 @@ namespace Scripts
 
         public void Update()
         {
-            
-            UpdateHapiness();   
-            UpdateSpeed();
-            Death();
-            if (target != null)
+            if (isDead == false)
             {
-                agent.SetDestination(target.position);
-        
-                // Vérifie si le worker est arrivé
-                if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
+                UpdateHapiness();
+                UpdateSpeed();
+                Death();
+                if (target != null)
                 {
-                    if (!isArrived)
+                    agent.SetDestination(target.position);
+
+                    // Vérifie si le worker est arrivé
+                    if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
                     {
-                        isArrived = true;
-                        state = WorkerState.Idle; 
-                        OnArrivalAction?.Invoke(this);
+                        if (!isArrived)
+                        {
+                            isArrived = true;
+                            state = WorkerState.Idle;
+                            OnArrivalAction?.Invoke(this);
+                        }
                     }
-                }
-                else
-                {
-                    isArrived = false;
+                    else
+                    {
+                        isArrived = false;
+                    }
                 }
             }
         }
@@ -196,16 +201,59 @@ namespace Scripts
             {
                 Debug.Log("Worker is dead");
                 isDead = true;
-                // if (assignedHouse != null)
-                // {
-                //     assignedHouse.RemoveWorker(this);
-                // }
-                // if (currentJobBehaviour != null)
-                // {
-                //     currentJobBehaviour.OnWorkerDeath(this);
-                // }
+                if (assignedHouse != null)
+                {
+                    assignedHouse.RemoveWorker(this);
+                }
+                if (assignedBuilding != null)
+                {
+                    assignedBuilding.currentPopulation -= 1;
+                    assignedBuilding.assignedWorkers.Remove(this);
+                }
+                if (currentJobBehaviour != null)
+                {
+                    currentJobBehaviour.OnWorkerDeath(this);
+                    
+                }
+                if (spriteRenderer != null && tombSprite != null)
+                {
+                    spriteRenderer.sprite = tombSprite;
+                }
+                ResetStats(); 
+                StartCoroutine(DestroyAfterDelay());
+                
+                
             }
-
+        }
+        private System.Collections.IEnumerator DestroyAfterDelay()
+        {
+            yield return new WaitForSeconds(300f); // 5 minutes
+            Destroy(gameObject);
+        }
+        
+        // Ajoute cette méthode dans WorkerInstance
+        public void ResetStats()
+        {
+            health = 0;
+            hunger = 0;
+            thirst = 0;
+            happiness = 0;
+            capacityResource = 0;
+            maxCapacityResource = 0;
+            resourceStorage.Clear();
+            isBusy = false;
+            isArrived = false;
+            assignedBuilding = null;
+            assignedHouse = null;
+            job = null;
+            stayDuration = 0f;
+            state = WorkerState.Idle;
+            currentNaturalElementTarget = null;
+            currentBuildingTarget = null;
+            currentJobBehaviour = null;
+            isTransporter = false;
+            isWorker = false;
+            target = null;
         }
         public void SetSpeed(float newSpeed)
         {
@@ -214,7 +262,6 @@ namespace Scripts
                 agent.speed = newSpeed;
             }
         }
-        
         
         private System.Collections.IEnumerator DecreaseHungerOverTime()
         {

@@ -12,9 +12,11 @@ public class QuestManager : MonoBehaviour
     public List<Quest> activeQuests;
     public List<Quest> completedQuests;
     public GameObject objectivePrefab;
+    
 
     [SerializeField]private RessourceManager ressourceManager;
     [SerializeField] private GameObject bridgeGameObject;
+    [SerializeField] private SFXManager _sfxManager;
     public Camera mainCamera; 
     public Advancement advancement;
 
@@ -161,6 +163,7 @@ public class QuestManager : MonoBehaviour
             {
                 completedQuests.Add(quest);
                 Debug.Log($"Quête '{quest.questName}' complétée !");
+                _sfxManager.PlayQuestCompletedSFX();
                 
                 quest.ApplyRewards(ressourceManager, bridgeGameObject, mainCamera, advancement);
             }

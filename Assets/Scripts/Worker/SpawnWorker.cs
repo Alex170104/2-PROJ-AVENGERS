@@ -43,7 +43,7 @@ public class SpawnWorkers : MonoBehaviour
     {
         foreach (var worker in workerManager.workers)
         {
-            if (worker.assignedHouse == null)
+            if (worker.assignedHouse == null && worker.isDead != true)
             {
                 BuildingInstance availableHouse = FindAvailableHouse();
                 if (availableHouse != null)
@@ -61,13 +61,13 @@ public class SpawnWorkers : MonoBehaviour
                         worker.assignedHouse = availableHouse;
                         availableHouse.assignedWorkers.Add(worker);
                         availableHouse.currentPopulation += 1;
-                        
+
                         worker.OnArrivalAction = (w) =>
                         {
                             //w.state = WorkerState.Idle;
                         };
                     }
-                    
+
                 }
             }
         }

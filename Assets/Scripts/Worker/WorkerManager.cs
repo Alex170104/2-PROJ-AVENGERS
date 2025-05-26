@@ -36,7 +36,7 @@ namespace Worker
 
         public WorkerInstance GetAvailableWorker()
         {
-            return workers.FirstOrDefault(worker => worker.assignedBuilding == null && worker.job == null);
+            return workers.FirstOrDefault(worker => worker.assignedBuilding == null && worker.job == null );
         }
 
         public int GetTotalWorkers()
