@@ -22,6 +22,7 @@ public class SpawnWorkers : MonoBehaviour
 
     private void Update()
     {
+        RandomMove();
         CheckAvailableHouses();
     }
     
@@ -36,6 +37,18 @@ public class SpawnWorkers : MonoBehaviour
         {
             string filePath = Path.Combine(Application.streamingAssetsPath, "WorkerNames.json");
             nameData.LoadNamesFromJson(filePath);
+        }
+    }
+
+    private void RandomMove()
+    {
+        foreach (var worker in workerManager.workers)
+        {
+            if (worker.job == null && worker.assignedBuilding == null)
+            {
+                workerManager.SetRandomTargetPosition(worker);
+                worker.state = WorkerState.Moving;
+            }
         }
     }
 
