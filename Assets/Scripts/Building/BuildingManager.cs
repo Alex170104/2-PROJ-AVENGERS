@@ -23,9 +23,11 @@ public class BuildingManager : MonoBehaviour
     private Worker.WorkerManager workerManager;
     public List<Building> allBuildings; // À remplir dans l'inspecteur ou dynamiquement
     
+    public gestionPopUpLevelUP popUpLevelUpManager; // à assigner dans l’inspecteur
     private void Start()
     {
         populationManager = GetComponent<PopulationManager>();
+        popUpLevelUpManager.ClosePopUp();
     }
     
     public void AddBuilding(BuildingInstance buildingInstance)
@@ -89,6 +91,13 @@ public class BuildingManager : MonoBehaviour
         if (CanLevelUp(buildingInstance, marketPlace))
         {
             LevelUp(buildingInstance, marketPlace);
+        }
+        else
+        {
+            // if (popUpLevelUpManager != null)
+            //     popUpLevelUpManager.OpenPopUp();
+            // else
+            //     Debug.LogWarning("Aucune instance de gestionPopUpLevelUP assignée !");
         }
     }
     
