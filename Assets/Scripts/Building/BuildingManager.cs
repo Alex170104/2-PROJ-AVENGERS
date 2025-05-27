@@ -86,7 +86,7 @@ public class BuildingManager : MonoBehaviour
     {
         buildingInstance.currentXP += amount;
     }
-    
+
     public void LvlUpCheck(BuildingInstance buildingInstance)
     {
         BuildingInstance marketPlace = buildings.FirstOrDefault(b => b.building.type == BuildingType.MarketPlace);
@@ -96,11 +96,24 @@ public class BuildingManager : MonoBehaviour
         }
         else
         {
-            // if (popUpLevelUpManager != null)
-            //     popUpLevelUpManager.OpenPopUp();
-            // else
-            //     Debug.LogWarning("Aucune instance de gestionPopUpLevelUP assignée !");
+            if (popUpLevelUpManager != null)
+            {
+                popUpLevelUpManager.OpenPopUp();
+                StartCoroutine(ClosePopUpAfterDelay());
+            }
+
+            else
+            {
+                Debug.LogWarning("Aucune instance de gestionPopUpLevelUP assignée !");
+            }
         }
+    }
+
+    private IEnumerator ClosePopUpAfterDelay()
+    {
+        yield return new WaitForSeconds(5f);
+        if (popUpLevelUpManager != null)
+            popUpLevelUpManager.ClosePopUp();
     }
     
     public bool CanLevelUp(BuildingInstance buildingInstance, BuildingInstance marketPlace)
