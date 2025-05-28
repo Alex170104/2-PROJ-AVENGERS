@@ -22,7 +22,7 @@ public class SpawnWorkers : MonoBehaviour
 
     private void Update()
     {
-        RandomMove();
+        // RandomMove();
         CheckAvailableHouses();
     }
     

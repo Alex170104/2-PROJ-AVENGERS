@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
+using Job.Jobs;
 using Scripts;
 using ResourcesManagement;
 using Scripts.PRODUCTION_Buildings;
@@ -40,6 +41,11 @@ public abstract class BaseJobGeneratorBehaviour : MonoBehaviour, IJobBehaviour
 
         // Lancer la coroutine de surveillance/dépôt
         StartCoroutine(WorkerMonitor(worker));
+    }
+    
+    protected virtual void TryExtraProduction(BuildingInstance building, BuildingInstance marketplace)
+    {
+        // Par défaut : rien
     }
 
     private IEnumerator ProductionLoop(WorkerInstance worker)
@@ -85,66 +91,155 @@ public abstract class BaseJobGeneratorBehaviour : MonoBehaviour, IJobBehaviour
 
             // Produire
             worker.assignedBuilding.InventoryStorage[GeneratedResourceType] += GenerationAmount;
+            
+            TryExtraProduction(worker.assignedBuilding, marketplace);
         }
     }
 
 
+    // private IEnumerator WorkerMonitor(WorkerInstance worker)
+    // {
+    //     // Le worker doit d'abord aller au bâtiment pour activer la prod (déjà fait via HandleJob)
+    //     if (!worker.isArrived)
+    //     {
+    //         worker.target = transform;
+    //         worker.OnArrivalAction = (w) =>
+    //         {
+    //             w.OnArrivalAction = null;
+    //             StartCoroutine(WorkerMonitor(w));
+    //         };
+    //         yield break;
+    //     }
+    //
+    //     while (true)
+    //     {
+    //         // Attendre qu’il y ait des ressources à déposer
+    //         yield return new WaitUntil(() => worker.assignedBuilding.InventoryStorage[GeneratedResourceType] > 0);
+    //
+    //         int toTransfer = worker.assignedBuilding.InventoryStorage[GeneratedResourceType];
+    //         worker.assignedBuilding.InventoryStorage[GeneratedResourceType] = 0;
+    //         worker.resourceStorage[GeneratedResourceType] += toTransfer;
+    //
+    //         // 🔁 Attendre dynamiquement qu’un inventaire existe
+    //         BuildingInstance inventory = null;
+    //         yield return new WaitUntil(() =>
+    //         {
+    //             inventory = buildingManager.buildings
+    //                 .FirstOrDefault(b => b.building.type == BuildingType.Inventory);
+    //             return inventory != null;
+    //         });
+    //
+    //         // Aller à l’inventaire
+    //         int workerIndex = activeWorkers.IndexOf(worker);
+    //         yield return new WaitForSeconds(5f * workerIndex);
+    //         worker.target = inventory.transform;
+    //         worker.isArrived = false;
+    //
+    //         worker.OnArrivalAction = (w) =>
+    //         {
+    //             w.OnArrivalAction = null;
+    //             inventory.InventoryStorage[GeneratedResourceType] += w.resourceStorage[GeneratedResourceType];
+    //             w.resourceStorage[GeneratedResourceType] = 0;
+    //
+    //             // Revenir au bâtiment
+    //             w.target = transform;
+    //             w.isArrived = false;
+    //             w.OnArrivalAction = (w2) =>
+    //             {
+    //                 w2.OnArrivalAction = null;
+    //                 StartCoroutine(WorkerMonitor(w2)); // Restart propre
+    //             };
+    //         };
+    //
+    //         yield break; // Fin de la boucle actuelle
+    //     }
+    // }
+    
     private IEnumerator WorkerMonitor(WorkerInstance worker)
+{
+    if (!worker.isArrived)
     {
-        // Le worker doit d'abord aller au bâtiment pour activer la prod (déjà fait via HandleJob)
-        if (!worker.isArrived)
+        worker.target = transform;
+        worker.OnArrivalAction = (w) =>
         {
-            worker.target = transform;
-            worker.OnArrivalAction = (w) =>
-            {
-                w.OnArrivalAction = null;
-                StartCoroutine(WorkerMonitor(w));
-            };
-            yield break;
-        }
-
-        while (true)
-        {
-            // Attendre qu’il y ait des ressources à déposer
-            yield return new WaitUntil(() => worker.assignedBuilding.InventoryStorage[GeneratedResourceType] > 0);
-
-            int toTransfer = worker.assignedBuilding.InventoryStorage[GeneratedResourceType];
-            worker.assignedBuilding.InventoryStorage[GeneratedResourceType] = 0;
-            worker.resourceStorage[GeneratedResourceType] += toTransfer;
-
-            // 🔁 Attendre dynamiquement qu’un inventaire existe
-            BuildingInstance inventory = null;
-            yield return new WaitUntil(() =>
-            {
-                inventory = buildingManager.buildings
-                    .FirstOrDefault(b => b.building.type == BuildingType.Inventory);
-                return inventory != null;
-            });
-
-            // Aller à l’inventaire
-            int workerIndex = activeWorkers.IndexOf(worker);
-            yield return new WaitForSeconds(5f * workerIndex);
-            worker.target = inventory.transform;
-            worker.isArrived = false;
-
-            worker.OnArrivalAction = (w) =>
-            {
-                w.OnArrivalAction = null;
-                inventory.InventoryStorage[GeneratedResourceType] += w.resourceStorage[GeneratedResourceType];
-                w.resourceStorage[GeneratedResourceType] = 0;
-
-                // Revenir au bâtiment
-                w.target = transform;
-                w.isArrived = false;
-                w.OnArrivalAction = (w2) =>
-                {
-                    w2.OnArrivalAction = null;
-                    StartCoroutine(WorkerMonitor(w2)); // Restart propre
-                };
-            };
-
-            yield break; // Fin de la boucle actuelle
-        }
+            w.OnArrivalAction = null;
+            StartCoroutine(WorkerMonitor(w));
+        };
+        yield break;
     }
+
+    // Liste des ressources à surveiller : produit principal + potentiels bonus
+    List<ResourceType> resourcesToCheck = new() { GeneratedResourceType };
+    
+    // Ajoute dynamiquement les ressources bonus si l’enfant de la classe les a définies
+    if (this is JobGeneratorWindMill)
+    {
+        resourcesToCheck.Add(ResourceType.BaconCake); // ou lis dynamiquement depuis un champ si tu préfères
+    }
+
+    while (true)
+    {
+        // Attente qu'au moins une des ressources soit dispo dans le bâtiment
+        yield return new WaitUntil(() =>
+            resourcesToCheck.Any(r => worker.assignedBuilding.InventoryStorage.TryGetValue(r, out int qty) && qty > 0)
+        );
+
+        // Transfert vers le stockage temporaire du worker
+        foreach (var res in resourcesToCheck)
+        {
+            if (worker.assignedBuilding.InventoryStorage.TryGetValue(res, out int amount) && amount > 0)
+            {
+                worker.assignedBuilding.InventoryStorage[res] = 0;
+
+                if (!worker.resourceStorage.ContainsKey(res))
+                    worker.resourceStorage[res] = 0;
+
+                worker.resourceStorage[res] += amount;
+            }
+        }
+
+        // Attendre qu’un inventaire existe
+        BuildingInstance inventory = null;
+        yield return new WaitUntil(() =>
+        {
+            inventory = buildingManager.buildings
+                .FirstOrDefault(b => b.building.type == BuildingType.Inventory);
+            return inventory != null;
+        });
+
+        // Aller à l’inventaire
+        int workerIndex = activeWorkers.IndexOf(worker);
+        yield return new WaitForSeconds(5f * workerIndex);
+        worker.target = inventory.transform;
+        worker.isArrived = false;
+
+        worker.OnArrivalAction = (w) =>
+        {
+            w.OnArrivalAction = null;
+
+            // Déposer toutes les ressources transportées
+            foreach (var res in resourcesToCheck)
+            {
+                if (w.resourceStorage.TryGetValue(res, out int qty) && qty > 0)
+                {
+                    inventory.InventoryStorage[res] += qty;
+                    w.resourceStorage[res] = 0;
+                }
+            }
+
+            // Retour au bâtiment
+            w.target = transform;
+            w.isArrived = false;
+            w.OnArrivalAction = (w2) =>
+            {
+                w2.OnArrivalAction = null;
+                StartCoroutine(WorkerMonitor(w2)); // Redémarre la boucle
+            };
+        };
+
+        yield break;
+    }
+}
+
 
 }

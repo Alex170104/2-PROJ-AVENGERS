@@ -430,6 +430,10 @@ public class buildingPlacement : MonoBehaviour
         buildingManager.AddBuilding(instance);
         instance.InventoryStorage[ResourceType.Wood] = 100;
         instance.InventoryStorage[ResourceType.Stone] = 100;
+        instance.InventoryStorage[ResourceType.Wheat] = 100;
+        instance.InventoryStorage[ResourceType.Egg] = 100;
+        instance.InventoryStorage[ResourceType.Baccon] = 100;
+        instance.InventoryStorage[ResourceType.Milk] = 100;
         
         AddBuildingToRessourceManager(ref _ressourceManager.marketPlace, newBuilding);
         
@@ -465,6 +469,10 @@ public class buildingPlacement : MonoBehaviour
         if (instance != null)
         {
             instance.Init(inConstructionData, gridPosition);
+            if (instance.building.type == BuildingType.WindMill)
+            {
+                instance.level = 6;
+            }
             instance.isUnderConstruction = true;
 
             if (AddResourcesToBuilding(buildingData, instance))

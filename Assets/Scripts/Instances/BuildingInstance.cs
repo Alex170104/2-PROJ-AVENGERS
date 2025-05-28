@@ -84,8 +84,8 @@ namespace Scripts
         public int maxWheatCapacity;
 
         [Header("Wind Mill")] public int workerWindMill;
-        public int flourStorage;
-        public int maxFlourStorage;
+        public int breadStorage;
+        public int maxBreadStorage;
 
         [Header("Cow Pen")] public int workerCowPen;
         public int milkStorage;

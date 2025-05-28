@@ -58,7 +58,7 @@ namespace Worker
 
         public void SetRandomTargetPosition(WorkerInstance worker)
         {
-            worker.target = transform; // Crée un nouvel objet pour la cible
+            worker.target = transform;
             worker.target.position = GetRandomPosition();
 
             worker.OnArrivalAction = (w) =>

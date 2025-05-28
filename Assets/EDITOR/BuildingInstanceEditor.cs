@@ -39,6 +39,15 @@ namespace Scripts
                         buildingInstance.InventoryStorage[ResourceType.ToolGold] = EditorGUILayout.IntField("ToolGold", buildingInstance.InventoryStorage[ResourceType.ToolGold]);
                         buildingInstance.InventoryStorage[ResourceType.ToolDiamond] = EditorGUILayout.IntField("ToolDiamond", buildingInstance.InventoryStorage[ResourceType.ToolDiamond]);
                         buildingInstance.InventoryStorage[ResourceType.ToolAdamantium] = EditorGUILayout.IntField("ToolAvengers", buildingInstance.InventoryStorage[ResourceType.ToolAdamantium]);
+                        buildingInstance.InventoryStorage[ResourceType.Wheat] = EditorGUILayout.IntField("Wheat Storage", buildingInstance.InventoryStorage[ResourceType.Wheat]);
+                        buildingInstance.InventoryStorage[ResourceType.Milk] = EditorGUILayout.IntField("Milk Storage", buildingInstance.InventoryStorage[ResourceType.Milk]);
+                        buildingInstance.InventoryStorage[ResourceType.Egg] = EditorGUILayout.IntField("Egg Storage", buildingInstance.InventoryStorage[ResourceType.Egg]);
+                        buildingInstance.InventoryStorage[ResourceType.Bread] = EditorGUILayout.IntField("Bread Storage", buildingInstance.InventoryStorage[ResourceType.Bread]);
+                        buildingInstance.InventoryStorage[ResourceType.BaconCake] = EditorGUILayout.IntField("Bacon Cake Storage", buildingInstance.InventoryStorage[ResourceType.BaconCake]);
+                        buildingInstance.InventoryStorage[ResourceType.Iron] = EditorGUILayout.IntField("Iron Storage", buildingInstance.InventoryStorage[ResourceType.Iron]);
+                        buildingInstance.InventoryStorage[ResourceType.Gold] = EditorGUILayout.IntField("Gold Storage", buildingInstance.InventoryStorage[ResourceType.Gold]);
+                        buildingInstance.InventoryStorage[ResourceType.Diamond] = EditorGUILayout.IntField("Diamond Storage", buildingInstance.InventoryStorage[ResourceType.Diamond]);
+                        
                         buildingInstance.maxInventoryStorage = EditorGUILayout.IntField("Max Inventory Storage", buildingInstance.maxInventoryStorage);
                     }
                 },
@@ -146,8 +155,9 @@ namespace Scripts
                     BuildingType.WindMill, buildingInstance =>
                     {
                         EditorGUILayout.LabelField("🌬️ Wind Mill Settings", EditorStyles.boldLabel);
-                        buildingInstance.flourStorage = EditorGUILayout.IntField("Flour Storage", buildingInstance.flourStorage);
-                        buildingInstance.maxFlourStorage = EditorGUILayout.IntField("Max Flour Storage", buildingInstance.maxFlourStorage);
+                        buildingInstance.breadStorage = EditorGUILayout.IntField("Bread Storage", buildingInstance.breadStorage);
+                        buildingInstance.InventoryStorage[ResourceType.BaconCake] = EditorGUILayout.IntField("Bacon Cake Storage", buildingInstance.InventoryStorage[ResourceType.BaconCake]);
+                        buildingInstance.maxBreadStorage = EditorGUILayout.IntField("Max Storage", buildingInstance.maxBreadStorage);
                     }
                 },
                 {
