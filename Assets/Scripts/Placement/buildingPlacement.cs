@@ -19,6 +19,7 @@ public class buildingPlacement : MonoBehaviour
     [SerializeField] private icones _icones;
     [SerializeField] private SFXManager _sfxManager;
     [SerializeField] private WorkerJob workerJob;
+    [SerializeField] private AnimalsManager animalsManager;
     private BuildBuilding buildBuilding;
     [SerializeField] private Tilemap surfaceBelow;
     [SerializeField] private Tilemap surface;
@@ -29,6 +30,7 @@ public class buildingPlacement : MonoBehaviour
     [SerializeField] private Tilemap ground;
     [SerializeField] private Tilemap falaise;
     private NaturalElementManager naturalElementManager;
+    
     
     
     private infoTiles infoTiles;

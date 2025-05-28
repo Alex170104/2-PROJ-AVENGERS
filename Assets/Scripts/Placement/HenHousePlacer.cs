@@ -21,7 +21,6 @@ public class HenHousePlacer
     {
         if (sprites != null)
         {
-            Debug.Log("test");
             // Barrier
             surface.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 0, sprites[0]);
             surface.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 1, sprites[3]);

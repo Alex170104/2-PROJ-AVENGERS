@@ -97,7 +97,6 @@ public class SpawnWorkers : MonoBehaviour
             }
         }
         
-        
         List<Vector3Int> possiblePositions = new List<Vector3Int>();
         for (int x = -rayon; x <= rayon; x++)
         {

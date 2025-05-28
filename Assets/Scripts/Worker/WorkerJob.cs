@@ -124,7 +124,6 @@ namespace Worker
             {
                 if (worker.assignedBuilding == null)
                 {
-                    Debug.LogWarning($"Le worker {worker.name} n'a pas de bâtiment assigné.");
                     continue;
                 }
         

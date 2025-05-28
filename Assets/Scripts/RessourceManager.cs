@@ -26,19 +26,98 @@ public class RessourceManager : MonoBehaviour
     public GameObject[] pathsList;
     public GameObject[] wheatFarmsList;
     
-    public void Update()
+    public AnimalsManager animalsManager;
+    private int lastCowPenCount = 0;
+    private int lastHenHouseCount = 0;
+    private int lastPigPenCount = 0;
+    
+    void Update()
     {
-        
         EventManager.TriggerResourceChanged();
+
+        summonAnimals();
         
-        if (Input.GetKeyDown(KeyCode.I))
+    }
+
+    public void summonAnimals()
+    {
+        addCowToCowPen();
+        addChickenToHenHouse();
+        addPigToPigpen();
+    }
+    
+    public void addCowToCowPen()
+    {
+        if (cowPensList != null && animalsManager != null)
         {
-            printMarketPlace();
-            
+            if (cowPensList.Length > lastCowPenCount)
+            {
+                for (int i = lastCowPenCount; i < cowPensList.Length; i++)
+                {
+                    var house = cowPensList[i];
+                    if (house != null)
+                    {
+                        Vector3 pos = house.transform.position;
+                        for (int j = 0; j < 3; j++)
+                        {
+                            Vector2 offset = UnityEngine.Random.insideUnitCircle * 2f;
+                            animalsManager.SpawnAnimalByIndexAtPosition(0, pos + (Vector3)offset); // 0 = vache
+                        }
+                    }
+                }
+                lastCowPenCount = cowPensList.Length;
+            }
         }
     }
     
-    
+    public void addChickenToHenHouse()
+    {
+        if (henHousesList != null && animalsManager != null)
+        {
+            if (henHousesList.Length > lastHenHouseCount)
+            {
+                for (int i = lastHenHouseCount; i < henHousesList.Length; i++)
+                {
+                    var house = henHousesList[i];
+                    if (house != null)
+                    {
+                        Vector3 pos = house.transform.position;
+                        for (int j = 0; j < 3; j++)
+                        {
+                     
+                            Vector2 offset = UnityEngine.Random.insideUnitCircle * 2f;
+                            animalsManager.SpawnAnimalByIndexAtPosition(1, pos + (Vector3)offset); // 0 = vache
+                        }
+                    }
+                }
+                lastHenHouseCount = henHousesList.Length;
+            }
+        }
+    }
+    public void addPigToPigpen()
+    {
+        if (pigPensList != null && animalsManager != null)
+        {
+            if (pigPensList.Length > lastPigPenCount)
+            {
+                for (int i = lastPigPenCount; i < pigPensList.Length; i++)
+                {
+                    var house = pigPensList[i];
+                    if (house != null)
+                    {
+                        Vector3 pos = house.transform.position;
+                        for (int j = 0; j < 3; j++)
+                        {
+      
+                            Vector2 offset = UnityEngine.Random.insideUnitCircle * 2f;
+                            animalsManager.SpawnAnimalByIndexAtPosition(2, pos + (Vector3)offset);
+                        }
+                    }
+                }
+                lastPigPenCount = pigPensList.Length;
+            }
+        }
+    }
     public void printMarketPlace()
     {
         if (marketPlace == null || marketPlace.Length == 0 || marketPlace[0] == null)

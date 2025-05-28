@@ -155,7 +155,7 @@ public class MapManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha4) || buildingChoose == "house")
         {
             editNaturalElementMode = false;
-            selectedBuildingData = houseData;
+            selectedBuildingData = pigPenData;
             editMod = true;
             preview.SetPreviewSprite(houseData.screenBuilding);
             // Debug.Log("🏠 Mode placement: House");
