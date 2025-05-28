@@ -7,6 +7,7 @@ public class KonamiInputSystem : MonoBehaviour
 {
     private List<string> code = new List<string> { "UpArrow", "UpArrow", "DownArrow", "DownArrow", "LeftArrow", "RightArrow", "LeftArrow", "RightArrow", "b", "a" };
     private List<string> buffer = new List<string>();
+    public PanelCredits panelCredits;
 
     void Update()
     {
@@ -30,6 +31,7 @@ public class KonamiInputSystem : MonoBehaviour
         if (buffer.SequenceEqual(code))
         {
             Debug.Log("Code Konami détecté !");
+            panelCredits.OpenCredits();
             buffer.Clear();
         }
     }

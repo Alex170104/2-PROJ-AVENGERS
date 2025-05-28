@@ -23,9 +23,11 @@ public class BuildingManager : MonoBehaviour
     private Worker.WorkerManager workerManager;
     public List<Building> allBuildings; // À remplir dans l'inspecteur ou dynamiquement
     
+    public gestionPopUpLevelUP popUpLevelUpManager; // à assigner dans l’inspecteur
     private void Start()
     {
         populationManager = GetComponent<PopulationManager>();
+        popUpLevelUpManager.ClosePopUp();
     }
     
     public void AddBuilding(BuildingInstance buildingInstance)
@@ -71,10 +73,12 @@ public class BuildingManager : MonoBehaviour
             var surface = GameObject.Find("Surface")?.GetComponent<UnityEngine.Tilemaps.Tilemap>();
             var surfaceTop = GameObject.Find("SurfaceTop")?.GetComponent<UnityEngine.Tilemaps.Tilemap>();
             var surfaceBelow = GameObject.Find("SurfaceBelow")?.GetComponent<UnityEngine.Tilemaps.Tilemap>();
-
+            var surfaceTop2 = GameObject.Find("SurfaceTop2")?.GetComponent<UnityEngine.Tilemaps.Tilemap>();
+            
             if (surface != null) surface.SetTile(pos, null);
             if (surfaceTop != null) surfaceTop.SetTile(pos, null);
             if (surfaceBelow != null) surfaceBelow.SetTile(pos, null);
+            if (surfaceTop2 != null) surfaceTop2.SetTile(pos, null);
         }
     }
     
@@ -82,7 +86,7 @@ public class BuildingManager : MonoBehaviour
     {
         buildingInstance.currentXP += amount;
     }
-    
+
     public void LvlUpCheck(BuildingInstance buildingInstance)
     {
         BuildingInstance marketPlace = buildings.FirstOrDefault(b => b.building.type == BuildingType.MarketPlace);
@@ -90,6 +94,26 @@ public class BuildingManager : MonoBehaviour
         {
             LevelUp(buildingInstance, marketPlace);
         }
+        else
+        {
+            if (popUpLevelUpManager != null)
+            {
+                popUpLevelUpManager.OpenPopUp();
+                StartCoroutine(ClosePopUpAfterDelay());
+            }
+
+            else
+            {
+                Debug.LogWarning("Aucune instance de gestionPopUpLevelUP assignée !");
+            }
+        }
+    }
+
+    private IEnumerator ClosePopUpAfterDelay()
+    {
+        yield return new WaitForSeconds(5f);
+        if (popUpLevelUpManager != null)
+            popUpLevelUpManager.ClosePopUp();
     }
     
     public bool CanLevelUp(BuildingInstance buildingInstance, BuildingInstance marketPlace)

@@ -37,6 +37,14 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
     public void HandleJob(WorkerInstance worker)
     {
         if (worker == null) return;
+
+        int totalTools = CheckTool(worker);
+        
+        if (worker.assignedBuilding == null)
+        {
+            Debug.LogWarning("Worker has no assigned building.");
+            return;
+        }
         
         if (!workerStates.ContainsKey(worker))
         {
@@ -62,6 +70,16 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         
         resourceLocks[target] = true;
         StartCoroutine(JobCycle(worker, target));
+    }
+
+    private int CheckTool(WorkerInstance worker)
+    {
+        int totalTools = worker.assignedBuilding.InventoryStorage
+            .Where(kvp => kvp.Key.ToString().StartsWith("Tool"))
+            .Sum(kvp => kvp.Value);
+
+        Debug.Log($"Nombre total d'outils dans l'inventaire : {totalTools}");
+        return totalTools;
     }
 
     protected virtual IEnumerator JobCycle(WorkerInstance worker, NaturalElementInstance resource)
@@ -127,6 +145,7 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         {
             w.OnArrivalAction = null;
             inventory.InventoryStorage[HarvestedResourceType] += w.resourceStorage[HarvestedResourceType];
+            buildingManager.AddXP(worker.assignedBuilding, w.resourceStorage[HarvestedResourceType]);
             w.resourceStorage[HarvestedResourceType] = 0;
 
             workerStates[w] = false;

@@ -267,7 +267,7 @@ namespace Scripts
         {
             while (true)
             {
-                yield return new WaitForSeconds(1f); // toutes les secondes
+                yield return new WaitForSeconds(100f); // toutes les secondes
                 if (hunger > 0 && thirst > 0)
                 {
                     hunger -= 1;

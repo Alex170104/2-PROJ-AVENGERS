@@ -29,8 +29,10 @@ public class buildingPlacement : MonoBehaviour
     [SerializeField] private Tilemap walkable;
     [SerializeField] private Tilemap ground;
     [SerializeField] private Tilemap falaise;
-    private NaturalElementManager naturalElementManager;
     
+    [SerializeField] private BoxCollider2D[] islandColliders;
+    private NaturalElementManager naturalElementManager;
+    private Advancement advancement;
     
     
     private infoTiles infoTiles;
@@ -65,7 +67,7 @@ public class buildingPlacement : MonoBehaviour
         infoTiles = FindObjectOfType<infoTiles>();
         buildBuilding = FindObjectOfType<BuildBuilding>();
         naturalElementManager = FindObjectOfType<NaturalElementManager>();
-        
+        advancement = FindObjectOfType<Advancement>();
         if (workerJob == null)
         {
             Debug.LogError("WorkerJob not found in the scene.");
@@ -73,6 +75,10 @@ public class buildingPlacement : MonoBehaviour
         if (infoTiles == null)
         {
             Debug.LogError("infoTiles not found in the scene.");
+        }
+        if (advancement == null)
+        {
+            Debug.LogError("Advancement not found in the scene.");
         }
         
         InvokeRepeating(nameof(CheckAndAssignWorkers), 0f, 1f);
@@ -312,7 +318,7 @@ public class buildingPlacement : MonoBehaviour
 
             RemoveNaturalElements(gridPosition, buildingData);
 
-            if (buildingData.type == BuildingType.Ladder && !IsLadderPlacementValid(gridPosition))
+            if (buildingData.type == BuildingType.Ladder && !IsLadderPlacementValid(gridPosition, ground, falaise))
                 return;
 
             grid.SetTile(gridPosition, null);
@@ -350,6 +356,12 @@ public class buildingPlacement : MonoBehaviour
     // Validation de la zone de placement
     private bool IsPlacementValid(Vector3Int gridPosition, Building buildingData)
     {
+        if (!advancement.isFirstBridgeBuildCompleted() && GetNumberIsland(gridPosition) == 2 ||
+            !advancement.isSecondBridgeBuildCompleted() && GetNumberIsland(gridPosition) == 3)
+        {
+            return false;
+        }
+        
         if (buildingData.type == BuildingType.Ladder)
             return true;
 
@@ -387,7 +399,7 @@ public class buildingPlacement : MonoBehaviour
     }
 
     // Validation spécifique pour l'échelle
-    private bool IsLadderPlacementValid(Vector3Int gridPosition)
+    public static bool IsLadderPlacementValid(Vector3Int gridPosition, Tilemap ground, Tilemap falaise)
     {
         if (ground.GetTile(gridPosition) is null || ground.GetTile(gridPosition).name != "grass_2"
             || falaise.GetTile(gridPosition + Vector3Int.up * 1) is null || falaise.GetTile(gridPosition + Vector3Int.up * 1).name != "falaise11"
@@ -408,11 +420,14 @@ public class buildingPlacement : MonoBehaviour
         BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
         instance.Init(buildingData, gridPosition);
         instance.isUnderConstruction = false;
+        
+        IJobBehaviour job = JobFactory.AttachJobBehaviourToBuilding(instance);
+        
         buildingManager.AddBuilding(instance);
         instance.InventoryStorage[ResourceType.Wood] = 100;
+        instance.InventoryStorage[ResourceType.Stone] = 100;
         
         AddBuildingToRessourceManager(ref _ressourceManager.marketPlace, newBuilding);
-
         
         addGameObject(buildingData, grid, gridPosition);
         addTilemap(buildingData, grid, gridPosition, instance);
@@ -519,6 +534,9 @@ public class buildingPlacement : MonoBehaviour
         {
             finalInstance.Init(buildingData, gridPosition);
             finalInstance.isUnderConstruction = false;
+            
+            IJobBehaviour job = JobFactory.AttachJobBehaviourToBuilding(finalInstance);
+            
             buildingManager.AddBuilding(finalInstance);
 
             // Ajout à la bonne liste du RessourceManager selon le type
@@ -591,5 +609,17 @@ public class buildingPlacement : MonoBehaviour
         {
             grid.SetTile(gridPosition, sprites[0]);
         }
+    }
+    
+    public int GetNumberIsland(Vector3Int gridPosition)
+    {
+        for (int i = 0; i < islandColliders.Length; i++)
+        {
+            if (islandColliders[i].OverlapPoint(new Vector2(gridPosition.x, gridPosition.y)))
+            {
+                return i + 1; // Retourne le numéro de l'ile
+            }
+        }
+        return 0; // Aucune île
     }
 }

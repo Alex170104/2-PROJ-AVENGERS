@@ -63,23 +63,11 @@ namespace Scripts
             naturalElement.ironYield = elementData.ironYield;
             naturalElement.goldYield = elementData.goldYield;
             naturalElement.diamondYield = elementData.diamondYield;
+            naturalElement.wheatYield = elementData.wheatYield;
 
             naturalElement.treeSprite = elementData.treeSprite;
             naturalElement.rockSprite = elementData.rockSprite;
             naturalElement.berrySprite = elementData.berrySprite;
-            
-            
-            // Les coordonées ne sont pas les mêmes en focntion du type
-            if (naturalElement.Type == NaturalElementType.BerryBush || naturalElement.Type == NaturalElementType.Tree)
-            {
-                elementData.height = 1;
-                elementData.width = 1;
-            }
-            else if (naturalElement.Type == NaturalElementType.Rock)
-            {
-                elementData.height = 2;
-                elementData.width = 2;
-            }
             
             for (int i = 0; i < elementData.height; i++)
             {
