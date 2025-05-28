@@ -84,7 +84,7 @@ namespace Worker
         {
             foreach (var worker in workerManager.workers)
             {
-                if (worker.job != null)
+                if (worker.job != null && !worker.isDead)
                 {
                     continue;
                 }
@@ -94,7 +94,7 @@ namespace Worker
                 {
                     break;
                 }
-                if (worker.job == null)
+                if (worker.job == null && !worker.isDead)
                 {
                     worker.job = buildingInstance;
                     worker.assignedBuilding = buildingInstance;
@@ -117,7 +117,6 @@ namespace Worker
             {
                 if (worker.assignedBuilding == null)
                 {
-                    Debug.LogWarning($"Le worker {worker.name} n'a pas de bâtiment assigné.");
                     continue;
                 }
         

@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   questName: 'Et la doublette ! '
   description: "Am\xE9liorer un mine de pierre au niveau 3 "
-  age: 2
-  objectives: []
-  prerequisites: []
-  requiredLevel: 0
+  objectives:
+  - {fileID: 11400000, guid: 4d9a165dbbb39ae4ab007970e7bcde60, type: 2}
+  prerequisites:
+  - {fileID: 11400000, guid: db6c3e3c85d40c148b9e26e4c5961c13, type: 2}
   rewards: []
-  questRewardType: 0

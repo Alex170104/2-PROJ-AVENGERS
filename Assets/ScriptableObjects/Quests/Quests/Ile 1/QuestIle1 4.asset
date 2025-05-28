@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   questName: "Premi\xE8re inventaire "
   description: Construire 1 inventaire
-  age: 1
   objectives:
   - {fileID: 11400000, guid: 35c18b330eeb4864499900cc21e59d8e, type: 2}
   prerequisites:
   - {fileID: 11400000, guid: 11da3065466f34d4a9120578f51d32ec, type: 2}
+  - {fileID: 11400000, guid: 47dc3ea944e9b594baa14dac278347a7, type: 2}
   rewards: []

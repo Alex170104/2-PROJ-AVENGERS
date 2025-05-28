@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
+using ResourcesManagement;
 
 public class QuestManager : MonoBehaviour
 {
@@ -11,9 +12,11 @@ public class QuestManager : MonoBehaviour
     public List<Quest> activeQuests;
     public List<Quest> completedQuests;
     public GameObject objectivePrefab;
+    
 
     [SerializeField]private RessourceManager ressourceManager;
     [SerializeField] private GameObject bridgeGameObject;
+    [SerializeField] private SFXManager _sfxManager;
     public Camera mainCamera; 
     public Advancement advancement;
 
@@ -93,6 +96,15 @@ public class QuestManager : MonoBehaviour
                     objectiveComponent.isCompleted = false;
                     objectiveComponent.progress = 0;
                     objectiveComponent.Initialize(ressourceManager);
+                    // Dans InitializeQuestObjectives et ForceInstantiateQuestObjectives
+                    objectiveComponent.objectiveType = objectiveData.objectiveType;
+                    objectiveComponent.target = objectiveData.target;
+                    objectiveComponent.buildingType = objectiveData.buildingType;
+                    objectiveComponent.ressource = objectiveData.ressourceType;
+                    objectiveComponent.isCompleted = false;
+                    objectiveComponent.progress = 0;
+                    objectiveComponent.lvlToGo = objectiveData.lvlToGo;
+                    objectiveComponent.Initialize(ressourceManager);
                 }
                 else
                 {
@@ -151,6 +163,7 @@ public class QuestManager : MonoBehaviour
             {
                 completedQuests.Add(quest);
                 Debug.Log($"Quête '{quest.questName}' complétée !");
+                _sfxManager.PlayQuestCompletedSFX();
                 
                 quest.ApplyRewards(ressourceManager, bridgeGameObject, mainCamera, advancement);
             }
