@@ -12,6 +12,7 @@ public class ressourceUi : MonoBehaviour
    public TextMeshProUGUI textWorker;
    public TextMeshProUGUI textBuilding;
    public TextMeshProUGUI textHouse;
+   public TextMeshProUGUI textBerry;
    
    [Header("panel Inventory")]
    public GameObject panelInventory;
@@ -81,7 +82,7 @@ public class ressourceUi : MonoBehaviour
       textWorker.text = workerManager.workers.Count.ToString();
       textBuilding.text = buildingManager.buildings.Count.ToString();
       textHouse.text = ressourceManager.housesList.Length.ToString();
-      Debug.LogError("treeeee "+ressourceManager.housesList.Length);
+      textBerry.text = ressourceManager.GetResourceCount(ResourceType.Berry).ToString();
 
    }
    
