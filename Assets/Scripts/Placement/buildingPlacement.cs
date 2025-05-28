@@ -19,6 +19,7 @@ public class buildingPlacement : MonoBehaviour
     [SerializeField] private icones _icones;
     [SerializeField] private SFXManager _sfxManager;
     [SerializeField] private WorkerJob workerJob;
+    [SerializeField] private displayMessages displayMessages;
     private BuildBuilding buildBuilding;
     [SerializeField] private Tilemap surfaceBelow;
     [SerializeField] private Tilemap surface;
@@ -324,7 +325,15 @@ public class buildingPlacement : MonoBehaviour
 
             if (buildingData.type == BuildingType.MarketPlace)
             {
-                PlaceMarketPlace(gridPosition, buildingData, grid);
+                if (_ressourceManager.marketPlace.Length != 1)
+                {
+                    PlaceMarketPlace(gridPosition, buildingData, grid);
+                }
+                else
+                { 
+                    displayMessages.ShowMessage("Il ne peut y avoir qu'un seul MarketPlace !");
+                }
+                
                 return;
             }
             if (buildingData.type == BuildingType.Path)
@@ -452,6 +461,11 @@ public class buildingPlacement : MonoBehaviour
     // Placement des autres bâtiments (hors MarketPlace)
     private void PlaceOtherBuilding(Vector3Int gridPosition, Building buildingData, Building inConstructionData, Tilemap grid)
     {
+        if (buildingData.type == BuildingType.Forgery && _ressourceManager.forgesList.Length >= 1)
+        {
+            displayMessages.ShowMessage("Il ne peut y avoir qu'une seule forge !", 3f);
+            return;
+        }
         Vector2 worldPosition = grid.CellToWorld(gridPosition);
         GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
         newBuilding.name = $"{inConstructionData.name}_{buildingCounter++}";

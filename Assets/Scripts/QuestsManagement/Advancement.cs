@@ -54,6 +54,17 @@ public class Advancement : MonoBehaviour
             }
         }
     }
+    
+    public void buildSecondBridgeExecution()
+    {
+        if (isSecondBridgeBuild)
+        {
+            if (bridge.TryGetComponent<Bridge>(out var bridgeComponent))
+            {
+                bridgeComponent.ConstructBridge2();
+            }
+        }
+    }
 
     public void reloadAllAdvancement()
     {
