@@ -17,10 +17,33 @@ public class InfoBuilding : MonoBehaviour
     public GameObject infoBuildingPrefab;
     private bool isPanelOpen = false;
     
+    [Header("info global")]
     public TextMeshProUGUI nameBuilding;
     public TextMeshProUGUI levelBuilding;
     public TextMeshProUGUI descriptionBuilding;
     public TextMeshProUGUI specialInfoBuilding;
+
+    [Header("info marketPlace")] 
+    public GameObject marketPlace;
+    public TextMeshProUGUI baccon;
+    public TextMeshProUGUI baconCake;
+    public TextMeshProUGUI Berry;
+    public TextMeshProUGUI Bread;
+    public TextMeshProUGUI Diamond;
+    public TextMeshProUGUI Egg;
+    public TextMeshProUGUI Gold;
+    public TextMeshProUGUI Iron;
+    public TextMeshProUGUI Milk;
+    public TextMeshProUGUI Stone;
+    public TextMeshProUGUI ToolAdamantium;
+    public TextMeshProUGUI ToolDiamond;
+    public TextMeshProUGUI ToolGold;
+    public TextMeshProUGUI ToolIron;
+    public TextMeshProUGUI ToolWood;
+    public TextMeshProUGUI ToolStone;
+    public TextMeshProUGUI Water;
+    public TextMeshProUGUI Wheat;
+    public TextMeshProUGUI Wood;
 	
     public GameObject popUpDestroyBuilding;
     public void ButtonDestroyBuilding()
@@ -105,11 +128,12 @@ public class InfoBuilding : MonoBehaviour
 	}
     public void InfoBuildingHUC()
     {
-        nameBuilding.text = buildingAtPosition.building.name;
+        
         levelBuilding.text="niv."+buildingAtPosition.level.ToString();
         switch (buildingAtPosition.building.type)
         {
 	        case BuildingType.House:
+		        nameBuilding.text = "Maison";
 		        descriptionBuilding.text = "Un toit, quatre murs, et l’espoir d’un lendemain meilleur. Cette habitation modeste accueille les premiers habitants de votre cité. C’est ici que naissent les rêves, les familles... et parfois les embouteillages de poussettes. Plus votre ville grandit, plus ces maisons deviennent le cœur battant de la vie quotidienne.";
 		        specialInfoBuilding.text = "Population : " + buildingAtPosition.currentPopulation.ToString()+"/" + buildingAtPosition.building.maxPopulation.ToString();
 				specialInfoBuilding.text += "\n\n";
@@ -120,6 +144,8 @@ public class InfoBuilding : MonoBehaviour
 		        }
 				break;
 	        case BuildingType.MarketPlace:
+		        marketPlace.SetActive(true);
+		        nameBuilding.text = "Place d'echange";
 		        descriptionBuilding.text = "Véritable carrefour de la vie urbaine, cette place bourdonne d’activité du lever au coucher du soleil. C’est ici que les travailleurs partagent un repas, que les ressources circulent, et que les potins vont plus vite que les charrettes. Entre cris de marchands et rires d’ouvriers, cette place est l’âme vivante de votre cité — un lieu où tout passe... surtout les baies.";
 		        specialInfoBuilding.text = "Travailleurs : " + buildingAtPosition.assignedWorkers.Count.ToString() +"/" + buildingAtPosition.workerMarketPlaceRequired.ToString();
 		        specialInfoBuilding.text += "\n\n";
@@ -128,11 +154,25 @@ public class InfoBuilding : MonoBehaviour
 		        {
 			        specialInfoBuilding.text += "\n" + buildingAtPosition.assignedWorkers[i].name;
 		        }
-		        specialInfoBuilding.text += "\n\n";
-		        specialInfoBuilding.text += "Bois stocké : "+ buildingAtPosition.InventoryStorage[ResourceType.Wood].ToString();
-		        specialInfoBuilding.text += "\nPierre stocké : "+buildingAtPosition.InventoryStorage[ResourceType.Stone].ToString();
-		        specialInfoBuilding.text += "\nBaie stocké : "+buildingAtPosition.InventoryStorage[ResourceType.Berry].ToString();
-				break;
+		        // specialInfoBuilding.text += "\n\n";
+		        baccon.text = buildingAtPosition.InventoryStorage[ResourceType.Baccon].ToString();
+		        baconCake.text=buildingAtPosition.InventoryStorage[ResourceType.BaconCake].ToString();
+		        Berry.text=buildingAtPosition.InventoryStorage[ResourceType.Berry].ToString();
+		        Diamond.text=buildingAtPosition.InventoryStorage[ResourceType.Diamond].ToString();
+		        Egg.text=buildingAtPosition.InventoryStorage[ResourceType.Egg].ToString();
+		        Gold.text=buildingAtPosition.InventoryStorage[ResourceType.Gold].ToString();
+		        Iron.text=buildingAtPosition.InventoryStorage[ResourceType.Iron].ToString();
+		        Milk.text=buildingAtPosition.InventoryStorage[ResourceType.Milk].ToString();
+		        Stone.text=buildingAtPosition.InventoryStorage[ResourceType.Stone].ToString();
+		        ToolAdamantium.text=buildingAtPosition.InventoryStorage[ResourceType.ToolAdamantium].ToString();
+		        ToolDiamond.text=buildingAtPosition.InventoryStorage[ResourceType.ToolDiamond].ToString();
+		        ToolGold.text=buildingAtPosition.InventoryStorage[ResourceType.ToolGold].ToString();
+		        ToolIron.text=buildingAtPosition.InventoryStorage[ResourceType.ToolIron].ToString();
+		        ToolStone.text=buildingAtPosition.InventoryStorage[ResourceType.ToolStone].ToString();
+				Water.text=buildingAtPosition.InventoryStorage[ResourceType.Water].ToString();
+		        Wheat.text=buildingAtPosition.InventoryStorage[ResourceType.Wheat].ToString();
+		        Wood.text=buildingAtPosition.InventoryStorage[ResourceType.Wood].ToString();
+		        break;
 	        case BuildingType.FarmBerry:
 		        descriptionBuilding.text = "Des rangées de buissons bien dodus, un parfum sucré dans l’air et des doigts tout rouges en fin de journée. La ferme à baies fournit une source de nourriture simple mais précieuse, idéale pour nourrir les travailleurs affamés. Les baies ne se contentent pas de remplir les ventres : elles remplissent aussi les paniers, les marchés… et parfois les poches des gourmands.";
 		        specialInfoBuilding.text = "Travailleurs : " + buildingAtPosition.assignedWorkers.Count.ToString() +"/" + buildingAtPosition.workerFarmBerryRequired.ToString();
