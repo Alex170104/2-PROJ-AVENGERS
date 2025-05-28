@@ -20,7 +20,6 @@ public class ressourceUi : MonoBehaviour
    public TextMeshProUGUI textEgg;
    public TextMeshProUGUI textWood;
    public TextMeshProUGUI textStone;
-   public TextMeshProUGUI textIron;
    
    
    [Header("panel Inventory")]
@@ -106,7 +105,6 @@ public class ressourceUi : MonoBehaviour
       textEgg.text = ressourceManager.GetResourceCount(ResourceType.Egg).ToString();
       textWood.text = ressourceManager.GetResourceCount(ResourceType.Wood).ToString();
       textStone.text = ressourceManager.GetResourceCount(ResourceType.Stone).ToString();
-      textIron.text = ressourceManager.GetResourceCount(ResourceType.Iron).ToString();
       
 
    }
