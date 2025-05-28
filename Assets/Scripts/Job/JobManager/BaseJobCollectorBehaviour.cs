@@ -99,6 +99,7 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
 
         yield return null;
     }
+    
 
     protected virtual IEnumerator HarvestCoroutine(WorkerInstance worker, NaturalElementInstance resource)
     {

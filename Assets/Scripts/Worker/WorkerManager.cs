@@ -37,7 +37,7 @@ namespace Worker
 
         public WorkerInstance GetAvailableWorker()
         {
-            return workers.FirstOrDefault(worker => worker.assignedBuilding == null && worker.job == null);
+            return workers.FirstOrDefault(worker => worker.assignedBuilding == null && worker.job == null );
         }
 
         public int GetTotalWorkers()
@@ -63,7 +63,6 @@ namespace Worker
 
             worker.OnArrivalAction = (w) =>
             {
-                Debug.Log($"Worker {w.workerName} a atteint la position {w.target.position}. Génération d'une nouvelle position.");
                 w.target.position = GetRandomPosition(); // Génère une nouvelle position aléatoire
                 w.isArrived = false; // Réinitialise l'état d'arrivée
             };

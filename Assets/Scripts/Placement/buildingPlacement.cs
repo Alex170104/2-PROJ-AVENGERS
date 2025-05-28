@@ -6,6 +6,7 @@ using ResourcesManagement;
 using Scripts;
 using Scripts.GameTime;
 using Scripts.PRODUCTION_Buildings;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -17,7 +18,9 @@ public class buildingPlacement : MonoBehaviour
     [SerializeField] private BuildingManager buildingManager;
     [SerializeField] private RessourceManager _ressourceManager;
     [SerializeField] private icones _icones;
+    // [SerializeField] private SFXManager _sfxManager;
     [SerializeField] private WorkerJob workerJob;
+    [SerializeField] private gestionPopUpLevelUP popUp;
     private BuildBuilding buildBuilding;
     [SerializeField] private Tilemap surfaceBelow;
     [SerializeField] private Tilemap surface;
@@ -31,6 +34,7 @@ public class buildingPlacement : MonoBehaviour
     [SerializeField] private BoxCollider2D[] islandColliders;
     private NaturalElementManager naturalElementManager;
     private Advancement advancement;
+    
     
     private infoTiles infoTiles;
     private MarketPlacePlacer marketPlacePlacer;
@@ -158,10 +162,10 @@ public class buildingPlacement : MonoBehaviour
                 }
             },
             {
-                BuildingType.FishingHut,
+                BuildingType.Well,
                 (grid, gridPosition, buildingData) =>
                 {
-                    fishingHutPlacer.PlaceFishingHut(gridPosition, buildingData.wellSprite);
+                    wellPlacer.PlaceWell(gridPosition, buildingData.wellSprite);
      
                 }
             },
@@ -187,14 +191,6 @@ public class buildingPlacement : MonoBehaviour
                 {
                     windMillPlacer.PlaceWindMill(gridPosition, buildingData.windMillSprite);
                
-                }
-            },
-            {
-                BuildingType.Well,
-                (grid, gridPosition, buildingData) =>
-                {
-                    wellPlacer.PlaceWell(gridPosition, buildingData.wellSprite);
-           
                 }
             },
             {
@@ -269,8 +265,8 @@ public class buildingPlacement : MonoBehaviour
             { BuildingType.PigPen, rm => rm.pigPensList },
             { BuildingType.Path, rm => rm.pathsList },
             { BuildingType.Ladder, rm => rm.laddersList },
-            { BuildingType.Well, rm => rm.wellsList },
-            { BuildingType.WheatFarm, rm => rm.wheatFarmsList }
+            { BuildingType.Well, rm => rm.wellList },
+            { BuildingType.WheatFarm, rm => rm.wheatFarmsList },
         };
     }
 
@@ -285,6 +281,7 @@ public class buildingPlacement : MonoBehaviour
     {
         if (buildingTypeActions.TryGetValue(buildingData.type, out var action))
         {
+            // _sfxManager.PlayPlaceBuildingSFX();
             action.Invoke(grid, gridPosition, buildingData);
         }
         else
@@ -312,7 +309,7 @@ public class buildingPlacement : MonoBehaviour
             addTilemap(buildingData, grid, gridPosition, instance);
         }
 
-        // Modifie la fonction principale :
+// Modifie la fonction principale :
         public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Building inConstructionData, Tilemap grid)
         {
             if (!IsPrefabAssigned()) return;
@@ -329,7 +326,20 @@ public class buildingPlacement : MonoBehaviour
 
             if (buildingData.type == BuildingType.MarketPlace)
             {
-                PlaceMarketPlace(gridPosition, buildingData, grid);
+                if (_ressourceManager.marketPlace.Length != 1)
+                {
+                    PlaceMarketPlace(gridPosition, buildingData, grid);
+                }
+                else
+                { 
+                    if (popUp != null)
+                    {
+                        popUp.OpenPopUp();
+                        popUp.setText("Il ne peut y avoir qu'une place d'echange !");
+                        StartCoroutine(ClosePopUpAfterDelay());
+                    }
+                }
+                
                 return;
             }
             if (buildingData.type == BuildingType.Path)
@@ -344,6 +354,12 @@ public class buildingPlacement : MonoBehaviour
             }
 
             PlaceOtherBuilding(gridPosition, buildingData, inConstructionData, grid);
+        }
+        private IEnumerator ClosePopUpAfterDelay()
+        {
+            yield return new WaitForSeconds(5f);
+            if (popUp != null)
+                popUp.ClosePopUp();
         }
 
     // Vérifie que le prefab est assigné
@@ -461,6 +477,13 @@ public class buildingPlacement : MonoBehaviour
     // Placement des autres bâtiments (hors MarketPlace)
     private void PlaceOtherBuilding(Vector3Int gridPosition, Building buildingData, Building inConstructionData, Tilemap grid)
     {
+        if (buildingData.type == BuildingType.Forgery && _ressourceManager.forgesList.Length >= 1)
+        {
+            popUp.OpenPopUp();
+            popUp.setText("Il ne peut y avoir qu'une seule forge !");
+            StartCoroutine(ClosePopUpAfterDelay());
+            return;
+        }
         Vector2 worldPosition = grid.CellToWorld(gridPosition);
         GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
         newBuilding.name = $"{inConstructionData.name}_{buildingCounter++}";
@@ -572,6 +595,9 @@ public class buildingPlacement : MonoBehaviour
                     case BuildingType.HenHouse: _ressourceManager.henHousesList = list; break;
                     case BuildingType.CowPen: _ressourceManager.cowPensList = list; break;
                     case BuildingType.PigPen: _ressourceManager.pigPensList = list; break;
+                    case BuildingType.Well: _ressourceManager.wellList = list; break;
+                    case BuildingType.Path: _ressourceManager.pathsList = list; break;
+                    case BuildingType.Ladder: _ressourceManager.laddersList = list; break;
                 }
             }
 

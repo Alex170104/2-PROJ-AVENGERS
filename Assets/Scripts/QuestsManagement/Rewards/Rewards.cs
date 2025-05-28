@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Mono.Cecil;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewReward", menuName = "Quests/Reward")]
@@ -8,7 +9,7 @@ public class Reward : ScriptableObject
     [Header("Reward Settings")]
     public int resourceAmount;
     public rewardType rewardType;
-    public ressourceType rewardRessourceType;
+    public ResourceType rewardRessourceType;
     
 
     private Dictionary<rewardType, Action<RessourceManager, GameObject, Camera, Advancement>> rewardActions;

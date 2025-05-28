@@ -22,5 +22,6 @@ namespace ScriptableObjects.Workers
         public int maxCapacityResource;
         public BuildingInstance job;
         public float stayDuration;
+        public Sprite tombSprite;
     }
 }

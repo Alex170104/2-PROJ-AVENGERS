@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using ResourcesManagement;
 using Scripts;
 using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
@@ -10,7 +11,7 @@ public class Objective : ScriptableObject
     [Header("Objective Settings")]
     public ObjectiveType objectiveType;
     public BuildingType buildingType;
-    public ressourceType ressourceType;
+    public ResourceType ressourceType;
     public int target;
     public int lvlToGo;
     

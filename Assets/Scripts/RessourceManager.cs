@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ResourcesManagement;
 using Scripts;
+using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
 
 public class RessourceManager : MonoBehaviour
@@ -21,27 +22,102 @@ public class RessourceManager : MonoBehaviour
     public GameObject[] cowPensList;
     public GameObject[] pigPensList;
     public GameObject[] laddersList;
+    public GameObject[] wellList;
     public GameObject[] pathsList;
-    public GameObject[] wellsList;
     public GameObject[] wheatFarmsList;
-
-    public int wood;
-    public int stone;
-    public int berry;
-
-    public void Update()
+    
+    public AnimalsManager animalsManager;
+    private int lastCowPenCount = 0;
+    private int lastHenHouseCount = 0;
+    private int lastPigPenCount = 0;
+    
+    void Update()
     {
-        
         EventManager.TriggerResourceChanged();
+
+        summonAnimals();
         
-        if (Input.GetKeyDown(KeyCode.I))
+    }
+
+    public void summonAnimals()
+    {
+        addCowToCowPen();
+        addChickenToHenHouse();
+        addPigToPigpen();
+    }
+    
+    public void addCowToCowPen()
+    {
+        if (cowPensList != null && animalsManager != null)
         {
-            printMarketPlace();
-            
+            if (cowPensList.Length > lastCowPenCount)
+            {
+                for (int i = lastCowPenCount; i < cowPensList.Length; i++)
+                {
+                    var house = cowPensList[i];
+                    if (house != null)
+                    {
+                        Vector3 pos = house.transform.position;
+                        for (int j = 0; j < 3; j++)
+                        {
+                            Vector2 offset = UnityEngine.Random.insideUnitCircle * 2f;
+                            animalsManager.SpawnAnimalByIndexAtPosition(0, pos + (Vector3)offset); // 0 = vache
+                        }
+                    }
+                }
+                lastCowPenCount = cowPensList.Length;
+            }
         }
     }
     
-    
+    public void addChickenToHenHouse()
+    {
+        if (henHousesList != null && animalsManager != null)
+        {
+            if (henHousesList.Length > lastHenHouseCount)
+            {
+                for (int i = lastHenHouseCount; i < henHousesList.Length; i++)
+                {
+                    var house = henHousesList[i];
+                    if (house != null)
+                    {
+                        Vector3 pos = house.transform.position;
+                        for (int j = 0; j < 3; j++)
+                        {
+                     
+                            Vector2 offset = UnityEngine.Random.insideUnitCircle * 2f;
+                            animalsManager.SpawnAnimalByIndexAtPosition(1, pos + (Vector3)offset); // 0 = vache
+                        }
+                    }
+                }
+                lastHenHouseCount = henHousesList.Length;
+            }
+        }
+    }
+    public void addPigToPigpen()
+    {
+        if (pigPensList != null && animalsManager != null)
+        {
+            if (pigPensList.Length > lastPigPenCount)
+            {
+                for (int i = lastPigPenCount; i < pigPensList.Length; i++)
+                {
+                    var house = pigPensList[i];
+                    if (house != null)
+                    {
+                        Vector3 pos = house.transform.position;
+                        for (int j = 0; j < 3; j++)
+                        {
+      
+                            Vector2 offset = UnityEngine.Random.insideUnitCircle * 2f;
+                            animalsManager.SpawnAnimalByIndexAtPosition(2, pos + (Vector3)offset);
+                        }
+                    }
+                }
+                lastPigPenCount = pigPensList.Length;
+            }
+        }
+    }
     public void printMarketPlace()
     {
         if (marketPlace == null || marketPlace.Length == 0 || marketPlace[0] == null)
@@ -71,7 +147,7 @@ public class RessourceManager : MonoBehaviour
         instance.RemoveResource(ResourceType.Wood, 10);
     }
 
-    public int GetResourceCount(ressourceType type)
+    public int GetResourceCount(ResourceType type)
     {
         if (marketPlace == null || marketPlace.Length == 0 || marketPlace[0] == null)
             return 0;
@@ -80,19 +156,13 @@ public class RessourceManager : MonoBehaviour
         var buildingInstance = marketPlaceGO.GetComponent<BuildingInstance>();
         if (buildingInstance == null)
             return 0;
-        switch (type)
+
+        // Conversion automatique si les enums ont les mêmes noms
+        if (Enum.TryParse(type.ToString(), out ResourceType resourceType))
         {
-            case ressourceType.Wood:
-                return buildingInstance.InventoryStorage.ContainsKey(ResourceType.Wood) ? buildingInstance.InventoryStorage[ResourceType.Wood] : 0;
-            case ressourceType.Stone:
-                return buildingInstance.InventoryStorage.ContainsKey(ResourceType.Stone) ? buildingInstance.InventoryStorage[ResourceType.Stone] : 0;
-            case ressourceType.Berry:
-                return buildingInstance.InventoryStorage.ContainsKey(ResourceType.Berry) ? buildingInstance.InventoryStorage[ResourceType.Berry] : 0;
-            case ressourceType.Iron:
-                return buildingInstance.InventoryStorage.ContainsKey(ResourceType.Iron) ? buildingInstance.InventoryStorage[ResourceType.Iron] : 0;
-            default:
-                return 0;
+            return buildingInstance.InventoryStorage.ContainsKey(resourceType) ? buildingInstance.InventoryStorage[resourceType] : 0;
         }
+        return 0;
     }
     
     public void AfficherInfosBatiments()
@@ -114,7 +184,6 @@ public class RessourceManager : MonoBehaviour
             pigPensList,
             laddersList,
             pathsList,
-            wellsList,
             wheatFarmsList
         };
 
@@ -141,5 +210,34 @@ public class RessourceManager : MonoBehaviour
                 );
             }
         }
+    }
+    
+    public bool HasEnoughLevelUpBuildings(BuildingType buildingType, int lvlToGo, int target)
+    {
+        int count = 0;
+        List<GameObject[]> allBuildingLists = new List<GameObject[]>
+        {
+            marketPlace, woodCuttersList, stoneQuarriesList, inventoriesList, housesList,
+            berryFarmsList, fisheriesList, forgesList, MineralQuarry, windMillsList,
+            henHousesList, cowPensList, pigPensList, laddersList, wellList, pathsList
+        };
+
+        foreach (var buildingArray in allBuildingLists)
+        {
+            if (buildingArray == null) continue;
+            foreach (var go in buildingArray)
+            {
+                if (go == null) continue;
+                var instance = go.GetComponent<BuildingInstance>();
+                if (instance == null || instance.building == null) continue;
+                if (instance.building.type == buildingType && instance.level >= lvlToGo)
+                {
+                    count++;
+                    if (count >= target)
+                        return true;
+                }
+            }
+        }
+        return false;
     }
 }

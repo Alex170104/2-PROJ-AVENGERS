@@ -5,11 +5,17 @@ using System.Collections;
     public class SFXManager : MonoBehaviour
     {
         public static SFXManager Instance { get; private set; }
-        [SerializeField] private AudioSource audioSource;
+        [SerializeField] private AudioSource sfxSource;
+        [SerializeField] private AudioSource musicSource;
         [SerializeField] private List<AudioClip> backgroundMusicClips;
         [SerializeField] private float fadeDuration = 2f;
+        
         [SerializeField] private AudioClip placeBuildingSFX;
-    
+        [SerializeField] private AudioClip questCompletedSFX;
+        [SerializeField] private AudioClip deathSFX;
+        [SerializeField] private AudioClip achievementSFX;
+        
+     
         private int currentTrack = 0;
     
         private void Awake()
@@ -28,14 +34,14 @@ using System.Collections;
         {
             while (true)
             {
-                audioSource.clip = backgroundMusicClips[currentTrack];
-                yield return StartCoroutine(FadeIn(audioSource, fadeDuration));
-                audioSource.Play();
+                musicSource.clip = backgroundMusicClips[currentTrack];
+                yield return StartCoroutine(FadeIn(musicSource, fadeDuration));
+                musicSource.Play();
     
                 // Attendre la fin de la musique moins le temps du fade out
-                yield return new WaitForSeconds(audioSource.clip.length - fadeDuration);
-                yield return StartCoroutine(FadeOut(audioSource, fadeDuration));
-                audioSource.Stop();
+                yield return new WaitForSeconds(musicSource.clip.length - fadeDuration);
+                yield return StartCoroutine(FadeOut(musicSource, fadeDuration));
+                musicSource.Stop();
     
                 currentTrack = (currentTrack + 1) % backgroundMusicClips.Count;
             }
@@ -67,7 +73,24 @@ using System.Collections;
     
         public void PlayPlaceBuildingSFX()
         {
-            if (audioSource != null && placeBuildingSFX != null)
-                audioSource.PlayOneShot(placeBuildingSFX);
+            if (sfxSource != null && placeBuildingSFX != null)
+                sfxSource.PlayOneShot(placeBuildingSFX);
+        }
+        public void PlayQuestCompletedSFX()
+        {
+            if (sfxSource != null && questCompletedSFX != null)
+                sfxSource.PlayOneShot(questCompletedSFX);
+        }
+
+        public void PlayDeathSFX()
+        {
+            if (sfxSource != null && deathSFX != null)
+                sfxSource.PlayOneShot(deathSFX);
+        }
+        
+        public void PlayAchievementSFX()
+        {
+            if (sfxSource != null && achievementSFX != null)
+                sfxSource.PlayOneShot(achievementSFX);
         }
     }

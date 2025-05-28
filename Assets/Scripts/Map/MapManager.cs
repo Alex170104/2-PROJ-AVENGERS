@@ -190,7 +190,14 @@ public class MapManager : MonoBehaviour
             selectedBuildingData = null;
             // Debug.Log("🌳 Mode placement: Tree");
         }
-
+        if (buildingChoose == "forgery")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = forgeryData;
+            editMod = true;
+            preview.SetPreviewSprite(forgeryData.screenBuilding);
+            // Debug.Log("⚒️ Mode placement: Forgery");
+        }
         if (Input.GetKeyDown(KeyCode.Alpha7) || buildingChoose=="stone")
         {
             editMod = false;

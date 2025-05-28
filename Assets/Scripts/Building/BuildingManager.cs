@@ -115,6 +115,13 @@ public class BuildingManager : MonoBehaviour
         if (popUpLevelUpManager != null)
             popUpLevelUpManager.ClosePopUp();
     }
+    public void ClosePopUp()
+    {
+        if (popUpLevelUpManager != null)
+        {
+            popUpLevelUpManager.ClosePopUp();
+        }
+    }
     
     public bool CanLevelUp(BuildingInstance buildingInstance, BuildingInstance marketPlace)
     {
