@@ -1,0 +1,139 @@
+using System;
+using ResourcesManagement;
+using Scripts.PRODUCTION_Buildings;
+using TMPro;
+using UnityEngine;
+using UnityEngine.Rendering;
+using Worker;
+
+public class ressourceUi : MonoBehaviour
+{
+   [Header("global")]
+   public TextMeshProUGUI textWorker;
+   public TextMeshProUGUI textBuilding;
+   public TextMeshProUGUI textHouse;
+   
+   [Header("panel Inventory")]
+   public GameObject panelInventory;
+   
+   
+   [Header("batiments")]
+   public GameObject panemBatiments;
+   public TextMeshProUGUI marketPlace;
+   public TextMeshProUGUI house;
+   public TextMeshProUGUI woodCutter;
+   public TextMeshProUGUI farmBerry;
+   public TextMeshProUGUI inventory;
+   public TextMeshProUGUI well;
+   public TextMeshProUGUI stoneQuarry;
+   public TextMeshProUGUI wrought;
+   public TextMeshProUGUI mineralQuarry;
+   public TextMeshProUGUI wheatFarm;
+   public TextMeshProUGUI mill;
+   public TextMeshProUGUI ChickenCoop;
+   public TextMeshProUGUI pigPen;
+   public TextMeshProUGUI cowPen;
+   
+   [Header("nourriture")]
+   public GameObject panelNourriture;
+   public TextMeshProUGUI berry;
+   public TextMeshProUGUI water;
+   public TextMeshProUGUI bread;
+   public TextMeshProUGUI baconCakes;
+   
+   [Header("ressource")]
+   public GameObject panelRessources;
+   public TextMeshProUGUI wood;
+   public TextMeshProUGUI stone;
+   public TextMeshProUGUI iron;
+   public TextMeshProUGUI gold;
+   public TextMeshProUGUI Diamond;
+   public TextMeshProUGUI wheat;
+   public TextMeshProUGUI milk;
+   public TextMeshProUGUI egg;
+   public TextMeshProUGUI bacon;
+   
+   
+   
+   [Header("manager")]
+   public WorkerManager workerManager;
+   public BuildingManager buildingManager;
+   public RessourceManager ressourceManager;
+
+   private void Start()
+   {
+      panelInventory.gameObject.SetActive(false);
+   }
+   
+   public void OpenPanelInventory()
+   {
+      panelInventory.gameObject.SetActive(true);
+      buttonBatiment();
+   }
+   public void ClosePanelInventory()
+   {
+      panelInventory.gameObject.SetActive(false);
+      
+   }
+
+   private void Update()
+   {
+      textWorker.text = workerManager.workers.Count.ToString();
+      textBuilding.text = buildingManager.buildings.Count.ToString();
+      textHouse.text = ressourceManager.housesList.Length.ToString();
+      Debug.LogError("treeeee "+ressourceManager.housesList.Length);
+
+   }
+   
+   
+
+   public void buttonBatiment()
+   {
+      panemBatiments.SetActive(true);
+      panelNourriture.SetActive(false);
+      panelRessources.SetActive(false);
+      
+      marketPlace.text = "Place d'echange : " + ressourceManager.marketPlace.Length;
+      house.text = "Maison : " + ressourceManager.housesList.Length;
+      woodCutter.text = "Scierie : " + ressourceManager.woodCuttersList.Length;
+      farmBerry.text = "Ferme de baies : " + ressourceManager.berryFarmsList.Length;
+      inventory.text = "Entrepot : " + ressourceManager.inventoriesList.Length;
+      well.text = "Puits : " + ressourceManager.wellList.Length;
+      stoneQuarry.text = "Collecteur de pierre : " + ressourceManager.stoneQuarriesList.Length;
+      wrought.text = "Forge : " + ressourceManager.forgesList.Length;
+      mineralQuarry.text = "Carriere de minerai : " + ressourceManager.MineralQuarry.Length;
+      wheatFarm.text = "Ferme de ble : " + ressourceManager.wheatFarmsList.Length;
+      mill.text = "Moulin : " + ressourceManager.windMillsList.Length;
+      ChickenCoop.text = "Poulailler : " + ressourceManager.henHousesList.Length;
+      pigPen.text = "Porcherie : " + ressourceManager.pigPensList.Length;
+      cowPen.text = "Etable à vache: " + ressourceManager.cowPensList.Length;
+   }
+   public void buttonNourriture()
+   {
+      panelNourriture.SetActive(true);
+      panemBatiments.SetActive(false);
+      panelRessources.SetActive(false);
+      
+      berry.text = "Baies : "+ ressourceManager.GetResourceCount(ResourceType.Berry);
+      water.text = "Eau : "+ ressourceManager.GetResourceCount(ResourceType.Water);
+      bread.text = "Pain : ";
+      baconCakes.text = "Gâteau aux lardons : ";
+   }
+
+   public void buttonRessource()
+   {
+      panelRessources.SetActive(true);
+      panemBatiments.SetActive(false);
+      panelNourriture.SetActive(false);
+      
+      wood.text = "Bois : " + ressourceManager.GetResourceCount(ResourceType.Wood);
+      stone.text = "Pierre : " + ressourceManager.GetResourceCount(ResourceType.Stone);
+      iron.text = "Fer : " + ressourceManager.GetResourceCount(ResourceType.Iron);
+      gold.text = "Or : " + ressourceManager.GetResourceCount(ResourceType.Gold);
+      Diamond.text = "Diamant : " + ressourceManager.GetResourceCount(ResourceType.Diamond);
+      wheat.text = "Blé : " + ressourceManager.GetResourceCount(ResourceType.Wheat);
+      milk.text = "Lait : " + ressourceManager.GetResourceCount(ResourceType.Milk);
+      egg.text = "Oeuf : " + ressourceManager.GetResourceCount(ResourceType.Egg);
+      bacon.text = "Lardons : " + ressourceManager.GetResourceCount(ResourceType.Baccon);
+   }
+}
