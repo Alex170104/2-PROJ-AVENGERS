@@ -132,12 +132,10 @@ public class ressourceUi : MonoBehaviour
 
    public void buttonRessource()
    {
-      Debug.LogError("'buttonRessource'");
       panelRessources.SetActive(true);
-      Debug.LogError("azzzzzzzzzzzzzz");
       panemBatiments.SetActive(false);
       panelNourriture.SetActive(false);
-      panelRessources.SetActive(false);
+      panelOutils.SetActive(false);
       
       wood.text = "Bois : " + ressourceManager.GetResourceCount(ResourceType.Wood);
       stone.text = "Pierre : " + ressourceManager.GetResourceCount(ResourceType.Stone);
