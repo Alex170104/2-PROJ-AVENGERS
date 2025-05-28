@@ -53,7 +53,6 @@ public class InfoBuilding : MonoBehaviour
 	    if (manager != null)
 	    {
 		    manager.LvlUpCheck(buildingAtPosition);
-		    
 	    }
 	    else
 	    {
