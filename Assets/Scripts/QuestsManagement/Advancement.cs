@@ -3,17 +3,23 @@ using UnityEngine;
 public class Advancement : MonoBehaviour
 {
     public GameObject bridge;
+    private AnimationCloud animationCloud;
     
     public bool isFirstBridgeBuild;
     public bool isSecondBridgeBuild;
     public bool isFirstIlsandDiscoverd;
     public bool isSecondIslandDiscovered;
 
+    private void Start()
+    {
+        animationCloud = FindObjectOfType<AnimationCloud>();
+    }
 
 
     public void buildFirstBridge()
     {
         isFirstBridgeBuild = true;
+        animationCloud.DestroyCloudIsle2();
     }
 
     public void resetAllAdvancement()
@@ -26,6 +32,7 @@ public class Advancement : MonoBehaviour
     public void buildSecondBridge()
     {
         isSecondBridgeBuild = true;
+        animationCloud.DestroyCloudIsle3();
     }
     public void discoverFirstIsland()
     {
@@ -51,6 +58,7 @@ public class Advancement : MonoBehaviour
             if (bridge.TryGetComponent<Bridge>(out var bridgeComponent))
             {
                 bridgeComponent.ConstructBridge1();
+                animationCloud.DestroyCloudIsle2();
             }
         }
     }
