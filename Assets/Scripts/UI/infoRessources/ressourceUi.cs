@@ -54,7 +54,14 @@ public class ressourceUi : MonoBehaviour
    public TextMeshProUGUI egg;
    public TextMeshProUGUI bacon;
    
-   
+   [Header("outils")]
+   public GameObject panelOutils;
+   public TextMeshProUGUI toolWood;
+   public TextMeshProUGUI toolStone;
+   public TextMeshProUGUI toolIron;
+   public TextMeshProUGUI toolGold;
+   public TextMeshProUGUI toolDiamond;
+   public TextMeshProUGUI toolAdamantium;
    
    [Header("manager")]
    public WorkerManager workerManager;
@@ -93,6 +100,7 @@ public class ressourceUi : MonoBehaviour
       panemBatiments.SetActive(true);
       panelNourriture.SetActive(false);
       panelRessources.SetActive(false);
+      panelOutils.SetActive(false);
       
       marketPlace.text = "Place d'echange : " + ressourceManager.marketPlace.Length;
       house.text = "Maison : " + ressourceManager.housesList.Length;
@@ -114,6 +122,7 @@ public class ressourceUi : MonoBehaviour
       panelNourriture.SetActive(true);
       panemBatiments.SetActive(false);
       panelRessources.SetActive(false);
+      panelOutils.SetActive(false);
       
       berry.text = "Baies : "+ ressourceManager.GetResourceCount(ResourceType.Berry);
       water.text = "Eau : "+ ressourceManager.GetResourceCount(ResourceType.Water);
@@ -123,9 +132,12 @@ public class ressourceUi : MonoBehaviour
 
    public void buttonRessource()
    {
+      Debug.LogError("'buttonRessource'");
       panelRessources.SetActive(true);
+      Debug.LogError("azzzzzzzzzzzzzz");
       panemBatiments.SetActive(false);
       panelNourriture.SetActive(false);
+      panelRessources.SetActive(false);
       
       wood.text = "Bois : " + ressourceManager.GetResourceCount(ResourceType.Wood);
       stone.text = "Pierre : " + ressourceManager.GetResourceCount(ResourceType.Stone);
@@ -136,5 +148,20 @@ public class ressourceUi : MonoBehaviour
       milk.text = "Lait : " + ressourceManager.GetResourceCount(ResourceType.Milk);
       egg.text = "Oeuf : " + ressourceManager.GetResourceCount(ResourceType.Egg);
       bacon.text = "Lardons : " + ressourceManager.GetResourceCount(ResourceType.Baccon);
+   }
+   
+   public void buttonTools()
+   {
+      panelOutils.SetActive(true);
+      panemBatiments.SetActive(false);
+      panelNourriture.SetActive(false);
+      panelRessources.SetActive(false);
+      
+      toolWood.text = "Outil en bois : " + ressourceManager.GetResourceCount(ResourceType.ToolWood);
+      toolStone.text = "Outil en pierre : " + ressourceManager.GetResourceCount(ResourceType.ToolStone);
+      toolIron.text = "Outil en fer : " + ressourceManager.GetResourceCount(ResourceType.ToolIron);
+      toolGold.text = "Outil en or : " + ressourceManager.GetResourceCount(ResourceType.ToolGold);
+      toolDiamond.text = "Outil en diamant : " + ressourceManager.GetResourceCount(ResourceType.ToolDiamond);
+      toolAdamantium.text = "Outil en adamantium : " + ressourceManager.GetResourceCount(ResourceType.ToolAdamantium);
    }
 }
