@@ -168,7 +168,7 @@ public class MapManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha4) || buildingChoose == "house")
         {
             editNaturalElementMode = false;
-            selectedBuildingData = pigPenData;
+            selectedBuildingData = houseData;
             editMod = true;
             preview.SetPreviewSprite(houseData.screenBuilding);
             selectedNaturalElementData = null;
