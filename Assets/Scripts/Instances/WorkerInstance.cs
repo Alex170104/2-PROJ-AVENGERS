@@ -58,13 +58,8 @@ namespace Scripts
         public IJobBehaviour currentJobBehaviour;
         public bool isDead;
         public Sprite tombSprite;
-
-
         
-        public Vector3 targetPosition;
-        
-        
-        [SerializeField] public Transform target;
+        [SerializeField] public Vector3 target;
         public NavMeshAgent agent;
 
         private void Start()
@@ -135,7 +130,7 @@ namespace Scripts
                 Death();
                 if (target != null)
                 {
-                    agent.SetDestination(target.position);
+                    agent.SetDestination(target);
 
                     // Vérifie si le worker est arrivé
                     if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
@@ -253,7 +248,7 @@ namespace Scripts
             currentJobBehaviour = null;
             isTransporter = false;
             isWorker = false;
-            target = null;
+            target = Vector3.zero;
         }
         public void SetSpeed(float newSpeed)
         {

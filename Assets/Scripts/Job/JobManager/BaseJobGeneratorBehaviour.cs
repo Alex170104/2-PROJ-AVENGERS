@@ -159,7 +159,7 @@ public abstract class BaseJobGeneratorBehaviour : MonoBehaviour, IJobBehaviour
 {
     if (!worker.isArrived)
     {
-        worker.target = transform;
+        worker.target = transform.position;
         worker.OnArrivalAction = (w) =>
         {
             w.OnArrivalAction = null;
@@ -210,7 +210,7 @@ public abstract class BaseJobGeneratorBehaviour : MonoBehaviour, IJobBehaviour
         // Aller à l’inventaire
         int workerIndex = activeWorkers.IndexOf(worker);
         yield return new WaitForSeconds(5f * workerIndex);
-        worker.target = inventory.transform;
+        worker.target = inventory.positions[0];
         worker.isArrived = false;
 
         worker.OnArrivalAction = (w) =>
@@ -228,7 +228,7 @@ public abstract class BaseJobGeneratorBehaviour : MonoBehaviour, IJobBehaviour
             }
 
             // Retour au bâtiment
-            w.target = transform;
+            w.target = transform.position;
             w.isArrived = false;
             w.OnArrivalAction = (w2) =>
             {

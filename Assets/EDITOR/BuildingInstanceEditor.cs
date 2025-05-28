@@ -42,6 +42,7 @@ namespace Scripts
                         buildingInstance.InventoryStorage[ResourceType.Wheat] = EditorGUILayout.IntField("Wheat Storage", buildingInstance.InventoryStorage[ResourceType.Wheat]);
                         buildingInstance.InventoryStorage[ResourceType.Milk] = EditorGUILayout.IntField("Milk Storage", buildingInstance.InventoryStorage[ResourceType.Milk]);
                         buildingInstance.InventoryStorage[ResourceType.Egg] = EditorGUILayout.IntField("Egg Storage", buildingInstance.InventoryStorage[ResourceType.Egg]);
+                        buildingInstance.InventoryStorage[ResourceType.Baccon] = EditorGUILayout.IntField("Egg Storage", buildingInstance.InventoryStorage[ResourceType.Baccon]);
                         buildingInstance.InventoryStorage[ResourceType.Bread] = EditorGUILayout.IntField("Bread Storage", buildingInstance.InventoryStorage[ResourceType.Bread]);
                         buildingInstance.InventoryStorage[ResourceType.BaconCake] = EditorGUILayout.IntField("Bacon Cake Storage", buildingInstance.InventoryStorage[ResourceType.BaconCake]);
                         buildingInstance.InventoryStorage[ResourceType.Iron] = EditorGUILayout.IntField("Iron Storage", buildingInstance.InventoryStorage[ResourceType.Iron]);
@@ -155,7 +156,7 @@ namespace Scripts
                     BuildingType.WindMill, buildingInstance =>
                     {
                         EditorGUILayout.LabelField("🌬️ Wind Mill Settings", EditorStyles.boldLabel);
-                        buildingInstance.breadStorage = EditorGUILayout.IntField("Bread Storage", buildingInstance.breadStorage);
+                        buildingInstance.InventoryStorage[ResourceType.Bread] = EditorGUILayout.IntField("Bread Storage", buildingInstance.InventoryStorage[ResourceType.Bread]);
                         buildingInstance.InventoryStorage[ResourceType.BaconCake] = EditorGUILayout.IntField("Bacon Cake Storage", buildingInstance.InventoryStorage[ResourceType.BaconCake]);
                         buildingInstance.maxBreadStorage = EditorGUILayout.IntField("Max Storage", buildingInstance.maxBreadStorage);
                     }

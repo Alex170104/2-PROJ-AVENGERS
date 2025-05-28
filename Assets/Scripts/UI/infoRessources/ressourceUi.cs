@@ -1,5 +1,7 @@
 using System;
+using System.Linq;
 using ResourcesManagement;
+using Scripts;
 using Scripts.PRODUCTION_Buildings;
 using TMPro;
 using UnityEngine;
@@ -87,7 +89,11 @@ public class ressourceUi : MonoBehaviour
    private void Update()
    {
       textWorker.text = workerManager.workers.Count.ToString();
-      textBuilding.text = buildingManager.buildings.Count.ToString();
+      textBuilding.text = buildingManager.buildings
+          .Where(b => b != null && b.GetComponent<BuildingInstance>() != null
+              && b.GetComponent<BuildingInstance>().building.type != BuildingType.InConstruction
+              && b.GetComponent<BuildingInstance>().building.type != BuildingType.House)
+          .Count().ToString();
       textHouse.text = ressourceManager.housesList.Length.ToString();
       textBerry.text = ressourceManager.GetResourceCount(ResourceType.Berry).ToString();
 

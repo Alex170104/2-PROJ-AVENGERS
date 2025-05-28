@@ -4,6 +4,7 @@ public class Advancement : MonoBehaviour
 {
     public GameObject bridge;
     private AnimationCloud animationCloud;
+    private SpotLightManager spotLightManager;
     
     public bool isFirstBridgeBuild;
     public bool isSecondBridgeBuild;
@@ -13,6 +14,7 @@ public class Advancement : MonoBehaviour
     private void Start()
     {
         animationCloud = FindObjectOfType<AnimationCloud>();
+        spotLightManager = FindObjectOfType<SpotLightManager>();
     }
 
 
@@ -20,6 +22,7 @@ public class Advancement : MonoBehaviour
     {
         isFirstBridgeBuild = true;
         animationCloud.DestroyCloudIsle2();
+        spotLightManager.UnlockNextSpotLight();
     }
 
     public void resetAllAdvancement()
@@ -33,6 +36,7 @@ public class Advancement : MonoBehaviour
     {
         isSecondBridgeBuild = true;
         animationCloud.DestroyCloudIsle3();
+        spotLightManager.UnlockNextSpotLight();
     }
     public void discoverFirstIsland()
     {
