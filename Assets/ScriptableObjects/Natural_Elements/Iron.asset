@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Iron
   m_EditorClassIdentifier: 
   Type: 4
-  height: 0
-  width: 0
+  height: 2
+  width: 2
   maxYield: 0
   minYield: 0
   woodYield: 0
   berryYield: 0
   stoneYield: 0
-  ironYield: 0
+  ironYield: 3
   goldYield: 0
   diamondYield: 0
   wheatYield: 0
@@ -30,10 +30,10 @@ MonoBehaviour:
   wellSprite: []
   berrySprite: []
   ironSprite:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: ff69f1ba8ddab684eaa9235cdee7ca8f, type: 2}
+  - {fileID: 11400000, guid: c4c3614eea430c34a8903f1652de8304, type: 2}
+  - {fileID: 11400000, guid: 872d8e0b197d2174493215c264d58c96, type: 2}
+  - {fileID: 11400000, guid: 620f94d56062f114990a2d9d02411a85, type: 2}
   goldSprite: []
   diamondSprite: []
   wheatSprite: []

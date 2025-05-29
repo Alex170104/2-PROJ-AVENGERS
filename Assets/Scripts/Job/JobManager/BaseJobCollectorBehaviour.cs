@@ -52,13 +52,29 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         }
 
         if (workerStates[worker]) return;
+        
+        var resources = new List<NaturalElementInstance>();
 
-        var resources = naturalElementManager.naturalElements
-            .Where(e => IsValidResource(e))
-            .Where(e => e.naturalElement.Type == TargetResourceType &&
-                        Vector3.Distance(worker.assignedBuilding.positions[0], e.transform.position) <= 10f &&
+        if(naturalElementInstance.naturalElement.Type != NaturalElementType.Iron &&
+           naturalElementInstance.naturalElement.Type != NaturalElementType.Gold &&
+           naturalElementInstance.naturalElement.Type != NaturalElementType.Diamond)
+        {
+            resources = naturalElementManager.naturalElements
+                .Where(e => IsValidResource(e))
+                .Where(e => e.naturalElement.Type == TargetResourceType &&
+                            Vector3.Distance(worker.assignedBuilding.positions[0], e.transform.position) <= 10f &&
+                            (!resourceLocks.ContainsKey(e) || !resourceLocks[e]))
+                .ToList();
+        }
+        else
+        {
+            resources = naturalElementManager.naturalElements
+                .Where(e => IsValidResource(e))
+                .Where(e => e.naturalElement.Type == TargetResourceType &&
                         (!resourceLocks.ContainsKey(e) || !resourceLocks[e]))
-            .ToList();
+                .ToList();
+        }
+        
 
         if (resources.Count == 0)
         {
@@ -130,8 +146,13 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         var resourceGO = resource.gameObject;
 
         // Effectuer la destruction (tiles + visuel)
-        naturalElementInstance.DestroyNaturalElement(gridPos, elementData);
-        Destroy(resourceGO); // On détruit maintenant, car plus rien ne dépend de l'objet
+        if (naturalElementInstance.naturalElement.Type != NaturalElementType.Iron &&
+            naturalElementInstance.naturalElement.Type != NaturalElementType.Gold &&
+            naturalElementInstance.naturalElement.Type != NaturalElementType.Diamond)
+        {
+            naturalElementInstance.DestroyNaturalElement(gridPos, elementData);
+            Destroy(resourceGO);
+        }
 
         // Trouver le bâtiment d'inventaire
         var inventory = buildingManager.buildings

@@ -75,6 +75,7 @@ namespace Scripts
                     }
 
                     break;
+                
 
                 case NaturalElementType.Iron:
                     EditorGUILayout.Space();
@@ -100,6 +101,64 @@ namespace Scripts
                         if (naturalElement.ironSprite.Length > 0)
                         {
                             Array.Resize(ref naturalElement.ironSprite, naturalElement.ironSprite.Length - 1);
+                        }
+                    }
+
+                    break;
+                
+                case NaturalElementType.Gold:
+                    EditorGUILayout.Space();
+                    EditorGUILayout.LabelField("Gold Settings", EditorStyles.boldLabel);
+                    // Display and edit the TileBase array
+                    EditorGUILayout.LabelField("Sprite Gold");
+                    if (naturalElement.goldSprite != null)
+                    {
+                        for (int i = 0; i < naturalElement.goldSprite.Length; i++)
+                        {
+                            naturalElement.goldSprite[i] = (TileBase)EditorGUILayout.ObjectField($"Element {i}",
+                                naturalElement.goldSprite[i], typeof(TileBase), false);
+                        }
+                    }
+
+                    if (GUILayout.Button("Add TileBase"))
+                    {
+                        Array.Resize(ref naturalElement.goldSprite, naturalElement.goldSprite.Length + 1);
+                    }
+
+                    if (GUILayout.Button("Remove Last TileBase"))
+                    {
+                        if (naturalElement.goldSprite.Length > 0)
+                        {
+                            Array.Resize(ref naturalElement.goldSprite, naturalElement.goldSprite.Length - 1);
+                        }
+                    }
+
+                    break;
+                
+                case NaturalElementType.Diamond:
+                    EditorGUILayout.Space();
+                    EditorGUILayout.LabelField("Diamond Settings", EditorStyles.boldLabel);
+                    // Display and edit the TileBase array
+                    EditorGUILayout.LabelField("Sprite Diamond");
+                    if (naturalElement.diamondSprite != null)
+                    {
+                        for (int i = 0; i < naturalElement.diamondSprite.Length; i++)
+                        {
+                            naturalElement.diamondSprite[i] = (TileBase)EditorGUILayout.ObjectField($"Element {i}",
+                                naturalElement.diamondSprite[i], typeof(TileBase), false);
+                        }
+                    }
+
+                    if (GUILayout.Button("Add TileBase"))
+                    {
+                        Array.Resize(ref naturalElement.diamondSprite, naturalElement.diamondSprite.Length + 1);
+                    }
+
+                    if (GUILayout.Button("Remove Last TileBase"))
+                    {
+                        if (naturalElement.diamondSprite.Length > 0)
+                        {
+                            Array.Resize(ref naturalElement.diamondSprite, naturalElement.diamondSprite.Length - 1);
                         }
                     }
 

@@ -101,6 +101,7 @@ namespace Job.JobManager
 
                 // Produire
                 worker.assignedBuilding.InventoryStorage[ResourceType] += GenerationAmount;
+                buildingManager.AddXP(worker.assignedBuilding, 5);
                 Debug.Log($"Production de {GenerationAmount} de {ResourceType} dans le bâtiment {worker.assignedBuilding.name}");
             }
         }
