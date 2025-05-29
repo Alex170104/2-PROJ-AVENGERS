@@ -198,6 +198,7 @@ public class MapManager : MonoBehaviour
             preview.SetPreviewSprite(forgeryData.screenBuilding);
             // Debug.Log("⚒️ Mode placement: Forgery");
         }
+        
         if (Input.GetKeyDown(KeyCode.Alpha7) || buildingChoose=="stone")
         {
             editMod = false;
@@ -216,14 +217,6 @@ public class MapManager : MonoBehaviour
             preview.SetPreviewSprite(selectedNaturalElementData.screenNaturalElement);
             selectedBuildingData = null;
             // Debug.Log("🍓 Mode placement: Berry");
-        }
-
-        if (Input.GetKeyDown(KeyCode.Alpha8) || buildingChoose=="water")
-        {
-            editNaturalElementMode = false;
-            selectedBuildingData= wellData;
-            editMod = true;
-            // Debug.Log("💧 Mode placement: Water");
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha9) || buildingChoose=="farmberry")
