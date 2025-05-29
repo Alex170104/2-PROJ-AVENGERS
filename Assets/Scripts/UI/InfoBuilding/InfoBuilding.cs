@@ -6,6 +6,7 @@ using Scripts;
 using UnityEngine;
 using Scripts.PRODUCTION_Buildings;
 using TMPro;
+using UnityEditor;
 using UnityEngine.Tilemaps;
 using UnityEngine.UI;
 
@@ -76,7 +77,24 @@ public class InfoBuilding : MonoBehaviour
 	[Header("wheat farm")]
 	public GameObject wheatFarm;
 	public TextMeshProUGUI wheatFarmStock;
+	
+	[Header ("mill")]
+    public GameObject mill;
+    public TextMeshProUGUI breadStock;
+    public TextMeshProUGUI baconCakeStock;
     
+    [Header ("hen house")]
+    public GameObject henHouse;
+    public TextMeshProUGUI eggStock;
+    
+    [Header ("cow pen")]
+    public GameObject cowPen;
+    public TextMeshProUGUI milkStock;
+    
+    [Header("pig pen")]
+    public GameObject pigPen;
+    public TextMeshProUGUI baconStock;
+	
     [Header("popUp")]
     public GameObject popUpDestroyBuilding;
     public void ButtonDestroyBuilding()
@@ -186,6 +204,10 @@ public class InfoBuilding : MonoBehaviour
         forgery.SetActive(false);
         mineralQuarry.SetActive(false);
         wheatFarm.SetActive(false);
+        mill.SetActive(false);
+        henHouse.SetActive(false);
+        cowPen.SetActive(false);
+        pigPen.SetActive(false);
 	    
         levelBuilding.text="niv."+buildingAtPosition.level.ToString();
         switch (buildingAtPosition.building.type)
@@ -319,6 +341,55 @@ public class InfoBuilding : MonoBehaviour
 		        }
 		        specialInfoBuilding.text += "\nBlés stockés : ";
 		        wheatFarmStock.text = buildingAtPosition.InventoryStorage[ResourceType.Wheat].ToString();
+		        break;
+	        case BuildingType.WindMill:
+		        mill.SetActive(true);
+		        nameBuilding.text = "Moulin";
+		        descriptionBuilding.text = "Un moulin, c’est comme un mixeur géant pour le blé. Il transforme les grains en farine, prête à être pétrie et cuite. Les ailes battent au rythme du vent, tandis que l’intérieur tourne et écrase les grains avec une précision presque magique. C’est ici que la magie opère, transformant la récolte en pain et en gateau aux lardons.";
+		        specialInfoBuilding.text = "Travailleurs (" + buildingAtPosition.assignedWorkers.Count +"/" + buildingAtPosition.workerWindMill + ") : ";
+		        for (int i = 0; i <buildingAtPosition.assignedWorkers.Count; i++)
+		        {
+			        specialInfoBuilding.text += "\n" + buildingAtPosition.assignedWorkers[i].name;
+		        }
+		        specialInfoBuilding.text += "\nRessources stockées : ";
+		        breadStock.text = buildingAtPosition.InventoryStorage[ResourceType.Bread].ToString();
+		        baconCakeStock.text = buildingAtPosition.InventoryStorage[ResourceType.BaconCake].ToString();
+		        break;
+	        case BuildingType.HenHouse:
+		        henHouse.SetActive(true);
+		        nameBuilding.text = "Poulailler";
+		        descriptionBuilding.text = "Un poulailler, c’est comme un spa pour les poules. Elles se prélassent, picorent, et pondent des œufs frais tous les jours. Les travailleurs s’occupent de ces dames à plumes avec soin, veillant à ce qu’elles soient heureuses et productives. C’est ici que l'on trouve l'un des 3 ingrédients essentiels du gateau aux lardons...";
+		        specialInfoBuilding.text = "Travailleurs (" + buildingAtPosition.assignedWorkers.Count +"/" + buildingAtPosition.workerHenHouse + ") : ";
+		        for (int i = 0; i <buildingAtPosition.assignedWorkers.Count; i++)
+		        {
+			        specialInfoBuilding.text += "\n" + buildingAtPosition.assignedWorkers[i].name;
+		        }
+		        specialInfoBuilding.text+= "\nOeufs stockés : ";
+		        eggStock.text = buildingAtPosition.InventoryStorage[ResourceType.Egg].ToString();
+		        break;
+	        case BuildingType.CowPen:
+		        cowPen.SetActive(true);
+		        nameBuilding.text = "Etable à vache";
+		        descriptionBuilding.text = "Une étable, c’est comme un hôtel cinq étoiles pour les vaches. Elles y trouvent confort, nourriture et soins, tout en produisant du lait frais pour la ville. Les travailleurs s’occupent de ces dames à cornes avec amour, veillant à ce qu’elles soient heureuses et productives. C’est ici que l'on trouve l'un des 3 ingrédients essentiels du gateau aux lardons...";
+		        specialInfoBuilding.text = "Travailleurs (" + buildingAtPosition.assignedWorkers.Count +"/" + buildingAtPosition.workerCowPen + ") : ";
+		        for (int i = 0; i <buildingAtPosition.assignedWorkers.Count; i++)
+		        {
+			        specialInfoBuilding.text += "\n" + buildingAtPosition.assignedWorkers[i].name;
+		        }
+		        specialInfoBuilding.text+= "\nLaits stockés : ";
+		        milkStock.text = buildingAtPosition.InventoryStorage[ResourceType.Milk].ToString();
+		        break;
+	        case BuildingType.PigPen:
+		        pigPen.SetActive(true);
+		        nameBuilding.text = "Porcherie";
+		        descriptionBuilding.text = "Une porcherie, c’est comme un spa pour les cochons. Ils se prélassent, mangent, et produisent du lard pour la ville. Les travailleurs s’occupent de ces dames à groins avec soin, veillant à ce qu’elles soient heureuses et productives. C’est ici que l'on trouve l'un des 3 ingrédients essentiels du gateau aux lardons...";
+		        specialInfoBuilding.text = "Travailleurs (" + buildingAtPosition.assignedWorkers.Count +"/" + buildingAtPosition.workerPigPen + ") : ";
+		        for (int i = 0; i <buildingAtPosition.assignedWorkers.Count; i++)
+		        {
+			        specialInfoBuilding.text += "\n" + buildingAtPosition.assignedWorkers[i].name;
+		        }
+		        specialInfoBuilding.text+= "\nLardons stockés : ";
+		        baconStock.text = buildingAtPosition.InventoryStorage[ResourceType.Baccon].ToString();
 		        break;
         }
 
