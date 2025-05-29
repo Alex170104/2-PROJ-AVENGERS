@@ -18,7 +18,7 @@ public class buildingPlacement : MonoBehaviour
     [SerializeField] private BuildingManager buildingManager;
     [SerializeField] private RessourceManager _ressourceManager;
     [SerializeField] private icones _icones;
-    // [SerializeField] private SFXManager _sfxManager;
+    [SerializeField] private SFXManager _sfxManager;
     [SerializeField] private WorkerJob workerJob;
     [SerializeField] private gestionPopUpLevelUP popUp;
     private BuildBuilding buildBuilding;
@@ -281,7 +281,7 @@ public class buildingPlacement : MonoBehaviour
     {
         if (buildingTypeActions.TryGetValue(buildingData.type, out var action))
         {
-            // _sfxManager.PlayPlaceBuildingSFX();
+            _sfxManager.PlayPlaceBuildingSFX();
             action.Invoke(grid, gridPosition, buildingData);
         }
         else
