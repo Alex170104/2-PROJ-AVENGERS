@@ -46,6 +46,8 @@ public class InfoBuilding : MonoBehaviour
     public TextMeshProUGUI Wheat;
     public TextMeshProUGUI Wood;
     
+    
+    
     [Header("house")]
     public GameObject house;
     
@@ -94,7 +96,11 @@ public class InfoBuilding : MonoBehaviour
     [Header("pig pen")]
     public GameObject pigPen;
     public TextMeshProUGUI baconStock;
-	
+
+    [Header("button")] 
+    public GameObject buttonDestroy;
+    public GameObject buttonUpdate;
+    
     [Header("popUp")]
     public GameObject popUpDestroyBuilding;
     public void ButtonDestroyBuilding()
@@ -195,6 +201,9 @@ public class InfoBuilding : MonoBehaviour
 	}
     public void InfoBuildingHUC()
     {
+	    buttonDestroy.SetActive(true);
+	    buttonUpdate.SetActive(true);
+	    
 	    marketPlace.SetActive(false);
 	    house.SetActive(false);
 	    berryFarm.SetActive(false);
@@ -225,6 +234,8 @@ public class InfoBuilding : MonoBehaviour
 				break;
 	        case BuildingType.MarketPlace:
 		        marketPlace.SetActive(true);
+		        buttonDestroy.SetActive(false);
+		        buttonUpdate.SetActive(false);
 		        nameBuilding.text = "Place d'echange";
 		        descriptionBuilding.text = "Véritable carrefour de la vie urbaine, cette place bourdonne d’activité du lever au coucher du soleil. C’est ici que les travailleurs partagent un repas, que les ressources circulent, et que les potins vont plus vite que les charrettes. Entre cris de marchands et rires d’ouvriers, cette place est l’âme vivante de votre cité — un lieu où tout passe... surtout les baies.";
 		        specialInfoBuilding.text = "Travailleurs (" + buildingAtPosition.assignedWorkers.Count +"/" + buildingAtPosition.workerMarketPlaceRequired+") : ";
@@ -266,8 +277,29 @@ public class InfoBuilding : MonoBehaviour
 		        berryFarmStock.text = buildingAtPosition.InventoryStorage[ResourceType.Berry].ToString();
 		        break;
 	        case BuildingType.Inventory :
+		        marketPlace.SetActive(true);
+		        buttonUpdate.SetActive(false);
 		        descriptionBuilding.text = "Solide, spacieux et toujours un peu poussiéreux, l’entrepôt est le gardien silencieux de vos richesses. C’est là que les ressources sont soigneusement empilées, triées, puis oubliées… jusqu’à ce qu’on en ait désespérément besoin. Il fait le lien entre production et distribution, tout en servant parfois de repaire secret pour une sieste rapide entre deux livraisons.";
-		        descriptionBuilding.text += "\n\n";
+		        specialInfoBuilding.text="\n\nRessources stockées :";
+		        // specialInfoBuilding.text += "\n\n";
+		        baccon.text = buildingAtPosition.InventoryStorage[ResourceType.Baccon].ToString();
+		        baconCake.text=buildingAtPosition.InventoryStorage[ResourceType.BaconCake].ToString();
+		        Berry.text=buildingAtPosition.InventoryStorage[ResourceType.Berry].ToString();
+		        Diamond.text=buildingAtPosition.InventoryStorage[ResourceType.Diamond].ToString();
+		        Egg.text=buildingAtPosition.InventoryStorage[ResourceType.Egg].ToString();
+		        Gold.text=buildingAtPosition.InventoryStorage[ResourceType.Gold].ToString();
+		        Iron.text=buildingAtPosition.InventoryStorage[ResourceType.Iron].ToString();
+		        Milk.text=buildingAtPosition.InventoryStorage[ResourceType.Milk].ToString();
+		        Stone.text=buildingAtPosition.InventoryStorage[ResourceType.Stone].ToString();
+		        ToolAdamantium.text=buildingAtPosition.InventoryStorage[ResourceType.ToolAdamantium].ToString();
+		        ToolDiamond.text=buildingAtPosition.InventoryStorage[ResourceType.ToolDiamond].ToString();
+		        ToolGold.text=buildingAtPosition.InventoryStorage[ResourceType.ToolGold].ToString();
+		        ToolIron.text=buildingAtPosition.InventoryStorage[ResourceType.ToolIron].ToString();
+		        ToolStone.text=buildingAtPosition.InventoryStorage[ResourceType.ToolStone].ToString();
+		        ToolWood.text=buildingAtPosition.InventoryStorage[ResourceType.ToolWood].ToString();
+		        Water.text=buildingAtPosition.InventoryStorage[ResourceType.Water].ToString();
+		        Wheat.text=buildingAtPosition.InventoryStorage[ResourceType.Wheat].ToString();
+		        Wood.text=buildingAtPosition.InventoryStorage[ResourceType.Wood].ToString();
 		        break;
 	        case BuildingType.WoodCutter :
 		        woodCutter.SetActive(true);
