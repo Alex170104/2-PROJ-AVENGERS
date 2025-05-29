@@ -138,7 +138,9 @@ namespace Scripts
                         if (!isArrived)
                         {
                             isArrived = true;
-                            state = WorkerState.Idle;
+                            // Ne change pas l'état si Busy
+                            if (state != WorkerState.Busy)
+                                state = WorkerState.Idle;
                             OnArrivalAction?.Invoke(this);
                         }
                     }
@@ -263,7 +265,7 @@ namespace Scripts
         {
             while (true)
             {
-                yield return new WaitForSeconds(1f); // toutes les secondes
+                yield return new WaitForSeconds(60f); // toutes les secondes
                 if (hunger > 0)
                     hunger -= 1;
                 if (thirst > 0)

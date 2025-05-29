@@ -6,15 +6,22 @@ namespace Scripts.GameTime
 {
     public class GameTimeManager : MonoBehaviour
     {
-        public int hours = 10;
+        public int hours = 8;
         public int minutes = 0;
         public int days = 1;
-        
+
+        public int dayEnd;
+        public int dayBegin;
+
+        public SpotLightManager spotLightManager;
+
+        private int lastHour = -1;
+
         private void Start()
         {
             StartCoroutine(UpdateGameTime());
         }
-        
+
         private IEnumerator UpdateGameTime()
         {
             while (true)
@@ -23,10 +30,19 @@ namespace Scripts.GameTime
                 UpdateTime();
             }
         }
-        
+
+        public void Update()
+        {
+            Debug.Log(GetFormattedTime());
+        }
+        public string GetFormattedTime()
+        {
+            return $"{days} jours, {hours} heures, {minutes} minutes";
+        }
+
         private void UpdateTime()
         {
-            minutes += 10;
+            minutes += 5;
             if (minutes >= 60)
             {
                 hours += 1;
@@ -36,6 +52,18 @@ namespace Scripts.GameTime
                     hours = 0;
                     days += 1;
                 }
+            }
+            if (hours != lastHour)
+            {
+                if (hours == dayEnd && spotLightManager != null)
+                {
+                    spotLightManager.SetAllLightsIntensity(0.2f, 5f);
+                }
+                else if (hours == dayBegin && spotLightManager != null)
+                {
+                    spotLightManager.SetAllLightsIntensity(0.8f, 5f);
+                }
+                lastHour = hours;
             }
         }
         public void SetTimeToTripleSpeed()
@@ -54,6 +82,5 @@ namespace Scripts.GameTime
         {
             Time.timeScale = 0;
         }
-        
     }
 }
