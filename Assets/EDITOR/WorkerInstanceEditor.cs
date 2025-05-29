@@ -46,7 +46,7 @@ namespace Scripts
             EditorGUILayout.LabelField("Assigned Building", EditorStyles.boldLabel);
             workerInstance.assignedBuilding = (BuildingInstance)EditorGUILayout.ObjectField("Assigned Building Job", workerInstance.assignedBuilding, typeof(BuildingInstance), true);
             
-            workerInstance.target = (Transform)EditorGUILayout.ObjectField("Target", workerInstance.target, typeof(Transform), true);
+            workerInstance.target = EditorGUILayout.Vector3Field("Target", workerInstance.target);
             
             EditorGUILayout.LabelField("Job", EditorStyles.boldLabel);
             workerInstance.job = (BuildingInstance)EditorGUILayout.ObjectField("Job", workerInstance.job, typeof(BuildingInstance), true);

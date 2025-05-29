@@ -92,7 +92,7 @@ public class WorkerSaveData
     public string assignedHouseId;
     public string jobId;
     public WorkerState state;
-    public Vector3 targetPosition;
+    public Vector3 target;
     public Dictionary<string, int> resourceStorage = new Dictionary<string, int>();
     // Ajoute d'autres champs si besoin
 }

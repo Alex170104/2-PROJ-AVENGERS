@@ -88,7 +88,7 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         yield return new WaitForSeconds(worker.stayDuration);
 
         // Aller au resource
-        worker.target = resource.transform;
+        worker.target = resource.positions[0];
         worker.isArrived = false;
 
         worker.OnArrivalAction = (w) =>
@@ -138,7 +138,7 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
             .FirstOrDefault(b => b.building.type == BuildingType.Inventory) ?? worker.assignedBuilding;
 
         // Aller déposer
-        worker.target = inventory.transform;
+        worker.target = inventory.positions[0];
         worker.isArrived = false;
 
         worker.OnArrivalAction = (w) =>

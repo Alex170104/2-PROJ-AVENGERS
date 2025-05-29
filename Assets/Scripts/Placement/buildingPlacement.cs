@@ -6,6 +6,7 @@ using ResourcesManagement;
 using Scripts;
 using Scripts.GameTime;
 using Scripts.PRODUCTION_Buildings;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -17,9 +18,9 @@ public class buildingPlacement : MonoBehaviour
     [SerializeField] private BuildingManager buildingManager;
     [SerializeField] private RessourceManager _ressourceManager;
     [SerializeField] private icones _icones;
-    [SerializeField] private SFXManager _sfxManager;
+    // [SerializeField] private SFXManager _sfxManager;
     [SerializeField] private WorkerJob workerJob;
-    [SerializeField] private displayMessages displayMessages;
+    [SerializeField] private gestionPopUpLevelUP popUp;
     private BuildBuilding buildBuilding;
     [SerializeField] private Tilemap surfaceBelow;
     [SerializeField] private Tilemap surface;
@@ -280,7 +281,7 @@ public class buildingPlacement : MonoBehaviour
     {
         if (buildingTypeActions.TryGetValue(buildingData.type, out var action))
         {
-            _sfxManager.PlayPlaceBuildingSFX();
+            // _sfxManager.PlayPlaceBuildingSFX();
             action.Invoke(grid, gridPosition, buildingData);
         }
         else
@@ -331,7 +332,12 @@ public class buildingPlacement : MonoBehaviour
                 }
                 else
                 { 
-                    displayMessages.ShowMessage("Il ne peut y avoir qu'un seul MarketPlace !");
+                    if (popUp != null)
+                    {
+                        popUp.OpenPopUp();
+                        popUp.setText("Il ne peut y avoir qu'une place d'echange !");
+                        StartCoroutine(ClosePopUpAfterDelay());
+                    }
                 }
                 
                 return;
@@ -348,6 +354,12 @@ public class buildingPlacement : MonoBehaviour
             }
 
             PlaceOtherBuilding(gridPosition, buildingData, inConstructionData, grid);
+        }
+        private IEnumerator ClosePopUpAfterDelay()
+        {
+            yield return new WaitForSeconds(5f);
+            if (popUp != null)
+                popUp.ClosePopUp();
         }
 
     // Vérifie que le prefab est assigné
@@ -434,6 +446,10 @@ public class buildingPlacement : MonoBehaviour
         buildingManager.AddBuilding(instance);
         instance.InventoryStorage[ResourceType.Wood] = 100;
         instance.InventoryStorage[ResourceType.Stone] = 100;
+        instance.InventoryStorage[ResourceType.Wheat] = 100;
+        instance.InventoryStorage[ResourceType.Egg] = 100;
+        instance.InventoryStorage[ResourceType.Baccon] = 100;
+        instance.InventoryStorage[ResourceType.Milk] = 100;
         
         AddBuildingToRessourceManager(ref _ressourceManager.marketPlace, newBuilding);
         
@@ -463,7 +479,9 @@ public class buildingPlacement : MonoBehaviour
     {
         if (buildingData.type == BuildingType.Forgery && _ressourceManager.forgesList.Length >= 1)
         {
-            displayMessages.ShowMessage("Il ne peut y avoir qu'une seule forge !", 3f);
+            popUp.OpenPopUp();
+            popUp.setText("Il ne peut y avoir qu'une seule forge !");
+            StartCoroutine(ClosePopUpAfterDelay());
             return;
         }
         Vector2 worldPosition = grid.CellToWorld(gridPosition);
@@ -474,6 +492,10 @@ public class buildingPlacement : MonoBehaviour
         if (instance != null)
         {
             instance.Init(inConstructionData, gridPosition);
+            if (instance.building.type == BuildingType.WindMill)
+            {
+                instance.level = 6;
+            }
             instance.isUnderConstruction = true;
 
             if (AddResourcesToBuilding(buildingData, instance))
@@ -592,9 +614,12 @@ public class buildingPlacement : MonoBehaviour
     {
         foreach (var building in buildingManager.buildings)
         {
+            Debug.Log(building.name + workerJob.requiredWorker(building));
             if (building.building.type != BuildingType.House && building.building.type != BuildingType.Inventory && workerJob.requiredWorker(building) > 0)
             {
+                
                 int maxWorkers = workerJob.requiredWorker(building);
+                
                 if (building.assignedWorkers.Count < maxWorkers)
                 {
                     workerJob.AssignWorkersToBuilding(building);

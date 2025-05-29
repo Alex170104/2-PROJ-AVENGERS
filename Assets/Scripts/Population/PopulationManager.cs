@@ -132,7 +132,7 @@ namespace Scripts.Population
             {
                 if (worker.assignedHouse != null)
                 {
-                    worker.targetPosition = worker.assignedHouse.transform.position;
+                    worker.target = worker.assignedHouse.positions[0];
                     worker.stayDuration = 6f;
                     Debug.Log($"Worker {worker.name} retourne à la maison pour manger.");
                 }
@@ -145,7 +145,7 @@ namespace Scripts.Population
             {
                 if (worker.assignedHouse != null)
                 {
-                    worker.targetPosition = worker.assignedHouse.transform.position;
+                    worker.target = worker.assignedHouse.positions[0];
                     Debug.Log($"Worker {worker.name} retourne à la maison pour sleep.");
                 }
             }

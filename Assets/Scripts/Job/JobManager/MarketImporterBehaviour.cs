@@ -65,7 +65,7 @@ public class MarketImporterBehaviour : BaseJobMarketBehaviour
                         worker.resourceStorage[selectedTool.Key] = 1;
 
                         // Va vers le bâtiment
-                        worker.target = targetBuilding.transform;
+                        worker.target = targetBuilding.positions[0];
                         worker.isArrived = false;
 
                         priorityWorkersCount++; // Incrémente le compteur
@@ -112,7 +112,7 @@ public class MarketImporterBehaviour : BaseJobMarketBehaviour
         targetedInventories.Add(targetInventory);
 
         // Va vers l'inventaire
-        worker.target = targetInventory.transform;
+        worker.target = targetInventory.positions[0];
         worker.isArrived = false;
 
         worker.OnArrivalAction = (w) =>
@@ -132,7 +132,7 @@ public class MarketImporterBehaviour : BaseJobMarketBehaviour
             targetedInventories.Remove(targetInventory);
 
             // Aller vers le MarketPlace
-            w.target = market.transform;
+            w.target = market.positions[0];
             w.isArrived = false;
 
             w.OnArrivalAction = (w2) =>

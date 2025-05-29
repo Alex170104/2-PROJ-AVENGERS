@@ -22,8 +22,10 @@ namespace Worker
         private BuildingManager buildingManager;
         private PopulationManager populationManager;
         
-        [Header("Zone de déplacement random")]
-        public float minX = -5f, maxX = 5f, minY = -5f, maxY = 5f;
+        [SerializeField] public float minX = -10f;
+        [SerializeField] public float maxX = 10f;
+        [SerializeField] public float minY = -5f;
+        [SerializeField] public float maxY = 5f;
 
         private void Awake()
         {
@@ -58,41 +60,22 @@ namespace Worker
 
         public void SetRandomTargetPosition(WorkerInstance worker)
         {
-            worker.target = transform; // Crée un nouvel objet pour la cible
-            worker.target.position = GetRandomPosition();
+            Vector3 randomPos = GetRandomPosition(); // génère une nouvelle pos aléatoire
+            worker.target = randomPos;
 
             worker.OnArrivalAction = (w) =>
             {
-                w.target.position = GetRandomPosition(); // Génère une nouvelle position aléatoire
+                w.target = GetRandomPosition(); // Génère une nouvelle position aléatoire
                 w.isArrived = false; // Réinitialise l'état d'arrivée
             };
         }
         
+
         private Vector3 GetRandomPosition()
         {
-            Terrain terrain = Terrain.activeTerrain; // Récupère le terrain actif
-            if (terrain != null)
-            {
-                float terrainWidth = terrain.terrainData.size.x;
-                float terrainLength = terrain.terrainData.size.y;
-
-                float x = Random.Range(0, terrainWidth);
-                float y = Random.Range(0, terrainLength);
-
-                // Optionnel : ajuster la position pour qu'elle soit valide sur le NavMesh
-                NavMeshHit hit;
-                Vector3 randomPoint = new Vector3(x, y, 0);
-                if (NavMesh.SamplePosition(randomPoint, out hit, 2.0f, NavMesh.AllAreas))
-                {
-                    return hit.position;
-                }
-                return randomPoint;
-            }
-
-            // Si aucun terrain n'est trouvé, retourne une position par défaut
-            float defaultX = Random.Range(minX, maxX);
-            float defaultY = Random.Range(minY, maxY);
-            return new Vector3(defaultX, defaultY, 0);
+            float x = Random.Range(minX, maxX);
+            float y = Random.Range(minY, maxY);
+            return new Vector3(x, y, 0f); // Z = 0 pour la 2D
         }
 
         public void StartWait(IEnumerator coroutine)

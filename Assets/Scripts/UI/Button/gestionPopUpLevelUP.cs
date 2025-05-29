@@ -3,6 +3,13 @@ using UnityEngine;
 public class gestionPopUpLevelUP : MonoBehaviour
 {
     public GameObject popUp;
+    void Start()
+    {
+        if (popUp != null)
+        {
+            popUp.SetActive(false);
+        }
+    }
     
     public void OpenPopUp()
     {
@@ -16,6 +23,18 @@ public class gestionPopUpLevelUP : MonoBehaviour
         if (popUp != null)
         {
             popUp.SetActive(false);
+        }
+    }
+
+    public void setText(string text)
+    {
+        if (popUp != null)
+        {
+            var textComponent = popUp.GetComponentInChildren<UnityEngine.UI.Text>();
+            if (textComponent != null)
+            {
+                textComponent.text = text;
+            }
         }
     }
 }
