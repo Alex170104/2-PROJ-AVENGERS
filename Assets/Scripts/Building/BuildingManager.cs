@@ -68,7 +68,33 @@ public class BuildingManager : MonoBehaviour
 
     public void ReplaceBuilding(BuildingInstance buildingInstance)
     {
-        
+        if (buildingInstance == null)
+        {
+            Debug.LogError("Aucun bâtiment fourni pour le remplacement !");
+            return;
+        }
+
+        StartCoroutine(HandleBuildingReplacement(buildingInstance));
+    }
+
+    private IEnumerator HandleBuildingReplacement(BuildingInstance buildingInstance)
+    {
+        Preview preview = GetComponent<Preview>();
+        preview.SetPreviewSprite(buildingInstance.building.screenBuilding);
+        preview.ShowPreview();
+
+        while (!Input.GetMouseButtonDown(0)) // Attendre un clic gauche
+        {
+            Vector3 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            preview.transform.position = mousePosition;
+
+            yield return null; // Attendre la prochaine frame
+        }
+
+        Vector3 finalPosition = preview.transform.position;
+        buildingInstance.transform.position = finalPosition;
+
+        preview.ShowPreview(); // Désactiver la prévisualisation
     }
     
     public void ResetTile(BuildingInstance buildingInstance)
