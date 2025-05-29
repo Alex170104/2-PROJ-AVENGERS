@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9ca87eaf72052f4481a9b3e6a0d1250, type: 3}
   m_Name: WheatFarm
   m_EditorClassIdentifier: 
-  name: "Ferme \xE0 bl\xE9"
-  description: "Ferme \xE0 bl\xE9"
+  name: "Ferme de bl\xE9 "
+  description: "La ferme de bl\xE9 permet de r\xE9colt\xE9 afin de faire du pain"
   age: 2
   type: 11
   height: 5
@@ -89,7 +89,31 @@ MonoBehaviour:
   wheatPerSecond: 0
   wheatStorage: 0
   maxWheatStorage: 0
-  wheatFarmSprite: []
+  wheatFarmSprite:
+  - {fileID: 11400000, guid: c8b10c01d26bcc5438011e79cb4936fc, type: 2}
+  - {fileID: 11400000, guid: 61c33c690d473a245852c28d5604e5af, type: 2}
+  - {fileID: 11400000, guid: b78f382f6ac89594b8f571e9d1cfcf55, type: 2}
+  - {fileID: 11400000, guid: f3298018ac521004d958e7d410b1769d, type: 2}
+  - {fileID: 11400000, guid: 31d1c0c2489d4ef4c9db218a6420a868, type: 2}
+  - {fileID: 11400000, guid: 66d680a2401c52e488d7a77666441fbd, type: 2}
+  - {fileID: 11400000, guid: 5733131d0e2356a4383a67327a913e43, type: 2}
+  - {fileID: 11400000, guid: 79c5b0a5dfcee804b94ec7b3b5ce2af1, type: 2}
+  - {fileID: 11400000, guid: 9c010833f0b0bb74786b2269ecce9f32, type: 2}
+  - {fileID: 11400000, guid: f6d94da2a245cec468174fb14776ad77, type: 2}
+  - {fileID: 11400000, guid: dd2fd62faa99567438a8a5e42d03e525, type: 2}
+  - {fileID: 11400000, guid: bbd6e8e1eb954bd4c870c0c6d1cab609, type: 2}
+  - {fileID: 11400000, guid: 66529bac569e91847867dda5751296c0, type: 2}
+  - {fileID: 11400000, guid: 9acf97d829239d64ea1876dd84464222, type: 2}
+  - {fileID: 11400000, guid: f0634f445cedc444da61da20ace2f32e, type: 2}
+  - {fileID: 11400000, guid: 3596338fd1b817546b6fb6c6e2ad99c0, type: 2}
+  - {fileID: 11400000, guid: f0634f445cedc444da61da20ace2f32e, type: 2}
+  - {fileID: 11400000, guid: 9b6eb120c2baa5945adba14ac24f2ffa, type: 2}
+  - {fileID: 11400000, guid: 2ba70feb637207746ba89ad3ab9d7aba, type: 2}
+  - {fileID: 11400000, guid: 078b4006756162d4bb159580813be9ca, type: 2}
+  - {fileID: 11400000, guid: 3580ff534938cb94f8f0132f4b41f913, type: 2}
+  - {fileID: 11400000, guid: bd73eee2db5b1b349a1bea2e5f0924a9, type: 2}
+  - {fileID: 11400000, guid: c8f9b6099aca56747b33335360fd8e23, type: 2}
+  - {fileID: 11400000, guid: 40aa371bb52288d418d27d9f1414ff94, type: 2}
   wheatGrowthRate: 0
   maxWheatCapacity: 0
   wheatFieldSprite: []

@@ -201,6 +201,7 @@ namespace Scripts
             {
                 Debug.Log("Worker is dead");
                 isDead = true;
+                SFXManager.Instance?.PlayDeathSFX();
                 if (assignedHouse != null)
                 {
                     assignedHouse.RemoveWorker(this);
@@ -267,12 +268,11 @@ namespace Scripts
         {
             while (true)
             {
-                yield return new WaitForSeconds(100f); // toutes les secondes
-                if (hunger > 0 && thirst > 0)
-                {
+                yield return new WaitForSeconds(1f); // toutes les secondes
+                if (hunger > 0)
                     hunger -= 1;
+                if (thirst > 0)
                     thirst -= 1;
-                }
             }
         }
 

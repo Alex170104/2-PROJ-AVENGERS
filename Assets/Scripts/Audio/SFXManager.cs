@@ -81,11 +81,14 @@ using System.Collections;
             if (sfxSource != null && questCompletedSFX != null)
                 sfxSource.PlayOneShot(questCompletedSFX);
         }
-
+        
         public void PlayDeathSFX()
         {
             if (sfxSource != null && deathSFX != null)
-                sfxSource.PlayOneShot(deathSFX);
+            {
+                if (!sfxSource.isPlaying)
+                    sfxSource.PlayOneShot(deathSFX);
+            }
         }
         
         public void PlayAchievementSFX()
