@@ -168,9 +168,9 @@ public class MapManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha4) || buildingChoose == "house")
         {
             editNaturalElementMode = false;
-            selectedBuildingData = wheatFarmData;
+            selectedBuildingData = houseData;
             editMod = true;
-            preview.SetPreviewSprite(wheatFarmData.screenBuilding);
+            preview.SetPreviewSprite(houseData.screenBuilding);
             selectedNaturalElementData = null;
             // Debug.Log("🏠 Mode placement: House");
         }

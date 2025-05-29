@@ -3,6 +3,7 @@ using UnityEngine;
 public class Advancement : MonoBehaviour
 {
     public GameObject bridge;
+    public SFXManager sfxManager;
     
     public bool isFirstBridgeBuild;
     public bool isSecondBridgeBuild;
@@ -13,6 +14,10 @@ public class Advancement : MonoBehaviour
 
     public void buildFirstBridge()
     {
+        if (sfxManager != null)
+        {
+            sfxManager.PlayAchievementSFX();
+        }
         isFirstBridgeBuild = true;
     }
 

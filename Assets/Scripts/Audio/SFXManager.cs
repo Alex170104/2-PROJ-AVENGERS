@@ -94,6 +94,12 @@ using System.Collections;
         public void PlayAchievementSFX()
         {
             if (sfxSource != null && achievementSFX != null)
-                sfxSource.PlayOneShot(achievementSFX);
+                StartCoroutine(PlayAchievementSFXDelayed());
+        }
+
+        private IEnumerator PlayAchievementSFXDelayed()
+        {
+            yield return new WaitForSeconds(1f);
+            sfxSource.PlayOneShot(achievementSFX);
         }
     }
