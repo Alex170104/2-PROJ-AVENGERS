@@ -54,7 +54,6 @@ public class Reward : ScriptableObject
         advancement.buildFirstBridge();
         if (bridge.TryGetComponent<Bridge>(out var bridgeComponent))
         {
-            
             Debug.Log("Construction du pont 1 terminée !");
             if (camera != null)
             {
