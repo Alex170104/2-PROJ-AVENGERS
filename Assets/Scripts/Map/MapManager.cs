@@ -41,7 +41,7 @@ public class MapManager : MonoBehaviour
     [SerializeField] private Building wellData;
     [SerializeField] private Building fishingHutData;
     [SerializeField] private Building forgeryData;
-    [SerializeField] private Building wheatquarryData;
+    [SerializeField] private Building wheatFarmData;
     [SerializeField] private Building inConstructionData;
     [SerializeField] private Building mineralQuerryData;
     [SerializeField] private Building windMillData;
@@ -168,9 +168,9 @@ public class MapManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha4) || buildingChoose == "house")
         {
             editNaturalElementMode = false;
-            selectedBuildingData = houseData;
+            selectedBuildingData = wheatFarmData;
             editMod = true;
-            preview.SetPreviewSprite(houseData.screenBuilding);
+            preview.SetPreviewSprite(wheatFarmData.screenBuilding);
             selectedNaturalElementData = null;
             // Debug.Log("🏠 Mode placement: House");
         }
@@ -283,7 +283,7 @@ public class MapManager : MonoBehaviour
         if (buildingChoose == "farm")
         {
             editNaturalElementMode = false;
-            selectedBuildingData = wheatquarryData;
+            selectedBuildingData = wheatFarmData;
             editMod = true;
             selectedNaturalElementData = null;
             preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
