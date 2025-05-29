@@ -76,30 +76,30 @@ namespace Scripts
 
                     break;
 
-                case NaturalElementType.Well:
+                case NaturalElementType.Iron:
                     EditorGUILayout.Space();
-                    EditorGUILayout.LabelField("💧 Water Settings", EditorStyles.boldLabel);
+                    EditorGUILayout.LabelField("Iron Settings", EditorStyles.boldLabel);
                     // Display and edit the TileBase array
-                    EditorGUILayout.LabelField("Sprite Water");
-                    if (naturalElement.wellSprite != null)
+                    EditorGUILayout.LabelField("Sprite Iron");
+                    if (naturalElement.ironSprite != null)
                     {
-                        for (int i = 0; i < naturalElement.wellSprite.Length; i++)
+                        for (int i = 0; i < naturalElement.ironSprite.Length; i++)
                         {
-                            naturalElement.wellSprite[i] = (TileBase)EditorGUILayout.ObjectField($"Element {i}",
-                                naturalElement.wellSprite[i], typeof(TileBase), false);
+                            naturalElement.ironSprite[i] = (TileBase)EditorGUILayout.ObjectField($"Element {i}",
+                                naturalElement.ironSprite[i], typeof(TileBase), false);
                         }
                     }
 
                     if (GUILayout.Button("Add TileBase"))
                     {
-                        Array.Resize(ref naturalElement.wellSprite, naturalElement.wellSprite.Length + 1);
+                        Array.Resize(ref naturalElement.ironSprite, naturalElement.ironSprite.Length + 1);
                     }
 
                     if (GUILayout.Button("Remove Last TileBase"))
                     {
-                        if (naturalElement.wellSprite.Length > 0)
+                        if (naturalElement.ironSprite.Length > 0)
                         {
-                            Array.Resize(ref naturalElement.wellSprite, naturalElement.wellSprite.Length - 1);
+                            Array.Resize(ref naturalElement.ironSprite, naturalElement.ironSprite.Length - 1);
                         }
                     }
 
