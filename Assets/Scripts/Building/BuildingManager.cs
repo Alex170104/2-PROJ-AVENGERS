@@ -79,7 +79,6 @@ public class BuildingManager : MonoBehaviour
             Debug.LogError("Aucun batiment fourni pour la destruction !");
             return;
         }
-            
         buildings.Remove(buildingInstance);
         ResetTile(buildingInstance);
     }

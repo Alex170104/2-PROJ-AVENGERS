@@ -367,6 +367,16 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1073741825
+  - first: {x: 0, y: -15, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 165
+      m_TileSpriteIndex: 150
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
   - first: {x: -16, y: -14, z: 0}
     second:
       serializedVersion: 2
@@ -2099,6 +2109,8 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: a77c3821535367a40908642069efccdc, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: 992da30f08d4488419fbdf65322be184, type: 2}
+  - m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: 3cc0ee21c38faeb4aa71d99a7fb5321a, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 1
     m_Data: {fileID: 1719714744, guid: 54f55bac8744ac1498c4162732708bf7, type: 3}
@@ -2400,8 +2412,10 @@ Tilemap:
     m_Data: {fileID: -544615844, guid: 54f55bac8744ac1498c4162732708bf7, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: -1976285016, guid: 54f55bac8744ac1498c4162732708bf7, type: 3}
+  - m_RefCount: 1
+    m_Data: {fileID: 71100620, guid: 54f55bac8744ac1498c4162732708bf7, type: 3}
   m_TileMatrixArray:
-  - m_RefCount: 168
+  - m_RefCount: 169
     m_Data:
       e00: 1
       e01: 0
@@ -2420,12 +2434,12 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 166
+  - m_RefCount: 167
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   - m_RefCount: 1
-    m_Data: {r: 0.76917005, g: 0.46606433, b: 0.5431098, a: 1}
+    m_Data: {r: 0.7737668, g: 0.41758773, b: 0.52010673, a: 1}
   - m_RefCount: 1
-    m_Data: {r: 0.7164235, g: 0.3424188, b: 0.38920096, a: 1}
+    m_Data: {r: 0.71698195, g: 0.493641, b: 0.53976923, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2502,7 +2516,7 @@ TilemapRenderer:
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
   m_MaskInteraction: 0
---- !u!114 &5846385347631714701
+--- !u!114 &3590375739090166313
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
