@@ -133,7 +133,7 @@ public class InfoBuilding : MonoBehaviour
 		BuildingManager manager = FindObjectOfType<BuildingManager>();
 		if (manager != null)
 		{
-			manager.ReplaceBuilding(buildingAtPosition);
+			manager.DetectReplaceBuilding(buildingAtPosition);
 			isPanelOpen = false;
 			infoBuildingPrefab.SetActive(isPanelOpen);
 		}
