@@ -12,11 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32bd0c924528d6f489965177a345ea83, type: 3}
   m_Name: QuestIle2 6
   m_EditorClassIdentifier: 
-  questName: 'Famine ! '
-  description: 'Construire 2 moulins '
+  questName: Cuisiner 100 Pains
+  description: Faire 100 pains avec le moulin
   objectives:
-  - {fileID: 11400000, guid: 9d5f536b1fdf4724a89aaab51c3ae908, type: 2}
+  - {fileID: 11400000, guid: 7a9831c83acbc5c49b2ee3962318f2b4, type: 2}
   prerequisites:
-  - {fileID: 11400000, guid: 8f65a2b9f747e1845a1368ee1ef21f39, type: 2}
-  - {fileID: 11400000, guid: 7b21894eec1f1d44789a681cf5947b26, type: 2}
+  - {fileID: 11400000, guid: d853aa41bce8b4a47a8075c477693c5b, type: 2}
   rewards: []

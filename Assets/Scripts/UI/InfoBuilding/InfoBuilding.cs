@@ -267,6 +267,7 @@ public class InfoBuilding : MonoBehaviour
 				Water.text=buildingAtPosition.InventoryStorage[ResourceType.Water].ToString();
 		        Wheat.text=buildingAtPosition.InventoryStorage[ResourceType.Wheat].ToString();
 		        Wood.text=buildingAtPosition.InventoryStorage[ResourceType.Wood].ToString();
+		        Bread.text=buildingAtPosition.InventoryStorage[ResourceType.Bread].ToString();
 		        break;
 	        case BuildingType.FarmBerry:
 		        berryFarm.SetActive(true);

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32bd0c924528d6f489965177a345ea83, type: 3}
+  m_Name: QuestIle1 13
+  m_EditorClassIdentifier: 
+  questName: "Un pont cass\xE9 ? "
+  description: "R\xE9colter 800 de bois et de 800 de pierres "
+  objectives:
+  - {fileID: 11400000, guid: bce5fb172a8fb824db937122540206d9, type: 2}
+  - {fileID: 11400000, guid: 21b4fbd7adb69ce41a22f26ec7854a15, type: 2}
+  prerequisites:
+  - {fileID: 11400000, guid: ab36794845355094eb6edf63101a4c50, type: 2}
+  rewards:
+  - {fileID: 11400000, guid: b985764b2b7c0cf4489634c13632f2d7, type: 2}

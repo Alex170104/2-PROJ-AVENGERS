@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32bd0c924528d6f489965177a345ea83, type: 3}
+  m_Name: QuestIle2 5
+  m_EditorClassIdentifier: 
+  questName: Est ce une boulangerie ?
+  description: Construire un Moulin
+  objectives:
+  - {fileID: 11400000, guid: cf2adf1c57c58e6468ce70536e582595, type: 2}
+  prerequisites:
+  - {fileID: 11400000, guid: 505777abb4e0d404cac366df5da4d59a, type: 2}
+  - {fileID: 11400000, guid: 42592c581507cc84ba8b2b7d5764dabd, type: 2}
+  rewards: []

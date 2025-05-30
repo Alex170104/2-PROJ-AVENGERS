@@ -57,7 +57,6 @@ public class buildingPlacement : MonoBehaviour
     private LadderPlacer LadderPlacer;
     private WheatFarmPlacer WheatFarmPlacer;
     
-    private int availableWood = 100;
     private int buildingCounter = 0;
     
     private Dictionary<BuildingType, Action<Tilemap, Vector3Int, Building>> buildingTypeActions;
@@ -449,12 +448,13 @@ public class buildingPlacement : MonoBehaviour
         IJobBehaviour job = JobFactory.AttachJobBehaviourToBuilding(instance);
         
         buildingManager.AddBuilding(instance);
-        instance.InventoryStorage[ResourceType.Wood] = 100;
+        instance.InventoryStorage[ResourceType.Wood] = 1000;
         instance.InventoryStorage[ResourceType.Stone] = 100;
+        instance.InventoryStorage[ResourceType.Berry] = 100;
         instance.InventoryStorage[ResourceType.Wheat] = 100;
+        instance.InventoryStorage[ResourceType.Milk] = 100;
         instance.InventoryStorage[ResourceType.Egg] = 100;
         instance.InventoryStorage[ResourceType.Baccon] = 100;
-        instance.InventoryStorage[ResourceType.Milk] = 100;
         
         AddBuildingToRessourceManager(ref _ressourceManager.marketPlace, newBuilding);
         
@@ -497,10 +497,7 @@ public class buildingPlacement : MonoBehaviour
         if (instance != null)
         {
             instance.Init(inConstructionData, gridPosition);
-            if (instance.building.type == BuildingType.WindMill)
-            {
-                instance.level = 6;
-            }
+            
             instance.isUnderConstruction = true;
 
             if (AddResourcesToBuilding(buildingData, instance))
