@@ -57,6 +57,11 @@ public class MapManager : MonoBehaviour
     [SerializeField] public NaturalElement treeData;
     [SerializeField] public NaturalElement rockData;
     [SerializeField] public NaturalElement berryData;
+    [SerializeField] public NaturalElement wheatData;
+    [SerializeField] public NaturalElement ironData;
+    [SerializeField] public NaturalElement goldData;
+    [SerializeField] public NaturalElement diamondData;
+    
 
     [SerializeField] private placementNaturalElement _placementNaturalElements;
     [SerializeField] private buildingPlacement buildingsPlacement;
@@ -80,6 +85,7 @@ public class MapManager : MonoBehaviour
         spawnNaturalElements.SpawnNaturalElement(-9, 17, 50, 75, 50, 0, 2);
         spawnNaturalElements.SpawnNaturalElement(100, 17, 30, 20, 50, 100, 2);
         spawnNaturalElements.SpawnNaturalElement(140, 110, 60, 130, 75, 30, 3);
+        spawnNaturalElements.SpawnNaturalElementMineral();
         spawnWorkers.SpawnWorker(-9, 17, 50, 10);
         if (buildingManager == null)
         {
@@ -198,6 +204,7 @@ public class MapManager : MonoBehaviour
             preview.SetPreviewSprite(forgeryData.screenBuilding);
             // Debug.Log("⚒️ Mode placement: Forgery");
         }
+        
         if (Input.GetKeyDown(KeyCode.Alpha7) || buildingChoose=="stone")
         {
             editMod = false;
@@ -216,14 +223,6 @@ public class MapManager : MonoBehaviour
             preview.SetPreviewSprite(selectedNaturalElementData.screenNaturalElement);
             selectedBuildingData = null;
             // Debug.Log("🍓 Mode placement: Berry");
-        }
-
-        if (Input.GetKeyDown(KeyCode.Alpha8) || buildingChoose=="water")
-        {
-            editNaturalElementMode = false;
-            selectedBuildingData= wellData;
-            editMod = true;
-            // Debug.Log("💧 Mode placement: Water");
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha9) || buildingChoose=="farmberry")

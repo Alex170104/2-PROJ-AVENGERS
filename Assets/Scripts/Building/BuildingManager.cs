@@ -65,6 +65,11 @@ public class BuildingManager : MonoBehaviour
         buildings.Remove(buildingInstance);
         ResetTile(buildingInstance);
     }
+
+    public void ReplaceBuilding(BuildingInstance buildingInstance)
+    {
+        
+    }
     
     public void ResetTile(BuildingInstance buildingInstance)
     {

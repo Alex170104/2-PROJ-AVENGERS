@@ -18,7 +18,6 @@ public class Advancement : MonoBehaviour
         spotLightManager = FindObjectOfType<SpotLightManager>();
     }
 
-
     public void buildFirstBridge()
     {
         if (sfxManager != null)

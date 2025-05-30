@@ -24,6 +24,7 @@ public class Quest : ScriptableObject
     {
         foreach (var reward in rewards)
         {
+            Debug.LogError($"Apply REWARDS   RessourceManager: {ressourceManager}, Bridge: {bridge}, Camera: {camera}, Advancement: {advancement}");
             reward.ApplyReward(ressourceManager, bridge, camera, advancement);
         }
     }

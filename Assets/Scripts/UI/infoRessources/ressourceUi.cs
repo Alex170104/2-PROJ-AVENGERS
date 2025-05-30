@@ -15,6 +15,14 @@ public class ressourceUi : MonoBehaviour
    public TextMeshProUGUI textBuilding;
    public TextMeshProUGUI textHouse;
    public TextMeshProUGUI textBerry;
+   public TextMeshProUGUI textWater;
+   public TextMeshProUGUI textBle;
+   public TextMeshProUGUI textBacon;
+   public TextMeshProUGUI textMilk;
+   public TextMeshProUGUI textEgg;
+   public TextMeshProUGUI textWood;
+   public TextMeshProUGUI textStone;
+   
    
    [Header("panel Inventory")]
    public GameObject panelInventory;
@@ -95,7 +103,15 @@ public class ressourceUi : MonoBehaviour
               && b.GetComponent<BuildingInstance>().building.type != BuildingType.House)
           .Count().ToString();
       textHouse.text = ressourceManager.housesList.Length.ToString();
-      textBerry.text = ressourceManager.GetResourceCount(ResourceType.Berry).ToString();
+      textBerry.text = ressourceManager.GetResourceCount(ResourceType.Berry).ToString();  
+      textWater.text = ressourceManager.GetResourceCount(ResourceType.Water).ToString();
+      textBle.text = ressourceManager.GetResourceCount(ResourceType.Wheat).ToString();
+      textBacon.text = ressourceManager.GetResourceCount(ResourceType.Baccon).ToString();
+      textMilk.text = ressourceManager.GetResourceCount(ResourceType.Milk).ToString();
+      textEgg.text = ressourceManager.GetResourceCount(ResourceType.Egg).ToString();
+      textWood.text = ressourceManager.GetResourceCount(ResourceType.Wood).ToString();
+      textStone.text = ressourceManager.GetResourceCount(ResourceType.Stone).ToString();
+      
 
    }
    
@@ -138,12 +154,10 @@ public class ressourceUi : MonoBehaviour
 
    public void buttonRessource()
    {
-      Debug.LogError("'buttonRessource'");
       panelRessources.SetActive(true);
-      Debug.LogError("azzzzzzzzzzzzzz");
       panemBatiments.SetActive(false);
       panelNourriture.SetActive(false);
-      panelRessources.SetActive(false);
+      panelOutils.SetActive(false);
       
       wood.text = "Bois : " + ressourceManager.GetResourceCount(ResourceType.Wood);
       stone.text = "Pierre : " + ressourceManager.GetResourceCount(ResourceType.Stone);
