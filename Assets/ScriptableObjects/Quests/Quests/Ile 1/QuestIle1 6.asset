@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32bd0c924528d6f489965177a345ea83, type: 3}
   m_Name: QuestIle1 6
   m_EditorClassIdentifier: 
-  questName: 'Deshydratation '
-  description: 'Construire 2 puits '
+  questName: Direction Rome
+  description: "Construire des chemins entre vos b\xE2timents "
   objectives:
-  - {fileID: 11400000, guid: e2bfa82bea4fd0e4d9681dc281199b51, type: 2}
+  - {fileID: 11400000, guid: bd10963cba6d11e4a88a75c3f31985b5, type: 2}
   prerequisites:
-  - {fileID: 11400000, guid: 98f4ca7ce6bc3824ea617c23cad120d4, type: 2}
+  - {fileID: 11400000, guid: 47dc3ea944e9b594baa14dac278347a7, type: 2}
   rewards: []

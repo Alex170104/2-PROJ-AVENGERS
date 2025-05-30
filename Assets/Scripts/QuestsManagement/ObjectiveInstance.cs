@@ -58,8 +58,11 @@ public class ObjectiveInstance : MonoBehaviour
 
         private bool CheckBuild()
     {
+        
+        Debug.Log(ressourceManager.berryFarmsList.Length);
         switch (buildingType)
         {
+            
             case BuildingType.MarketPlace:
                 progress = ressourceManager.marketPlace.Length;
                 break;
