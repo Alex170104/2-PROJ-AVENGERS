@@ -116,7 +116,6 @@ public class BuildingManager : MonoBehaviour
     
     public void AddXP(BuildingInstance buildingInstance, int amount)
     {
-        Debug.Log("teeeeeeeeeeeeeeeeeeeeeeeeeest XP" + amount);
         buildingInstance.currentXP += amount;
     }
 

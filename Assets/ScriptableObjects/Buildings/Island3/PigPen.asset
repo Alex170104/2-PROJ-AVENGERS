@@ -20,7 +20,20 @@ MonoBehaviour:
   width: 5
   screenBuilding: {fileID: 21300000, guid: 0dc21ae5133e39249b680e5bff960623, type: 3}
   constructionSprite: []
-  resourceRequirements: []
+  resourceRequirements:
+  - resourceType: 0
+    amount: 0
+  - resourceType: 0
+    amount: 0
+  - resourceType: 0
+    amount: 0
+  resourceRequirementForLVLUp:
+  - resourceType: 1
+    amount: 4000
+  - resourceType: 2
+    amount: 4000
+  - resourceType: 4
+    amount: 4000
   workerWoodCutter: 0
   workerWoodCutterRequired: 0
   woodPerSecond: 0

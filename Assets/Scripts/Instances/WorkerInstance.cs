@@ -64,7 +64,7 @@ namespace Scripts
 
         private void Start()
         {
-            StartCoroutine(DecreaseHungerOverTime());
+            StartCoroutine(DecreaseStatOverTime());
             foreach (ResourceType resource in Enum.GetValues(typeof(ResourceType)))
             {
                 resourceStorage[resource] = 0;
@@ -261,15 +261,20 @@ namespace Scripts
             }
         }
         
-        private System.Collections.IEnumerator DecreaseHungerOverTime()
+        private System.Collections.IEnumerator DecreaseStatOverTime()
         {
             while (true)
             {
-                yield return new WaitForSeconds(60f); // toutes les secondes
+                yield return new WaitForSeconds(60f); // toutes les minutes
                 if (hunger > 0)
                     hunger -= 1;
                 if (thirst > 0)
                     thirst -= 1;
+                
+                if (assignedHouse == null)
+                {
+                    happiness = Mathf.Max(0, happiness - 5); // baisse de 5 points par minute, ajuste si besoin
+                }
             }
         }
 
