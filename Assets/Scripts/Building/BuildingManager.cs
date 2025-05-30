@@ -7,9 +7,7 @@ using Scripts;
 using Scripts.Population;
 using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
-    
-
-
+using UnityEngine.Tilemaps;
     
 public class BuildingManager : MonoBehaviour
 {
@@ -19,14 +17,22 @@ public class BuildingManager : MonoBehaviour
     private Building building;
     private PopulationManager populationManager;
     private infoTiles infoTiles;
+    private Preview preview;
+    public bool isInDeplacementMode = false;
+    [NonSerialized]public BuildingInstance deplacementBuildingData;
+    private Tilemap surface;
+    [SerializeField] private Building inConstructionData;
     
     private Worker.WorkerManager workerManager;
+    [SerializeField] private buildingPlacement buildingsPlacement;
     public List<Building> allBuildings; // À remplir dans l'inspecteur ou dynamiquement
     
     public gestionPopUpLevelUP popUpLevelUpManager; // à assigner dans l’inspecteur
     private void Start()
     {
         populationManager = GetComponent<PopulationManager>();
+        preview = GameObject.Find("Preview").GetComponent<Preview>();
+        surface = GameObject.Find("Surface").GetComponent<Tilemap>();
         popUpLevelUpManager.ClosePopUp();
     }
     
@@ -54,6 +60,17 @@ public class BuildingManager : MonoBehaviour
         }
     }
     
+    public void DetectReplaceBuilding(BuildingInstance buildingInstance)
+    {
+        if (buildingInstance == null)
+        {
+            Debug.LogError("Aucun bâtiment fourni pour le remplacement !");
+            return;
+        }
+        isInDeplacementMode = true;
+        deplacementBuildingData = buildingInstance;
+    }
+    
     public void DestroyBuilding(BuildingInstance buildingInstance)
     {
         if (buildingInstance == null)
@@ -66,35 +83,19 @@ public class BuildingManager : MonoBehaviour
         ResetTile(buildingInstance);
     }
 
-    public void ReplaceBuilding(BuildingInstance buildingInstance)
+    public void ReplaceBuilding(BuildingInstance buildingInstance, Vector3Int newGridPos)
     {
-        if (buildingInstance == null)
+        buildingInstance.transform.position = new Vector3(newGridPos.x, newGridPos.y, buildingInstance.transform.position.z);
+        ResetTile(buildingInstance);
+        buildingInstance.positions.Clear();
+        for (int i = 0; i < buildingInstance.building.height; i++)
         {
-            Debug.LogError("Aucun bâtiment fourni pour le remplacement !");
-            return;
+            for (int j = 0; j < buildingInstance.building.width; j++)
+            {
+                buildingInstance.positions.Add(newGridPos + Vector3Int.up * i + Vector3Int.right * j);
+            }
         }
-
-        StartCoroutine(HandleBuildingReplacement(buildingInstance));
-    }
-
-    private IEnumerator HandleBuildingReplacement(BuildingInstance buildingInstance)
-    {
-        Preview preview = GetComponent<Preview>();
-        preview.SetPreviewSprite(buildingInstance.building.screenBuilding);
-        preview.ShowPreview();
-
-        while (!Input.GetMouseButtonDown(0)) // Attendre un clic gauche
-        {
-            Vector3 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-            preview.transform.position = mousePosition;
-
-            yield return null; // Attendre la prochaine frame
-        }
-
-        Vector3 finalPosition = preview.transform.position;
-        buildingInstance.transform.position = finalPosition;
-
-        preview.ShowPreview(); // Désactiver la prévisualisation
+        buildingsPlacement.PlaceBuilding(newGridPos, buildingInstance.building, inConstructionData, surface);
     }
     
     public void ResetTile(BuildingInstance buildingInstance)

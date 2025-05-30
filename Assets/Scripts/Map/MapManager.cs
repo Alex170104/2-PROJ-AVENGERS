@@ -71,6 +71,9 @@ public class MapManager : MonoBehaviour
     
     private Camera mainCamera;
     private Preview preview;
+    private Vector3 mouseRightDownPosition;
+    private bool rightMousePressed = false;
+    private float deplacementRightMouse = 5f;
     
 
     //Permet de créer le GO qui va contenir les buildings 
@@ -104,16 +107,27 @@ public class MapManager : MonoBehaviour
         //     buildingManager.LvlUpCheck(building);
         // }
         
-        if (Input.GetKeyDown(KeyCode.Mouse1) || buildingChoose == "souris")
+        if (Input.GetKeyDown(KeyCode.Mouse1))
         {
-            buildingChoose="souris";
-            editMod = false;
-            editNaturalElementMode = false;
-            lvlUPMod = false;
-            selectedBuildingData = null;
-            selectedNaturalElementData = null;
-            preview.HidePreview();
-            // Debug.Log("🚫 Mode Information désactivé");
+            mouseRightDownPosition = Input.mousePosition;
+            rightMousePressed = true;
+        }
+        if (Input.GetKeyUp(KeyCode.Mouse1) && rightMousePressed)
+        {
+            float distance = Vector3.Distance(mouseRightDownPosition, Input.mousePosition);
+            if (distance < deplacementRightMouse)
+            {
+                buildingChoose = "souris";
+                editMod = false;
+                editNaturalElementMode = false;
+                lvlUPMod = false;
+                selectedBuildingData = null;
+                selectedNaturalElementData = null;
+                buildingManager.isInDeplacementMode = false;
+                buildingManager.deplacementBuildingData = null;
+                preview.HidePreview();
+            }
+            rightMousePressed = false;
         }
 
         if (Input.GetKeyDown("space") || buildingChoose == "marketplace")
@@ -351,8 +365,13 @@ public class MapManager : MonoBehaviour
             preview.ShowPreview();
             preview.UpdatePreview(gridPos, selectedBuildingData, selectedNaturalElementData);
         }
+        else if (buildingManager.isInDeplacementMode)
+        {
+            preview.ShowPreview();
+            preview.UpdatePreview(gridPos, buildingManager.deplacementBuildingData.building, selectedNaturalElementData);
+        }
         
-        if ((editMod && Input.GetMouseButton(0) && !InputBlocker.IsPointerOverUI()) || (editNaturalElementMode && Input.GetMouseButton(0) && !InputBlocker.IsPointerOverUI()) || (lvlUPMod && Input.GetMouseButton(0)))
+        if ((editMod && Input.GetMouseButton(0) && !InputBlocker.IsPointerOverUI()) || (editNaturalElementMode && Input.GetMouseButton(0) && !InputBlocker.IsPointerOverUI()) || (lvlUPMod && Input.GetMouseButton(0)) || (buildingManager.isInDeplacementMode && Input.GetMouseButton(0) && !InputBlocker.IsPointerOverUI()))
         {
             if (editNaturalElementMode)
             {
@@ -369,6 +388,13 @@ public class MapManager : MonoBehaviour
                 Debug.Log("Vérification de la possibilité de monter de niveau");
                 // buildingManager.LvlUpCheck(gridPos);
                 infoMod = false;
+            }
+            else if (buildingManager.isInDeplacementMode)
+            {
+                buildingManager.ReplaceBuilding(buildingManager.deplacementBuildingData, gridPos);
+                buildingManager.isInDeplacementMode = false;
+                buildingManager.deplacementBuildingData = null;
+                preview.HidePreview();
             }
         }
         else if (Input.GetMouseButtonDown(0) && !InputBlocker.IsPointerOverUI())
