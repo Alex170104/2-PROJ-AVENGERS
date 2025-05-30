@@ -315,7 +315,7 @@ public class InfoBuilding : MonoBehaviour
 		        break;
 	        case BuildingType.StoneQuarry :
 		        stoneQuarry.SetActive(true);
-		        nameBuilding.text = "Tailleur de pierre";
+		        nameBuilding.text = "Carrieres de pierre";
 		        descriptionBuilding.text = "Un lieu de travail où la sueur et la poussière se mêlent à la détermination. La carrière de pierre est le cœur battant de votre ville, fournissant les matériaux nécessaires pour bâtir des structures solides. Les travailleurs s’affairent, brisant les roches avec des outils rudimentaires, transformant la nature brute en ressources précieuses. Chaque bloc extrait est un pas vers l’avenir.";
 		        specialInfoBuilding.text = "Travailleurs (" + buildingAtPosition.assignedWorkers.Count +"/" + buildingAtPosition.workerStoneQuarryRequired + ") : ";
 		        for (int i = 0; i <buildingAtPosition.assignedWorkers.Count; i++)
