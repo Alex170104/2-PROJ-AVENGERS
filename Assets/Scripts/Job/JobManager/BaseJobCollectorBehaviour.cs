@@ -29,6 +29,32 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         naturalElementInstance = FindObjectOfType<NaturalElementInstance>();
     }
     
+    private string GetStrongestToolFromBuilding(BuildingInstance building)
+    {
+        if (building == null || building.InventoryStorage == null)
+        {
+            Debug.LogWarning("Le bâtiment ou son inventaire est null.");
+            return "Aucun outil disponible";
+        }
+
+        string[] toolHierarchy = { "ToolWood", "ToolStone", "ToolIron", "ToolGold", "ToolDiamond", "ToolAdamantium" };
+
+        foreach (string tool in toolHierarchy.Reverse())
+        {
+            if (building.InventoryStorage.Any(kvp => kvp.Key.ToString().Contains(tool) && kvp.Value > 0))
+            {
+                return tool;
+            }
+        }
+
+        return "Aucun outil disponible";
+    }
+    
+    
+    
+    
+
+    
     private bool IsValidResource(NaturalElementInstance e)
     {
         return e != null && e.naturalElement != null && e.transform != null && e.positions != null && e.positions.Count > 0;
@@ -37,8 +63,6 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
     public void HandleJob(WorkerInstance worker)
     {
         if (worker == null) return;
-
-        int totalTools = CheckTool(worker);
         
         if (worker.assignedBuilding == null)
         {
@@ -86,16 +110,6 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         
         resourceLocks[target] = true;
         StartCoroutine(JobCycle(worker, target));
-    }
-
-    private int CheckTool(WorkerInstance worker)
-    {
-        int totalTools = worker.assignedBuilding.InventoryStorage
-            .Where(kvp => kvp.Key.ToString().StartsWith("Tool"))
-            .Sum(kvp => kvp.Value);
-
-        Debug.Log($"Nombre total d'outils dans l'inventaire : {totalTools}");
-        return totalTools;
     }
 
     protected virtual IEnumerator JobCycle(WorkerInstance worker, NaturalElementInstance resource)
