@@ -101,6 +101,7 @@ namespace Job.JobManager
 
                 // Produire
                 worker.assignedBuilding.InventoryStorage[ResourceType] += GenerationAmount;
+                buildingManager.AddXP(worker.assignedBuilding, 5);
                 Debug.Log($"Production de {GenerationAmount} de {ResourceType} dans le bâtiment {worker.assignedBuilding.name}");
             }
         }
@@ -111,7 +112,7 @@ namespace Job.JobManager
             // Le worker doit d'abord aller au bâtiment pour activer la prod (déjà fait via HandleJob)
             if (!worker.isArrived)
             {
-                worker.target = transform;
+                worker.target = transform.position;
                 worker.OnArrivalAction = (w) =>
                 {
                     w.OnArrivalAction = null;
@@ -141,7 +142,7 @@ namespace Job.JobManager
                 // Aller à l’inventaire
                 int workerIndex = activeWorkers.IndexOf(worker);
                 yield return new WaitForSeconds(5f * workerIndex);
-                worker.target = inventory.transform;
+                worker.target = inventory.positions[0];
                 worker.isArrived = false;
 
                 worker.OnArrivalAction = (w) =>
@@ -151,7 +152,7 @@ namespace Job.JobManager
                     w.resourceStorage[ResourceType] = 0;
 
                     // Revenir au bâtiment
-                    w.target = transform;
+                    w.target = transform.position;
                     w.isArrived = false;
                     w.OnArrivalAction = (w2) =>
                     {

@@ -88,8 +88,21 @@ public class ToolManager : MonoBehaviour
         {
             Debug.Log($"Ressource: {kvp.Key} => Quantité: {kvp.Value}");
         }
-
         return result;
+    }
+    
+    public Dictionary<ResourceType, int> GetToolBonuses()
+    {
+        Dictionary<ResourceType, int> toolBonuses = new Dictionary<ResourceType, int>
+        {
+            { ResourceType.ToolWood, 2 },
+            { ResourceType.ToolStone, 3 },
+            { ResourceType.ToolIron, 4 },
+            { ResourceType.ToolGold, 5 },
+            { ResourceType.ToolDiamond, 6 },
+            { ResourceType.ToolAdamantium, 10 }
+        };
+        return toolBonuses;
     }
 
 

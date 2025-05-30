@@ -31,6 +31,32 @@ namespace Scripts
                     EditorGUILayout.LabelField("🪨 Rock Settings", EditorStyles.boldLabel);
                     EditorGUILayout.IntField("stoneYield", naturalElementInstance.naturalElement.stoneYield);
                     break;
+                
+                case NaturalElementType.Iron:
+                    EditorGUILayout.Space();
+                    EditorGUILayout.LabelField("Iron Settings", EditorStyles.boldLabel);
+                    EditorGUILayout.IntField("ironYield", naturalElementInstance.naturalElement.ironYield);
+                    break;
+                
+                case NaturalElementType.Gold:
+                    EditorGUILayout.Space();
+                    EditorGUILayout.LabelField("Gold Settings", EditorStyles.boldLabel);
+                    EditorGUILayout.IntField("goldYield", naturalElementInstance.naturalElement.goldYield);
+                    break;
+                
+                case NaturalElementType.Diamond:
+                    EditorGUILayout.Space();
+                    EditorGUILayout.LabelField("Diamond Settings", EditorStyles.boldLabel);
+                    EditorGUILayout.IntField("diamondYield", naturalElementInstance.naturalElement.diamondYield);
+                    break;
+                
+                case NaturalElementType.WheatField:
+                    EditorGUILayout.Space();
+                    EditorGUILayout.LabelField("Wheat Settings", EditorStyles.boldLabel);
+                    EditorGUILayout.IntField("wheatYield", naturalElementInstance.naturalElement.wheatYield);
+                    break;
+                
+                
             }
         }
     }

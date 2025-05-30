@@ -49,6 +49,29 @@ public class SpawnNaturalElements : MonoBehaviour
             placementNaturalElement.PlaceNaturalElement(rockPosition, mapManager.rockData, mapManager.surfaceTilemap);
             possiblePositions.RemoveAt(randomIndex);
         }
+    }
+
+    public void SpawnNaturalElementMineral()
+    {
+        Vector3Int positionIron1 = new Vector3Int(145, 30, 0);
+        Vector3Int positionIron2 = new Vector3Int(140, 32, 0);
+        Vector3Int positionIron3 = new Vector3Int(142, 35, 0);
+        Vector3Int positionGold1 = new Vector3Int(150, 0, 0);
+        Vector3Int positionGold2 = new Vector3Int(145, -3, 0);
+        Vector3Int positionGold3 = new Vector3Int(148, 3, 0);
+        Vector3Int positionDiamond1 = new Vector3Int(135, 0, 0);
+        Vector3Int positionDiamond2 = new Vector3Int(139, 5, 0);
+        Vector3Int positionDiamond3 = new Vector3Int(133, 3, 0);
+        
+        placementNaturalElement.PlaceNaturalElementMineral(positionIron1, mapManager.ironData, mapManager.surfaceTilemap);
+        placementNaturalElement.PlaceNaturalElementMineral(positionGold1, mapManager.goldData, mapManager.surfaceTilemap);
+        placementNaturalElement.PlaceNaturalElementMineral(positionDiamond1, mapManager.diamondData, mapManager.surfaceTilemap);
+        placementNaturalElement.PlaceNaturalElementMineral(positionIron2, mapManager.ironData, mapManager.surfaceTilemap);
+        placementNaturalElement.PlaceNaturalElementMineral(positionGold2, mapManager.goldData, mapManager.surfaceTilemap);
+        placementNaturalElement.PlaceNaturalElementMineral(positionDiamond2, mapManager.diamondData, mapManager.surfaceTilemap);
+        placementNaturalElement.PlaceNaturalElementMineral(positionIron3, mapManager.ironData, mapManager.surfaceTilemap);
+        placementNaturalElement.PlaceNaturalElementMineral(positionGold3, mapManager.goldData, mapManager.surfaceTilemap);
+        placementNaturalElement.PlaceNaturalElementMineral(positionDiamond3, mapManager.diamondData, mapManager.surfaceTilemap);
         
     }
 }

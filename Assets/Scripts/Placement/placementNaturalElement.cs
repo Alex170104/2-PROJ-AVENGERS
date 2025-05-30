@@ -98,6 +98,57 @@ public class placementNaturalElement : MonoBehaviour
                         surface.SetTile(gridPosition, elementData.berrySprite[1]);
                     }
                 }
+            },
+            { NaturalElementType.Iron, (gridPosition, grid, elementData, instance, yield) =>
+                {
+                    instance.naturalElement.ironYield = yield;
+                    if (elementData.ironSprite != null && elementData.ironSprite.Length >= 4)
+                    {
+                        // Placement sur une zone 2x2 tuiles
+                        surface.SetTile(gridPosition, elementData.ironSprite[2]);
+                        surface.SetTile(gridPosition + Vector3Int.right, elementData.ironSprite[3]);
+                        surface.SetTile(gridPosition + Vector3Int.up, elementData.ironSprite[0]);
+                        surface.SetTile(gridPosition + Vector3Int.right + Vector3Int.up, elementData.ironSprite[1]);
+                    }
+                    else
+                    {
+                        Debug.LogError("Les sprites pour le minerai de fer sont incomplets !");
+                    }
+                }
+            },
+            { NaturalElementType.Gold, (gridPosition, grid, elementData, instance, yield) =>
+                {
+                    instance.naturalElement.goldYield = yield;
+                    if (elementData.goldSprite != null && elementData.goldSprite.Length >= 4)
+                    {
+                        // Placement sur une zone 2x2 tuiles
+                        surface.SetTile(gridPosition, elementData.goldSprite[2]);
+                        surface.SetTile(gridPosition + Vector3Int.right, elementData.goldSprite[3]);
+                        surface.SetTile(gridPosition + Vector3Int.up, elementData.goldSprite[0]);
+                        surface.SetTile(gridPosition + Vector3Int.right + Vector3Int.up, elementData.goldSprite[1]);
+                    }
+                    else
+                    {
+                        Debug.LogError("Les sprites pour le minerai de fer sont incomplets !");
+                    }
+                }
+            },
+            { NaturalElementType.Diamond, (gridPosition, grid, elementData, instance, yield) =>
+                {
+                    instance.naturalElement.diamondYield = yield;
+                    if (elementData.diamondSprite != null && elementData.diamondSprite.Length >= 4)
+                    {
+                        // Placement sur une zone 2x2 tuiles
+                        surface.SetTile(gridPosition, elementData.diamondSprite[2]);
+                        surface.SetTile(gridPosition + Vector3Int.right, elementData.diamondSprite[3]);
+                        surface.SetTile(gridPosition + Vector3Int.up, elementData.diamondSprite[0]);
+                        surface.SetTile(gridPosition + Vector3Int.right + Vector3Int.up, elementData.diamondSprite[1]);
+                    }
+                    else
+                    {
+                        Debug.LogError("Les sprites pour le minerai de fer sont incomplets !");
+                    }
+                }
             }
         };
     }
@@ -186,6 +237,52 @@ public class placementNaturalElement : MonoBehaviour
             }
         }
     }
+    
+    public void PlaceNaturalElementMineral(Vector3Int gridPosition, NaturalElement elementData, Tilemap grid)
+{
+    int yield = 0;
+    
+    switch (elementData.name)
+    {
+        case "Iron":
+            yield = elementData.ironYield ;
+            break;
+        case "Gold":
+            yield = elementData.goldYield;
+            break;
+        case "Diamond":
+            yield = elementData.diamondYield;
+            break;
+        default:
+            Debug.LogError($"Aucun parent trouvé pour l'élément {elementData.name} !");
+            return;
+    }
+
+    
+    Vector2 worldPosition = grid.CellToWorld(gridPosition);
+    GameObject newElement = Instantiate(naturalElementPrefab, worldPosition, Quaternion.identity);
+    newElement.name = $"{_icones.GetElementIcon(elementData.Type.ToString())}{elementData.Type}_{buildingCounter++}";
+
+    NaturalElementInstance instance = newElement.GetComponent<NaturalElementInstance>();
+    if (instance == null)
+    {
+        Debug.LogError("Le prefab n'a pas de composant NaturalElementInstance !");
+        return;
+    }
+    instance.Init(elementData, gridPosition);
+    naturalElementManager.AddNaturalElement(instance);
+
+    // Action spécifique selon le type
+    if (elementTypeActions.TryGetValue(elementData.Type, out var action))
+    {
+        action.Invoke(gridPosition, grid, elementData, instance, yield);
+    }
+    else
+    {
+        Debug.LogError($"Type d'élément naturel '{elementData.Type}' non pris en charge !");
+    }
+}
+
 }
 
 

@@ -7,9 +7,7 @@ using Scripts;
 using Scripts.Population;
 using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
-    
-
-
+using UnityEngine.Tilemaps;
     
 public class BuildingManager : MonoBehaviour
 {
@@ -19,14 +17,22 @@ public class BuildingManager : MonoBehaviour
     private Building building;
     private PopulationManager populationManager;
     private infoTiles infoTiles;
+    private Preview preview;
+    public bool isInDeplacementMode = false;
+    [NonSerialized]public BuildingInstance deplacementBuildingData;
+    private Tilemap surface;
+    [SerializeField] private Building inConstructionData;
     
     private Worker.WorkerManager workerManager;
+    [SerializeField] private buildingPlacement buildingsPlacement;
     public List<Building> allBuildings; // À remplir dans l'inspecteur ou dynamiquement
     
     public gestionPopUpLevelUP popUpLevelUpManager; // à assigner dans l’inspecteur
     private void Start()
     {
         populationManager = GetComponent<PopulationManager>();
+        preview = GameObject.Find("Preview").GetComponent<Preview>();
+        surface = GameObject.Find("Surface").GetComponent<Tilemap>();
         popUpLevelUpManager.ClosePopUp();
     }
     
@@ -54,6 +60,17 @@ public class BuildingManager : MonoBehaviour
         }
     }
     
+    public void DetectReplaceBuilding(BuildingInstance buildingInstance)
+    {
+        if (buildingInstance == null)
+        {
+            Debug.LogError("Aucun bâtiment fourni pour le remplacement !");
+            return;
+        }
+        isInDeplacementMode = true;
+        deplacementBuildingData = buildingInstance;
+    }
+    
     public void DestroyBuilding(BuildingInstance buildingInstance)
     {
         if (buildingInstance == null)
@@ -66,24 +83,55 @@ public class BuildingManager : MonoBehaviour
         ResetTile(buildingInstance);
     }
 
-    public void ReplaceBuilding(BuildingInstance buildingInstance)
+    public void ReplaceBuilding(BuildingInstance buildingInstance, Vector3Int newGridPos)
     {
-        
+        if (buildingsPlacement.IsPlacementValid(newGridPos, buildingInstance.building))
+        {
+            buildingInstance.transform.position = new Vector3(newGridPos.x, newGridPos.y, buildingInstance.transform.position.z);
+            ResetTile(buildingInstance);
+            buildingsPlacement.RemoveNaturalElements(newGridPos, buildingInstance.building);
+            buildingsPlacement.addTilemap(buildingInstance.building, surface, newGridPos, buildingInstance);
+            buildingInstance.positions.Clear();
+            for (int i = 0; i < buildingInstance.building.height; i++)
+            {
+                for (int j = 0; j < buildingInstance.building.width; j++)
+                {
+                    buildingInstance.positions.Add(newGridPos + Vector3Int.up * i + Vector3Int.right * j);
+                }
+            }
+            isInDeplacementMode = false;
+            deplacementBuildingData = null;
+            preview.HidePreview();
+        }
     }
     
     public void ResetTile(BuildingInstance buildingInstance)
     {
         foreach (var pos in buildingInstance.positions)
         {
+            
             var surface = GameObject.Find("Surface")?.GetComponent<UnityEngine.Tilemaps.Tilemap>();
             var surfaceTop = GameObject.Find("SurfaceTop")?.GetComponent<UnityEngine.Tilemaps.Tilemap>();
             var surfaceBelow = GameObject.Find("SurfaceBelow")?.GetComponent<UnityEngine.Tilemaps.Tilemap>();
             var surfaceTop2 = GameObject.Find("SurfaceTop2")?.GetComponent<UnityEngine.Tilemaps.Tilemap>();
             
             if (surface != null) surface.SetTile(pos, null);
-            if (surfaceTop != null) surfaceTop.SetTile(pos, null);
+            if (surfaceTop != null) {
+                var tile = surfaceTop.GetTile(pos) as Tile;
+                if (tile == null || tile.sprite.name != "tree_2")
+                {
+                    surfaceTop.SetTile(pos, null);
+                }
+            }
             if (surfaceBelow != null) surfaceBelow.SetTile(pos, null);
-            if (surfaceTop2 != null) surfaceTop2.SetTile(pos, null);
+            if (surfaceTop2 != null)
+            {
+                var tile = surfaceTop2.GetTile(pos) as Tile;
+                if (tile == null || tile.sprite.name != "tree_3")
+                {
+                    surfaceTop2.SetTile(pos, null);
+                }
+            }
         }
     }
     

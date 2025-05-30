@@ -13,13 +13,11 @@ public class QuestManager : MonoBehaviour
     public List<Quest> completedQuests;
     public GameObject objectivePrefab;
     
-
     [SerializeField]private RessourceManager ressourceManager;
-    [SerializeField] private GameObject bridgeGameObject;
+    [SerializeField] public GameObject bridgeGameObject;
     [SerializeField] private SFXManager _sfxManager;
     public Camera mainCamera; 
     public Advancement advancement;
-
 
     public void Update()
     {
@@ -35,8 +33,6 @@ public class QuestManager : MonoBehaviour
     [Header("Links Quests - Buttons")]
     public List<QuestButtonLink> questButtonLinks;
     
-    
-
     private void Start()    
     {
         foreach (var link in questButtonLinks)

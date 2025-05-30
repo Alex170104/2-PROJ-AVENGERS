@@ -27,6 +27,4 @@ public class Quest : ScriptableObject
             reward.ApplyReward(ressourceManager, bridge, camera, advancement);
         }
     }
-   
-    
 }

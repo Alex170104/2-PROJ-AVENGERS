@@ -22,7 +22,7 @@ public class SpawnWorkers : MonoBehaviour
 
     private void Update()
     {
-        // RandomMove();
+        RandomMove();
         CheckAvailableHouses();
     }
     
@@ -44,7 +44,7 @@ public class SpawnWorkers : MonoBehaviour
     {
         foreach (var worker in workerManager.workers)
         {
-            if (worker.job == null && worker.assignedBuilding == null)
+            if (worker.job == null && worker.assignedBuilding == null && worker.target == null)
             {
                 workerManager.SetRandomTargetPosition(worker);
                 worker.state = WorkerState.Moving;
@@ -69,7 +69,7 @@ public class SpawnWorkers : MonoBehaviour
                     }
                     else
                     {
-                        worker.targetPosition = availableHouse.transform.position;
+                        worker.target = availableHouse.positions[0];
                         worker.state = WorkerState.Moving;
                         worker.assignedHouse = availableHouse;
                         availableHouse.assignedWorkers.Add(worker);

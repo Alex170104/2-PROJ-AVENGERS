@@ -58,13 +58,8 @@ namespace Scripts
         public IJobBehaviour currentJobBehaviour;
         public bool isDead;
         public Sprite tombSprite;
-
-
         
-        public Vector3 targetPosition;
-        
-        
-        [SerializeField] public Transform target;
+        [SerializeField] public Vector3 target;
         public NavMeshAgent agent;
 
         private void Start()
@@ -135,7 +130,7 @@ namespace Scripts
                 Death();
                 if (target != null)
                 {
-                    agent.SetDestination(target.position);
+                    agent.SetDestination(target);
 
                     // Vérifie si le worker est arrivé
                     if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
@@ -143,7 +138,9 @@ namespace Scripts
                         if (!isArrived)
                         {
                             isArrived = true;
-                            state = WorkerState.Idle;
+                            // Ne change pas l'état si Busy
+                            if (state != WorkerState.Busy)
+                                state = WorkerState.Idle;
                             OnArrivalAction?.Invoke(this);
                         }
                     }
@@ -201,6 +198,7 @@ namespace Scripts
             {
                 Debug.Log("Worker is dead");
                 isDead = true;
+                SFXManager.Instance?.PlayDeathSFX();
                 if (assignedHouse != null)
                 {
                     assignedHouse.RemoveWorker(this);
@@ -253,7 +251,7 @@ namespace Scripts
             currentJobBehaviour = null;
             isTransporter = false;
             isWorker = false;
-            target = null;
+            target = Vector3.zero;
         }
         public void SetSpeed(float newSpeed)
         {
@@ -267,12 +265,11 @@ namespace Scripts
         {
             while (true)
             {
-                yield return new WaitForSeconds(100f); // toutes les secondes
-                if (hunger > 0 && thirst > 0)
-                {
+                yield return new WaitForSeconds(60f); // toutes les secondes
+                if (hunger > 0)
                     hunger -= 1;
+                if (thirst > 0)
                     thirst -= 1;
-                }
             }
         }
 

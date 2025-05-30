@@ -184,6 +184,7 @@ namespace Scripts
                         buildingInstance.mineralsPerSecond = EditorGUILayout.IntField("Minerals Per Second", buildingInstance.mineralsPerSecond);
                         buildingInstance.mineralStorage = EditorGUILayout.IntField("Mineral Storage", buildingInstance.mineralStorage);
                         buildingInstance.maxMineralStorage = EditorGUILayout.IntField("Max Mineral Storage", buildingInstance.maxMineralStorage);
+                        buildingInstance.workerMineralQuarryRequired = EditorGUILayout.IntField("Worker Mineral Quarry Required", buildingInstance.workerMineralQuarryRequired);
                         DisplayTileBaseArray("Sprite Mineral Quarry", ref buildingInstance.mineralQuarrySprite);
                     }
                 },
