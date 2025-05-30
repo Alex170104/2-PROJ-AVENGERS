@@ -342,7 +342,6 @@ public class buildingPlacement : MonoBehaviour
                         StartCoroutine(ClosePopUpAfterDelay());
                     }
                 }
-                
                 return;
             }
             if (buildingData.type == BuildingType.Path)

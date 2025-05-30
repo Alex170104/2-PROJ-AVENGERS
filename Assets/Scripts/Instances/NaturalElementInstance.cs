@@ -68,6 +68,10 @@ namespace Scripts
             naturalElement.treeSprite = elementData.treeSprite;
             naturalElement.rockSprite = elementData.rockSprite;
             naturalElement.berrySprite = elementData.berrySprite;
+            naturalElement.ironSprite = elementData.ironSprite;
+            naturalElement.goldSprite = elementData.goldSprite;
+            naturalElement.diamondSprite = elementData.diamondSprite;
+            naturalElement.wheatSprite = elementData.wheatSprite;
             
             for (int i = 0; i < elementData.height; i++)
             {
@@ -102,11 +106,18 @@ namespace Scripts
                     surfaceBelow.SetTile(gridPosition, null);
                     surface.SetTile(gridPosition, null);
                     break;
+                case NaturalElementType.WheatField:
+                    surfaceBelow.SetTile(gridPosition, null);
+                    surface.SetTile(gridPosition, null);
+                    surfaceTop.SetTile(gridPosition + Vector3Int.up, null);
+                    break;
                 default:
                     Debug.LogError($"Type d'élément naturel '{elementData.Type}' non pris en charge pour la destruction !");
                     break;
             }
             // Destroy(gameObject);
+            
+            
         }
     }
 }

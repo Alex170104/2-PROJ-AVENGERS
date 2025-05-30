@@ -33,5 +33,17 @@ namespace ScriptableObjects.Natural_Elements
         
         [Header("Berry Settings")]
         [SerializeField, HideInInspector] public TileBase[] berrySprite;
+        
+        [Header("Iron Settings")]
+        [SerializeField, HideInInspector] public TileBase[] ironSprite;
+        
+        [Header("Gold Settings")]
+        [SerializeField, HideInInspector] public TileBase[] goldSprite;
+        
+        [Header("Diamond Settings")]
+        [SerializeField, HideInInspector] public TileBase[] diamondSprite;
+        
+        [Header("Wheat Settings")]
+        [SerializeField, HideInInspector] public TileBase[] wheatSprite;
     }
 }

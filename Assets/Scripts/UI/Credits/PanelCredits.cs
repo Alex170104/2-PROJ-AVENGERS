@@ -3,8 +3,6 @@ using UnityEngine;
 public class PanelCredits : MonoBehaviour
 {
     public GameObject panelCredits;
-    public CreditsScroller creditsScroller;
-    private RectTransform rectTransform;
 
     void Start()
     {
@@ -18,10 +16,10 @@ public class PanelCredits : MonoBehaviour
         foreach (Transform child in panelCredits.transform)
         {
             child.gameObject.SetActive(true);
-            creditsScroller.ResetPosition();
-
         }
+
     }
+
     public void CloseCredits()
     {
         panelCredits.gameObject.SetActive(false);
@@ -31,6 +29,7 @@ public class PanelCredits : MonoBehaviour
             child.gameObject.SetActive(false);
         }
     }
+
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Escape))
@@ -38,6 +37,4 @@ public class PanelCredits : MonoBehaviour
             CloseCredits();
         }
     }
-
-
 }
