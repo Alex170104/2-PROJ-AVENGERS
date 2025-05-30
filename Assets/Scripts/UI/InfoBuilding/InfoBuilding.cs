@@ -96,6 +96,7 @@ public class InfoBuilding : MonoBehaviour
     [Header("pig pen")]
     public GameObject pigPen;
     public TextMeshProUGUI baconStock;
+    
 
     [Header("button")] 
     public GameObject buttonDestroy;
