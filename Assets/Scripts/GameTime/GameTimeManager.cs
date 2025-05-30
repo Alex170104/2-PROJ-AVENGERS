@@ -12,8 +12,11 @@ namespace Scripts.GameTime
 
         public int dayEnd;
         public int dayBegin;
+        public int lunchTime;
 
         public SpotLightManager spotLightManager;
+        [SerializeField] private SFXManager sfxManager; // Ajout de la référence
+
 
         private int lastHour = -1;
 
@@ -58,10 +61,12 @@ namespace Scripts.GameTime
                 if (hours == dayEnd && spotLightManager != null)
                 {
                     spotLightManager.SetAllLightsIntensity(0.2f, 5f);
+                    sfxManager.SwitchToNightMusic();
                 }
                 else if (hours == dayBegin && spotLightManager != null)
                 {
                     spotLightManager.SetAllLightsIntensity(0.8f, 5f);
+                    sfxManager.SwitchToDayMusic();
                 }
                 lastHour = hours;
             }

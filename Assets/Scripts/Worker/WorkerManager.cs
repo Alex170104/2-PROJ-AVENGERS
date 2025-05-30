@@ -23,6 +23,7 @@ namespace Worker
         public List<WorkerInstance> workers = new List<WorkerInstance>();
         private BuildingManager buildingManager;
         private PopulationManager populationManager;
+        
 
         [SerializeField] public float minX = -10f;
         [SerializeField] public float maxX = 10f;
@@ -30,9 +31,9 @@ namespace Worker
         [SerializeField] public float maxY = 5f;
 
         public GameTimeManager gameTimeManager;
-        public int workStartHour ;
-        public int workEndHour ;
-        public int lunchTime;
+        private int workStartHour ;
+        private int workEndHour ;
+        private int lunchTime;
         private int lastHour = -1;
 
         public RessourceManager ressourceManager; // Ajouté
@@ -42,6 +43,9 @@ namespace Worker
         private void Awake()
         {
             Instance = this;
+            workStartHour = gameTimeManager.dayBegin;
+            workEndHour = gameTimeManager.dayEnd;
+            lunchTime = gameTimeManager.lunchTime;
         }
 
         private void Update()

@@ -19,6 +19,7 @@ public class buildingPlacement : MonoBehaviour
     [SerializeField] private RessourceManager _ressourceManager;
     [SerializeField] private icones _icones;
     [SerializeField] private SFXManager _sfxManager;
+    [SerializeField] private GameTimeManager _gameTimeManager;
     [SerializeField] private WorkerJob workerJob;
     [SerializeField] private gestionPopUpLevelUP popUp;
     private BuildBuilding buildBuilding;
@@ -281,7 +282,10 @@ public class buildingPlacement : MonoBehaviour
     {
         if (buildingTypeActions.TryGetValue(buildingData.type, out var action))
         {
-            _sfxManager.PlayPlaceBuildingSFX();
+            if (buildingData.type != BuildingType.Path)
+            {
+                _sfxManager.PlayPlaceBuildingSFX();
+            }
             action.Invoke(grid, gridPosition, buildingData);
         }
         else
@@ -316,9 +320,7 @@ public class buildingPlacement : MonoBehaviour
 
             if (!IsPlacementValid(gridPosition, buildingData))
                 return;
-
-            RemoveNaturalElements(gridPosition, buildingData);
-
+            
             if (buildingData.type == BuildingType.Ladder && !IsLadderPlacementValid(gridPosition, ground, falaise))
                 return;
 
@@ -328,6 +330,7 @@ public class buildingPlacement : MonoBehaviour
             {
                 if (_ressourceManager.marketPlace.Length != 1)
                 {
+                    RemoveNaturalElements(gridPosition, buildingData);
                     PlaceMarketPlace(gridPosition, buildingData, grid);
                 }
                 else
@@ -344,15 +347,18 @@ public class buildingPlacement : MonoBehaviour
             }
             if (buildingData.type == BuildingType.Path)
             {
+                RemoveNaturalElements(gridPosition, buildingData);
                 PlacePath(gridPosition, buildingData, grid);
                 return;
             }
             if (buildingData.type == BuildingType.Ladder)
             {
+                RemoveNaturalElements(gridPosition, buildingData);
                 PlaceLadder(gridPosition, buildingData, grid);
                 return;
             }
 
+            RemoveNaturalElements(gridPosition, buildingData);
             PlaceOtherBuilding(gridPosition, buildingData, inConstructionData, grid);
         }
         private IEnumerator ClosePopUpAfterDelay()
@@ -554,61 +560,66 @@ public class buildingPlacement : MonoBehaviour
     
         
     private IEnumerator HandleConstruction(BuildingInstance inConstructionInstance, Building buildingData, Tilemap grid, Vector3Int gridPosition)
+{
+    yield return new WaitForSeconds(10);
+
+    // Attendre que le jour revienne si c'est la nuit
+    while (_gameTimeManager.hours < _gameTimeManager.dayBegin || _gameTimeManager.hours >= _gameTimeManager.dayEnd)
     {
-        
-        yield return new WaitForSeconds(10);
-
-        buildingManager.DestroyBuilding(inConstructionInstance);
-        Destroy(inConstructionInstance.gameObject);
-
-        GameObject finalBuilding = Instantiate(buildingPrefab, grid.CellToWorld(gridPosition), Quaternion.identity);
-        finalBuilding.name = $"{buildingData.name}_{buildingCounter++}";
-
-        BuildingInstance finalInstance = finalBuilding.GetComponent<BuildingInstance>();
-        if (finalInstance != null)
-        {
-            finalInstance.Init(buildingData, gridPosition);
-            finalInstance.isUnderConstruction = false;
-            
-            IJobBehaviour job = JobFactory.AttachJobBehaviourToBuilding(finalInstance);
-            
-            buildingManager.AddBuilding(finalInstance);
-
-            // Ajout à la bonne liste du RessourceManager selon le type
-            if (buildingListByType.TryGetValue(buildingData.type, out var getList))
-            {
-                var list = getList(_ressourceManager);
-                AddBuildingToRessourceManager(ref list, finalBuilding);
-
-                // Réaffecte la liste modifiée au RessourceManager
-                switch (buildingData.type)
-                {
-                    case BuildingType.House: _ressourceManager.housesList = list; break;
-                    case BuildingType.WoodCutter: _ressourceManager.woodCuttersList = list; break;
-                    case BuildingType.FarmBerry: _ressourceManager.berryFarmsList = list; break;
-                    case BuildingType.StoneQuarry: _ressourceManager.stoneQuarriesList = list; break;
-                    case BuildingType.Inventory: _ressourceManager.inventoriesList = list; break;
-                    case BuildingType.FishingHut: _ressourceManager.fisheriesList = list; break;
-                    case BuildingType.Forgery: _ressourceManager.forgesList = list; break;
-                    case BuildingType.MineralQuerry: _ressourceManager.MineralQuarry = list; break;
-                    case BuildingType.WindMill: _ressourceManager.windMillsList = list; break;
-                    case BuildingType.HenHouse: _ressourceManager.henHousesList = list; break;
-                    case BuildingType.CowPen: _ressourceManager.cowPensList = list; break;
-                    case BuildingType.PigPen: _ressourceManager.pigPensList = list; break;
-                    case BuildingType.Well: _ressourceManager.wellList = list; break;
-                    case BuildingType.Path: _ressourceManager.pathsList = list; break;
-                    case BuildingType.Ladder: _ressourceManager.laddersList = list; break;
-                }
-            }
-
-            if (finalInstance.building.type == BuildingType.Inventory)
-            {
-                buildingManager.TakeResources(finalInstance);
-            }
-            addGameObject(buildingData, grid, gridPosition);
-            addTilemap(buildingData, grid, gridPosition, finalInstance);
-        }
+        yield return new WaitForSeconds(1f);
     }
+
+    buildingManager.DestroyBuilding(inConstructionInstance);
+    Destroy(inConstructionInstance.gameObject);
+
+    GameObject finalBuilding = Instantiate(buildingPrefab, grid.CellToWorld(gridPosition), Quaternion.identity);
+    finalBuilding.name = $"{buildingData.name}_{buildingCounter++}";
+
+    BuildingInstance finalInstance = finalBuilding.GetComponent<BuildingInstance>();
+    if (finalInstance != null)
+    {
+        finalInstance.Init(buildingData, gridPosition);
+        finalInstance.isUnderConstruction = false;
+
+        IJobBehaviour job = JobFactory.AttachJobBehaviourToBuilding(finalInstance);
+
+        buildingManager.AddBuilding(finalInstance);
+
+        // Ajout à la bonne liste du RessourceManager selon le type
+        if (buildingListByType.TryGetValue(buildingData.type, out var getList))
+        {
+            var list = getList(_ressourceManager);
+            AddBuildingToRessourceManager(ref list, finalBuilding);
+
+            // Réaffecte la liste modifiée au RessourceManager
+            switch (buildingData.type)
+            {
+                case BuildingType.House: _ressourceManager.housesList = list; break;
+                case BuildingType.WoodCutter: _ressourceManager.woodCuttersList = list; break;
+                case BuildingType.FarmBerry: _ressourceManager.berryFarmsList = list; break;
+                case BuildingType.StoneQuarry: _ressourceManager.stoneQuarriesList = list; break;
+                case BuildingType.Inventory: _ressourceManager.inventoriesList = list; break;
+                case BuildingType.FishingHut: _ressourceManager.fisheriesList = list; break;
+                case BuildingType.Forgery: _ressourceManager.forgesList = list; break;
+                case BuildingType.MineralQuerry: _ressourceManager.MineralQuarry = list; break;
+                case BuildingType.WindMill: _ressourceManager.windMillsList = list; break;
+                case BuildingType.HenHouse: _ressourceManager.henHousesList = list; break;
+                case BuildingType.CowPen: _ressourceManager.cowPensList = list; break;
+                case BuildingType.PigPen: _ressourceManager.pigPensList = list; break;
+                case BuildingType.Well: _ressourceManager.wellList = list; break;
+                case BuildingType.Path: _ressourceManager.pathsList = list; break;
+                case BuildingType.Ladder: _ressourceManager.laddersList = list; break;
+            }
+        }
+
+        if (finalInstance.building.type == BuildingType.Inventory)
+        {
+            buildingManager.TakeResources(finalInstance);
+        }
+        addGameObject(buildingData, grid, gridPosition);
+        addTilemap(buildingData, grid, gridPosition, finalInstance);
+    }
+}
     
     private void CheckAndAssignWorkers()
     {
