@@ -22,10 +22,15 @@ MonoBehaviour:
   constructionSprite: []
   resourceRequirements:
   - resourceType: 1
-    amount: 75
+    amount: 150
+  resourceRequirementForLVLUp:
+  - resourceType: 1
+    amount: 200
+  - resourceType: 2
+    amount: 300
   workerWoodCutter: 0
   workerWoodCutterRequired: 2
-  woodPerSecond: 1
+  woodPerSecond: 10
   woodStorage: 0
   maxWoodStorage: 50
   requiredWoodWoodCutter: 0

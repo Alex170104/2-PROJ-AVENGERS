@@ -391,9 +391,6 @@ public class MapManager : MonoBehaviour
             else if (buildingManager.isInDeplacementMode)
             {
                 buildingManager.ReplaceBuilding(buildingManager.deplacementBuildingData, gridPos);
-                buildingManager.isInDeplacementMode = false;
-                buildingManager.deplacementBuildingData = null;
-                preview.HidePreview();
             }
         }
         else if (Input.GetMouseButtonDown(0) && !InputBlocker.IsPointerOverUI())

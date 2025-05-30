@@ -133,7 +133,7 @@ namespace Scripts
 
             level = 1;
             currentXP = 0;
-            xpToNextLevel = 10;
+            xpToNextLevel = 100;
             ResourcesPerSecond = 1;
             
             workerMarketPlaceRequired = buildingData.workerMarketPlaceRequired;

@@ -23,6 +23,11 @@ MonoBehaviour:
   resourceRequirements:
   - resourceType: 1
     amount: 300
+  resourceRequirementForLVLUp:
+  - resourceType: 1
+    amount: 250
+  - resourceType: 2
+    amount: 450
   workerWoodCutter: 0
   workerWoodCutterRequired: 0
   woodPerSecond: 0
