@@ -59,6 +59,7 @@ namespace Scripts
         public int waterStorage;
         public int maxWaterStorage;
         public int waterPerSecond;
+        public int workerWellRequired;
 
         [Header("Forging")] public int workerForging;
         public int forgingStorage;
@@ -75,29 +76,35 @@ namespace Scripts
         [Header("Mineral Quarry")] public int workerMineralQuarry;
         public int mineralStorage;
         public int maxMineralStorage;
+        public int workerMineralQuarryRequired;
 
         [Header("Wheat Farm")] public int workerWheatFarm;
         public int wheatStorage;
         public int maxWheatStorage;
+        public int workerWheatFarmRequired;
 
         [Header("Wheat Field")] public int wheatGrowthRate;
         public int maxWheatCapacity;
 
         [Header("Wind Mill")] public int workerWindMill;
-        public int flourStorage;
-        public int maxFlourStorage;
+        public int breadStorage;
+        public int maxBreadStorage;
+        public int workerWindMillRequired;
 
         [Header("Cow Pen")] public int workerCowPen;
         public int milkStorage;
         public int maxMilkStorage;
+        public int workerCowPenRequired;
 
         [Header("Hen House")] public int workerHenHouse;
         public int eggStorage;
         public int maxEggStorage;
+        public int workerHenHouseRequired;
 
         [Header("Pig Pen")] public int workerPigPen;
         public int meatStorage;
         public int maxMeatStorage;
+        public int workerPigPenRequired;
         
         [Header("In Construction")] private Dictionary<BuildingType, Action> buildingTypeInitializers;
 
@@ -132,15 +139,15 @@ namespace Scripts
             workerWoodCutterRequired = buildingData.workerWoodCutterRequired;
             workerStoneQuarryRequired = buildingData.workerStoneQuarryRequired;
             workerFarmBerryRequired = buildingData.workerFarmBerryRequired;
-            workerWindMill = buildingData.workerWindMillRequired;
-            workerCowPen = buildingData.workerCowPenRequired;
-            workerHenHouse = buildingData.workerHenHouseRequired;
-            workerPigPen = buildingData.workerPigPenRequired;
-            workerMineralQuarry = buildingData.workerMineralQuarryRequired;
+            workerWindMillRequired = buildingData.workerWindMillRequired;
+            workerCowPenRequired = buildingData.workerCowPenRequired;
+            workerHenHouseRequired = buildingData.workerHenHouseRequired;
+            workerPigPenRequired = buildingData.workerPigPenRequired;
+            workerMineralQuarryRequired = buildingData.workerMineralQuarryRequired;
             workerFishingHut = buildingData.workerFishingHutRequired;
-            workerWheatFarm = buildingData.workerWheatFarmRequired;
+            workerWheatFarmRequired = buildingData.workerWheatFarmRequired;
             workerForgeRequired = buildingData.workerForgingRequired;
-            workerWell = buildingData.workerWellRequired;
+            workerWellRequired = buildingData.workerWellRequired;
             
             currentPopulation = 0;
             maxPopulation = buildingData.maxPopulation;
@@ -195,6 +202,21 @@ namespace Scripts
             if (!InventoryStorage.ContainsKey(resourceType))
                 InventoryStorage[resourceType] = 0;
             InventoryStorage[resourceType] += amount;
+        }
+        // Dans `BuildingInstance.cs`
+        public void RemoveWorker(WorkerInstance worker)
+        {
+            var toRemove = assignedWorkers.Find(w => w == worker || w.workerName == worker.workerName);
+            if (toRemove != null)
+            {
+                assignedWorkers.Remove(toRemove);
+                Debug.Log($"Worker {worker.workerName} retiré du bâtiment {name}.");
+                Debug.Log($"Liste des workers après suppression : {string.Join(", ", assignedWorkers.ConvertAll(w => w.workerName))}");
+            }
+            else
+            {
+                Debug.LogWarning($"Le worker {worker.workerName} n'est pas trouvé dans {name}.");
+            }
         }
     }
 }

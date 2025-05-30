@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Mono.Cecil;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewReward", menuName = "Quests/Reward")]
@@ -8,7 +9,7 @@ public class Reward : ScriptableObject
     [Header("Reward Settings")]
     public int resourceAmount;
     public rewardType rewardType;
-    public ressourceType rewardRessourceType;
+    public ResourceType rewardRessourceType;
     
 
     private Dictionary<rewardType, Action<RessourceManager, GameObject, Camera, Advancement>> rewardActions;
@@ -53,7 +54,6 @@ public class Reward : ScriptableObject
         advancement.buildFirstBridge();
         if (bridge.TryGetComponent<Bridge>(out var bridgeComponent))
         {
-            
             Debug.Log("Construction du pont 1 terminée !");
             if (camera != null)
             {

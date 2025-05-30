@@ -13,6 +13,8 @@ namespace ResourcesManagement
         Milk,
         Baccon,
         Egg,
+        Bread,
+        BaconCake,
         ToolWood,
         ToolStone,
         ToolIron,

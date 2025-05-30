@@ -11,7 +11,8 @@ public class AnimationCloud : MonoBehaviour
     }
     
     private void Update() {
-        transform.position += new Vector3(Mathf.Sin(Time.time) * 0.02f, 0, 0);
+        transform.position += new Vector3(Mathf.Sin(Time.time) * 0.02f * Time.deltaTime * 60f, 0, 0);
+
     }
     
     public void DestroyCloudIsle2() {

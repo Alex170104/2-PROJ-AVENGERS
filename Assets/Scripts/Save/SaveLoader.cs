@@ -222,7 +222,7 @@ public class SaveLoader : MonoBehaviour
         workerInstance.isTransporter = data.isTransporter;
         workerInstance.isWorker = data.isWorker;
         workerInstance.state = data.state;
-        workerInstance.targetPosition = data.targetPosition;
+        workerInstance.target = data.target;
 
         // Recharge le stockage de ressources
         workerInstance.resourceStorage = new Dictionary<ResourcesManagement.ResourceType, int>();

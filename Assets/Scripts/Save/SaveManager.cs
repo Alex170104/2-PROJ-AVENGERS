@@ -168,7 +168,7 @@ public class SaveManager : MonoBehaviour
                 assignedHouseId = worker.assignedHouse != null ? worker.assignedHouse.name : null,
                 jobId = worker.job != null ? worker.job.name : null,
                 state = worker.state,
-                targetPosition = worker.targetPosition,
+                target = worker.target,
                 resourceStorage = worker.resourceStorage.ToDictionary(kvp => kvp.Key.ToString(), kvp => kvp.Value)
             };
             saveWrapper.workers.Add(data);

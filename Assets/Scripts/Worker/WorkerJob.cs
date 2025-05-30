@@ -73,6 +73,16 @@ namespace Worker
                     return buildingInstance.workerFarmBerryRequired;
                 case BuildingType.Forgery:
                     return buildingInstance.workerForgeRequired;
+                case BuildingType.WindMill:
+                    return buildingInstance.workerWindMillRequired;
+                case BuildingType.CowPen:
+                    return buildingInstance.workerCowPenRequired;
+                case BuildingType.PigPen:
+                    return buildingInstance.workerPigPenRequired;
+                case BuildingType.MineralQuerry:
+                    return buildingInstance.workerMineralQuarryRequired;
+                case BuildingType.Well:
+                    return buildingInstance.workerWellRequired;
                 case BuildingType.House:
                     return 0;
                 default:
@@ -84,7 +94,7 @@ namespace Worker
         {
             foreach (var worker in workerManager.workers)
             {
-                if (worker.job != null)
+                if (worker.job != null && !worker.isDead)
                 {
                     continue;
                 }
@@ -94,11 +104,11 @@ namespace Worker
                 {
                     break;
                 }
-                if (worker.job == null)
+                if (worker.job == null && !worker.isDead)
                 {
                     worker.job = buildingInstance;
                     worker.assignedBuilding = buildingInstance;
-                    worker.target = buildingInstance.transform;  
+                    worker.target = buildingInstance.positions[0];  
                     
                     buildingInstance.assignedWorkers.Add(worker);
                 }
@@ -117,7 +127,6 @@ namespace Worker
             {
                 if (worker.assignedBuilding == null)
                 {
-                    Debug.LogWarning($"Le worker {worker.name} n'a pas de bâtiment assigné.");
                     continue;
                 }
         
