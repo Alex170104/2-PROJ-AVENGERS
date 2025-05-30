@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32bd0c924528d6f489965177a345ea83, type: 3}
   m_Name: QuestIle1 8
   m_EditorClassIdentifier: 
-  questName: 'Des nouveaux outils ! '
-  description: 'Construire une forge '
+  questName: 'De l''eau !!!! '
+  description: 'Construire 2 puit ! '
   objectives:
-  - {fileID: 11400000, guid: 6d4121b6f89770d40b5bfadd84b8699d, type: 2}
+  - {fileID: 11400000, guid: e2bfa82bea4fd0e4d9681dc281199b51, type: 2}
   prerequisites:
-  - {fileID: 11400000, guid: d54a597394e1ecd4da661d65e1c352b2, type: 2}
-  - {fileID: 11400000, guid: c0f1aea86b8873447bc5abdbfbc53263, type: 2}
-  rewards: []
+  - {fileID: 11400000, guid: da76f1244ef2a0143a3e888863b06ac1, type: 2}
+  rewards:
+  - {fileID: 11400000, guid: 9b0119c4d99eca7409325067f6652f85, type: 2}

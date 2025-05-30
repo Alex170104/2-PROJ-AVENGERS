@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32bd0c924528d6f489965177a345ea83, type: 3}
   m_Name: QuestIle1 5
   m_EditorClassIdentifier: 
-  questName: Nourrir la population
-  description: "Construire 2 fermes \xE0 baies"
+  questName: "Premier entrep\xF4t"
+  description: "Construire une entrep\xF4t"
   objectives:
-  - {fileID: 11400000, guid: 36c623f42a670e543b83181ec22fbc7a, type: 2}
+  - {fileID: 11400000, guid: 35c18b330eeb4864499900cc21e59d8e, type: 2}
   prerequisites:
   - {fileID: 11400000, guid: 8b85bbd69a3a8354b9d7eb7cb55aa16b, type: 2}
   rewards: []

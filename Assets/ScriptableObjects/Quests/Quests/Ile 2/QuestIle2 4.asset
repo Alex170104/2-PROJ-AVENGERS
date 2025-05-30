@@ -12,10 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32bd0c924528d6f489965177a345ea83, type: 3}
   m_Name: QuestIle2 4
   m_EditorClassIdentifier: 
-  questName: 'Et la doublette ! '
-  description: 'Ameliorer un mine de pierre au niveau 3 '
+  questName: 'Famine ! '
+  description: 'Construire 2 moulins '
   objectives:
-  - {fileID: 11400000, guid: 4d9a165dbbb39ae4ab007970e7bcde60, type: 2}
+  - {fileID: 11400000, guid: 9d5f536b1fdf4724a89aaab51c3ae908, type: 2}
   prerequisites:
-  - {fileID: 11400000, guid: db6c3e3c85d40c148b9e26e4c5961c13, type: 2}
+  - {fileID: 11400000, guid: 8f65a2b9f747e1845a1368ee1ef21f39, type: 2}
+  - {fileID: 11400000, guid: 7b21894eec1f1d44789a681cf5947b26, type: 2}
   rewards: []
