@@ -14,7 +14,7 @@ public abstract class BaseJobGeneratorBehaviour : MonoBehaviour, IJobBehaviour
     protected abstract int GenerationAmount { get; } // ex: 1
     protected virtual Dictionary<ResourceType, int> InputCosts => new();
 
-    protected BuildingManager buildingManager;
+    private BuildingManager buildingManager;
     private List<WorkerInstance> activeWorkers = new();
     private bool productionStarted = false;
     private BuildingInstance marketplace;
@@ -216,8 +216,6 @@ public abstract class BaseJobGeneratorBehaviour : MonoBehaviour, IJobBehaviour
         worker.OnArrivalAction = (w) =>
         {
             w.OnArrivalAction = null;
-
-            // Déposer toutes les ressources transportées
             foreach (var res in resourcesToCheck)
             {
                 if (w.resourceStorage.TryGetValue(res, out int qty) && qty > 0)

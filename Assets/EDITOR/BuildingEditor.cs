@@ -227,13 +227,6 @@ namespace Scripts
                         DisplayTileBaseArray("Sprite Ladder", ref buildingInstance.ladderSprite);
                     }
                 },
-                {
-                    BuildingType.Campfire, buildingInstance =>
-                    {
-                        EditorGUILayout.LabelField("🔥 Campfire Settings", EditorStyles.boldLabel);
-                        DisplayTileBaseArray("Sprite Campfire", ref buildingInstance.campfireSprite);
-                    }
-                }
             };
         }
 
