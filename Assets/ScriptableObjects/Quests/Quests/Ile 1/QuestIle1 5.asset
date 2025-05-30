@@ -13,13 +13,9 @@ MonoBehaviour:
   m_Name: QuestIle1 5
   m_EditorClassIdentifier: 
   questName: Nourrir la population
-  description: "Construire 2 r\xE9colteurs de baies "
-  age: 1
-  questType: 
+  description: "Construire 2 fermes \xE0 baies"
   objectives:
   - {fileID: 11400000, guid: 36c623f42a670e543b83181ec22fbc7a, type: 2}
   prerequisites:
   - {fileID: 11400000, guid: 8b85bbd69a3a8354b9d7eb7cb55aa16b, type: 2}
-  requiredLevel: 0
-  questReward: 0
-  questRewardType: 0
+  rewards: []

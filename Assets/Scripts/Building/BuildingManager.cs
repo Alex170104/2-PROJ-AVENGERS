@@ -85,32 +85,53 @@ public class BuildingManager : MonoBehaviour
 
     public void ReplaceBuilding(BuildingInstance buildingInstance, Vector3Int newGridPos)
     {
-        buildingInstance.transform.position = new Vector3(newGridPos.x, newGridPos.y, buildingInstance.transform.position.z);
-        ResetTile(buildingInstance);
-        buildingInstance.positions.Clear();
-        for (int i = 0; i < buildingInstance.building.height; i++)
+        if (buildingsPlacement.IsPlacementValid(newGridPos, buildingInstance.building))
         {
-            for (int j = 0; j < buildingInstance.building.width; j++)
+            buildingInstance.transform.position = new Vector3(newGridPos.x, newGridPos.y, buildingInstance.transform.position.z);
+            ResetTile(buildingInstance);
+            buildingsPlacement.RemoveNaturalElements(newGridPos, buildingInstance.building);
+            buildingsPlacement.addTilemap(buildingInstance.building, surface, newGridPos, buildingInstance);
+            buildingInstance.positions.Clear();
+            for (int i = 0; i < buildingInstance.building.height; i++)
             {
-                buildingInstance.positions.Add(newGridPos + Vector3Int.up * i + Vector3Int.right * j);
+                for (int j = 0; j < buildingInstance.building.width; j++)
+                {
+                    buildingInstance.positions.Add(newGridPos + Vector3Int.up * i + Vector3Int.right * j);
+                }
             }
+            isInDeplacementMode = false;
+            deplacementBuildingData = null;
+            preview.HidePreview();
         }
-        buildingsPlacement.PlaceBuilding(newGridPos, buildingInstance.building, inConstructionData, surface);
     }
     
     public void ResetTile(BuildingInstance buildingInstance)
     {
         foreach (var pos in buildingInstance.positions)
         {
+            
             var surface = GameObject.Find("Surface")?.GetComponent<UnityEngine.Tilemaps.Tilemap>();
             var surfaceTop = GameObject.Find("SurfaceTop")?.GetComponent<UnityEngine.Tilemaps.Tilemap>();
             var surfaceBelow = GameObject.Find("SurfaceBelow")?.GetComponent<UnityEngine.Tilemaps.Tilemap>();
             var surfaceTop2 = GameObject.Find("SurfaceTop2")?.GetComponent<UnityEngine.Tilemaps.Tilemap>();
             
             if (surface != null) surface.SetTile(pos, null);
-            if (surfaceTop != null) surfaceTop.SetTile(pos, null);
+            if (surfaceTop != null) {
+                var tile = surfaceTop.GetTile(pos) as Tile;
+                if (tile == null || tile.sprite.name != "tree_2")
+                {
+                    surfaceTop.SetTile(pos, null);
+                }
+            }
             if (surfaceBelow != null) surfaceBelow.SetTile(pos, null);
-            if (surfaceTop2 != null) surfaceTop2.SetTile(pos, null);
+            if (surfaceTop2 != null)
+            {
+                var tile = surfaceTop2.GetTile(pos) as Tile;
+                if (tile == null || tile.sprite.name != "tree_3")
+                {
+                    surfaceTop2.SetTile(pos, null);
+                }
+            }
         }
     }
     

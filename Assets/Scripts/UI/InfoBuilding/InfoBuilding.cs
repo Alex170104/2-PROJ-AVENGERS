@@ -223,6 +223,8 @@ public class InfoBuilding : MonoBehaviour
         {
 	        case BuildingType.House:
 		        house.SetActive(true);
+		        levelBuilding.text = "";
+		        buttonUpdate.SetActive(false);
 		        nameBuilding.text = "Maison";
 		        descriptionBuilding.text = "Un toit, quatre murs, et l’espoir d’un lendemain meilleur. Cette habitation modeste accueille les premiers habitants de votre cité. C’est ici que naissent les rêves, les familles... et parfois les embouteillages de poussettes. Plus votre ville grandit, plus ces maisons deviennent le cœur battant de la vie quotidienne.";
 		        specialInfoBuilding.text = "Habitant (" + buildingAtPosition.currentPopulation+"/" + buildingAtPosition.building.maxPopulation + ") : ";
@@ -236,6 +238,7 @@ public class InfoBuilding : MonoBehaviour
 		        marketPlace.SetActive(true);
 		        buttonDestroy.SetActive(false);
 		        buttonUpdate.SetActive(false);
+		        levelBuilding.text="";
 		        nameBuilding.text = "Place d'echange";
 		        descriptionBuilding.text = "Véritable carrefour de la vie urbaine, cette place bourdonne d’activité du lever au coucher du soleil. C’est ici que les travailleurs partagent un repas, que les ressources circulent, et que les potins vont plus vite que les charrettes. Entre cris de marchands et rires d’ouvriers, cette place est l’âme vivante de votre cité — un lieu où tout passe... surtout les baies.";
 		        specialInfoBuilding.text = "Travailleurs (" + buildingAtPosition.assignedWorkers.Count +"/" + buildingAtPosition.workerMarketPlaceRequired+") : ";
@@ -316,7 +319,7 @@ public class InfoBuilding : MonoBehaviour
 		        break;
 	        case BuildingType.StoneQuarry :
 		        stoneQuarry.SetActive(true);
-		        nameBuilding.text = "Tailleur de pierre";
+		        nameBuilding.text = "Carrieres de pierre";
 		        descriptionBuilding.text = "Un lieu de travail où la sueur et la poussière se mêlent à la détermination. La carrière de pierre est le cœur battant de votre ville, fournissant les matériaux nécessaires pour bâtir des structures solides. Les travailleurs s’affairent, brisant les roches avec des outils rudimentaires, transformant la nature brute en ressources précieuses. Chaque bloc extrait est un pas vers l’avenir.";
 		        specialInfoBuilding.text = "Travailleurs (" + buildingAtPosition.assignedWorkers.Count +"/" + buildingAtPosition.workerStoneQuarryRequired + ") : ";
 		        for (int i = 0; i <buildingAtPosition.assignedWorkers.Count; i++)
