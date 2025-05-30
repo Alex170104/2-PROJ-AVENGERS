@@ -1,22 +1,16 @@
 using UnityEngine;
+using UnityEngine.UI;
 
-public class CreditsScroller : MonoBehaviour
+public class AutoScroller : MonoBehaviour
 {
-    public float scrollSpeed = 30f;
-    private RectTransform rectTransform;
-
-    void Start()
-    {
-        rectTransform = GetComponent<RectTransform>();
-    }
+    public ScrollRect scrollRect;
+    public float scrollSpeed = 0.05f;
 
     void Update()
     {
-        rectTransform.anchoredPosition += new Vector2(0, scrollSpeed * Time.deltaTime);
+        if (scrollRect != null && scrollRect.verticalNormalizedPosition > 0f)
+        {
+            scrollRect.verticalNormalizedPosition -= scrollSpeed * Time.deltaTime;
+        }
     }
-    public void ResetPosition()
-    {
-        rectTransform.anchoredPosition = new Vector2(0,-2500);
-    }
-
 }

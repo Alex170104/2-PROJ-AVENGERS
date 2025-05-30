@@ -7,7 +7,7 @@ using TMPro;
 public class FilterCollector : MonoBehaviour {
     
     public RectTransform contentParent; 
-    public Font font; 
+    public TMP_FontAsset font; 
     private int buttonIndex = 0;
     
     public Sprite defaultSprite;     
@@ -72,6 +72,7 @@ public class FilterCollector : MonoBehaviour {
         tmp.fontSize = 20;
         tmp.alignment = TextAlignmentOptions.Center;
         tmp.color = Color.black;
+        tmp.font = font; 
 
         RectTransform textRT = textGO.GetComponent<RectTransform>();
         textRT.anchorMin = Vector2.zero;
@@ -152,6 +153,7 @@ public class FilterCollector : MonoBehaviour {
         tmp.fontSize = 20;
         tmp.alignment = TextAlignmentOptions.Center;
         tmp.color = Color.black;
+        tmp.font = font;
 
         RectTransform textRT = textGO.GetComponent<RectTransform>();
         textRT.anchorMin = Vector2.zero;
