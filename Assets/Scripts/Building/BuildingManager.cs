@@ -27,7 +27,8 @@ public class BuildingManager : MonoBehaviour
     [SerializeField] private buildingPlacement buildingsPlacement;
     public List<Building> allBuildings; // À remplir dans l'inspecteur ou dynamiquement
     
-    public gestionPopUpLevelUP popUpLevelUpManager; // à assigner dans l’inspecteur
+    public gestionPopUpLevelUP popUpLevelUpManager; 
+	public gestionPopUpLevelUP popUpBatimentDoublons; // à assigner dans l’inspecteur
     private void Start()
     {
         populationManager = GetComponent<PopulationManager>();
@@ -174,6 +175,10 @@ public class BuildingManager : MonoBehaviour
         {
 			Debug.Log("Fermeture de la fenêtre de niveau supérieur");
             popUpLevelUpManager.ClosePopUp();
+        }
+		if (popUpBatimentDoublons != null)
+        {
+            popUpBatimentDoublons.ClosePopUp();
         }
 		else
         {
