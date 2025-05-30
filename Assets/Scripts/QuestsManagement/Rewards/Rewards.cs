@@ -28,8 +28,6 @@ public class Reward : ScriptableObject
     {
         if (rewardActions.TryGetValue(rewardType, out var action))
         {
-            Debug.LogError("Applying reward: " + rewardType);
-            Debug.LogError($"RessourceManager: {ressourceManager}, Bridge: {bridge}, Camera: {camera}, Advancement: {advancement}");
             action.Invoke(ressourceManager, bridge, camera, advancement);
         }
         else
@@ -53,8 +51,6 @@ public class Reward : ScriptableObject
 
     private void ApplyBridgeConstructionReward(RessourceManager ressourceManager, GameObject bridge, Camera camera, Advancement advancement)
     {
-        Debug.LogError(advancement);
-        Debug.LogError(bridge); //NULL
         advancement.buildFirstBridge();
         if (bridge.TryGetComponent<Bridge>(out var bridgeComponent))
         {

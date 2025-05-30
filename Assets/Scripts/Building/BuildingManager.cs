@@ -85,17 +85,24 @@ public class BuildingManager : MonoBehaviour
 
     public void ReplaceBuilding(BuildingInstance buildingInstance, Vector3Int newGridPos)
     {
-        buildingInstance.transform.position = new Vector3(newGridPos.x, newGridPos.y, buildingInstance.transform.position.z);
-        ResetTile(buildingInstance);
-        buildingInstance.positions.Clear();
-        for (int i = 0; i < buildingInstance.building.height; i++)
+        if (buildingsPlacement.IsPlacementValid(newGridPos, buildingInstance.building))
         {
-            for (int j = 0; j < buildingInstance.building.width; j++)
+            buildingInstance.transform.position = new Vector3(newGridPos.x, newGridPos.y, buildingInstance.transform.position.z);
+            ResetTile(buildingInstance);
+            buildingsPlacement.addTilemap(buildingInstance.building, surface, newGridPos, buildingInstance);
+            buildingInstance.positions.Clear();
+            for (int i = 0; i < buildingInstance.building.height; i++)
             {
-                buildingInstance.positions.Add(newGridPos + Vector3Int.up * i + Vector3Int.right * j);
+                for (int j = 0; j < buildingInstance.building.width; j++)
+                {
+                    buildingInstance.positions.Add(newGridPos + Vector3Int.up * i + Vector3Int.right * j);
+                }
             }
+            buildingsPlacement.RemoveNaturalElements(newGridPos, buildingInstance.building);
+            isInDeplacementMode = false;
+            deplacementBuildingData = null;
+            preview.HidePreview();
         }
-        buildingsPlacement.PlaceBuilding(newGridPos, buildingInstance.building, inConstructionData, surface);
     }
     
     public void ResetTile(BuildingInstance buildingInstance)

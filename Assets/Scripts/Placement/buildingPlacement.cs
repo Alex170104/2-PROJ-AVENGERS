@@ -313,11 +313,11 @@ public class buildingPlacement : MonoBehaviour
             addTilemap(buildingData, grid, gridPosition, instance);
         }
 
-// Modifie la fonction principale :
+        // Modifie la fonction principale :
         public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Building inConstructionData, Tilemap grid)
         {
             if (!IsPrefabAssigned()) return;
-
+            
             if (!IsPlacementValid(gridPosition, buildingData))
                 return;
             
@@ -379,7 +379,7 @@ public class buildingPlacement : MonoBehaviour
     }
 
     // Validation de la zone de placement
-    private bool IsPlacementValid(Vector3Int gridPosition, Building buildingData)
+    public bool IsPlacementValid(Vector3Int gridPosition, Building buildingData)
     {
         if (!advancement.isFirstBridgeBuildCompleted() && GetNumberIsland(gridPosition) == 2 ||
             !advancement.isSecondBridgeBuildCompleted() && GetNumberIsland(gridPosition) == 3)
@@ -406,7 +406,7 @@ public class buildingPlacement : MonoBehaviour
     }
 
     // Supprime les éléments naturels sur la zone
-    private void RemoveNaturalElements(Vector3Int gridPosition, Building buildingData)
+    public void RemoveNaturalElements(Vector3Int gridPosition, Building buildingData)
     {
         if (buildingData.type == BuildingType.Ladder)
             return;
@@ -638,7 +638,7 @@ public class buildingPlacement : MonoBehaviour
         }
     }   
 
-    private void addTilemap(Building buildingData, Tilemap grid, Vector3Int gridPosition, BuildingInstance instance)
+    public void addTilemap(Building buildingData, Tilemap grid, Vector3Int gridPosition, BuildingInstance instance)
     {
         if (buildingTypeActions.TryGetValue(buildingData.type, out var action))
         {
