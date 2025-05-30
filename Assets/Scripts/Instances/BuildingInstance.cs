@@ -205,7 +205,7 @@ namespace Scripts
                 InventoryStorage[resourceType] = 0;
             InventoryStorage[resourceType] += amount;
         }
-        // Dans `BuildingInstance.cs`
+        
         public void RemoveWorker(WorkerInstance worker)
         {
             var toRemove = assignedWorkers.Find(w => w == worker || w.workerName == worker.workerName);

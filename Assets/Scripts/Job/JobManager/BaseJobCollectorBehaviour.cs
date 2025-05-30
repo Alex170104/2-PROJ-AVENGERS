@@ -46,14 +46,8 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
                 return tool;
             }
         }
-
         return "Aucun outil disponible";
     }
-    
-    
-    
-    
-
     
     private bool IsValidResource(NaturalElementInstance e)
     {
@@ -119,10 +113,12 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
 
         // Aller au resource
         worker.target = resource.positions[0];
+        worker.state = WorkerState.Moving;
         worker.isArrived = false;
 
         worker.OnArrivalAction = (w) =>
         {
+            worker.state = WorkerState.Idle;
             w.OnArrivalAction = null;
             StartCoroutine(HarvestCoroutine(w, resource));
         };
@@ -172,13 +168,14 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         var inventory = buildingManager.buildings
             .FirstOrDefault(b => b.building.type == BuildingType.Inventory) ?? worker.assignedBuilding;
 
-        // Aller déposer
         worker.target = inventory.positions[0];
+        worker.state = WorkerState.Moving;
         worker.isArrived = false;
 
         worker.OnArrivalAction = (w) =>
         {
             w.OnArrivalAction = null;
+            // worker.state = WorkerState.Idle;
             inventory.InventoryStorage[HarvestedResourceType] += w.resourceStorage[HarvestedResourceType];
             buildingManager.AddXP(worker.assignedBuilding, w.resourceStorage[HarvestedResourceType]);
             w.resourceStorage[HarvestedResourceType] = 0;
@@ -189,5 +186,4 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
             HandleJob(w);
         };
     }
-
 }
