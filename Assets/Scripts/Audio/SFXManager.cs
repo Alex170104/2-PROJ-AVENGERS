@@ -22,6 +22,7 @@ using System.Collections;
         [SerializeField] private AudioClip questCompletedSFX;
         [SerializeField] private AudioClip deathSFX;
         [SerializeField] private AudioClip achievementSFX;
+        [SerializeField] private AudioClip nightClockSFX;
         
         
         private List<AudioClip> currentPlaylist;
@@ -46,6 +47,7 @@ using System.Collections;
             if (!isNight)
             {
                 isNight = true;
+                sfxSource.PlayOneShot(nightClockSFX);
                 SwitchPlaylist(nightBackgroundMusicClips);
             }
         }

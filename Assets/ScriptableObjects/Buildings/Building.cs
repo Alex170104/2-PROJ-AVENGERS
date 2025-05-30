@@ -31,6 +31,7 @@ public class Building : ScriptableObject
     public List<ResourceRequirement> resourceRequirements = new List<ResourceRequirement>();
     public List<ResourceRequirement> resourceRequirementForLVLUp = new List<ResourceRequirement>();
     
+    
     public Dictionary<ResourceType, int> ResourcesRequiredForConstruction
     {
         get
@@ -89,6 +90,9 @@ public class Building : ScriptableObject
     [SerializeField, HideInInspector] public int requiredWoodHouse;
     [SerializeField, HideInInspector] public int berryStorageHouse;
     [SerializeField, HideInInspector] public TileBase[] houseSprite;
+    
+    [Header("Campfire Settings")] 
+    [SerializeField, HideInInspector] public TileBase[] campfireSprite;
     
     [Header("Market Place Settings")]
     [SerializeField, HideInInspector] public TileBase[] marketPlaceSprite;

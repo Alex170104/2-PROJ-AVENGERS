@@ -115,6 +115,7 @@ namespace Scripts
             {
                 Debug.LogError("No SpriteRenderer found on the BuildingInstance!");
             }
+            
         }
 
         public void Init(Building buildingData, Vector3Int gridPosition)
@@ -148,6 +149,7 @@ namespace Scripts
             workerWheatFarmRequired = buildingData.workerWheatFarmRequired;
             workerForgeRequired = buildingData.workerForgingRequired;
             workerWellRequired = buildingData.workerWellRequired;
+            ResourcesRequiredForUpgrade = buildingData.ResourcesRequiredForUpgrade;
             
             currentPopulation = 0;
             maxPopulation = buildingData.maxPopulation;
