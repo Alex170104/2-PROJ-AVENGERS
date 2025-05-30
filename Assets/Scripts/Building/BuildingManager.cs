@@ -116,6 +116,7 @@ public class BuildingManager : MonoBehaviour
     
     public void AddXP(BuildingInstance buildingInstance, int amount)
     {
+        Debug.Log("teeeeeeeeeeeeeeeeeeeeeeeeeest XP" + amount);
         buildingInstance.currentXP += amount;
     }
 
@@ -158,6 +159,7 @@ public class BuildingManager : MonoBehaviour
     public bool CanLevelUp(BuildingInstance buildingInstance, BuildingInstance marketPlace)
     {
         Debug.Log("Vérification de niveau supérieur");
+        
         bool hasRequiredResources = buildingInstance.ResourcesRequiredForUpgrade.All(req =>
             marketPlace.InventoryStorage.ContainsKey(req.Key) && marketPlace.InventoryStorage[req.Key] >= req.Value);
         
@@ -169,14 +171,19 @@ public class BuildingManager : MonoBehaviour
         Debug.Log("Niveau supérieur !");
         buildingInstance.level++;
         buildingInstance.currentXP -= buildingInstance.xpToNextLevel;
-        
+
         buildingInstance.xpToNextLevel = Mathf.RoundToInt(buildingInstance.xpToNextLevel * 5);
-        // Retirer les ressources requises du MarketPlace
+
+        
+        float multiplier = Mathf.Pow(2, buildingInstance.level - 1);
+
+        // Retirer les ressources requises du MarketPlace avec multiplicateur
         foreach (var req in buildingInstance.ResourcesRequiredForUpgrade)
         {
+            int cost = Mathf.CeilToInt(req.Value * multiplier);
             if (marketPlace.InventoryStorage.ContainsKey(req.Key))
             {
-                marketPlace.InventoryStorage[req.Key] -= req.Value;
+                marketPlace.InventoryStorage[req.Key] -= cost;
             }
         }
         buildingInstance.ResourcesPerSecond *= 2;

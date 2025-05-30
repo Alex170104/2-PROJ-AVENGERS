@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Mono.Cecil;
 using UnityEngine;
+using ResourceType = ResourcesManagement.ResourceType;
 
 [CreateAssetMenu(fileName = "NewReward", menuName = "Quests/Reward")]
 public class Reward : ScriptableObject

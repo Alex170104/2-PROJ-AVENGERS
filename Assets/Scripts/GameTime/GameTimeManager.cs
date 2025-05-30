@@ -36,7 +36,7 @@ namespace Scripts.GameTime
 
         public void Update()
         {
-            Debug.Log(GetFormattedTime());
+            
         }
         public string GetFormattedTime()
         {

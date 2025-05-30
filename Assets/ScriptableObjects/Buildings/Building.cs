@@ -29,6 +29,8 @@ public class Building : ScriptableObject
     // public int berryRequired;
 
     public List<ResourceRequirement> resourceRequirements = new List<ResourceRequirement>();
+    public List<ResourceRequirement> resourceRequirementForLVLUp = new List<ResourceRequirement>();
+    
     
     public Dictionary<ResourceType, int> ResourcesRequiredForConstruction
     {
@@ -36,6 +38,18 @@ public class Building : ScriptableObject
         {
             var dictionary = new Dictionary<ResourceType, int>();
             foreach (var requirement in resourceRequirements)
+            {
+                dictionary[requirement.resourceType] = requirement.amount;
+            }
+            return dictionary;
+        }
+    }
+    public Dictionary<ResourceType, int> ResourcesRequiredForUpgrade
+    {
+        get
+        {
+            var dictionary = new Dictionary<ResourceType, int>();
+            foreach (var requirement in resourceRequirementForLVLUp)
             {
                 dictionary[requirement.resourceType] = requirement.amount;
             }
