@@ -49,6 +49,27 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         return "Aucun outil disponible";
     }
     
+    private float GetMultiplicatorByTool(BuildingInstance building)
+    {
+        string strongestTool = GetStrongestToolFromBuilding(building);
+
+        // Définir les multiplicateurs pour chaque outil
+        Dictionary<string, float> toolMultipliers = new Dictionary<string, float>
+        {
+            { "ToolWood", 1.2f },
+            { "ToolStone", 1.5f },
+            { "ToolIron", 2f },
+            { "ToolGold", 2.5f },
+            { "ToolDiamond", 3.5f },
+            { "ToolAdamantium", 5f }
+        };
+
+        // Appliquer le multiplicateur
+        float multiplier = toolMultipliers.ContainsKey(strongestTool) ? toolMultipliers[strongestTool] : 1.0f;
+        return multiplier;
+        // return Mathf.RoundToInt(baseYield * multiplier);
+    }
+    
     private bool IsValidResource(NaturalElementInstance e)
     {
         return e != null && e.naturalElement != null && e.transform != null && e.positions != null && e.positions.Count > 0;
@@ -143,7 +164,8 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         }
 
         int yieldAmount = GetResourceYield(resource);
-        worker.resourceStorage[HarvestedResourceType] += yieldAmount;
+        int yieldAmountWithTool = Mathf.RoundToInt(yieldAmount * GetMultiplicatorByTool(worker.assignedBuilding));
+        worker.resourceStorage[HarvestedResourceType] += yieldAmountWithTool;
 
         if (resourceLocks.ContainsKey(resource))
         {

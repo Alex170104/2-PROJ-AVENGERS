@@ -30,7 +30,7 @@ namespace Job.Jobs
             bool hasAllForCake = specialInputCosts.All(entry =>
                 marketplace.InventoryStorage.TryGetValue(entry.Key, out var amount) && amount >= entry.Value);
 
-            if (building.level == 6)
+            if (building.level == 2)
             {
                 if (!hasAllForCake)
                 {
