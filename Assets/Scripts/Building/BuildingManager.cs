@@ -19,7 +19,7 @@ public class BuildingManager : MonoBehaviour
     private infoTiles infoTiles;
     private Preview preview;
     public bool isInDeplacementMode = false;
-    [NonSerialized]public BuildingInstance deplacementBuildingData;
+    [NonSerialized] public BuildingInstance deplacementBuildingData;
     private Tilemap surface;
     [SerializeField] private Building inConstructionData;
     
@@ -69,6 +69,7 @@ public class BuildingManager : MonoBehaviour
         }
         isInDeplacementMode = true;
         deplacementBuildingData = buildingInstance;
+        preview.SetPreviewSprite(buildingInstance.building.screenBuilding);
     }
     
     public void DestroyBuilding(BuildingInstance buildingInstance)
