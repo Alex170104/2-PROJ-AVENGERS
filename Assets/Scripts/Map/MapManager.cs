@@ -236,6 +236,15 @@ public class MapManager : MonoBehaviour
             selectedBuildingData = null;
             // Debug.Log("🍓 Mode placement: Berry");
         }
+        
+        if (buildingChoose == "wheat")
+        {
+            editMod = false;
+            selectedNaturalElementData = wheatData;
+            editNaturalElementMode = true;
+            preview.SetPreviewSprite(selectedNaturalElementData.screenNaturalElement);
+            selectedBuildingData = null;
+        }
 
         if (Input.GetKeyDown(KeyCode.Alpha9) || buildingChoose=="farmberry")
         {
@@ -336,16 +345,6 @@ public class MapManager : MonoBehaviour
             preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
         }
         
-        /*
-        if (buildingChoose == "wheat")
-        {
-            editNaturalElementMode = false;
-            selectedBuildingData = wheatData;
-            editMod = true;
-            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
-        }
-        */
-        
         if (Input.GetKeyDown(KeyCode.LeftShift))
         {
             editMod = false;
@@ -365,7 +364,7 @@ public class MapManager : MonoBehaviour
         else if (buildingManager.isInDeplacementMode)
         {
             preview.ShowPreview();
-            preview.UpdatePreview(gridPos, buildingManager.deplacementBuildingData.building, selectedNaturalElementData);
+            preview.UpdatePreview(gridPos, buildingManager.deplacementBuildingData.building, selectedNaturalElementData, buildingManager.deplacementBuildingData.positions);
         }
         
         if ((editMod && Input.GetMouseButton(0) && !InputBlocker.IsPointerOverUI()) || (editNaturalElementMode && Input.GetMouseButton(0) && !InputBlocker.IsPointerOverUI()) || (lvlUPMod && Input.GetMouseButton(0)) || (buildingManager.isInDeplacementMode && Input.GetMouseButton(0) && !InputBlocker.IsPointerOverUI()))

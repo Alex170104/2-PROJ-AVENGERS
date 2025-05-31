@@ -102,7 +102,7 @@ public class buildingPlacement : MonoBehaviour
 
         farmBerryPlacer = new FarmBerryPlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
 
-        wellPlacer = new WellPlacer(surfaceBelow, surface, surfaceTop);
+        wellPlacer = new WellPlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
         forgeryPlacer = new ForgeryPlacer(surface, surfaceBelow, surfaceTop, surfaceTop2);
         inConstructionPlacer = new inConstructionPlacer(surfaceBelow, surface, surfaceTop);
         mineralQuerryPlacer = new MineralQuerryPlacer(surfaceBelow, surface, surfaceTop);
@@ -381,7 +381,7 @@ public class buildingPlacement : MonoBehaviour
     }
 
     // Validation de la zone de placement
-    public bool IsPlacementValid(Vector3Int gridPosition, Building buildingData)
+    public bool IsPlacementValid(Vector3Int gridPosition, Building buildingData, List<Vector3Int> listPosNoVerif = null)
     {
         if (!advancement.isFirstBridgeBuildCompleted() && GetNumberIsland(gridPosition) == 2 ||
             !advancement.isSecondBridgeBuildCompleted() && GetNumberIsland(gridPosition) == 3)
@@ -397,7 +397,7 @@ public class buildingPlacement : MonoBehaviour
             for (int j = 0; j < buildingData.width; j++)
             {
                 Vector3Int pos = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
-                if (!infoTiles.AvailableZone(pos, false))
+                if (!infoTiles.AvailableZone(pos, false, listPosNoVerif))
                 {
                     Debug.Log("Le bâtiment ne peut pas être placé ici, la zone n'est pas disponible !");
                     return false;

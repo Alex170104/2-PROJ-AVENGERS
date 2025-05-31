@@ -9,6 +9,6 @@ namespace Scripts.Natural_Element
         Iron,
         Gold,
         Diamond,
-        WheatField,
+        Wheat,
     }
 }

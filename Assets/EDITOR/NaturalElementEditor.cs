@@ -192,6 +192,33 @@ namespace Scripts
                     }
 
                     break;
+                case NaturalElementType.Wheat:
+                    EditorGUILayout.Space();
+                    EditorGUILayout.LabelField("🌾 Wheat Settings", EditorStyles.boldLabel);
+                    // Display and edit the TileBase array
+                    EditorGUILayout.LabelField("Sprite Wheat");
+                    if (naturalElement.wheatSprite != null)
+                    {
+                        for (int i = 0; i < naturalElement.wheatSprite.Length; i++)
+                        {
+                            naturalElement.wheatSprite[i] = (TileBase)EditorGUILayout.ObjectField($"Element {i}",
+                                naturalElement.wheatSprite[i], typeof(TileBase), false);
+                        }
+                    }
+
+                    if (GUILayout.Button("Add TileBase"))
+                    {
+                        Array.Resize(ref naturalElement.wheatSprite, naturalElement.wheatSprite.Length + 1);
+                    }
+
+                    if (GUILayout.Button("Remove Last TileBase"))
+                    {
+                        if (naturalElement.wheatSprite.Length > 0)
+                        {
+                            Array.Resize(ref naturalElement.wheatSprite, naturalElement.wheatSprite.Length - 1);
+                        }
+                    }
+                    break;
             }
             // Sauvegarder les changements
             if (GUI.changed)

@@ -26,7 +26,6 @@ public class buttonBuilding : MonoBehaviour
     	[SerializeField] private Building wellData;
     	[SerializeField] private Building forgeryData;
     	[SerializeField] private Building wheatFarmData;
-    	[SerializeField] private Building inConstructionData;
     	[SerializeField] private Building mineralQuerryData;
     	[SerializeField] private Building windMillData;
     	[SerializeField] private Building henHouseData;
@@ -34,7 +33,6 @@ public class buttonBuilding : MonoBehaviour
     	[SerializeField] private Building pigPenData;
     	[SerializeField] private Building pathData;
     	[SerializeField] private Building ladderData;
-    	
 	    
 	    private Dictionary<string, Building> buildingDictionary;
 	    [SerializeField] private TextMeshProUGUI popUpText;
@@ -51,7 +49,6 @@ public class buttonBuilding : MonoBehaviour
             SetActive(isActive);
             popUpCout.SetActive(false);
             InitializeBuildingDictionary();
-			
         }
 
         private void Update()
@@ -97,21 +94,18 @@ public class buttonBuilding : MonoBehaviour
 			    { "water", wellData },
 			    { "forgery", forgeryData },
 			    { "wheatfarm", wheatFarmData },
-			    { "inconstruction", inConstructionData },
 			    { "mineralquerry", mineralQuerryData },
 			    { "windmill", windMillData },
 			    { "henhouse", henHouseData },
 			    { "cow", cowData },
 			    { "pigpen", pigPenData },
 			    { "path", pathData },
-			    { "ladder", ladderData },
-			    
+			    { "ladder", ladderData }
 			};
 		}
 
 		private Building GetBuildingFromChoose(string key)
 		{
-			Debug.LogError(key);
 		    if (buildingDictionary.TryGetValue(key.ToLower(), out var b))
 		        return b;
 		    
@@ -191,5 +185,5 @@ public class buttonBuilding : MonoBehaviour
             {
                     Debug.LogWarning("PopUpCout is not assigned in the inspector.");
             }
-    }
+		}
 }

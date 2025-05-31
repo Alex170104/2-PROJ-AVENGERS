@@ -149,6 +149,22 @@ public class placementNaturalElement : MonoBehaviour
                         Debug.LogError("Les sprites pour le minerai de fer sont incomplets !");
                     }
                 }
+            },
+            {
+                NaturalElementType.Wheat, (gridPosition, grid, elementData, instance, yield) =>
+                {
+                    instance.naturalElement.wheatYield = yield;
+                    if (elementData.wheatSprite != null && elementData.wheatSprite.Length >= 3)
+                    {
+                        surfaceBelow.SetTile(gridPosition, elementData.wheatSprite[0]);
+                        surface.SetTile(gridPosition, elementData.wheatSprite[1]);
+                        surfaceTop.SetTile(gridPosition + Vector3Int.up * 1, elementData.wheatSprite[2]);
+                    }
+                    else
+                    {
+                        Debug.LogError("Les sprites pour le blé sont incomplets !");
+                    }
+                }
             }
         };
     }
@@ -182,6 +198,16 @@ public class placementNaturalElement : MonoBehaviour
                 if (parent == null)
                 {
                     Debug.LogError("Le GameObject 'Rocks' est introuvable dans la scène !");
+                    return;
+                }
+            }
+            else if (elementData.name == "Wheat")
+            {
+                Debug.LogError("ATTEINT");
+                parent = GameObject.Find("Wheat")?.transform;
+                if (parent == null)
+                {
+                    Debug.LogError("Le GameObject 'Wheat' est introuvable dans la scène !");
                     return;
                 }
             }

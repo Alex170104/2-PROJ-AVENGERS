@@ -19,9 +19,8 @@ public class BuildingManager : MonoBehaviour
     private infoTiles infoTiles;
     private Preview preview;
     public bool isInDeplacementMode = false;
-    [NonSerialized]public BuildingInstance deplacementBuildingData;
+    [NonSerialized] public BuildingInstance deplacementBuildingData;
     private Tilemap surface;
-    [SerializeField] private Building inConstructionData;
     
     private Worker.WorkerManager workerManager;
     [SerializeField] private buildingPlacement buildingsPlacement;
@@ -70,6 +69,7 @@ public class BuildingManager : MonoBehaviour
         }
         isInDeplacementMode = true;
         deplacementBuildingData = buildingInstance;
+        preview.SetPreviewSprite(buildingInstance.building.screenBuilding);
     }
     
     public void DestroyBuilding(BuildingInstance buildingInstance)
@@ -79,14 +79,13 @@ public class BuildingManager : MonoBehaviour
             Debug.LogError("Aucun batiment fourni pour la destruction !");
             return;
         }
-            
         buildings.Remove(buildingInstance);
         ResetTile(buildingInstance);
     }
 
     public void ReplaceBuilding(BuildingInstance buildingInstance, Vector3Int newGridPos)
     {
-        if (buildingsPlacement.IsPlacementValid(newGridPos, buildingInstance.building))
+        if (buildingsPlacement.IsPlacementValid(newGridPos, buildingInstance.building, buildingInstance.positions))
         {
             buildingInstance.transform.position = new Vector3(newGridPos.x, newGridPos.y, buildingInstance.transform.position.z);
             ResetTile(buildingInstance);

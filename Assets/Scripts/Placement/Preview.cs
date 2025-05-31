@@ -1,4 +1,5 @@
-﻿using ScriptableObjects.Natural_Elements;
+﻿using System.Collections.Generic;
+using ScriptableObjects.Natural_Elements;
 using Scripts.Natural_Element;
 using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
@@ -61,7 +62,7 @@ public class Preview : MonoBehaviour
         }
     }
 
-    public void UpdatePreview(Vector3Int gridPosition, Building buildingData, NaturalElement naturalElementData = null)
+    public void UpdatePreview(Vector3Int gridPosition, Building buildingData, NaturalElement naturalElementData = null, List<Vector3Int> listPosNoVerif = null)
     {
         Vector3 worldPosition = surface.CellToWorld(gridPosition);
         // Partie Building
@@ -78,7 +79,7 @@ public class Preview : MonoBehaviour
                     for (int j = 0; j < buildingData.width; j++)
                     {
                         Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
-                        if (!infoTiles.AvailableZone(positionTest, false))
+                        if (!infoTiles.AvailableZone(positionTest, false, listPosNoVerif))
                         {
                             color = new Color(1f, 0f, 0f, 0.5f);
                         }
@@ -104,9 +105,12 @@ public class Preview : MonoBehaviour
             float offsetX = (naturalElementData.width) * surface.cellSize.x / 2;
             float offsetY = (naturalElementData.height) * surface.cellSize.y / 2;
             transform.position = new Vector3(worldPosition.x + offsetX, worldPosition.y + offsetY, worldPosition.z);
-            if (naturalElementData.Type == NaturalElementType.Tree){transform.position = new Vector3(worldPosition.x + offsetX, worldPosition.y+1 + offsetY, worldPosition.z);}
+            if (naturalElementData.Type == NaturalElementType.Tree) {
+                transform.position = new Vector3(worldPosition.x + offsetX, worldPosition.y + 1 + offsetY, worldPosition.z);
+            } else if (naturalElementData.Type == NaturalElementType.Wheat) {
+                transform.position = new Vector3(worldPosition.x + offsetX, worldPosition.y + 0.5f + offsetY, worldPosition.z);
+            }
             Color color = new Color(1f, 1f, 1f, 0.5f);
-            Debug.LogError(naturalElementData.height + " " + naturalElementData.width);
             for (int i = 0; i < naturalElementData.height; i++)
             {
                 for (int j = 0; j < naturalElementData.width; j++)
@@ -130,7 +134,6 @@ public class Preview : MonoBehaviour
             Color color = new Color(1f, 0f, 0f, 0.5f);
             spriteRenderer.color = color;
         }
-    
     }
 
     public void ShowPreview()
