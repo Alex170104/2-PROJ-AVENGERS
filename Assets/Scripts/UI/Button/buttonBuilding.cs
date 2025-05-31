@@ -34,8 +34,7 @@ public class buttonBuilding : MonoBehaviour
     	[SerializeField] private Building pigPenData;
     	[SerializeField] private Building pathData;
     	[SerializeField] private Building ladderData;
-    	[SerializeField] private Building millData;
-    	[SerializeField] private Building chickencoopData;
+    	
 	    
 	    private Dictionary<string, Building> buildingDictionary;
 	    [SerializeField] private TextMeshProUGUI popUpText;
@@ -106,8 +105,7 @@ public class buttonBuilding : MonoBehaviour
 			    { "pigpen", pigPenData },
 			    { "path", pathData },
 			    { "ladder", ladderData },
-			    { "mill", millData },
-			    { "chickencoop", chickencoopData }
+			    
 			};
 		}
 
