@@ -741,6 +741,12 @@ public class buildingPlacement : MonoBehaviour
     private void NotEnoughResources(Building buildingData)
     {
         Debug.LogError("Pas assez de ressources pour construire ce bâtiment !");
-        // A TOI DE JOUER TANGUY
+        if (popUp != null)
+        {
+            popUp.OpenPopUp();
+            popUp.setText($"Pas assez de ressources pour construire {buildingData.name} !");
+
+            StartCoroutine(ClosePopUpAfterDelay());
+        }
     }
 }

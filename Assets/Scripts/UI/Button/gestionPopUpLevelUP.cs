@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class gestionPopUpLevelUP : MonoBehaviour
@@ -30,10 +31,10 @@ public class gestionPopUpLevelUP : MonoBehaviour
     {
         if (popUp != null)
         {
-            var textComponent = popUp.GetComponentInChildren<UnityEngine.UI.Text>();
-            if (textComponent != null)
+            var tmpComponent = popUp.GetComponentInChildren<TextMeshProUGUI>();
+            if (tmpComponent != null)
             {
-                textComponent.text = text;
+                tmpComponent.text = text;
             }
         }
     }
