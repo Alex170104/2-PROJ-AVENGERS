@@ -105,6 +105,8 @@ public class InfoBuilding : MonoBehaviour
     
     [Header("popUp")]
     public GameObject popUpDestroyBuilding;
+    public GameObject popUpUpdateBuilding;
+    public TextMeshProUGUI popUpUpdateBuildingText;
     public void ButtonDestroyBuilding()
     {
         BuildingManager manager = FindObjectOfType<BuildingManager>();
@@ -129,6 +131,17 @@ public class InfoBuilding : MonoBehaviour
 	{
 		popUpDestroyBuilding.SetActive(false);
 	}
+	
+	public void openPopUpUpdateBuilding()
+	{
+		popUpUpdateBuilding.SetActive(true); 
+	}
+
+	public void closePopUpUpdateBuilding()
+	{
+		popUpUpdateBuilding.SetActive(false);
+	}
+	
 
 	public void ButtonReplaceBuilding()
 	{
@@ -165,6 +178,7 @@ public class InfoBuilding : MonoBehaviour
     {
 	    infoBuildingPrefab.SetActive(isPanelOpen);
 	    closePopUpDestroyBuilding();
+	    closePopUpUpdateBuilding();
     }
 
     private void Update()
@@ -319,6 +333,16 @@ public class InfoBuilding : MonoBehaviour
 		        }
 		        specialInfoBuilding.text += "\nBois stockes : ";
 		        woodCutterStock.text = buildingAtPosition.InventoryStorage[ResourceType.Wood].ToString();
+		        popUpUpdateBuildingText.text = 
+			        $"Amélioration du bâtiment\n\n" +
+			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
+			        $"Ressources nécessaires :\n\n";
+
+		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
+		        {
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+		        }
+
 		        break;
 	        case BuildingType.StoneQuarry :
 		        stoneQuarry.SetActive(true);
@@ -331,6 +355,15 @@ public class InfoBuilding : MonoBehaviour
 		        }
 		        specialInfoBuilding.text += "\nPierres stockees : ";
 		        woodCutterStock.text = buildingAtPosition.InventoryStorage[ResourceType.Stone].ToString();
+		        popUpUpdateBuildingText.text = 
+			        $"Amélioration du bâtiment\n\n" +
+			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
+			        $"Ressources nécessaires :\n\n";
+
+		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
+		        {
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+		        }
 		        break;
 	        case BuildingType.Well :
 		        well.SetActive(true);
@@ -343,6 +376,15 @@ public class InfoBuilding : MonoBehaviour
 		        }
 		        specialInfoBuilding.text += "\nLitres d'eau stockes : ";
 		        wellStock.text = buildingAtPosition.InventoryStorage[ResourceType.Water].ToString();
+		        popUpUpdateBuildingText.text = 
+			        $"Amélioration du bâtiment\n\n" +
+			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
+			        $"Ressources nécessaires :\n\n";
+
+		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
+		        {
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+		        }
 		        break;
 	        
 	        case BuildingType.Forgery :
@@ -353,6 +395,15 @@ public class InfoBuilding : MonoBehaviour
 		        for (int i = 0; i <buildingAtPosition.assignedWorkers.Count; i++)
 		        {
 			        specialInfoBuilding.text += "\n" + buildingAtPosition.assignedWorkers[i].name;
+		        }
+		        popUpUpdateBuildingText.text = 
+			        $"Amélioration du bâtiment\n\n" +
+			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
+			        $"Ressources nécessaires :\n\n";
+
+		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
+		        {
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
 		        }
 		        break;
 	        case BuildingType.MineralQuerry:
@@ -368,6 +419,15 @@ public class InfoBuilding : MonoBehaviour
 		        ironStock.text = buildingAtPosition.InventoryStorage[ResourceType.Iron].ToString();
 		        goldStock.text = buildingAtPosition.InventoryStorage[ResourceType.Gold].ToString();
 		        diamondStock.text = buildingAtPosition.InventoryStorage[ResourceType.Diamond].ToString();
+		        popUpUpdateBuildingText.text = 
+			        $"Amélioration du bâtiment\n\n" +
+			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
+			        $"Ressources nécessaires :\n\n";
+
+		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
+		        {
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+		        }
 		        break;
 	        case BuildingType.WheatFarm:
 		        wheatFarm.SetActive(true);
@@ -380,6 +440,15 @@ public class InfoBuilding : MonoBehaviour
 		        }
 		        specialInfoBuilding.text += "\nBles stockes : ";
 		        wheatFarmStock.text = buildingAtPosition.InventoryStorage[ResourceType.Wheat].ToString();
+		        popUpUpdateBuildingText.text = 
+			        $"Amélioration du bâtiment\n\n" +
+			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
+			        $"Ressources nécessaires :\n\n";
+
+		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
+		        {
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+		        }
 		        break;
 	        case BuildingType.WindMill:
 		        mill.SetActive(true);
@@ -393,6 +462,15 @@ public class InfoBuilding : MonoBehaviour
 		        specialInfoBuilding.text += "\nRessources stockees : ";
 		        breadStock.text = buildingAtPosition.InventoryStorage[ResourceType.Bread].ToString();
 		        baconCakeStock.text = buildingAtPosition.InventoryStorage[ResourceType.BaconCake].ToString();
+		        popUpUpdateBuildingText.text = 
+			        $"Amélioration du bâtiment\n\n" +
+			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
+			        $"Ressources nécessaires :\n\n";
+
+		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
+		        {
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+		        }
 		        break;
 	        case BuildingType.HenHouse:
 		        henHouse.SetActive(true);
@@ -405,6 +483,15 @@ public class InfoBuilding : MonoBehaviour
 		        }
 		        specialInfoBuilding.text+= "\nOeufs stockes : ";
 		        eggStock.text = buildingAtPosition.InventoryStorage[ResourceType.Egg].ToString();
+		        popUpUpdateBuildingText.text = 
+			        $"Amélioration du bâtiment\n\n" +
+			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
+			        $"Ressources nécessaires :\n\n";
+
+		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
+		        {
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+		        }
 		        break;
 	        case BuildingType.CowPen:
 		        cowPen.SetActive(true);
@@ -417,6 +504,15 @@ public class InfoBuilding : MonoBehaviour
 		        }
 		        specialInfoBuilding.text+= "\nLitres de lait stockes : ";
 		        milkStock.text = buildingAtPosition.InventoryStorage[ResourceType.Milk].ToString();
+		        popUpUpdateBuildingText.text = 
+			        $"Amélioration du bâtiment\n\n" +
+			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
+			        $"Ressources nécessaires :\n\n";
+
+		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
+		        {
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+		        }
 		        break;
 	        case BuildingType.PigPen:
 		        pigPen.SetActive(true);
@@ -429,6 +525,15 @@ public class InfoBuilding : MonoBehaviour
 		        }
 		        specialInfoBuilding.text+= "\nLardons stockes : ";
 		        baconStock.text = buildingAtPosition.InventoryStorage[ResourceType.Baccon].ToString();
+		        popUpUpdateBuildingText.text = 
+			        $"Amélioration du bâtiment\n\n" +
+			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
+			        $"Ressources nécessaires :\n\n";
+
+		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
+		        {
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+		        }
 		        break;
 	        case BuildingType.Path:
 		        nameBuilding.text = "Chemin";
