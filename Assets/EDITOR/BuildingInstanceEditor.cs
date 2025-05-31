@@ -106,7 +106,12 @@ namespace Scripts
                     BuildingType.Well, buildingInstance =>
                     {
                         EditorGUILayout.LabelField("Well Settings", EditorStyles.boldLabel);
-                        // Add any specific settings for Well 
+                        buildingInstance.waterStorage = EditorGUILayout.IntField("Water Storage", buildingInstance.waterStorage);
+                        buildingInstance.maxWaterStorage = EditorGUILayout.IntField("Max Water Storage", buildingInstance.maxWaterStorage);
+                        buildingInstance.waterPerSecond = EditorGUILayout.IntField("Water Per Second", buildingInstance.waterPerSecond);
+                        buildingInstance.workerWellRequired = EditorGUILayout.IntField("Workers Required", buildingInstance.workerWellRequired);
+                        buildingInstance.InventoryStorage[ResourceType.Water] = EditorGUILayout.IntField("Water Inventory", buildingInstance.InventoryStorage[ResourceType.Water]);
+                        
                     }
                 },
                 {

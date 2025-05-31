@@ -18,9 +18,12 @@ public class MarketImporterBehaviour : BaseJobMarketBehaviour
         base.Start();
         market = GetComponent<BuildingInstance>();
     }
+    
+    
 
     protected override IEnumerator JobCycle(WorkerInstance worker)
     {
+        Debug.Log("JobCycle démarré pour " + worker.name);
         workerStates[worker] = true;
         
         var toolTypesByLevel = new Dictionary<int, ResourceType[]>
@@ -94,10 +97,7 @@ public class MarketImporterBehaviour : BaseJobMarketBehaviour
 
         // Cherche un inventaire qui a des ressources
         var inventories = buildingManager.buildings
-            .Where(b => b != market &&
-                        b.building.type == BuildingType.Inventory &&
-                        b.InventoryStorage.Any(r => r.Value > 0) &&
-                          !targetedInventories.Contains(b))
+            .Where(b => b.building.type == BuildingType.Inventory)
             .OrderBy(b => Vector3.Distance(worker.transform.position, b.transform.position))
             .ToList();
 

@@ -70,7 +70,6 @@ public class SpawnWorkers : MonoBehaviour
                     else
                     {
                         worker.target = availableHouse.positions[0];
-                        worker.state = WorkerState.Moving;
                         worker.assignedHouse = availableHouse;
                         availableHouse.assignedWorkers.Add(worker);
                         availableHouse.currentPopulation += 1;
