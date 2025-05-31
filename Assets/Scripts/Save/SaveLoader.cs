@@ -37,6 +37,11 @@ public class SaveLoader : MonoBehaviour
             else
                 grid = FindObjectOfType<Tilemap>();
         }
+        if (GameLoader.loadSaveOnStart)
+        {
+            DoFullLoad();                 
+            GameLoader.loadSaveOnStart = false; 
+        }
     }
 
     void Update()
@@ -51,6 +56,16 @@ public class SaveLoader : MonoBehaviour
             ReloadBuildingsFromJson();
             ReloadWorkersFromJson();
         }
+    }
+    private void DoFullLoad()
+    {
+        questManager.RemoveAllObjectiveInstances();
+        ReloadQuestsFromJson();
+        LoadAdvancementFromJson();
+        advancement.reloadAllAdvancement();
+        questManager.updateAllButtons();
+        ReloadBuildingsFromJson();
+        ReloadWorkersFromJson();
     }
 
     public void ReloadBuildingsFromJson()
