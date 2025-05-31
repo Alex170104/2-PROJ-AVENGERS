@@ -100,7 +100,7 @@ public class buildingPlacement : MonoBehaviour
 
         farmBerryPlacer = new FarmBerryPlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
 
-        wellPlacer = new WellPlacer(surfaceBelow, surface, surfaceTop);
+        wellPlacer = new WellPlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
         forgeryPlacer = new ForgeryPlacer(surface, surfaceBelow, surfaceTop, surfaceTop2);
         inConstructionPlacer = new inConstructionPlacer(surfaceBelow, surface, surfaceTop);
         mineralQuerryPlacer = new MineralQuerryPlacer(surfaceBelow, surface, surfaceTop);
