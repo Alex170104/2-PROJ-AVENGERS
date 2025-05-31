@@ -530,8 +530,9 @@ public class buildingPlacement : MonoBehaviour
             
             instance.isUnderConstruction = true;
 
-            if (AddResourcesToBuilding(buildingData, instance))
+            if (HasEnoughResources(buildingData))
             {
+                AddResourcesToBuilding(buildingData, instance);
                 RemoveNaturalElements(gridPosition, buildingData);
                 buildingManager.AddBuilding(instance);
                 addGameObject(inConstructionData, grid, gridPosition);
@@ -575,6 +576,29 @@ public class buildingPlacement : MonoBehaviour
         var marketPlace = buildingManager.buildings.FirstOrDefault(b => b.building.type == BuildingType.MarketPlace);
         if (marketPlace != null)
         {
+            // Transférez les ressources du MarketPlace vers le bâtiment en construction
+            foreach (var resource in buildingData.ResourcesRequiredForConstruction)
+            {
+                ResourceType resourceType = resource.Key;
+                int requiredAmount = resource.Value;
+    
+                marketPlace.InventoryStorage[resourceType] -= requiredAmount;
+                instance.InventoryStorage[resourceType] += requiredAmount;
+            }
+            return true;
+        }
+        else
+        {
+            Debug.LogError("Aucun MarketPlace trouvé pour fournir les ressources.");
+            return false;
+        }
+    }
+
+    public bool HasEnoughResources(Building buildingData)
+    {
+        var marketPlace = buildingManager.buildings.FirstOrDefault(b => b.building.type == BuildingType.MarketPlace);
+        if (marketPlace != null)
+        {
             foreach (var resource in buildingData.ResourcesRequiredForConstruction)
             {
                 ResourceType resourceType = resource.Key;
@@ -584,16 +608,6 @@ public class buildingPlacement : MonoBehaviour
                 {
                     return false;
                 }
-            }
-    
-            // Transférez les ressources du MarketPlace vers le bâtiment en construction
-            foreach (var resource in buildingData.ResourcesRequiredForConstruction)
-            {
-                ResourceType resourceType = resource.Key;
-                int requiredAmount = resource.Value;
-    
-                marketPlace.InventoryStorage[resourceType] -= requiredAmount;
-                instance.InventoryStorage[resourceType] += requiredAmount;
             }
             return true;
         }
@@ -738,7 +752,6 @@ public class buildingPlacement : MonoBehaviour
     
     private void NotEnoughResources(Building buildingData)
     {
-        Debug.LogError("Pas assez de ressources pour construire ce bâtiment !");
         if (popUp != null)
         {
             popUp.OpenPopUp();
