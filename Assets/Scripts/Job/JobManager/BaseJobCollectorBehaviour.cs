@@ -11,7 +11,7 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
 {
     protected abstract NaturalElementType TargetResourceType { get; }
     protected abstract ResourceType HarvestedResourceType { get; }
-    protected abstract int GetResourceYield(NaturalElementInstance instance);
+    protected abstract int GetResourceYield(NaturalElementInstance instance, WorkerInstance worker);
 
     protected NaturalElementManager naturalElementManager;
     protected BuildingManager buildingManager;
@@ -63,6 +63,14 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
     public void HandleJob(WorkerInstance worker)
     {
         if (worker == null) return;
+        
+        // Vérifie l'heure de travail AVANT de lancer un job
+        var gameTime = Worker.WorkerManager.Instance?.gameTimeManager;
+        if (gameTime == null || gameTime.hours < gameTime.dayBegin || gameTime.hours >= gameTime.dayEnd)
+        {
+            workerStates[worker] = false;
+            return;
+        }
         
         if (worker.assignedBuilding == null)
         {
@@ -133,6 +141,17 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
 
     protected virtual IEnumerator HarvestCoroutine(WorkerInstance worker, NaturalElementInstance resource)
     {
+        if (Worker.WorkerManager.Instance != null && Worker.WorkerManager.Instance.gameTimeManager != null)
+        {
+            int hour = Worker.WorkerManager.Instance.gameTimeManager.hours;
+            int workStart = Worker.WorkerManager.Instance.gameTimeManager.dayBegin;
+            int workEnd = Worker.WorkerManager.Instance.gameTimeManager.dayEnd;
+            if (hour < workStart || hour >= workEnd)
+            {
+                workerStates[worker] = false;
+                yield break; // Arrête la coroutine si ce n'est plus l'heure de travail
+            }
+        }
         yield return new WaitForSeconds(worker.stayDuration);
 
         if (resource == null || resource.naturalElement == null || resource.positions == null || resource.positions.Count == 0)
@@ -146,7 +165,7 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
             yield break;
         }
 
-        int yieldAmount = GetResourceYield(resource);
+        int yieldAmount = GetResourceYield(resource, worker);
         worker.resourceStorage[HarvestedResourceType] += yieldAmount;
 
         if (resourceLocks.ContainsKey(resource))
@@ -175,7 +194,7 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         // Aller déposer
         worker.target = inventory.positions[0];
         worker.isArrived = false;
-
+        
         worker.OnArrivalAction = (w) =>
         {
             w.OnArrivalAction = null;
@@ -185,8 +204,12 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
 
             workerStates[w] = false;
 
-            // Redémarre le cycle
-            HandleJob(w);
+            // Vérifie si c'est encore l'heure de travail avant de relancer le job
+            var gameTime = Worker.WorkerManager.Instance?.gameTimeManager;
+            if (gameTime != null && gameTime.hours >= gameTime.dayBegin && gameTime.hours < gameTime.dayEnd)
+            {
+                HandleJob(w);
+            }
         };
     }
 

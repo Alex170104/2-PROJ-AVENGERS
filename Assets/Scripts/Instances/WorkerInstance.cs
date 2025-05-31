@@ -58,6 +58,7 @@ namespace Scripts
         public IJobBehaviour currentJobBehaviour;
         public bool isDead;
         public Sprite tombSprite;
+        public BuildingInstance lastJob;
         
         [SerializeField] public Vector3 target;
         public NavMeshAgent agent;
@@ -152,6 +153,7 @@ namespace Scripts
             }
         }
         
+
         public void UpdateHapiness()
         {
             if (hunger > 90 && thirst > 90)
@@ -270,10 +272,11 @@ namespace Scripts
                     hunger -= 1;
                 if (thirst > 0)
                     thirst -= 1;
-                
+
                 if (assignedHouse == null)
                 {
-                    happiness = Mathf.Max(0, happiness - 5); // baisse de 5 points par minute, ajuste si besoin
+                    hunger -= 5; 
+                    thirst -= 5; 
                 }
             }
         }

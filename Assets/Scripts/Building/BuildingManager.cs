@@ -39,13 +39,22 @@ public class BuildingManager : MonoBehaviour
     public void AddBuilding(BuildingInstance buildingInstance)
     {
         buildings.Add(buildingInstance);
+        var workerJob = FindObjectOfType<Worker.WorkerJob>();
+        if (workerJob != null)
+        {
+            workerJob.AssignWorkersToBuilding(buildingInstance);
+        }
     }
     
+
     public void TakeResources(BuildingInstance instance)
     {
         foreach (var b in buildings)
         {
-            // Collecter les clés à modifier
+            // Ne pas toucher à l'inventaire du MarketPlace
+            if (b.building.type == BuildingType.MarketPlace)
+                continue;
+
             var keysToModify = new List<ResourceType>(b.InventoryStorage.Keys);
 
             foreach (var resourceKey in keysToModify)
@@ -206,7 +215,7 @@ public class BuildingManager : MonoBehaviour
                 marketPlace.InventoryStorage[req.Key] -= cost;
             }
         }
-        buildingInstance.ResourcesPerSecond *= 2;
+        buildingInstance.ResourcesPerSecond *= 3;
         buildingInstance.maxPopulation += 1;
     }
 

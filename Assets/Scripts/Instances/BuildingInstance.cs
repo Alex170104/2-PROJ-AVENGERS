@@ -134,7 +134,7 @@ namespace Scripts
             level = 1;
             currentXP = 0;
             xpToNextLevel = 100;
-            ResourcesPerSecond = 1;
+            
             
             workerMarketPlaceRequired = buildingData.workerMarketPlaceRequired;
             workerWoodCutterRequired = buildingData.workerWoodCutterRequired;
@@ -164,10 +164,13 @@ namespace Scripts
             {
                 case BuildingType.WoodCutter:
                     maxWoodStorage = buildingData.maxWoodStorage;
+                    ResourcesPerSecond = buildingData.woodPerSecond;
                     break;
 
                 case BuildingType.StoneQuarry:
                     maxStoneStorage = buildingData.maxStoneStorage;
+                    ResourcesPerSecond = buildingData.stonePerSecond;
+                    
                     break;
 
                 case BuildingType.Inventory:
@@ -180,11 +183,13 @@ namespace Scripts
 
                 case BuildingType.FarmBerry:
                     maxBerryStorage = buildingData.maxBerryStorage;
+                    ResourcesPerSecond = buildingData.berryPerSecond;
                     break;
 
                 case BuildingType.Forgery:
                     maxToolStorage = buildingData.maxToolsStorage;
                     break;
+
             }
         }
 

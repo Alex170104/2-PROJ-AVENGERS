@@ -2,25 +2,21 @@ using System.Collections.Generic;
 using ResourcesManagement;
 using Scripts;
 using Scripts.Natural_Element;
+using Scripts.PRODUCTION_Buildings;
+using UnityEngine;
 
 public class JobCollectorWoodCutter : BaseJobCollectorBehaviour
 {
     protected override NaturalElementType TargetResourceType => NaturalElementType.Tree;
     protected override ResourceType HarvestedResourceType => ResourceType.Wood;
 
-    protected override int GetResourceYield(NaturalElementInstance instance)
+    protected override int GetResourceYield(NaturalElementInstance instance, WorkerInstance worker)
     {
-        return instance.naturalElement.woodYield;
+        var building = worker?.assignedBuilding;
+        int bonus = 0;
+        if (building != null && building.building.type == BuildingType.WoodCutter)
+            bonus = building.ResourcesPerSecond;
+        Debug.Log(instance.naturalElement.woodYield + " + " + bonus);
+        return instance.naturalElement.woodYield + bonus ;
     }
 }
-
-// public class JobCollectorWoodCutter : BaseJobGeneratorBehaviour
-// {
-//     protected override ResourceType GeneratedResourceType => ResourceType.Wood;
-//     protected override float GenerationInterval => 1f;
-//     protected override int GenerationAmount => 1;
-//     protected override Dictionary<ResourceType, int> InputCosts => new()
-//     {
-//         { ResourceType.Wood, 2 }
-//     };
-// }
