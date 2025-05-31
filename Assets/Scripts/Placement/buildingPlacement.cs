@@ -451,9 +451,10 @@ public class buildingPlacement : MonoBehaviour
         IJobBehaviour job = JobFactory.AttachJobBehaviourToBuilding(instance);
         
         buildingManager.AddBuilding(instance);
-        instance.InventoryStorage[ResourceType.Wood] = 1000;
-        instance.InventoryStorage[ResourceType.Stone] = 100;
+        instance.InventoryStorage[ResourceType.Wood] = 5000;
+        instance.InventoryStorage[ResourceType.Stone] = 5000;
         instance.InventoryStorage[ResourceType.Berry] = 100;
+        instance.InventoryStorage[ResourceType.Iron] = 5000;
         instance.InventoryStorage[ResourceType.Wheat] = 100;
         instance.InventoryStorage[ResourceType.Milk] = 100;
         instance.InventoryStorage[ResourceType.Egg] = 100;
@@ -581,7 +582,7 @@ public class buildingPlacement : MonoBehaviour
         
     private IEnumerator HandleConstruction(BuildingInstance instance, Building buildingData, Tilemap grid, Vector3Int gridPosition, GameObject tempBuilding, SpriteRenderer renderer)
 {
-    float duration = 10f;
+    float duration = 1f;
     float interval = duration / (constructionSprites.Length - 1);
     float timer = 0f;
     int spriteIndex = 0;

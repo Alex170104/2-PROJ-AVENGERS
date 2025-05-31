@@ -194,6 +194,7 @@ namespace Scripts
                         EditorGUILayout.LabelField("🌾 Wheat Farm Settings", EditorStyles.boldLabel);
                         buildingInstance.wheatStorage = EditorGUILayout.IntField("Wheat Storage", buildingInstance.wheatStorage);
                         buildingInstance.maxWheatStorage = EditorGUILayout.IntField("Max Wheat Storage", buildingInstance.maxWheatStorage);
+                        buildingInstance.workerWheatFarmRequired = EditorGUILayout.IntField("Worker Wheat Farm Required", buildingInstance.workerWheatFarmRequired);
                         DisplayTileBaseArray("Sprite Wheat Farm", ref buildingInstance.wheatFarmSprite);
                     }
                 },

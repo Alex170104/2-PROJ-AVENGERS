@@ -70,9 +70,9 @@ public class placementNaturalElement : MonoBehaviour
                     instance.naturalElement.woodYield = yield;
                     if (elementData.treeSprite != null && elementData.treeSprite.Length >= 3)
                     {
-                        grid.SetTile(gridPosition, elementData.treeSprite[0]);
-                        surfaceTop.SetTile(gridPosition + Vector3Int.up, elementData.treeSprite[1]);
-                        surfaceTop2.SetTile(gridPosition + Vector3Int.up * 2, elementData.treeSprite[2]);
+                        grid.SetTile(gridPosition, elementData.treeSprite[1]);
+                        surfaceTop.SetTile(gridPosition + Vector3Int.up, elementData.treeSprite[2]);
+                        surfaceTop2.SetTile(gridPosition + Vector3Int.up * 2, elementData.treeSprite[3]);
                     }
                     else
                     {
@@ -85,7 +85,7 @@ public class placementNaturalElement : MonoBehaviour
                     instance.naturalElement.stoneYield = yield;
                     if (elementData.rockSprite != null && elementData.rockSprite.Length > 0)
                     {
-                        grid.SetTile(gridPosition, elementData.rockSprite[0]);
+                        grid.SetTile(gridPosition, elementData.rockSprite[1]);
                     }
                 }
             },
@@ -217,19 +217,6 @@ public class placementNaturalElement : MonoBehaviour
                 Debug.LogError("Aucun prefab assigné à 'naturalElementPrefab' !");
                 return;
             }
-
-            // for (int i = 0; i < elementData.height; i++)
-            // {
-            //     for (int j = 0; j < elementData.width; j++)
-            //     {
-            //         Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
-            //         NaturalElementInstance naturalElementInstance = infoTiles.GetNaturalElementAtPosition(positionTest);
-            //         if (naturalElementInstance != null)
-            //         {
-            //             naturalElementManager.DestroyNaturalElement(positionTest, naturalElementInstance.naturalElement);
-            //         }
-            //     }
-            // }
 
             grid.SetTile(gridPosition, null);
 
