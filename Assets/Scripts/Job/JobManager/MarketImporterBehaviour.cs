@@ -18,9 +18,12 @@ public class MarketImporterBehaviour : BaseJobMarketBehaviour
         base.Start();
         market = GetComponent<BuildingInstance>();
     }
+    
+    
 
     protected override IEnumerator JobCycle(WorkerInstance worker)
     {
+        Debug.Log("JobCycle démarré pour " + worker.name);
         workerStates[worker] = true;
         
         var toolTypesByLevel = new Dictionary<int, ResourceType[]>

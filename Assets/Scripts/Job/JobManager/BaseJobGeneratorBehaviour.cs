@@ -13,6 +13,8 @@ public abstract class BaseJobGeneratorBehaviour : MonoBehaviour, IJobBehaviour
     protected abstract float GenerationInterval { get; } // ex: 1f pour 1 ressource/sec
     protected abstract int GenerationAmount { get; } // ex: 1
     protected virtual Dictionary<ResourceType, int> breadCosts => new();
+    
+    
 
     protected BuildingManager buildingManager;
     private List<WorkerInstance> activeWorkers = new();

@@ -189,6 +189,9 @@ namespace Scripts
                 case BuildingType.Forgery:
                     maxToolStorage = buildingData.maxToolsStorage;
                     break;
+                case BuildingType.Well:
+                    ResourcesPerSecond = buildingData.waterPerSecond;
+                    break;
 
             }
         }
