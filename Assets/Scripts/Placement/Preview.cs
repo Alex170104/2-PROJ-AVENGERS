@@ -107,7 +107,6 @@ public class Preview : MonoBehaviour
             transform.position = new Vector3(worldPosition.x + offsetX, worldPosition.y + offsetY, worldPosition.z);
             if (naturalElementData.Type == NaturalElementType.Tree){transform.position = new Vector3(worldPosition.x + offsetX, worldPosition.y+1 + offsetY, worldPosition.z);}
             Color color = new Color(1f, 1f, 1f, 0.5f);
-            Debug.LogError(naturalElementData.height + " " + naturalElementData.width);
             for (int i = 0; i < naturalElementData.height; i++)
             {
                 for (int j = 0; j < naturalElementData.width; j++)

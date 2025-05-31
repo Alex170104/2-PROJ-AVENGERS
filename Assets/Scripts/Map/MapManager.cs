@@ -238,6 +238,15 @@ public class MapManager : MonoBehaviour
             selectedBuildingData = null;
             // Debug.Log("🍓 Mode placement: Berry");
         }
+        
+        if (buildingChoose == "wheat")
+        {
+            editMod = false;
+            selectedNaturalElementData = wheatData;
+            editNaturalElementMode = true;
+            preview.SetPreviewSprite(selectedNaturalElementData.screenNaturalElement);
+            selectedBuildingData = null;
+        }
 
         if (Input.GetKeyDown(KeyCode.Alpha9) || buildingChoose=="farmberry")
         {
@@ -337,16 +346,6 @@ public class MapManager : MonoBehaviour
             selectedNaturalElementData = null;
             preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
         }
-        
-        /*
-        if (buildingChoose == "wheat")
-        {
-            editNaturalElementMode = false;
-            selectedBuildingData = wheatData;
-            editMod = true;
-            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
-        }
-        */
         
         if (Input.GetKeyDown(KeyCode.LeftShift))
         {
