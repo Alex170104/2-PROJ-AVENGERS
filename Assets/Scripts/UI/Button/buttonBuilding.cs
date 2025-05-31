@@ -113,6 +113,7 @@ public class buttonBuilding : MonoBehaviour
 
 		private Building GetBuildingFromChoose(string key)
 		{
+			Debug.LogError(key);
 		    if (buildingDictionary.TryGetValue(key.ToLower(), out var b))
 		        return b;
 		    
@@ -134,17 +135,18 @@ public class buttonBuilding : MonoBehaviour
 			}
 
 			popUpCout.SetActive(true);
+			Transform parent = popUpCout.transform;
+			
 			foreach (Transform child in popUpCout.transform)
 			{
 			    child.gameObject.SetActive(true);
 			}
 			
     
-			building = GetBuildingFromChoose(buildingChoose);
+			building = GetBuildingFromChoose(buildingChoose.Trim().ToLower());
 
 			if (building == null)
 			{
-				Debug.LogError("Aucun Building correspondant à : " + buildingChoose);
 				popUpText.text = $"<b>Bâtiment inconnu :</b> {buildingChoose}";
 				return;
 			}
@@ -158,6 +160,7 @@ public class buttonBuilding : MonoBehaviour
 			
 
 			string displayText = $"<b>Coût de construction {building.name} :</b>\n";
+					
 			foreach (var kvp in resourceDict)
 			{
 				switch (kvp.Key)

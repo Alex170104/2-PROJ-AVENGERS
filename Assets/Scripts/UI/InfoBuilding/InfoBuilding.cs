@@ -354,7 +354,7 @@ public class InfoBuilding : MonoBehaviour
 			        specialInfoBuilding.text += "\n" + buildingAtPosition.assignedWorkers[i].name;
 		        }
 		        specialInfoBuilding.text += "\nPierres stockees : ";
-		        woodCutterStock.text = buildingAtPosition.InventoryStorage[ResourceType.Stone].ToString();
+		        stoneQuarryStock.text = buildingAtPosition.InventoryStorage[ResourceType.Stone].ToString();
 		        popUpUpdateBuildingText.text = 
 			        $"Amélioration du bâtiment\n\n" +
 			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
