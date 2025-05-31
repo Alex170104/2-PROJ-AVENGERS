@@ -326,8 +326,6 @@ public class buildingPlacement : MonoBehaviour
             if (buildingData.type == BuildingType.Ladder && !IsLadderPlacementValid(gridPosition, ground, falaise))
                 return;
 
-            grid.SetTile(gridPosition, null);
-
             if (buildingData.type == BuildingType.MarketPlace)
             {
                 if (_ressourceManager.marketPlace.Length != 1)
@@ -534,6 +532,7 @@ public class buildingPlacement : MonoBehaviour
 
             if (AddResourcesToBuilding(buildingData, instance))
             {
+                RemoveNaturalElements(gridPosition, buildingData);
                 buildingManager.AddBuilding(instance);
                 addGameObject(inConstructionData, grid, gridPosition);
                 addTilemap(inConstructionData, grid, gridPosition, instance);
