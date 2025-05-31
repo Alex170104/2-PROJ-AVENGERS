@@ -100,7 +100,8 @@ public class ressourceUi : MonoBehaviour
       textBuilding.text = buildingManager.buildings
           .Where(b => b != null && b.GetComponent<BuildingInstance>() != null
               && b.GetComponent<BuildingInstance>().building.type != BuildingType.InConstruction
-              && b.GetComponent<BuildingInstance>().building.type != BuildingType.House)
+              && b.GetComponent<BuildingInstance>().building.type != BuildingType.Path
+              && b.GetComponent<BuildingInstance>().building.type != BuildingType.Ladder)
           .Count().ToString();
       textHouse.text = ressourceManager.housesList.Length.ToString();
       textBerry.text = ressourceManager.GetResourceCount(ResourceType.Berry).ToString();  
