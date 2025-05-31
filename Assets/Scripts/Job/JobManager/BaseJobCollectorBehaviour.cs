@@ -50,10 +50,26 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         return "Aucun outil disponible";
     }
     
-    
-    
-    
+    private float GetMultiplicatorByTool(BuildingInstance building)
+    {
+        string strongestTool = GetStrongestToolFromBuilding(building);
 
+        // Définir les multiplicateurs pour chaque outil
+        Dictionary<string, float> toolMultipliers = new Dictionary<string, float>
+        {
+            { "ToolWood", 1.2f },
+            { "ToolStone", 1.5f },
+            { "ToolIron", 2f },
+            { "ToolGold", 2.5f },
+            { "ToolDiamond", 3.5f },
+            { "ToolAdamantium", 5f }
+        };
+
+        // Appliquer le multiplicateur
+        float multiplier = toolMultipliers.ContainsKey(strongestTool) ? toolMultipliers[strongestTool] : 1.0f;
+        return multiplier;
+        // return Mathf.RoundToInt(baseYield * multiplier);
+    }
     
     private bool IsValidResource(NaturalElementInstance e)
     {
@@ -85,28 +101,12 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
 
         if (workerStates[worker]) return;
         
-        var resources = new List<NaturalElementInstance>();
-
-        if(naturalElementInstance.naturalElement.Type != NaturalElementType.Iron &&
-           naturalElementInstance.naturalElement.Type != NaturalElementType.Gold &&
-           naturalElementInstance.naturalElement.Type != NaturalElementType.Diamond)
-        {
-            resources = naturalElementManager.naturalElements
-                .Where(e => IsValidResource(e))
-                .Where(e => e.naturalElement.Type == TargetResourceType &&
-                            Vector3.Distance(worker.assignedBuilding.positions[0], e.transform.position) <= 10f &&
-                            (!resourceLocks.ContainsKey(e) || !resourceLocks[e]))
-                .ToList();
-        }
-        else
-        {
-            resources = naturalElementManager.naturalElements
-                .Where(e => IsValidResource(e))
-                .Where(e => e.naturalElement.Type == TargetResourceType &&
+        var resources = naturalElementManager.naturalElements
+            .Where(e => IsValidResource(e))
+            .Where(e => e.naturalElement.Type == TargetResourceType &&
+                        Vector3.Distance(worker.assignedBuilding.positions[0], e.transform.position) <= 10f &&
                         (!resourceLocks.ContainsKey(e) || !resourceLocks[e]))
-                .ToList();
-        }
-        
+            .ToList();
 
         if (resources.Count == 0)
         {
@@ -127,10 +127,13 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
 
         // Aller au resource
         worker.target = resource.positions[0];
+        Debug.LogError("Worker is going to resource: " + resource.positions[0]);
+        // worker.state = WorkerState.Moving;
         worker.isArrived = false;
 
         worker.OnArrivalAction = (w) =>
         {
+            // worker.state = WorkerState.Idle;
             w.OnArrivalAction = null;
             StartCoroutine(HarvestCoroutine(w, resource));
         };
@@ -152,6 +155,18 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
                 yield break; // Arrête la coroutine si ce n'est plus l'heure de travail
             }
         }
+        if (resource.naturalElement.Type == NaturalElementType.Tree)
+        {
+            worker.state = WorkerState.Cutting;
+        }
+        else if (resource.naturalElement.Type == NaturalElementType.Rock ||
+                 resource.naturalElement.Type == NaturalElementType.Iron ||
+                 resource.naturalElement.Type == NaturalElementType.Gold ||
+                 resource.naturalElement.Type == NaturalElementType.Diamond)
+        {
+            worker.state = WorkerState.Mining;
+        }
+        
         yield return new WaitForSeconds(worker.stayDuration);
 
         if (resource == null || resource.naturalElement == null || resource.positions == null || resource.positions.Count == 0)
@@ -166,7 +181,8 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         }
 
         int yieldAmount = GetResourceYield(resource, worker);
-        worker.resourceStorage[HarvestedResourceType] += yieldAmount;
+        int yieldAmountWithTool = Mathf.RoundToInt(yieldAmount * GetMultiplicatorByTool(worker.assignedBuilding));
+        worker.resourceStorage[HarvestedResourceType] += yieldAmountWithTool;
 
         if (resourceLocks.ContainsKey(resource))
         {
@@ -179,11 +195,11 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         var resourceGO = resource.gameObject;
 
         // Effectuer la destruction (tiles + visuel)
-        if (naturalElementInstance.naturalElement.Type != NaturalElementType.Iron &&
-            naturalElementInstance.naturalElement.Type != NaturalElementType.Gold &&
-            naturalElementInstance.naturalElement.Type != NaturalElementType.Diamond)
+        if (resource.naturalElement.Type != NaturalElementType.Iron &&
+            resource.naturalElement.Type != NaturalElementType.Gold &&
+            resource.naturalElement.Type != NaturalElementType.Diamond)
         {
-            naturalElementInstance.DestroyNaturalElement(gridPos, elementData);
+            resource.DestroyNaturalElement(gridPos, elementData);
             Destroy(resourceGO);
         }
 
@@ -191,13 +207,14 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         var inventory = buildingManager.buildings
             .FirstOrDefault(b => b.building.type == BuildingType.Inventory) ?? worker.assignedBuilding;
 
-        // Aller déposer
         worker.target = inventory.positions[0];
+        // worker.state = WorkerState.Moving;
         worker.isArrived = false;
         
         worker.OnArrivalAction = (w) =>
         {
             w.OnArrivalAction = null;
+            // worker.state = WorkerState.Idle;
             inventory.InventoryStorage[HarvestedResourceType] += w.resourceStorage[HarvestedResourceType];
             buildingManager.AddXP(worker.assignedBuilding, w.resourceStorage[HarvestedResourceType]);
             w.resourceStorage[HarvestedResourceType] = 0;

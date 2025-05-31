@@ -39,22 +39,15 @@ public class BuildingManager : MonoBehaviour
     public void AddBuilding(BuildingInstance buildingInstance)
     {
         buildings.Add(buildingInstance);
-        var workerJob = FindObjectOfType<Worker.WorkerJob>();
-        if (workerJob != null)
-        {
-            workerJob.AssignWorkersToBuilding(buildingInstance);
-        }
     }
     
-
     public void TakeResources(BuildingInstance instance)
     {
         foreach (var b in buildings)
         {
-            // Ne pas toucher à l'inventaire du MarketPlace
-            if (b.building.type == BuildingType.MarketPlace)
-                continue;
-
+            if (b.building.type == BuildingType.Inventory) continue;
+            if (b.building.type == BuildingType.MarketPlace) continue;
+            // Collecter les clés à modifier
             var keysToModify = new List<ResourceType>(b.InventoryStorage.Keys);
 
             foreach (var resourceKey in keysToModify)

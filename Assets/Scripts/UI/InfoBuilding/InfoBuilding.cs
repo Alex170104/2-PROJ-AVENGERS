@@ -327,7 +327,7 @@ public class InfoBuilding : MonoBehaviour
 			        specialInfoBuilding.text += "\n" + buildingAtPosition.assignedWorkers[i].name;
 		        }
 		        specialInfoBuilding.text += "\nPierres stockés : ";
-		        woodCutterStock.text = buildingAtPosition.InventoryStorage[ResourceType.Stone].ToString();
+		        stoneQuarryStock.text = buildingAtPosition.InventoryStorage[ResourceType.Stone].ToString();
 		        break;
 	        case BuildingType.Well :
 		        well.SetActive(true);

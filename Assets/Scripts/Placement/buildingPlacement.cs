@@ -448,8 +448,8 @@ public class buildingPlacement : MonoBehaviour
         IJobBehaviour job = JobFactory.AttachJobBehaviourToBuilding(instance);
         
         buildingManager.AddBuilding(instance);
-        instance.InventoryStorage[ResourceType.Wood] = 1000;
-        instance.InventoryStorage[ResourceType.Stone] = 100;
+        instance.InventoryStorage[ResourceType.Wood] = 5000;
+        instance.InventoryStorage[ResourceType.Stone] = 1000;
         instance.InventoryStorage[ResourceType.Berry] = 100;
         instance.InventoryStorage[ResourceType.Wheat] = 100;
         instance.InventoryStorage[ResourceType.Milk] = 100;
@@ -493,7 +493,12 @@ public class buildingPlacement : MonoBehaviour
         GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
         newBuilding.name = $"{inConstructionData.name}_{buildingCounter++}";
         BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
-
+        //
+        // if (instance.building.type == BuildingType.WoodCutter)
+        // {
+        //     instance.InventoryStorage[ResourceType.ToolWood] = 1;
+        // }
+        
         if (instance != null)
         {
             instance.Init(inConstructionData, gridPosition);
@@ -557,7 +562,7 @@ public class buildingPlacement : MonoBehaviour
         
     private IEnumerator HandleConstruction(BuildingInstance inConstructionInstance, Building buildingData, Tilemap grid, Vector3Int gridPosition)
 {
-    yield return new WaitForSeconds(10);
+    yield return new WaitForSeconds(1);
 
     // Attendre que le jour revienne si c'est la nuit
     while (_gameTimeManager.hours < _gameTimeManager.dayBegin || _gameTimeManager.hours >= _gameTimeManager.dayEnd)

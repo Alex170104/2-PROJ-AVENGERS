@@ -25,7 +25,6 @@ public class buttonBuilding : MonoBehaviour
                 SetActive(isActive);
                 popUpCout.SetActive(false);
                 building = FindObjectOfType<Building>();
-                
         }
 
         private void Update()

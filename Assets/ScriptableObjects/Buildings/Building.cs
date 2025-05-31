@@ -31,7 +31,6 @@ public class Building : ScriptableObject
     public List<ResourceRequirement> resourceRequirements = new List<ResourceRequirement>();
     public List<ResourceRequirement> resourceRequirementForLVLUp = new List<ResourceRequirement>();
     
-    
     public Dictionary<ResourceType, int> ResourcesRequiredForConstruction
     {
         get

@@ -13,5 +13,5 @@ public class JobGeneratorWell : BaseJobGeneratorBehaviour
 
     protected override ResourceType GeneratedResourceType => ResourceType.Water;
     protected override float GenerationInterval => 1f;
-    protected override int GenerationAmount => buildingInstance != null ? buildingInstance.ResourcesPerSecond : 1;
+    protected override int GenerationAmount => buildingInstance.ResourcesPerSecond;
 }
