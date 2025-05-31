@@ -65,8 +65,8 @@ namespace Worker
                 foreach (var worker in workers)
                 {
                     if (worker.isDead) continue;
-                    if (worker.state == WorkerState.Busy)
-                        worker.state = WorkerState.Idle;
+                    // if (worker.state == WorkerState.Busy)
+                    //     worker.state = WorkerState.Idle;
                 }
             }
 
@@ -87,7 +87,7 @@ namespace Worker
                     {
                         Debug.Log("Fin du lunchTime !");
                         SetRandomTargetPosition(worker);
-                        worker.state = WorkerState.Moving;
+                        // worker.state = WorkerState.Moving;
                     }
                 }
                 else
@@ -118,7 +118,7 @@ namespace Worker
             {
                 if (worker.isDead) continue;
                 worker.target = marketPlacePosition;
-                worker.state = WorkerState.Busy;
+                // worker.state = WorkerState.Busy;
             }
             DistributeLunchRations();
         }

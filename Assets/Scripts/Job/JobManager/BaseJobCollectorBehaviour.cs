@@ -92,28 +92,12 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
 
         if (workerStates[worker]) return;
         
-        var resources = new List<NaturalElementInstance>();
-
-        if(naturalElementInstance.naturalElement.Type != NaturalElementType.Iron &&
-           naturalElementInstance.naturalElement.Type != NaturalElementType.Gold &&
-           naturalElementInstance.naturalElement.Type != NaturalElementType.Diamond)
-        {
-            resources = naturalElementManager.naturalElements
-                .Where(e => IsValidResource(e))
-                .Where(e => e.naturalElement.Type == TargetResourceType &&
-                            Vector3.Distance(worker.assignedBuilding.positions[0], e.transform.position) <= 10f &&
-                            (!resourceLocks.ContainsKey(e) || !resourceLocks[e]))
-                .ToList();
-        }
-        else
-        {
-            resources = naturalElementManager.naturalElements
-                .Where(e => IsValidResource(e))
-                .Where(e => e.naturalElement.Type == TargetResourceType &&
+        var resources = naturalElementManager.naturalElements
+            .Where(e => IsValidResource(e))
+            .Where(e => e.naturalElement.Type == TargetResourceType &&
+                        Vector3.Distance(worker.assignedBuilding.positions[0], e.transform.position) <= 10f &&
                         (!resourceLocks.ContainsKey(e) || !resourceLocks[e]))
-                .ToList();
-        }
-        
+            .ToList();
 
         if (resources.Count == 0)
         {
@@ -134,12 +118,13 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
 
         // Aller au resource
         worker.target = resource.positions[0];
-        worker.state = WorkerState.Moving;
+        Debug.LogError("Worker is going to resource: " + resource.positions[0]);
+        // worker.state = WorkerState.Moving;
         worker.isArrived = false;
 
         worker.OnArrivalAction = (w) =>
         {
-            worker.state = WorkerState.Idle;
+            // worker.state = WorkerState.Idle;
             w.OnArrivalAction = null;
             StartCoroutine(HarvestCoroutine(w, resource));
         };
@@ -161,13 +146,8 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         {
             worker.state = WorkerState.Mining;
         }
-        else if (resource.naturalElement.Type == NaturalElementType.Tree)
-        {
-            worker.state = WorkerState.Cutting;
-        }
+        
         yield return new WaitForSeconds(worker.stayDuration);
-
-        worker.state = WorkerState.Working;
 
         if (resource == null || resource.naturalElement == null || resource.positions == null || resource.positions.Count == 0)
         {
@@ -195,11 +175,11 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         var resourceGO = resource.gameObject;
 
         // Effectuer la destruction (tiles + visuel)
-        if (naturalElementInstance.naturalElement.Type != NaturalElementType.Iron &&
-            naturalElementInstance.naturalElement.Type != NaturalElementType.Gold &&
-            naturalElementInstance.naturalElement.Type != NaturalElementType.Diamond)
+        if (resource.naturalElement.Type != NaturalElementType.Iron &&
+            resource.naturalElement.Type != NaturalElementType.Gold &&
+            resource.naturalElement.Type != NaturalElementType.Diamond)
         {
-            naturalElementInstance.DestroyNaturalElement(gridPos, elementData);
+            resource.DestroyNaturalElement(gridPos, elementData);
             Destroy(resourceGO);
         }
 
@@ -208,7 +188,7 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
             .FirstOrDefault(b => b.building.type == BuildingType.Inventory) ?? worker.assignedBuilding;
 
         worker.target = inventory.positions[0];
-        worker.state = WorkerState.Moving;
+        // worker.state = WorkerState.Moving;
         worker.isArrived = false;
 
         worker.OnArrivalAction = (w) =>

@@ -154,8 +154,8 @@ namespace Scripts
                         {
                             isArrived = true;
                             // Ne change pas l'état si Busy
-                            if (state != WorkerState.Busy)
-                                state = WorkerState.Idle;
+                            // if (state != WorkerState.Busy)
+                            //     state = WorkerState.Idle;
                             OnArrivalAction?.Invoke(this);
                         }
                     }
@@ -260,7 +260,7 @@ namespace Scripts
             assignedHouse = null;
             job = null;
             stayDuration = 0f;
-            state = WorkerState.Idle;
+            // state = WorkerState.Idle;
             currentNaturalElementTarget = null;
             currentBuildingTarget = null;
             currentJobBehaviour = null;

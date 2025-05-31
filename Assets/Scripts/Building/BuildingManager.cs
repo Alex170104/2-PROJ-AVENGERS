@@ -45,6 +45,8 @@ public class BuildingManager : MonoBehaviour
     {
         foreach (var b in buildings)
         {
+            if (b.building.type == BuildingType.Inventory) continue;
+            if (b.building.type == BuildingType.MarketPlace) continue;
             // Collecter les clés à modifier
             var keysToModify = new List<ResourceType>(b.InventoryStorage.Keys);
 

@@ -94,10 +94,7 @@ public class MarketImporterBehaviour : BaseJobMarketBehaviour
 
         // Cherche un inventaire qui a des ressources
         var inventories = buildingManager.buildings
-            .Where(b => b != market &&
-                        b.building.type == BuildingType.Inventory &&
-                        b.InventoryStorage.Any(r => r.Value > 0) &&
-                          !targetedInventories.Contains(b))
+            .Where(b => b.building.type == BuildingType.Inventory)
             .OrderBy(b => Vector3.Distance(worker.transform.position, b.transform.position))
             .ToList();
 
