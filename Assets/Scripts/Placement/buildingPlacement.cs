@@ -110,7 +110,7 @@ public class buildingPlacement : MonoBehaviour
         HenHousePlacer = new HenHousePlacer(surfaceBelow, surface, surfaceTop, surfaceTop2);
         CowPenPlacer = new CowPenPlacer(surfaceBelow, surface, surfaceTop);
         PigPenPlacer = new PigPenPlacer(surfaceBelow, surface, surfaceTop);
-        PathPlacer = new PathPlacer(surface);
+        PathPlacer = new PathPlacer(surface, surfaceBelow);
         LadderPlacer = new LadderPlacer(surface, grotte, walkable);
         WheatFarmPlacer = new WheatFarmPlacer(surfaceBelow, surface, surfaceTop);
 
@@ -496,7 +496,7 @@ public class buildingPlacement : MonoBehaviour
         GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
         newBuilding.name = $"{inConstructionData.name}_{buildingCounter++}";
         BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
-
+        
         if (instance != null)
         {
             instance.Init(inConstructionData, gridPosition);
@@ -556,7 +556,6 @@ public class buildingPlacement : MonoBehaviour
     
                 if (!marketPlace.InventoryStorage.ContainsKey(resourceType) || marketPlace.InventoryStorage[resourceType] < requiredAmount)
                 {
-                    Debug.LogError("Le MarketPlace n'a pas assez de ressources pour construire ce bâtiment.");
                     return false;
                 }
             }

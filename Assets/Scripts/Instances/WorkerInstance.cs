@@ -16,6 +16,8 @@ namespace Scripts
         Idle,
         Moving,
         Working,
+        Cutting,
+        Mining,
         Pending,
         Returning,
         Busy,
@@ -30,6 +32,13 @@ namespace Scripts
         private SpriteRenderer spriteRenderer;
         
         private GameTimeManager gameTimeManager;
+        
+        [SerializeField] private Animator bodyAnimator;
+        [SerializeField] private SpriteRenderer spriteRendererBody;
+        [SerializeField] private Animator axeAnimator;
+        [SerializeField] private SpriteRenderer spriteRendererAxe;
+        [SerializeField] private Animator pickaxeAnimator;
+        [SerializeField] private SpriteRenderer spriteRendererPickaxe;
         
         [Header("Worker Settings")]
         public string workerName;
@@ -58,6 +67,7 @@ namespace Scripts
         public IJobBehaviour currentJobBehaviour;
         public bool isDead;
         public Sprite tombSprite;
+        public BuildingInstance lastJob;
         
         [SerializeField] public Vector3 target;
         public NavMeshAgent agent;
@@ -103,16 +113,13 @@ namespace Scripts
             birthDay = gameTimeManager.days;
             birthHour = gameTimeManager.hours;
             
-            
             maxCapacityResource = workerdata.maxCapacityResource;
             isBusy = false;
             isArrived = false;
-            
-            
             position = gridPosition;
             assignedHouse = house;
             
-            spriteRenderer.sprite = worker.workerSprite[0];
+            // spriteRenderer.sprite = worker.workerSprite[0];
             spriteRenderer.sortingLayerName = "Player";
         }
         
@@ -128,9 +135,18 @@ namespace Scripts
                 UpdateHapiness();
                 UpdateSpeed();
                 Death();
-                if (target != null)
+                if (target != Vector3.zero)
                 {
+                    
                     agent.SetDestination(target);
+                    
+                    // Met à jour l'animation en fonction de l'état du worker
+                    if (bodyAnimator != null && agent != null)
+                    {
+                        float currentSpeed = agent.velocity.magnitude;
+                        FlipSprite();
+                        bodyAnimator.SetFloat("Speed", currentSpeed);
+                    }
 
                     // Vérifie si le worker est arrivé
                     if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
@@ -139,8 +155,8 @@ namespace Scripts
                         {
                             isArrived = true;
                             // Ne change pas l'état si Busy
-                            if (state != WorkerState.Busy)
-                                state = WorkerState.Idle;
+                            // if (state != WorkerState.Busy)
+                            //     state = WorkerState.Idle;
                             OnArrivalAction?.Invoke(this);
                         }
                     }
@@ -152,6 +168,7 @@ namespace Scripts
             }
         }
         
+
         public void UpdateHapiness()
         {
             if (hunger > 90 && thirst > 90)
@@ -245,7 +262,7 @@ namespace Scripts
             assignedHouse = null;
             job = null;
             stayDuration = 0f;
-            state = WorkerState.Idle;
+            // state = WorkerState.Idle;
             currentNaturalElementTarget = null;
             currentBuildingTarget = null;
             currentJobBehaviour = null;
@@ -270,12 +287,26 @@ namespace Scripts
                     hunger -= 1;
                 if (thirst > 0)
                     thirst -= 1;
-                
+
                 if (assignedHouse == null)
                 {
-                    happiness = Mathf.Max(0, happiness - 5); // baisse de 5 points par minute, ajuste si besoin
+                    hunger -= 5; 
+                    thirst -= 5; 
                 }
             }
+        }
+
+        private void FlipSprite()
+        {
+            if (agent.velocity.x > 0.1f)
+            {
+                spriteRendererBody.flipX = false;
+            }
+            else if (agent.velocity.x < -0.1f)
+            {
+                spriteRendererBody.flipX = true;
+            }
+                
         }
 
         

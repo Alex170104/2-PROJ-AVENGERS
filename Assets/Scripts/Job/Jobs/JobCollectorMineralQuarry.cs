@@ -13,20 +13,20 @@ namespace Job.Jobs
 
         protected override ResourceType HarvestedResourceType => GetResourceTypeForLevel();
 
-        protected override int GetResourceYield(NaturalElementInstance instance)
+        protected override int GetResourceYield(NaturalElementInstance instance, WorkerInstance worker)
         {
-            if (workerBuilding == null)
-            {
-                Debug.LogError("Worker building is null!");
-                return 0;
-            }
-
+            
+            
+            var building = worker?.assignedBuilding;
+            int bonus = 0;
+            if (building != null && building.building.type == BuildingType.WoodCutter)
+                bonus = building.ResourcesPerSecond;
             var level = workerBuilding.level;
             switch (level)
             {
-                case 1: return instance.naturalElement.ironYield;
-                case 2: return instance.naturalElement.goldYield;
-                case 3: return instance.naturalElement.diamondYield;
+                case 1: return instance.naturalElement.ironYield + bonus;
+                case 2: return instance.naturalElement.goldYield + bonus;
+                case 3: return instance.naturalElement.diamondYield + bonus;
                 default: return 0;
             }
         }

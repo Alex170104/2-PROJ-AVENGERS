@@ -36,7 +36,7 @@ namespace Scripts
                         EditorGUILayout.LabelField("💧 Well Settings", EditorStyles.boldLabel);
                         building.waterStorage = EditorGUILayout.IntField("Water Storage", building.waterStorage);
                         building.maxWaterStorage = EditorGUILayout.IntField("Max Water Storage", building.maxWaterStorage);
-
+                        building.waterPerSecond = EditorGUILayout.IntField("Water Per Second", building.waterPerSecond);
                         DisplayTileBaseArray("Sprite Well", ref building.wellSprite);
                         building.workerWellRequired = EditorGUILayout.IntField("Worker Well Required", building.workerWellRequired);
                     }
@@ -227,13 +227,6 @@ namespace Scripts
                         DisplayTileBaseArray("Sprite Ladder", ref buildingInstance.ladderSprite);
                     }
                 },
-                {
-                    BuildingType.Campfire, buildingInstance =>
-                    {
-                        EditorGUILayout.LabelField("🔥 Campfire Settings", EditorStyles.boldLabel);
-                        DisplayTileBaseArray("Sprite Campfire", ref buildingInstance.campfireSprite);
-                    }
-                }
             };
         }
 

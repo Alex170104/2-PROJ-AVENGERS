@@ -24,6 +24,7 @@ namespace Worker
         private BuildingManager buildingManager;
         private PopulationManager populationManager;
         
+        
 
         [SerializeField] public float minX = -10f;
         [SerializeField] public float maxX = 10f;
@@ -39,6 +40,7 @@ namespace Worker
         public RessourceManager ressourceManager; // Ajouté
 
         private bool isLunchTime = false;
+      
 
         private void Awake()
         {
@@ -58,6 +60,12 @@ namespace Worker
                 isLunchTime = true;
                 SendWorkersToLunch();
             }
+            if (gameTimeManager.hours == workStartHour && lastHour != workStartHour)
+            {
+                lastHour = workStartHour;
+                ReassignJobsFromRessourceManager(ressourceManager);
+            }
+            
             // Fin du lunchTime (1h après)
             if (isLunchTime && gameTimeManager.hours == lunchTime + 1)
             {
@@ -84,13 +92,23 @@ namespace Worker
                         worker.target = worker.job.transform.position;
                         worker.state = WorkerState.Working;
                     }
-                    else if (worker.job == null && worker.state != WorkerState.Moving && isLunchTime == false)
+                    if (worker.job == null && worker.lastJob != null && worker.assignedBuilding != null)
                     {
-                        Debug.Log("Fin du lunchTime !");
-                        SetRandomTargetPosition(worker);
-                        worker.state = WorkerState.Moving;
+                        worker.job = worker.lastJob;
+                        // Si besoin, relancer le job
+                        var jobBehaviour = worker.job.GetComponent<IJobBehaviour>();
+                        if (jobBehaviour != null)
+                            jobBehaviour.HandleJob(worker);
+                        if (worker.job == null)
+                        {
+                            if (worker.lastJob == null)
+                                Debug.LogWarning($"Worker {worker.name} n'a pas de lastJob");
+                            if (worker.assignedBuilding == null)
+                                Debug.LogWarning($"Worker {worker.name} n'a pas de assignedBuilding");
+                        }
                     }
                 }
+                // Dans Update, dans le else (quand ce n'est plus l'heure de travail)
                 else
                 {
                     if (worker.assignedHouse != null && worker.state != WorkerState.Returning)
@@ -98,7 +116,44 @@ namespace Worker
                         Debug.Log("Retour à la maison !");
                         worker.target = worker.assignedHouse.transform.position;
                         worker.state = WorkerState.Returning;
+                        
+                        worker.OnArrivalAction = null;
+                        worker.lastJob = worker.job;
+                        worker.job = null;
                     }
+                }
+            }
+        }
+        
+
+        public void ReassignJobsFromRessourceManager(RessourceManager ressourceManager)
+        {
+            foreach (var worker in workers)
+            {
+                if (worker.isDead) continue;
+                if (worker.assignedBuilding == null) continue;
+
+                GameObject buildingGO = null;
+                foreach (var list in new List<GameObject[]> {
+                             ressourceManager.marketPlace,
+                             ressourceManager.woodCuttersList, ressourceManager.stoneQuarriesList, ressourceManager.berryFarmsList,
+                             ressourceManager.fisheriesList, ressourceManager.forgesList, ressourceManager.MineralQuarry,
+                             ressourceManager.windMillsList, ressourceManager.henHousesList, ressourceManager.cowPensList,
+                             ressourceManager.pigPensList, ressourceManager.laddersList, ressourceManager.wellList, ressourceManager.pathsList,
+                             
+                         })
+                {
+                    if (list == null) continue;
+                    buildingGO = list.FirstOrDefault(go => go != null && go.GetComponent<BuildingInstance>() == worker.assignedBuilding);
+                    if (buildingGO != null) break;
+                }
+
+                if (buildingGO != null)
+                {
+                    worker.job = buildingGO.GetComponent<BuildingInstance>();
+                    var jobBehaviour = buildingGO.GetComponent<IJobBehaviour>();
+                    if (jobBehaviour != null)
+                        jobBehaviour.HandleJob(worker);
                 }
             }
         }
@@ -166,6 +221,25 @@ namespace Worker
                     }
 
                     if (!ate) break; // Si aucune nourriture n'a été trouvée, on arrête la boucle
+                }
+                while (worker.thirst < 100)
+                {
+                    bool drank = false;
+                    if (ressourceManager.GetResourceCount(ResourceType.Water) > 0)
+                    {
+                        var marketPlaceGO = ressourceManager.marketPlace[0];
+                        var buildingInstance = marketPlaceGO.GetComponent<BuildingInstance>();
+                        buildingInstance.RemoveResource(ResourceType.Water, 1);
+                        worker.thirst = Mathf.Min(worker.thirst + 10, 100);
+                        drank = true;
+                    }
+                    else
+                    {
+                        Debug.Log("Plus d'eau pour les workers !");
+                        break;
+                    }
+
+                    if (!drank) break;
                 }
             }
         }

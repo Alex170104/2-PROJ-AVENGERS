@@ -136,7 +136,7 @@ namespace Scripts
             level = 1;
             currentXP = 0;
             xpToNextLevel = 100;
-            ResourcesPerSecond = 1;
+            
             
             workerMarketPlaceRequired = buildingData.workerMarketPlaceRequired;
             workerWoodCutterRequired = buildingData.workerWoodCutterRequired;
@@ -166,10 +166,13 @@ namespace Scripts
             {
                 case BuildingType.WoodCutter:
                     maxWoodStorage = buildingData.maxWoodStorage;
+                    ResourcesPerSecond = buildingData.woodPerSecond;
                     break;
 
                 case BuildingType.StoneQuarry:
                     maxStoneStorage = buildingData.maxStoneStorage;
+                    ResourcesPerSecond = buildingData.stonePerSecond;
+                    
                     break;
 
                 case BuildingType.Inventory:
@@ -182,11 +185,16 @@ namespace Scripts
 
                 case BuildingType.FarmBerry:
                     maxBerryStorage = buildingData.maxBerryStorage;
+                    ResourcesPerSecond = buildingData.berryPerSecond;
                     break;
 
                 case BuildingType.Forgery:
                     maxToolStorage = buildingData.maxToolsStorage;
                     break;
+                case BuildingType.Well:
+                    ResourcesPerSecond = buildingData.waterPerSecond;
+                    break;
+
             }
         }
 
@@ -207,7 +215,7 @@ namespace Scripts
                 InventoryStorage[resourceType] = 0;
             InventoryStorage[resourceType] += amount;
         }
-        // Dans `BuildingInstance.cs`
+        
         public void RemoveWorker(WorkerInstance worker)
         {
             var toRemove = assignedWorkers.Find(w => w == worker || w.workerName == worker.workerName);
