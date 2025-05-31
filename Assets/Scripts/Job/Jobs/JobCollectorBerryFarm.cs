@@ -12,7 +12,7 @@ public class JobCollectorBerryFarm : BaseJobCollectorBehaviour
     {
         var building = worker?.assignedBuilding;
         int bonus = 0;
-        if (building != null && building.building.type == BuildingType.WoodCutter)
+        if (building != null && building.building.type == BuildingType.FarmBerry)
             bonus = building.ResourcesPerSecond;
         return instance.naturalElement.berryYield + bonus ;
     }

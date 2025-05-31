@@ -1,6 +1,8 @@
 using ResourcesManagement;
 using Scripts;
 using Scripts.Natural_Element;
+using Scripts.PRODUCTION_Buildings;
+using UnityEngine;
 
 public class JobCollectorWheatFarm : BaseJobCollectorBehaviour
 {
@@ -9,6 +11,11 @@ public class JobCollectorWheatFarm : BaseJobCollectorBehaviour
 
     protected override int GetResourceYield(NaturalElementInstance instance, WorkerInstance worker)
     {
-        return instance.naturalElement.wheatYield;
+        var building = worker?.assignedBuilding;
+        int bonus = 0;
+        if (building != null && building.building.type == BuildingType.WheatFarm)
+            bonus = building.ResourcesPerSecond;
+        Debug.Log(instance.naturalElement.wheatYield + " + " + bonus);
+        return instance.naturalElement.wheatYield + bonus ;
     }
 }
