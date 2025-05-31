@@ -105,7 +105,11 @@ public class Preview : MonoBehaviour
             float offsetX = (naturalElementData.width) * surface.cellSize.x / 2;
             float offsetY = (naturalElementData.height) * surface.cellSize.y / 2;
             transform.position = new Vector3(worldPosition.x + offsetX, worldPosition.y + offsetY, worldPosition.z);
-            if (naturalElementData.Type == NaturalElementType.Tree){transform.position = new Vector3(worldPosition.x + offsetX, worldPosition.y+1 + offsetY, worldPosition.z);}
+            if (naturalElementData.Type == NaturalElementType.Tree) {
+                transform.position = new Vector3(worldPosition.x + offsetX, worldPosition.y + 1 + offsetY, worldPosition.z);
+            } else if (naturalElementData.Type == NaturalElementType.Wheat) {
+                transform.position = new Vector3(worldPosition.x + offsetX, worldPosition.y + 0.5f + offsetY, worldPosition.z);
+            }
             Color color = new Color(1f, 1f, 1f, 0.5f);
             for (int i = 0; i < naturalElementData.height; i++)
             {
@@ -130,7 +134,6 @@ public class Preview : MonoBehaviour
             Color color = new Color(1f, 0f, 0f, 0.5f);
             spriteRenderer.color = color;
         }
-    
     }
 
     public void ShowPreview()
