@@ -347,21 +347,6 @@ public class buildingPlacement : MonoBehaviour
                 return;
             }
             
-            /*
-            if (buildingData.type == BuildingType.Path)
-            {
-                RemoveNaturalElements(gridPosition, buildingData);
-                PlacePath(gridPosition, buildingData, grid);
-                return;
-            }
-            if (buildingData.type == BuildingType.Ladder)
-            {
-                RemoveNaturalElements(gridPosition, buildingData);
-                PlaceLadder(gridPosition, buildingData, grid);
-                return;
-            }
-            */
-            
             RemoveNaturalElements(gridPosition, buildingData);
             PlaceOtherBuilding(gridPosition, buildingData, inConstructionData, grid);
         }
@@ -495,11 +480,9 @@ public class buildingPlacement : MonoBehaviour
             StartCoroutine(ClosePopUpAfterDelay());
             return;
         }
-        
-        
+
         if (buildingData.type == BuildingType.Ladder || buildingData.type == BuildingType.Path)
         {
-            
             var marketPlace = buildingManager.buildings.FirstOrDefault(b => b.building.type == BuildingType.MarketPlace);
             if (marketPlace != null)
             {
@@ -514,10 +497,9 @@ public class buildingPlacement : MonoBehaviour
                 }
                 if (!hasResources)
                 {
-                    NotEnoughResources();
+                    NotEnoughResources(buildingData);
                     return;
                 }
-                
                 foreach (var resource in buildingData.ResourcesRequiredForConstruction)
                 {
                     marketPlace.InventoryStorage[resource.Key] -= resource.Value;
@@ -528,30 +510,15 @@ public class buildingPlacement : MonoBehaviour
                 Debug.LogError("Aucun MarketPlace trouvé pour fournir les ressources.");
                 return;
             }
-
             
-            Vector2 worldPosition = grid.CellToWorld(gridPosition);
-            GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
-            newBuilding.name = $"{buildingData.name}_{buildingCounter++}";
-            BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
-            if (instance != null)
+            if (buildingData.type == BuildingType.Ladder)
             {
-                instance.Init(buildingData, gridPosition);
-                instance.isUnderConstruction = false;
-                buildingManager.AddBuilding(instance);
-
-                if (buildingListByType.TryGetValue(buildingData.type, out var getList))
-                {
-                    var list = getList(_ressourceManager);
-                    AddBuildingToRessourceManager(ref list, newBuilding);
-                    if (buildingData.type == BuildingType.Ladder) _ressourceManager.laddersList = list;
-                    if (buildingData.type == BuildingType.Path) _ressourceManager.pathsList = list;
-                }
-
-                addGameObject(buildingData, grid, gridPosition);
-                addTilemap(buildingData, grid, gridPosition, instance);
+                PlaceLadder(gridPosition, buildingData, grid);    
             }
-            return;
+            else
+            {
+                PlacePath(gridPosition, buildingData, grid);    
+            }
         }
         else
         {
@@ -590,14 +557,11 @@ public class buildingPlacement : MonoBehaviour
                 renderer.color = Color.white;
                 Debug.DrawLine(progressGO.transform.position, progressGO.transform.position + Vector3.up, Color.red, 5f);
                 
-                
                 StartCoroutine(HandleConstruction(instance, buildingData, grid, gridPosition, newBuilding, renderer));
-                
-               
             }
             else
             {
-                NotEnoughResources();
+                NotEnoughResources(buildingData);
                 Destroy(newBuilding);
             }
         }
@@ -774,8 +738,9 @@ public class buildingPlacement : MonoBehaviour
         return 0; // Aucune île
     }
     
-    private void NotEnoughResources()
+    private void NotEnoughResources(Building buildingData)
     {
+        Debug.LogError("Pas assez de ressources pour construire ce bâtiment !");
         // A TOI DE JOUER TANGUY
     }
 }
