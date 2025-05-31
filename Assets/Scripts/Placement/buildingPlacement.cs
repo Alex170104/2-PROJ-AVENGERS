@@ -589,13 +589,17 @@ public class buildingPlacement : MonoBehaviour
 
     while (timer < duration)
     {
-        timer += Time.deltaTime;
-        int newIndex = Mathf.Min((int)(timer / interval), constructionSprites.Length - 1);
-        if (newIndex != spriteIndex)
+        if (_gameTimeManager.hours >= _gameTimeManager.dayBegin && _gameTimeManager.hours < _gameTimeManager.dayEnd)
         {
-            spriteIndex = newIndex;
-            renderer.sprite = constructionSprites[spriteIndex];
+            timer += Time.deltaTime;
+            int newIndex = Mathf.Min((int)(timer / interval), constructionSprites.Length - 1);
+            if (newIndex != spriteIndex)
+            {
+                spriteIndex = newIndex;
+                renderer.sprite = constructionSprites[spriteIndex];
+            }
         }
+
         yield return null;
     }
 
