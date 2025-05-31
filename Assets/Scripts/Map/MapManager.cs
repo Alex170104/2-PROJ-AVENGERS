@@ -367,7 +367,7 @@ public class MapManager : MonoBehaviour
         else if (buildingManager.isInDeplacementMode)
         {
             preview.ShowPreview();
-            preview.UpdatePreview(gridPos, buildingManager.deplacementBuildingData.building, selectedNaturalElementData);
+            preview.UpdatePreview(gridPos, buildingManager.deplacementBuildingData.building, selectedNaturalElementData, buildingManager.deplacementBuildingData.positions);
         }
         
         if ((editMod && Input.GetMouseButton(0) && !InputBlocker.IsPointerOverUI()) || (editNaturalElementMode && Input.GetMouseButton(0) && !InputBlocker.IsPointerOverUI()) || (lvlUPMod && Input.GetMouseButton(0)) || (buildingManager.isInDeplacementMode && Input.GetMouseButton(0) && !InputBlocker.IsPointerOverUI()))

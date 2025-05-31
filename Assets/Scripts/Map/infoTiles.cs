@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Scripts;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -87,13 +88,13 @@ public class infoTiles : MonoBehaviour
         return null;
     }
     
-    public bool AvailableZone(Vector3Int position, bool verifNaturalElement = true)
+    public bool AvailableZone(Vector3Int position, bool verifNaturalElement = true, List<Vector3Int> listPosNoVerif = null)
     {
         // Doit être sur du sol acceptable
         if (GetWaterTile(position) != null) return false;
         if (GetInterditeTile(position) != null) return false;
         if (GetInterditeHauteur2Tile(position) != null) return false;
-        if (GetBuildingInstanceAtPosition(position)) return false;
+        if (GetBuildingInstanceAtPosition(position, listPosNoVerif)) return false;
         if (verifNaturalElement && GetNaturalElementAtPosition(position)) return false;
     
         // Et doit avoir une tile de sol sous lui
@@ -103,11 +104,11 @@ public class infoTiles : MonoBehaviour
     }
     
     
-    public BuildingInstance GetBuildingInstanceAtPosition(Vector3Int position)
+    public BuildingInstance GetBuildingInstanceAtPosition(Vector3Int position, List<Vector3Int> listPosNoVerif = null)
     {
         foreach (var building in buildingManager.buildings)
         {
-            if (building.positions.Contains(position))
+            if (building.positions.Contains(position) && (listPosNoVerif == null || !listPosNoVerif.Contains(position)))
             {
                 return building;
             }

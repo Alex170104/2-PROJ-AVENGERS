@@ -85,7 +85,7 @@ public class BuildingManager : MonoBehaviour
 
     public void ReplaceBuilding(BuildingInstance buildingInstance, Vector3Int newGridPos)
     {
-        if (buildingsPlacement.IsPlacementValid(newGridPos, buildingInstance.building))
+        if (buildingsPlacement.IsPlacementValid(newGridPos, buildingInstance.building, buildingInstance.positions))
         {
             buildingInstance.transform.position = new Vector3(newGridPos.x, newGridPos.y, buildingInstance.transform.position.z);
             ResetTile(buildingInstance);

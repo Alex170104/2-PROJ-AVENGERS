@@ -1,4 +1,5 @@
-﻿using ScriptableObjects.Natural_Elements;
+﻿using System.Collections.Generic;
+using ScriptableObjects.Natural_Elements;
 using Scripts.Natural_Element;
 using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
@@ -61,7 +62,7 @@ public class Preview : MonoBehaviour
         }
     }
 
-    public void UpdatePreview(Vector3Int gridPosition, Building buildingData, NaturalElement naturalElementData = null)
+    public void UpdatePreview(Vector3Int gridPosition, Building buildingData, NaturalElement naturalElementData = null, List<Vector3Int> listPosNoVerif = null)
     {
         Vector3 worldPosition = surface.CellToWorld(gridPosition);
         // Partie Building
@@ -78,7 +79,7 @@ public class Preview : MonoBehaviour
                     for (int j = 0; j < buildingData.width; j++)
                     {
                         Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
-                        if (!infoTiles.AvailableZone(positionTest, false))
+                        if (!infoTiles.AvailableZone(positionTest, false, listPosNoVerif))
                         {
                             color = new Color(1f, 0f, 0f, 0.5f);
                         }
