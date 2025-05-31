@@ -21,13 +21,13 @@ public class BuildingManager : MonoBehaviour
     public bool isInDeplacementMode = false;
     [NonSerialized] public BuildingInstance deplacementBuildingData;
     private Tilemap surface;
-    [SerializeField] private Building inConstructionData;
     
     private Worker.WorkerManager workerManager;
     [SerializeField] private buildingPlacement buildingsPlacement;
     public List<Building> allBuildings; // À remplir dans l'inspecteur ou dynamiquement
     
-    public gestionPopUpLevelUP popUpLevelUpManager; // à assigner dans l’inspecteur
+    public gestionPopUpLevelUP popUpLevelUpManager; 
+	public gestionPopUpLevelUP popUpBatimentDoublons; // à assigner dans l’inspecteur
     private void Start()
     {
         populationManager = GetComponent<PopulationManager>();
@@ -172,13 +172,23 @@ public class BuildingManager : MonoBehaviour
     {
         if (popUpLevelUpManager != null)
         {
+			Debug.Log("Fermeture de la fenêtre de niveau supérieur");
             popUpLevelUpManager.ClosePopUp();
+        }
+		if (popUpBatimentDoublons != null)
+        {
+            popUpBatimentDoublons.ClosePopUp();
+        }
+		else
+        {
+            Debug.LogError("Aucune instance de gestionPopUpLevelUP assignée !");
         }
     }
     
     public bool CanLevelUp(BuildingInstance buildingInstance, BuildingInstance marketPlace)
     {
         Debug.Log("Vérification de niveau supérieur");
+        
         bool hasRequiredResources = buildingInstance.ResourcesRequiredForUpgrade.All(req =>
             marketPlace.InventoryStorage.ContainsKey(req.Key) && marketPlace.InventoryStorage[req.Key] >= req.Value);
         
@@ -190,14 +200,19 @@ public class BuildingManager : MonoBehaviour
         Debug.Log("Niveau supérieur !");
         buildingInstance.level++;
         buildingInstance.currentXP -= buildingInstance.xpToNextLevel;
-        
+
         buildingInstance.xpToNextLevel = Mathf.RoundToInt(buildingInstance.xpToNextLevel * 5);
-        // Retirer les ressources requises du MarketPlace
+
+        
+        float multiplier = Mathf.Pow(2, buildingInstance.level - 1);
+
+        // Retirer les ressources requises du MarketPlace avec multiplicateur
         foreach (var req in buildingInstance.ResourcesRequiredForUpgrade)
         {
+            int cost = Mathf.CeilToInt(req.Value * multiplier);
             if (marketPlace.InventoryStorage.ContainsKey(req.Key))
             {
-                marketPlace.InventoryStorage[req.Key] -= req.Value;
+                marketPlace.InventoryStorage[req.Key] -= cost;
             }
         }
         buildingInstance.ResourcesPerSecond *= 2;

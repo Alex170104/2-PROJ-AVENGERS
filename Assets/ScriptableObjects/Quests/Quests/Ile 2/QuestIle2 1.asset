@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   questName: 'Une nouvelle ressource ? '
   description: 'Construire une mine de fer '
-  age: 2
   objectives:
   - {fileID: 11400000, guid: 01b9fcf4fa6579a4083f8a30b660e0e0, type: 2}
   prerequisites:
-  - {fileID: 11400000, guid: ab36794845355094eb6edf63101a4c50, type: 2}
+  - {fileID: 11400000, guid: 2a105ad97abed3347883cda971f995ad, type: 2}
   rewards: []

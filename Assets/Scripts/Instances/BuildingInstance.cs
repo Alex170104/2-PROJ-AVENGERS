@@ -107,7 +107,9 @@ namespace Scripts
         public int workerPigPenRequired;
         
         [Header("In Construction")] private Dictionary<BuildingType, Action> buildingTypeInitializers;
-
+        
+        
+        
         private void Awake()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
@@ -115,6 +117,7 @@ namespace Scripts
             {
                 Debug.LogError("No SpriteRenderer found on the BuildingInstance!");
             }
+            
         }
 
         public void Init(Building buildingData, Vector3Int gridPosition)
@@ -132,7 +135,7 @@ namespace Scripts
 
             level = 1;
             currentXP = 0;
-            xpToNextLevel = 10;
+            xpToNextLevel = 100;
             ResourcesPerSecond = 1;
             
             workerMarketPlaceRequired = buildingData.workerMarketPlaceRequired;
@@ -148,6 +151,7 @@ namespace Scripts
             workerWheatFarmRequired = buildingData.workerWheatFarmRequired;
             workerForgeRequired = buildingData.workerForgingRequired;
             workerWellRequired = buildingData.workerWellRequired;
+            ResourcesRequiredForUpgrade = buildingData.ResourcesRequiredForUpgrade;
             
             currentPopulation = 0;
             maxPopulation = buildingData.maxPopulation;

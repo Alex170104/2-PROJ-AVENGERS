@@ -57,12 +57,14 @@ public class buildingPlacement : MonoBehaviour
     private LadderPlacer LadderPlacer;
     private WheatFarmPlacer WheatFarmPlacer;
     
-    private int availableWood = 100;
     private int buildingCounter = 0;
     
     private Dictionary<BuildingType, Action<Tilemap, Vector3Int, Building>> buildingTypeActions;
     private Dictionary<BuildingType, Func<RessourceManager, GameObject[]>> buildingListByType;
+    
+    public Sprite[] constructionSprites; 
 
+    
     private void Start()
     {
         workerJob = FindObjectOfType<WorkerJob>();
@@ -449,12 +451,13 @@ public class buildingPlacement : MonoBehaviour
         IJobBehaviour job = JobFactory.AttachJobBehaviourToBuilding(instance);
         
         buildingManager.AddBuilding(instance);
-        instance.InventoryStorage[ResourceType.Wood] = 100;
+        instance.InventoryStorage[ResourceType.Wood] = 1000;
         instance.InventoryStorage[ResourceType.Stone] = 100;
+        instance.InventoryStorage[ResourceType.Berry] = 100;
         instance.InventoryStorage[ResourceType.Wheat] = 100;
+        instance.InventoryStorage[ResourceType.Milk] = 100;
         instance.InventoryStorage[ResourceType.Egg] = 100;
         instance.InventoryStorage[ResourceType.Baccon] = 100;
-        instance.InventoryStorage[ResourceType.Milk] = 100;
         
         AddBuildingToRessourceManager(ref _ressourceManager.marketPlace, newBuilding);
         
@@ -497,10 +500,7 @@ public class buildingPlacement : MonoBehaviour
         if (instance != null)
         {
             instance.Init(inConstructionData, gridPosition);
-            if (instance.building.type == BuildingType.WindMill)
-            {
-                instance.level = 6;
-            }
+            
             instance.isUnderConstruction = true;
 
             if (AddResourcesToBuilding(buildingData, instance))
@@ -508,7 +508,29 @@ public class buildingPlacement : MonoBehaviour
                 buildingManager.AddBuilding(instance);
                 addGameObject(inConstructionData, grid, gridPosition);
                 addTilemap(inConstructionData, grid, gridPosition, instance);
-                StartCoroutine(HandleConstruction(instance, buildingData, grid, gridPosition));
+                
+                if (buildingData.type == BuildingType.MarketPlace ||
+                   buildingData.type == BuildingType.Path ||
+                   buildingData.type == BuildingType.Ladder)
+                {
+                    // FinishConstruction(instance, buildingData, grid, gridPosition);
+                    return;
+                }
+
+                GameObject progressGO = new GameObject("ConstructionUI");
+                progressGO.transform.SetParent(newBuilding.transform);
+                progressGO.transform.localPosition = new Vector3(2.5f, 6f, 0);
+                progressGO.transform.localScale = Vector3.one * 35f;
+                SpriteRenderer renderer = progressGO.AddComponent<SpriteRenderer>();
+                renderer.sortingOrder = 100;
+                renderer.sortingLayerName = "ShadowCloud";
+                renderer.color = Color.white;
+                Debug.DrawLine(progressGO.transform.position, progressGO.transform.position + Vector3.up, Color.red, 5f);
+                
+                
+                StartCoroutine(HandleConstruction(instance, buildingData, grid, gridPosition, newBuilding, renderer));
+                
+               
             }
             else
             {
@@ -558,9 +580,28 @@ public class buildingPlacement : MonoBehaviour
     }
     
         
-    private IEnumerator HandleConstruction(BuildingInstance inConstructionInstance, Building buildingData, Tilemap grid, Vector3Int gridPosition)
+    private IEnumerator HandleConstruction(BuildingInstance instance, Building buildingData, Tilemap grid, Vector3Int gridPosition, GameObject tempBuilding, SpriteRenderer renderer)
 {
-    yield return new WaitForSeconds(10);
+    float duration = 10f;
+    float interval = duration / (constructionSprites.Length - 1);
+    float timer = 0f;
+    int spriteIndex = 0;
+
+    while (timer < duration)
+    {
+        if (_gameTimeManager.hours >= _gameTimeManager.dayBegin && _gameTimeManager.hours < _gameTimeManager.dayEnd)
+        {
+            timer += Time.deltaTime;
+            int newIndex = Mathf.Min((int)(timer / interval), constructionSprites.Length - 1);
+            if (newIndex != spriteIndex)
+            {
+                spriteIndex = newIndex;
+                renderer.sprite = constructionSprites[spriteIndex];
+            }
+        }
+
+        yield return null;
+    }
 
     // Attendre que le jour revienne si c'est la nuit
     while (_gameTimeManager.hours < _gameTimeManager.dayBegin || _gameTimeManager.hours >= _gameTimeManager.dayEnd)
@@ -568,8 +609,8 @@ public class buildingPlacement : MonoBehaviour
         yield return new WaitForSeconds(1f);
     }
 
-    buildingManager.DestroyBuilding(inConstructionInstance);
-    Destroy(inConstructionInstance.gameObject);
+    buildingManager.DestroyBuilding(instance);
+    Destroy(tempBuilding);
 
     GameObject finalBuilding = Instantiate(buildingPrefab, grid.CellToWorld(gridPosition), Quaternion.identity);
     finalBuilding.name = $"{buildingData.name}_{buildingCounter++}";
@@ -581,16 +622,13 @@ public class buildingPlacement : MonoBehaviour
         finalInstance.isUnderConstruction = false;
 
         IJobBehaviour job = JobFactory.AttachJobBehaviourToBuilding(finalInstance);
-
         buildingManager.AddBuilding(finalInstance);
 
-        // Ajout à la bonne liste du RessourceManager selon le type
         if (buildingListByType.TryGetValue(buildingData.type, out var getList))
         {
             var list = getList(_ressourceManager);
             AddBuildingToRessourceManager(ref list, finalBuilding);
 
-            // Réaffecte la liste modifiée au RessourceManager
             switch (buildingData.type)
             {
                 case BuildingType.House: _ressourceManager.housesList = list; break;
@@ -615,10 +653,12 @@ public class buildingPlacement : MonoBehaviour
         {
             buildingManager.TakeResources(finalInstance);
         }
+
         addGameObject(buildingData, grid, gridPosition);
         addTilemap(buildingData, grid, gridPosition, finalInstance);
     }
 }
+
     
     private void CheckAndAssignWorkers()
     {

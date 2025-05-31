@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32bd0c924528d6f489965177a345ea83, type: 3}
   m_Name: QuestIle1 7
   m_EditorClassIdentifier: 
-  questName: "Nouvelle \xE9l\xE9ment ? "
-  description: "Construire 2 carri\xE8res de pierre"
+  questName: 'A table ! '
+  description: "Construire de fermes \xE0 baies"
   objectives:
-  - {fileID: 11400000, guid: 65d95f6c8a2214841885af737ae6b37d, type: 2}
+  - {fileID: 11400000, guid: 36c623f42a670e543b83181ec22fbc7a, type: 2}
   prerequisites:
-  - {fileID: 11400000, guid: 644fdee49dba2bf4ebf27951300315ff, type: 2}
-  - {fileID: 11400000, guid: 8be59760f59dd594692089ba171d3e31, type: 2}
-  rewards: []
+  - {fileID: 11400000, guid: da76f1244ef2a0143a3e888863b06ac1, type: 2}
+  rewards:
+  - {fileID: 11400000, guid: c058f5ce0e8874a4bb7541bd62a0e852, type: 2}
