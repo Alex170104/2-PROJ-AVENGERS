@@ -69,6 +69,12 @@ public class InfoBuilding : MonoBehaviour
     
     [Header("forgery")]
 	public GameObject forgery;
+	public TextMeshProUGUI toolWoodForgery;
+	public TextMeshProUGUI toolStoneForgery;
+	public TextMeshProUGUI toolIronForgery;
+	public TextMeshProUGUI toolGoldForgery;
+	public TextMeshProUGUI toolDiamondForgery;
+	public TextMeshProUGUI toolAdamantiumForgery;
 	
 	[Header("mineral querry")]
 	public GameObject mineralQuarry;
@@ -369,7 +375,7 @@ public class InfoBuilding : MonoBehaviour
 		        well.SetActive(true);
 		        nameBuilding.text = "Puits";
 		        descriptionBuilding.text = "Un puits, c’est comme une bouteille d’eau geante pour votre ville. Il fournit de l’eau fraiche et pure, essentielle pour la survie et le bien-etre de vos habitants. Les travailleurs descendent dans les profondeurs pour puiser cette ressource vitale, garantissant que personne ne meurt de soif… sauf peut-etre les poissons qui se retrouvent accidentellement la.";
-		        specialInfoBuilding.text = "Travailleurs (" + buildingAtPosition.assignedWorkers.Count +"/" + buildingAtPosition.workerWell + ") : ";
+		        specialInfoBuilding.text = "Travailleurs (" + buildingAtPosition.assignedWorkers.Count +"/" + buildingAtPosition.workerWellRequired + ") : ";
 		        for (int i = 0; i <buildingAtPosition.assignedWorkers.Count; i++)
 		        {
 			        specialInfoBuilding.text += "\n" + buildingAtPosition.assignedWorkers[i].name;
@@ -396,11 +402,19 @@ public class InfoBuilding : MonoBehaviour
 		        {
 			        specialInfoBuilding.text += "\n" + buildingAtPosition.assignedWorkers[i].name;
 		        }
+		        specialInfoBuilding.text+= "\nOutils stockes : ";
+		        toolWoodForgery.text+= buildingAtPosition.InventoryStorage[ResourceType.ToolWood].ToString();
+		        toolStoneForgery.text+= buildingAtPosition.InventoryStorage[ResourceType.ToolStone].ToString();
+		        toolIronForgery.text+= buildingAtPosition.InventoryStorage[ResourceType.ToolIron].ToString();
+		        toolGoldForgery.text+= buildingAtPosition.InventoryStorage[ResourceType.ToolGold].ToString();
+		        toolDiamondForgery.text+= buildingAtPosition.InventoryStorage[ResourceType.ToolDiamond].ToString();
+		        toolAdamantiumForgery.text+= buildingAtPosition.InventoryStorage[ResourceType.ToolAdamantium].ToString();
+		        
 		        popUpUpdateBuildingText.text = 
 			        $"Amélioration du bâtiment\n\n" +
 			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
 			        $"Ressources nécessaires :\n\n";
-
+				
 		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
 		        {
 			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
