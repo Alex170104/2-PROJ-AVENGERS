@@ -79,10 +79,9 @@ namespace Worker
                 if (gameTimeManager.hours >= workStartHour && gameTimeManager.hours < workEndHour)
                 {
                     Debug.Log("Travail en cours !");
-                    if (worker.job != null && worker.state != WorkerState.Working)
+                    if (worker.job != null && worker.state != WorkerState.Cutting && worker.state != WorkerState.Mining)
                     {
                         worker.target = worker.job.transform.position;
-                        worker.state = WorkerState.Working;
                     }
                     else if (worker.job == null && worker.state != WorkerState.Moving && isLunchTime == false)
                     {

@@ -9,7 +9,7 @@ namespace Scripts
         public override void OnInspectorGUI()
         {
             
-            // DrawDefaultInspector();
+            DrawDefaultInspector();
             
             WorkerInstance workerInstance = (WorkerInstance)target;
                 
@@ -38,7 +38,6 @@ namespace Scripts
             }
             
             EditorGUILayout.IntField(workerInstance.maxCapacityResource);
-            
             
             EditorGUILayout.LabelField("Assigned House", EditorStyles.boldLabel);
             workerInstance.assignedHouse = (BuildingInstance)EditorGUILayout.ObjectField("Assigned House", workerInstance.assignedHouse, typeof(BuildingInstance), true);

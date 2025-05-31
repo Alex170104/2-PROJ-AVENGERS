@@ -16,6 +16,8 @@ namespace Scripts
         Idle,
         Moving,
         Working,
+        Cutting,
+        Mining,
         Pending,
         Returning,
         Busy,
@@ -30,6 +32,13 @@ namespace Scripts
         private SpriteRenderer spriteRenderer;
         
         private GameTimeManager gameTimeManager;
+        
+        [SerializeField] private Animator bodyAnimator;
+        [SerializeField] private SpriteRenderer spriteRendererBody;
+        [SerializeField] private Animator axeAnimator;
+        [SerializeField] private SpriteRenderer spriteRendererAxe;
+        [SerializeField] private Animator pickaxeAnimator;
+        [SerializeField] private SpriteRenderer spriteRendererPickaxe;
         
         [Header("Worker Settings")]
         public string workerName;
@@ -103,16 +112,13 @@ namespace Scripts
             birthDay = gameTimeManager.days;
             birthHour = gameTimeManager.hours;
             
-            
             maxCapacityResource = workerdata.maxCapacityResource;
             isBusy = false;
             isArrived = false;
-            
-            
             position = gridPosition;
             assignedHouse = house;
             
-            spriteRenderer.sprite = worker.workerSprite[0];
+            // spriteRenderer.sprite = worker.workerSprite[0];
             spriteRenderer.sortingLayerName = "Player";
         }
         
@@ -128,9 +134,18 @@ namespace Scripts
                 UpdateHapiness();
                 UpdateSpeed();
                 Death();
-                if (target != null)
+                if (target != Vector3.zero)
                 {
+                    
                     agent.SetDestination(target);
+                    
+                    // Met à jour l'animation en fonction de l'état du worker
+                    if (bodyAnimator != null && agent != null)
+                    {
+                        float currentSpeed = agent.velocity.magnitude;
+                        FlipSprite();
+                        bodyAnimator.SetFloat("Speed", currentSpeed);
+                    }
 
                     // Vérifie si le worker est arrivé
                     if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
@@ -276,6 +291,19 @@ namespace Scripts
                     happiness = Mathf.Max(0, happiness - 5); // baisse de 5 points par minute, ajuste si besoin
                 }
             }
+        }
+
+        private void FlipSprite()
+        {
+            if (agent.velocity.x > 0.1f)
+            {
+                spriteRendererBody.flipX = false;
+            }
+            else if (agent.velocity.x < -0.1f)
+            {
+                spriteRendererBody.flipX = true;
+            }
+                
         }
 
         

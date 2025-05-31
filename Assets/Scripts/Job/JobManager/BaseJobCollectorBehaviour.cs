@@ -150,7 +150,24 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
 
     protected virtual IEnumerator HarvestCoroutine(WorkerInstance worker, NaturalElementInstance resource)
     {
+        if (resource.naturalElement.Type == NaturalElementType.Tree)
+        {
+            worker.state = WorkerState.Cutting;
+        }
+        else if (resource.naturalElement.Type == NaturalElementType.Rock ||
+                 resource.naturalElement.Type == NaturalElementType.Iron ||
+                 resource.naturalElement.Type == NaturalElementType.Gold ||
+                 resource.naturalElement.Type == NaturalElementType.Diamond)
+        {
+            worker.state = WorkerState.Mining;
+        }
+        else if (resource.naturalElement.Type == NaturalElementType.Tree)
+        {
+            worker.state = WorkerState.Cutting;
+        }
         yield return new WaitForSeconds(worker.stayDuration);
+
+        worker.state = WorkerState.Working;
 
         if (resource == null || resource.naturalElement == null || resource.positions == null || resource.positions.Count == 0)
         {

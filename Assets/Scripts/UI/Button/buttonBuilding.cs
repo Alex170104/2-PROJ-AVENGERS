@@ -23,8 +23,8 @@ public class buttonBuilding : MonoBehaviour
         private void Start()
         {
                 SetActive(isActive);
-                // popUpCout.SetActive(false);
-                // building = FindObjectOfType<Building>();
+                popUpCout.SetActive(false);
+                building = FindObjectOfType<Building>();
         }
 
         private void Update()

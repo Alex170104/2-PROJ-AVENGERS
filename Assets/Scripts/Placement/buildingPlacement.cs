@@ -493,7 +493,12 @@ public class buildingPlacement : MonoBehaviour
         GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
         newBuilding.name = $"{inConstructionData.name}_{buildingCounter++}";
         BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
-
+        //
+        // if (instance.building.type == BuildingType.WoodCutter)
+        // {
+        //     instance.InventoryStorage[ResourceType.ToolWood] = 1;
+        // }
+        
         if (instance != null)
         {
             instance.Init(inConstructionData, gridPosition);
