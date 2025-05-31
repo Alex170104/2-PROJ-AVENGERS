@@ -107,7 +107,9 @@ namespace Scripts
         public int workerPigPenRequired;
         
         [Header("In Construction")] private Dictionary<BuildingType, Action> buildingTypeInitializers;
-
+        
+        
+        
         private void Awake()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();

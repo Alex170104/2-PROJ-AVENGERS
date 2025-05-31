@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: Fields
   m_EditorClassIdentifier: 
   Type: 7
-  height: 2
+  height: 1
   width: 1
-  maxYield: 8
-  minYield: 5
+  maxYield: 4
+  minYield: 1
   woodYield: 0
   berryYield: 0
   stoneYield: 0
@@ -24,7 +24,7 @@ MonoBehaviour:
   goldYield: 0
   diamondYield: 0
   wheatYield: 0
-  screenNaturalElement: {fileID: 0}
+  screenNaturalElement: {fileID: 21300000, guid: ba80354e26d1f2545a3c73354ffe31d2, type: 3}
   treeSprite: []
   rockSprite: []
   wellSprite: []
@@ -32,4 +32,7 @@ MonoBehaviour:
   ironSprite: []
   goldSprite: []
   diamondSprite: []
-  wheatSprite: []
+  wheatSprite:
+  - {fileID: 11400000, guid: 4b482de740cc71647aa32441d7b2d532, type: 2}
+  - {fileID: 11400000, guid: 8876c52611275f949b0a9871275441cd, type: 2}
+  - {fileID: 11400000, guid: 4b4c09b07c133c74593018f18ab8d68d, type: 2}

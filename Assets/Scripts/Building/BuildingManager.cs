@@ -19,15 +19,15 @@ public class BuildingManager : MonoBehaviour
     private infoTiles infoTiles;
     private Preview preview;
     public bool isInDeplacementMode = false;
-    [NonSerialized]public BuildingInstance deplacementBuildingData;
+    [NonSerialized] public BuildingInstance deplacementBuildingData;
     private Tilemap surface;
-    [SerializeField] private Building inConstructionData;
     
     private Worker.WorkerManager workerManager;
     [SerializeField] private buildingPlacement buildingsPlacement;
     public List<Building> allBuildings; // À remplir dans l'inspecteur ou dynamiquement
     
-    public gestionPopUpLevelUP popUpLevelUpManager; // à assigner dans l’inspecteur
+    public gestionPopUpLevelUP popUpLevelUpManager; 
+	public gestionPopUpLevelUP popUpBatimentDoublons; // à assigner dans l’inspecteur
     private void Start()
     {
         populationManager = GetComponent<PopulationManager>();
@@ -71,6 +71,7 @@ public class BuildingManager : MonoBehaviour
         }
         isInDeplacementMode = true;
         deplacementBuildingData = buildingInstance;
+        preview.SetPreviewSprite(buildingInstance.building.screenBuilding);
     }
     
     public void DestroyBuilding(BuildingInstance buildingInstance)
@@ -80,14 +81,13 @@ public class BuildingManager : MonoBehaviour
             Debug.LogError("Aucun batiment fourni pour la destruction !");
             return;
         }
-            
         buildings.Remove(buildingInstance);
         ResetTile(buildingInstance);
     }
 
     public void ReplaceBuilding(BuildingInstance buildingInstance, Vector3Int newGridPos)
     {
-        if (buildingsPlacement.IsPlacementValid(newGridPos, buildingInstance.building))
+        if (buildingsPlacement.IsPlacementValid(newGridPos, buildingInstance.building, buildingInstance.positions))
         {
             buildingInstance.transform.position = new Vector3(newGridPos.x, newGridPos.y, buildingInstance.transform.position.z);
             ResetTile(buildingInstance);
@@ -174,7 +174,16 @@ public class BuildingManager : MonoBehaviour
     {
         if (popUpLevelUpManager != null)
         {
+			Debug.Log("Fermeture de la fenêtre de niveau supérieur");
             popUpLevelUpManager.ClosePopUp();
+        }
+		if (popUpBatimentDoublons != null)
+        {
+            popUpBatimentDoublons.ClosePopUp();
+        }
+		else
+        {
+            Debug.LogError("Aucune instance de gestionPopUpLevelUP assignée !");
         }
     }
     

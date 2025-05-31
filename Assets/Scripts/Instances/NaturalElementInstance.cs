@@ -106,7 +106,7 @@ namespace Scripts
                     surfaceBelow.SetTile(gridPosition, null);
                     surface.SetTile(gridPosition, null);
                     break;
-                case NaturalElementType.WheatField:
+                case NaturalElementType.Wheat:
                     surfaceBelow.SetTile(gridPosition, null);
                     surface.SetTile(gridPosition, null);
                     surfaceTop.SetTile(gridPosition + Vector3Int.up, null);

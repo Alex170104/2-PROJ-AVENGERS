@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Tree
   m_EditorClassIdentifier: 
   Type: 0
-  height: 3
+  height: 1
   width: 1
   maxYield: 4
   minYield: 1
@@ -23,6 +23,7 @@ MonoBehaviour:
   ironYield: 0
   goldYield: 0
   diamondYield: 0
+  wheatYield: 0
   screenNaturalElement: {fileID: 21300000, guid: 8786b8d16eaa22d409f1507ca702ac0d, type: 3}
   treeSprite:
   - {fileID: 11400000, guid: 136570d43d250be44a3a59e8bac4fa2f, type: 2}
@@ -31,3 +32,7 @@ MonoBehaviour:
   rockSprite: []
   wellSprite: []
   berrySprite: []
+  ironSprite: []
+  goldSprite: []
+  diamondSprite: []
+  wheatSprite: []

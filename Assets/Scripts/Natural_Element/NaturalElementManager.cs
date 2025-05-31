@@ -68,6 +68,10 @@ public class NaturalElementManager : MonoBehaviour
                     surface.SetTile(position, null);
                 }
                 break;
+            case NaturalElementType.Wheat:
+                surface.SetTile(gridPosition, null);
+                surfaceBelow.SetTile(gridPosition + Vector3Int.up, null);
+                break;
             default:
                 Debug.LogError($"Type d'élément naturel '{elementData.Type}' non pris en charge pour la destruction !");
                 break;

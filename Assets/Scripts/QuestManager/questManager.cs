@@ -18,6 +18,8 @@ public class QuestManager : MonoBehaviour
     [SerializeField] private SFXManager _sfxManager;
     public Camera mainCamera; 
     public Advancement advancement;
+    
+    public GameObject popUpQuest;
 
     public void Update()
     {
@@ -58,6 +60,8 @@ public class QuestManager : MonoBehaviour
         EventManager.OnBuildingPlaced += CheckActiveQuestObjectives;
 
         UpdateActiveQuests();
+        
+        buttonHideQuestPopup();
     }
 
     private void OnDestroy()
@@ -195,10 +199,33 @@ public class QuestManager : MonoBehaviour
                             btn.SetActive(true);
                     }
                 }
+                if (popUpQuest != null)
+                {
+                    popUpQuest.SetActive(true);
+                    Debug.Log("Popup quête affichée !");
+                    StartCoroutine(HideQuestPopupAfterDelay(5f)); // 3 secondes
+
+                }
                 
             }
         }
     }
+    private IEnumerator HideQuestPopupAfterDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        if (popUpQuest != null)
+            popUpQuest.SetActive(false);
+    }
+    
+    public void buttonHideQuestPopup()
+    {
+        if (popUpQuest != null)
+        {
+            popUpQuest.SetActive(false);
+            Debug.Log("Popup quête cachée !");
+        }
+    }
+
     
     public Quest GetQuestByName(string questName)
     {

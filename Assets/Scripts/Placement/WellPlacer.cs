@@ -6,12 +6,14 @@ public class WellPlacer
 
     private Tilemap surface;
     private Tilemap surfaceTop;
+    private Tilemap surfaceTop2;
     private Tilemap surfaceBelow;
-    public WellPlacer(Tilemap surfaceBelow, Tilemap surface, Tilemap surfaceTop )
+    public WellPlacer(Tilemap surfaceBelow, Tilemap surface, Tilemap surfaceTop, Tilemap surfaceTop2)
     {
         this.surfaceBelow = surfaceBelow;
         this.surface = surface;
         this.surfaceTop = surfaceTop;
+        this.surfaceTop2 = surfaceTop2;
     }
 
     public void PlaceWell(Vector3Int gridPosition, TileBase[] sprites)
@@ -30,7 +32,7 @@ public class WellPlacer
             // Mur
             surface.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 1, sprites[25]);
             surface.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 1, sprites[17]);
-            surface.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * 1, sprites[25]);
+            surface.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * 1, sprites[30]);
             
             //Extension
             surface.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 2, sprites[17]);
@@ -74,6 +76,9 @@ public class WellPlacer
             surfaceBelow.SetTile(gridPosition + Vector3Int.up * 3 + Vector3Int.right * 3, sprites[9]);
             
             // Tree
+            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 4, sprites[27]);
+            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * 4, sprites[28]);
+            surfaceTop2.SetTile(gridPosition + Vector3Int.up * 3 + Vector3Int.right * 4, sprites[29]);
             
             // Waterbucket
             surfaceBelow.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 0, sprites[8]);

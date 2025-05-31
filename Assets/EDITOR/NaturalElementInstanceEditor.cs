@@ -50,13 +50,11 @@ namespace Scripts
                     EditorGUILayout.IntField("diamondYield", naturalElementInstance.naturalElement.diamondYield);
                     break;
                 
-                case NaturalElementType.WheatField:
+                case NaturalElementType.Wheat:
                     EditorGUILayout.Space();
                     EditorGUILayout.LabelField("Wheat Settings", EditorStyles.boldLabel);
                     EditorGUILayout.IntField("wheatYield", naturalElementInstance.naturalElement.wheatYield);
                     break;
-                
-                
             }
         }
     }
