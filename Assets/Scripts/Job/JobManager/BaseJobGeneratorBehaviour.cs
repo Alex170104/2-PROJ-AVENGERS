@@ -140,13 +140,15 @@ public abstract class BaseJobGeneratorBehaviour : MonoBehaviour, IJobBehaviour
                 inventory.InventoryStorage[res] += w.resourceStorage[res];
                 w.resourceStorage[res] = 0;
             }
-            
+
+            // Retourne au bâtiment d'origine puis relance la surveillance
             w.target = w.assignedBuilding.transform.position;
             w.isArrived = false;
             w.OnArrivalAction = (w2) =>
             {
                 w2.isArrived = true;
-                HandleJob(w2);
+                // Relance la surveillance pour recommencer le cycle
+                StartCoroutine(WorkerMonitor(w2));
             };
         };
 
