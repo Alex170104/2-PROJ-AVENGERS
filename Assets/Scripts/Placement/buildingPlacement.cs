@@ -346,8 +346,6 @@ public class buildingPlacement : MonoBehaviour
                 }
                 return;
             }
-            
-            RemoveNaturalElements(gridPosition, buildingData);
             PlaceOtherBuilding(gridPosition, buildingData, inConstructionData, grid);
         }
         private IEnumerator ClosePopUpAfterDelay()
@@ -500,6 +498,7 @@ public class buildingPlacement : MonoBehaviour
                     NotEnoughResources(buildingData);
                     return;
                 }
+                RemoveNaturalElements(gridPosition, buildingData);
                 foreach (var resource in buildingData.ResourcesRequiredForConstruction)
                 {
                     marketPlace.InventoryStorage[resource.Key] -= resource.Value;
