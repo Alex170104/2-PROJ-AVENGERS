@@ -142,7 +142,7 @@ public class SpawnWorkers : MonoBehaviour
             if (nameData != null)
             {
                 string randomName = nameData.GetRandomName();
-                newWorker.name = $"👷 {randomName}";
+                newWorker.name = $"- {randomName}";
                 instance.workerName = randomName;
             }
             

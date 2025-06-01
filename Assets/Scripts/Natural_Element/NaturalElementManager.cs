@@ -12,9 +12,9 @@ using UnityEngine.Tilemaps;
 public class NaturalElementManager : MonoBehaviour
 {
     public List<NaturalElementInstance> naturalElements = new List<NaturalElementInstance>();
-    public Dictionary<Vector3Int, NaturalElement> naturalElementsDestroyed = new Dictionary<Vector3Int, NaturalElement>();
+    public List<NaturalElementInstance> naturalElementsDestroyed = new List<NaturalElementInstance>();
     private Tilemap surfaceBelow;
-    private Tilemap surface;
+    public Tilemap surface;
     private Tilemap surfaceTop;
     private Tilemap surfaceTop2;
     
@@ -33,15 +33,6 @@ public class NaturalElementManager : MonoBehaviour
         placementNaturalElement = FindObjectOfType<placementNaturalElement>();
     }
 
-    private void Update()
-    {
-        if (gameTimeManager != null && gameTimeManager.hours == 4)
-        {
-            Debug.Log("10h - Regrowing natural elements");
-            RegrowElements();
-        }
-    }
-
     public void AddNaturalElement(NaturalElementInstance element)
     {
         naturalElements.Add(element);
@@ -55,12 +46,36 @@ public class NaturalElementManager : MonoBehaviour
         return listElements;
     }
     
-    private void RegrowElements()
+     
+    public void Regrow(NaturalElementInstance instance)
     {
-        foreach (var cutElement in naturalElementsDestroyed)
+        AddNaturalElement(instance);
+        naturalElementsDestroyed.Remove(instance);
+        
+        switch (instance.naturalElement.Type)
         {
-            placementNaturalElement.PlaceNaturalElement(cutElement.Key, cutElement.Value, surface);
+            case NaturalElementType.Tree:
+                surfaceBelow.SetTile(instance.positions[0], null);
+                surface.SetTile(instance.positions[0], instance.naturalElement.treeSprite[1]);
+                surfaceTop.SetTile(instance.positions[0] + Vector3Int.up, instance.naturalElement.treeSprite[2]);
+                surfaceTop2.SetTile(instance.positions[0] + Vector3Int.up * 2, instance.naturalElement.treeSprite[3]);
+                break;
+            case NaturalElementType.Rock:
+                surface.SetTile(instance.positions[0], instance.naturalElement.rockSprite[1]);
+                break;
+            case NaturalElementType.BerryBush:
+                surface.SetTile(instance.positions[0], instance.naturalElement.berrySprite[1]);
+                break;
+            case NaturalElementType.Wheat:
+                surfaceBelow.SetTile(instance.positions[0], instance.naturalElement.treeSprite[0]);
+                surface.SetTile(instance.positions[0], instance.naturalElement.treeSprite[1]);
+                surfaceTop.SetTile(instance.positions[0] + Vector3Int.up, instance.naturalElement.treeSprite[2]);
+                break;
+            default:
+                Debug.LogError($"Type d'élément naturel '{instance.naturalElement.Type}' non pris en charge pour la destruction !");
+                break;
         }
-        naturalElementsDestroyed.Clear();
     }
+    
+    
 }

@@ -439,7 +439,7 @@ public class buildingPlacement : MonoBehaviour
         instance.InventoryStorage[ResourceType.Stone] = 5000;
         instance.InventoryStorage[ResourceType.Berry] = 0;
         instance.InventoryStorage[ResourceType.Iron] = 5000;
-        instance.InventoryStorage[ResourceType.Wheat] = 0;
+        instance.InventoryStorage[ResourceType.Wheat] = 5000;
         instance.InventoryStorage[ResourceType.Milk] = 0;
         instance.InventoryStorage[ResourceType.Egg] = 0;
         instance.InventoryStorage[ResourceType.Baccon] = 0;
@@ -524,6 +524,11 @@ public class buildingPlacement : MonoBehaviour
         GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
         newBuilding.name = $"{inConstructionData.name}_{buildingCounter++}";
         BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
+        //
+        // if (instance.building.type == BuildingType.WoodCutter)
+        // {
+        //     instance.InventoryStorage[ResourceType.ToolWood] = 1;
+        // }
         
         if (instance != null)
         {
