@@ -402,13 +402,13 @@ public class InfoBuilding : MonoBehaviour
 		        {
 			        specialInfoBuilding.text += "\n" + buildingAtPosition.assignedWorkers[i].name;
 		        }
-		        specialInfoBuilding.text+= "\nOutils stockes : ";
-		        toolWoodForgery.text+= buildingAtPosition.InventoryStorage[ResourceType.ToolWood].ToString();
-		        toolStoneForgery.text+= buildingAtPosition.InventoryStorage[ResourceType.ToolStone].ToString();
-		        toolIronForgery.text+= buildingAtPosition.InventoryStorage[ResourceType.ToolIron].ToString();
-		        toolGoldForgery.text+= buildingAtPosition.InventoryStorage[ResourceType.ToolGold].ToString();
-		        toolDiamondForgery.text+= buildingAtPosition.InventoryStorage[ResourceType.ToolDiamond].ToString();
-		        toolAdamantiumForgery.text+= buildingAtPosition.InventoryStorage[ResourceType.ToolAdamantium].ToString();
+		        specialInfoBuilding.text= "\nOutils stockes : ";
+		        toolWoodForgery.text= buildingAtPosition.InventoryStorage[ResourceType.ToolWood].ToString();
+		        toolStoneForgery.text= buildingAtPosition.InventoryStorage[ResourceType.ToolStone].ToString();
+		        toolIronForgery.text= buildingAtPosition.InventoryStorage[ResourceType.ToolIron].ToString();
+		        toolGoldForgery.text= buildingAtPosition.InventoryStorage[ResourceType.ToolGold].ToString();
+		        toolDiamondForgery.text= buildingAtPosition.InventoryStorage[ResourceType.ToolDiamond].ToString();
+		        toolAdamantiumForgery.text= buildingAtPosition.InventoryStorage[ResourceType.ToolAdamantium].ToString();
 		        
 		        popUpUpdateBuildingText.text = 
 			        $"Amélioration du bâtiment\n\n" +
@@ -424,7 +424,7 @@ public class InfoBuilding : MonoBehaviour
 		        mineralQuarry.SetActive(true);
 		        nameBuilding.text = "Extracteur de minerais";
 		        descriptionBuilding.text ="Grondement sourd, odeur de fer et mains tâchees de poussiere. L’extracteur de minerais creuse les entrailles de la terre pour en extirper ses secrets les plus bruts. Ici, pas de poesie, juste du bruit, des vibrations et des tonnes de cailloux à trier. Pourtant, chaque pepite arrachee au sol est une promesse : celle d’un clou forgé, d’un mur erige, d’un progres bien lourd. Ce n’est pas joli, mais c’est vital, comme un réveil à 5h du matin.";
-		        specialInfoBuilding.text="Travailleurs (" + buildingAtPosition.assignedWorkers.Count +"/" + buildingAtPosition.workerMineralQuarry + ") : ";
+		        specialInfoBuilding.text="Travailleurs (" + buildingAtPosition.assignedWorkers.Count +"/" + buildingAtPosition.workerMineralQuarryRequired + ") : ";
 		        for (int i = 0; i <buildingAtPosition.assignedWorkers.Count; i++)
 		        {
 			        specialInfoBuilding.text += "\n" + buildingAtPosition.assignedWorkers[i].name;
