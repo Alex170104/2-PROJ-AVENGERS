@@ -35,7 +35,7 @@ public class JobCollectorWoodCutter : BaseJobCollectorBehaviour
             { ResourceType.ToolIron, 4 },
             { ResourceType.ToolGold, 5 },
             { ResourceType.ToolDiamond, 6 },
-            { ResourceType.ToolAdamantium, 7 }
+            { ResourceType.ToolAdamantium, 10 }
         };
 
         if (building != null && building.building.type == BuildingType.WoodCutter)

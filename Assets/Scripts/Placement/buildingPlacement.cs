@@ -443,9 +443,7 @@ public class buildingPlacement : MonoBehaviour
         instance.InventoryStorage[ResourceType.Milk] = 100;
         instance.InventoryStorage[ResourceType.Egg] = 100;
         instance.InventoryStorage[ResourceType.Baccon] = 100;
-        
         AddBuildingToRessourceManager(ref _ressourceManager.marketPlace, newBuilding);
-        
         addGameObject(buildingData, grid, gridPosition);
         addTilemap(buildingData, grid, gridPosition, instance);
     }
