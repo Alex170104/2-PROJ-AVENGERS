@@ -97,62 +97,75 @@ public abstract class BaseJobGeneratorBehaviour : MonoBehaviour, IJobBehaviour
             TryExtraProduction(worker.assignedBuilding, marketplace);
         }
     }
+    private bool IsTool(ResourceType type)
+    {
+        return type == ResourceType.ToolWood ||
+               type == ResourceType.ToolStone ||
+               type == ResourceType.ToolIron ||
+               type == ResourceType.ToolGold ||
+               type == ResourceType.ToolDiamond ||
+               type == ResourceType.ToolAdamantium;
+    }
 
     private IEnumerator WorkerMonitor(WorkerInstance worker)
+{
+    // 1. Attente de nouvelles ressources disponibles
+    yield return new WaitUntil(() =>
+        worker.assignedBuilding.InventoryStorage.Any(kv => kv.Value > 0)
+    );
+
+    // Vérifie si le bâtiment est une forge
+    bool isForge = worker.assignedBuilding.building.type == BuildingType.Forgery;
+
+    // 2. Transfert des ressources vers le worker
+    foreach (var kvp in worker.assignedBuilding.InventoryStorage.ToList())
     {
-        // 1. Attente de nouvelles ressources disponibles
-        yield return new WaitUntil(() =>
-            worker.assignedBuilding.InventoryStorage.Any(kv => kv.Value > 0)
-        );
+        // Si ce n'est pas une forge, on saute les outils
+        if (!isForge && IsTool(kvp.Key))
+            continue;
 
-        // 2. Transfert des ressources vers le worker
-        foreach (var kvp in worker.assignedBuilding.InventoryStorage.ToList())
+        if (kvp.Value > 0)
         {
-            if (kvp.Value > 0)
-            {
-                worker.assignedBuilding.InventoryStorage[kvp.Key] -= kvp.Value;
-                if (!worker.resourceStorage.ContainsKey(kvp.Key))
-                    worker.resourceStorage[kvp.Key] = 0;
-                worker.resourceStorage[kvp.Key] += kvp.Value;
-            }
+            worker.assignedBuilding.InventoryStorage[kvp.Key] -= kvp.Value;
+            if (!worker.resourceStorage.ContainsKey(kvp.Key))
+                worker.resourceStorage[kvp.Key] = 0;
+            worker.resourceStorage[kvp.Key] += kvp.Value;
         }
-
-        BuildingInstance inventory = buildingManager.buildings
-            .Where(b => b.building.type == BuildingType.Inventory)
-            .OrderBy(b => Vector3.Distance(worker.transform.position, b.transform.position))
-            .FirstOrDefault();
-
-        if (inventory == null)
-        {
-            Debug.LogWarning("Aucun inventaire trouvé pour déposer les ressources.");
-            yield break;
-        }
-
-        worker.target = inventory.positions[0];
-        worker.isArrived = false;
-        worker.OnArrivalAction = (w) =>
-        {
-            w.isArrived = true;
-            foreach (var res in w.resourceStorage.Keys.ToList())
-            {
-                if (!inventory.InventoryStorage.ContainsKey(res))
-                    inventory.InventoryStorage[res] = 0;
-                inventory.InventoryStorage[res] += w.resourceStorage[res];
-                w.resourceStorage[res] = 0;
-            }
-
-            // Retourne au bâtiment d'origine puis relance la surveillance
-            w.target = w.assignedBuilding.transform.position;
-            w.isArrived = false;
-            w.OnArrivalAction = (w2) =>
-            {
-                w2.isArrived = true;
-                // Relance la surveillance pour recommencer le cycle
-                StartCoroutine(WorkerMonitor(w2));
-            };
-        };
-
-        // 6. Déposer les ressources
-        
     }
+
+    BuildingInstance inventory = buildingManager.buildings
+        .Where(b => b.building.type == BuildingType.Inventory)
+        .OrderBy(b => Vector3.Distance(worker.transform.position, b.transform.position))
+        .FirstOrDefault();
+
+    if (inventory == null)
+    {
+        Debug.LogWarning("Aucun inventaire trouvé pour déposer les ressources.");
+        yield break;
+    }
+
+    worker.target = inventory.positions[0];
+    worker.isArrived = false;
+    worker.OnArrivalAction = (w) =>
+    {
+        w.isArrived = true;
+        foreach (var res in w.resourceStorage.Keys.ToList())
+        {
+            if (!inventory.InventoryStorage.ContainsKey(res))
+                inventory.InventoryStorage[res] = 0;
+            inventory.InventoryStorage[res] += w.resourceStorage[res];
+            w.resourceStorage[res] = 0;
+        }
+
+        // Retourne au bâtiment d'origine puis relance la surveillance
+        w.target = w.assignedBuilding.transform.position;
+        w.isArrived = false;
+        w.OnArrivalAction = (w2) =>
+        {
+            w2.isArrived = true;
+            // Relance la surveillance pour recommencer le cycle
+            StartCoroutine(WorkerMonitor(w2));
+        };
+    };
+}
 }

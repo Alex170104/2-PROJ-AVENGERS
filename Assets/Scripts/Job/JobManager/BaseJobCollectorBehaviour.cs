@@ -151,17 +151,17 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
                 yield break;
             }
         }
-        if (resource.naturalElement.Type == NaturalElementType.Tree)
-        {
-            worker.state = WorkerState.Cutting;
-        }
-        else if (resource.naturalElement.Type == NaturalElementType.Rock ||
-                 resource.naturalElement.Type == NaturalElementType.Iron ||
-                 resource.naturalElement.Type == NaturalElementType.Gold ||
-                 resource.naturalElement.Type == NaturalElementType.Diamond)
-        {
-            worker.state = WorkerState.Mining;
-        }
+        // if (resource.naturalElement.Type == NaturalElementType.Tree)
+        // {
+        //     worker.state = WorkerState.Cutting;
+        // }
+        // else if (resource.naturalElement.Type == NaturalElementType.Rock ||
+        //          resource.naturalElement.Type == NaturalElementType.Iron ||
+        //          resource.naturalElement.Type == NaturalElementType.Gold ||
+        //          resource.naturalElement.Type == NaturalElementType.Diamond)
+        // {
+        //     worker.state = WorkerState.Mining;
+        // }
         
         yield return new WaitForSeconds(worker.stayDuration);
 
@@ -199,8 +199,6 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
             resource.PlaceDeadTree(gridPos, elementData);
             // Destroy(resourceGO);
         }
-        
-        yield return new WaitForSeconds(worker.stayDuration);
 
         // Trouver le bâtiment d'inventaire
         var inventory = buildingManager.buildings
