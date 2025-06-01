@@ -84,8 +84,7 @@ using System.Collections;
             {
                 if (currentPlaylist == null || currentPlaylist.Count == 0)
                     yield break;
-
-                // Choix aléatoire d'une piste
+                
                 currentTrack = Random.Range(0, currentPlaylist.Count);
                 musicSource.clip = currentPlaylist[currentTrack];
                 yield return StartCoroutine(FadeIn(musicSource, fadeDuration));
