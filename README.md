@@ -1,8 +1,8 @@
+![Screenshot](nemoria.png)
+
 # 🌿 Nemoria - Jeu de City Builder en Unity
 
 Bienvenue dans **Nemoria**, un jeu de type *idle city builder* développé avec Unity. Incarnez le bâtisseur d’un nouveau monde et développez votre propre civilisation, brique après brique.
-
-![Screenshot]() <!-- à remplacer par une vraie image si dispo -->
 
 ## 🎮 Présentation
 
@@ -99,3 +99,5 @@ Si vous rencontrez un bug, avez une idée d'amélioration ou souhaitez simplemen
 Merci de soutenir notre projet ! 🌱  
 *Votre aventure dans Nemoria ne fait que commencer...*
 
+
+![Screenshot](bonhomme.png)
