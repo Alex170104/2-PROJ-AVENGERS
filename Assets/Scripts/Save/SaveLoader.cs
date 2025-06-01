@@ -44,20 +44,7 @@ public class SaveLoader : MonoBehaviour
         }
     }
 
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.L))
-        {
-            Debug.Log("Loading all data from JSON...");
-            questManager.RemoveAllObjectiveInstances();
-            ReloadQuestsFromJson();
-            LoadAdvancementFromJson();
-            advancement.reloadAllAdvancement();
-            questManager.updateAllButtons();
-            ReloadBuildingsFromJson();
-            ReloadWorkersFromJson();
-        }
-    }
+    
     private void DoFullLoad()
     {
         questManager.RemoveAllObjectiveInstances();

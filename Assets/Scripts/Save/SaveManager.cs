@@ -10,14 +10,6 @@ public class SaveManager : MonoBehaviour
     public RessourceManager ressourceManager;
     public QuestManager questManager;
     public WorkerManager workerManager; 
-    void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.S))
-        {
-            Debug.Log("Saving all data to JSON...");
-           SaveAllToJson();
-        }
-    }
     
     public void SaveAllToJson()
     {
