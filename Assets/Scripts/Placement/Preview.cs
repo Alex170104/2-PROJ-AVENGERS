@@ -152,9 +152,10 @@ public class Preview : MonoBehaviour
         }
         
         
-        if ((buildingData.type == BuildingType.Forgery && ressourceManager.forgesList.Length >= 1) ||
+        if (buildingData != null &&
+            ((buildingData.type == BuildingType.Forgery && ressourceManager.forgesList.Length >= 1) ||
             (buildingData.type == BuildingType.Inventory && ressourceManager.inventoriesList.Length >= 4) ||
-            (buildingData.type == BuildingType.MarketPlace && ressourceManager.marketPlace.Length >= 1))
+            (buildingData.type == BuildingType.MarketPlace && ressourceManager.marketPlace.Length >= 1)))
         {
             Color color = new Color(1f, 0f, 0f, 0.5f);
             spriteRenderer.color = color;

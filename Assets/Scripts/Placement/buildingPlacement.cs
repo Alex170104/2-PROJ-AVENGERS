@@ -22,6 +22,7 @@ public class buildingPlacement : MonoBehaviour
     [SerializeField] private GameTimeManager _gameTimeManager;
     [SerializeField] private WorkerJob workerJob;
     [SerializeField] private gestionPopUpLevelUP popUp;
+    [SerializeField] private WorkerManager workerManager;
     [SerializeField] private Tilemap surfaceBelow;
     [SerializeField] private Tilemap surface;
     [SerializeField] private Tilemap surfaceTop;
@@ -312,10 +313,51 @@ public class buildingPlacement : MonoBehaviour
             addGameObject(buildingData, grid, gridPosition);
             addTilemap(buildingData, grid, gridPosition, instance);
         }
+        
+        // Ajoute cette méthode dans buildingPlacement.cs
+        private int GetAvailableWorkersCount()
+        {
+            if (workerManager == null) return 0;
+            return workerManager.workers.Count(w => !w.isDead && w.job == null);
+        }
 
         // Modifie la fonction principale :
         public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Building inConstructionData, Tilemap grid)
         {
+            // Dans PlaceBuilding, juste au début de la méthode
+            if (_gameTimeManager.hours < _gameTimeManager.dayBegin || _gameTimeManager.hours >= _gameTimeManager.dayEnd)
+            {
+                if (popUp != null)
+                {
+                    popUp.OpenPopUp();
+                    popUp.setText("Vous ne pouvez pas construire la nuit !");
+                    StartCoroutine(ClosePopUpAfterDelay());
+                }
+                return;
+            }
+
+            BuildingType[] allowedTypes = {
+                BuildingType.MarketPlace,
+                BuildingType.Ladder,
+                BuildingType.Path,
+                BuildingType.InConstruction,
+                BuildingType.House
+            };
+            
+            if (!allowedTypes.Contains(buildingData.type))
+            {   
+                if (GetAvailableWorkersCount() <= 4)
+                {
+                    if (popUp != null)
+                    {
+                        popUp.OpenPopUp();
+                        popUp.setText("Pas assez de travailleurs disponibles pour construire ce bâtiment !");
+                        StartCoroutine(ClosePopUpAfterDelay());
+                    }
+                    return;
+                }
+            }
+            
             if (!IsPrefabAssigned()) return;
             
             if (!IsPlacementValid(gridPosition, buildingData))
