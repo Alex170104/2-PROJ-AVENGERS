@@ -219,10 +219,13 @@ public class SaveLoader : MonoBehaviour
     {
         // Instancie le prefab
         GameObject workerObj = Instantiate(workerManager.workerPrefab, data.position, Quaternion.identity);
+        workerObj.name = data.workerName; 
         var workerInstance = workerObj.GetComponent<WorkerInstance>();
-
-        // Récupère le ScriptableObject du worker par son nom/type
         var workerSO = Resources.Load<ScriptableObjects.Workers.Worker>(data.workerType);
+        if (workerSO == null)
+            Debug.LogError("Worker SO introuvable pour : " + data.workerType);
+        else
+            workerInstance.worker = workerSO;
         if (workerSO != null)
             workerInstance.worker = workerSO;
         
@@ -242,7 +245,15 @@ public class SaveLoader : MonoBehaviour
         workerInstance.isWorker = data.isWorker;
         workerInstance.state = data.state;
         workerInstance.target = data.target;
-
+        
+        // Après avoir instancié le workerObj et chargé le workerSO
+        var spriteRenderer = workerObj.GetComponent<SpriteRenderer>();
+        if (spriteRenderer != null && workerSO != null && workerSO.workerSprite != null && workerSO.workerSprite.Length > 0)
+        {
+            spriteRenderer.sprite = workerSO.workerSprite[0]; // Prend le premier sprite du tableau
+        }
+        
+        
         // Recharge le stockage de ressources
         workerInstance.resourceStorage = new Dictionary<ResourcesManagement.ResourceType, int>();
         foreach (var kvp in data.resourceStorage)
