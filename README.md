@@ -100,4 +100,4 @@ Merci de soutenir notre projet ! 🌱
 *Votre aventure dans Nemoria ne fait que commencer...*
 
 
-![Screenshot](bonhomme.png)
+![Screenshot](bohnome.png)
