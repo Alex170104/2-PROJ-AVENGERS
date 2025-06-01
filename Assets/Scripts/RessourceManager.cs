@@ -61,7 +61,7 @@ public class RessourceManager : MonoBehaviour
                         for (int j = 0; j < 3; j++)
                         {
                             Vector2 offset = UnityEngine.Random.insideUnitCircle * 2f;
-                            animalsManager.SpawnAnimalByIndexAtPosition(0, pos + (Vector3)offset); // 0 = vache
+                            animalsManager.SpawnAnimalByIndexAtPosition(1, pos + (Vector3)offset); // 0 = vache
                         }
                     }
                 }
@@ -86,7 +86,7 @@ public class RessourceManager : MonoBehaviour
                         {
                      
                             Vector2 offset = UnityEngine.Random.insideUnitCircle * 2f;
-                            animalsManager.SpawnAnimalByIndexAtPosition(1, pos + (Vector3)offset); // 0 = vache
+                            animalsManager.SpawnAnimalByIndexAtPosition(0, pos + (Vector3)offset); // 0 = vache
                         }
                     }
                 }

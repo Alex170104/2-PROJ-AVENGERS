@@ -9,6 +9,7 @@ public class ParametreGames : MonoBehaviour
     public GameObject panelParametres;
     public GameObject panelButtonsOptions;
     public TextMeshProUGUI titreOptions;
+    public GameObject popUpSaveGame;
     
     private string fileName = "docUtilisateur.pdf";
 
@@ -17,6 +18,7 @@ public class ParametreGames : MonoBehaviour
         titreOptions.text = "Options";
         CloseOptions();
         CloseParametres();
+        ClosePopUpSaveGame();
     }
 
     public void OpenOptions()
@@ -36,6 +38,14 @@ public class ParametreGames : MonoBehaviour
         {
             child.gameObject.SetActive(false);
         }
+    }
+    public void OpenPopUPSaveGame()
+    {
+        popUpSaveGame.SetActive(true);
+    }
+    public void ClosePopUpSaveGame()
+    {
+        popUpSaveGame.SetActive(false);
     }
     public void OpenParametres()
     {
@@ -77,18 +87,37 @@ public class ParametreGames : MonoBehaviour
             child.gameObject.SetActive(false);
         }
     }
+    public void returnToMainMenuWithSave()
+    {
+        CloseOptions();
+        CloseParametres();
+        CloseButtonsOptions();
+        CloseButtonsOptions();
+        ClosePopUpSaveGame();
+        var saveManager = FindObjectOfType<SaveManager>();
+        if (saveManager != null)
+        {
+            saveManager.SaveAllToJson();
+        }
+        SceneManager.LoadScene("MenuScene");
+    }
+
     public void returnToMainMenu()
     {
         CloseOptions();
         CloseParametres();
         CloseButtonsOptions();
+        CloseButtonsOptions();
+        ClosePopUpSaveGame();
         SceneManager.LoadScene("MenuScene");
     }
+    
     public void OpenPDF()
     {
         string filePath = Path.Combine(Application.streamingAssetsPath, fileName);
         Application.OpenURL(filePath);
     }
+    
     
     
 

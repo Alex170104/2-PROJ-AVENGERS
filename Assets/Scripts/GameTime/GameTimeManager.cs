@@ -17,7 +17,6 @@ namespace Scripts.GameTime
         public SpotLightManager spotLightManager;
         [SerializeField] private SFXManager sfxManager; // Ajout de la référence
 
-
         private int lastHour = -1;
 
         private void Start()

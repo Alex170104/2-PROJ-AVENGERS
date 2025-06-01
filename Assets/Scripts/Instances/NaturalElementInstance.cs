@@ -103,7 +103,6 @@ namespace Scripts
                     surface.SetTile(gridPosition, null);
                     break;
                 case NaturalElementType.BerryBush:
-                    surfaceBelow.SetTile(gridPosition, null);
                     surface.SetTile(gridPosition, null);
                     break;
                 case NaturalElementType.Wheat:
@@ -115,9 +114,36 @@ namespace Scripts
                     Debug.LogError($"Type d'élément naturel '{elementData.Type}' non pris en charge pour la destruction !");
                     break;
             }
-            // Destroy(gameObject);
+        }
+        
+        public void PlaceDeadTree(Vector3Int gridPosition, NaturalElement elementData)
+        {
+            if (elementData == null)
+            {
+                Debug.LogError("Aucun élément naturel fourni pour la destruction !");
+                return;
+            }
             
-            
+            naturalElementManager.naturalElementsDestroyed.Add(gridPosition, elementData);
+
+            switch (elementData.Type)
+            {
+                case NaturalElementType.Tree:
+                    surfaceBelow.SetTile(gridPosition, elementData.treeSprite[0]);
+                    break;
+                case NaturalElementType.Rock:
+                    surfaceBelow.SetTile(gridPosition, elementData.rockSprite[0]);
+                    break;
+                case NaturalElementType.BerryBush:
+                    surfaceBelow.SetTile(gridPosition, elementData.berrySprite[0]);
+                    break;
+                case NaturalElementType.Wheat:
+                    surfaceBelow.SetTile(gridPosition, elementData.wheatSprite[0]);
+                    break;
+                default:
+                    Debug.LogError($"Type d'élément naturel '{elementData.Type}' non pris en charge pour la destruction !");
+                    break;
+            }
         }
     }
 }

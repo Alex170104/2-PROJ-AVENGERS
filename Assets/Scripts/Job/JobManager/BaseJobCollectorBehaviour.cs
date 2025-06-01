@@ -124,23 +124,19 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
     {
         workerStates[worker] = true;
         yield return new WaitForSeconds(worker.stayDuration);
+        
 
         // Aller au resource
         worker.target = resource.positions[0];
-        Debug.LogError("Worker is going to resource: " + resource.positions[0]);
-        // worker.state = WorkerState.Moving;
         worker.isArrived = false;
 
         worker.OnArrivalAction = (w) =>
         {
-            // worker.state = WorkerState.Idle;
             w.OnArrivalAction = null;
             StartCoroutine(HarvestCoroutine(w, resource));
         };
-
         yield return null;
     }
-    
 
     protected virtual IEnumerator HarvestCoroutine(WorkerInstance worker, NaturalElementInstance resource)
     {
@@ -152,7 +148,7 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
             if (hour < workStart || hour >= workEnd)
             {
                 workerStates[worker] = false;
-                yield break; // Arrête la coroutine si ce n'est plus l'heure de travail
+                yield break;
             }
         }
         if (resource.naturalElement.Type == NaturalElementType.Tree)
@@ -183,7 +179,7 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         int yieldAmount = GetResourceYield(resource, worker);
         int yieldAmountWithTool = Mathf.RoundToInt(yieldAmount * GetMultiplicatorByTool(worker.assignedBuilding));
         worker.resourceStorage[HarvestedResourceType] += yieldAmountWithTool;
-
+        
         if (resourceLocks.ContainsKey(resource))
         {
             resourceLocks.Remove(resource);
@@ -200,8 +196,11 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
             resource.naturalElement.Type != NaturalElementType.Diamond)
         {
             resource.DestroyNaturalElement(gridPos, elementData);
-            Destroy(resourceGO);
+            resource.PlaceDeadTree(gridPos, elementData);
+            // Destroy(resourceGO);
         }
+        
+        yield return new WaitForSeconds(worker.stayDuration);
 
         // Trouver le bâtiment d'inventaire
         var inventory = buildingManager.buildings
@@ -214,7 +213,6 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         worker.OnArrivalAction = (w) =>
         {
             w.OnArrivalAction = null;
-            // worker.state = WorkerState.Idle;
             inventory.InventoryStorage[HarvestedResourceType] += w.resourceStorage[HarvestedResourceType];
             buildingManager.AddXP(worker.assignedBuilding, w.resourceStorage[HarvestedResourceType]);
             w.resourceStorage[HarvestedResourceType] = 0;

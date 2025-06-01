@@ -8,5 +8,4 @@ public class AnimalData : ScriptableObject
     public AnimalType animalType;
     public float speed;
     public float moveRadius ; 
-   
 }

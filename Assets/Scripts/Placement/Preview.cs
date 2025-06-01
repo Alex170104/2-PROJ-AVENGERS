@@ -62,7 +62,7 @@ public class Preview : MonoBehaviour
         }
     }
 
-    public void UpdatePreview(Vector3Int gridPosition, Building buildingData, NaturalElement naturalElementData = null, List<Vector3Int> listPosNoVerif = null)
+    public void UpdatePreview(Vector3Int gridPosition, Building buildingData, NaturalElement naturalElementData = null, List<Vector3Int> listPosNoVerif = null, bool verifRessources = false)
     {
         Vector3 worldPosition = surface.CellToWorld(gridPosition);
         // Partie Building
@@ -134,6 +134,13 @@ public class Preview : MonoBehaviour
             Color color = new Color(1f, 0f, 0f, 0.5f);
             spriteRenderer.color = color;
         }
+        
+        if (verifRessources && !buildingPlacement.HasEnoughResources(buildingData))
+        {
+            Color color = new Color(1f, 0f, 0f, 0.5f);
+            spriteRenderer.color = color;
+        }
+        
     }
 
     public void ShowPreview()

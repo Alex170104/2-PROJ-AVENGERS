@@ -84,6 +84,7 @@ MonoBehaviour:
   isArrived: 0
   isDead: 0
   tombSprite: {fileID: 0}
+  lastJob: {fileID: 0}
   target: {x: 0, y: 0, z: 0}
   agent: {fileID: 2013453970133607954}
 --- !u!212 &3088940291366124053
@@ -542,8 +543,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -1557712173
-  m_SortingLayer: 11
+  m_SortingLayerID: 1225834961
+  m_SortingLayer: 10
   m_SortingOrder: 0
   m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

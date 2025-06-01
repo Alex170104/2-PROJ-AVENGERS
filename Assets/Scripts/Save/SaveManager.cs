@@ -14,11 +14,16 @@ public class SaveManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.S))
         {
-            SaveBuildingsToJson();
-            SaveQuestsToJson();
-            SaveAdvancementToJson();
-            SaveWorkersToJson();
+           SaveAllToJson();
         }
+    }
+    
+    public void SaveAllToJson()
+    {
+        SaveBuildingsToJson();
+        SaveQuestsToJson();
+        SaveAdvancementToJson();
+        SaveWorkersToJson();
     }
 
     public void SaveBuildingsToJson()

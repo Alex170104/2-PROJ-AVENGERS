@@ -26,7 +26,7 @@ public class FilterCollector : MonoBehaviour {
         allBuildingButtons.AddRange(foundButtons);
 
         // 1. Définir le filtre par défaut
-        currentFilter = "TOUT AFFICHER";
+        currentFilter = "tout afficher";
 
         // 2. Créer d'abord le bouton TOUT AFFICHER
         CreateShowAllButton();
@@ -149,7 +149,7 @@ public class FilterCollector : MonoBehaviour {
         textGO.AddComponent<CanvasRenderer>();
 
         TextMeshProUGUI tmp = textGO.AddComponent<TextMeshProUGUI>();
-        tmp.text = "TOUT AFFICHER";
+        tmp.text = "tout afficher";
         tmp.fontSize = 20;
         tmp.alignment = TextAlignmentOptions.Center;
         tmp.color = Color.black;
@@ -165,7 +165,7 @@ public class FilterCollector : MonoBehaviour {
         btn.onClick.AddListener(() =>
         {
             Debug.Log("Affichage de tous les boutons !");
-            currentFilter = "TOUT AFFICHER";
+            currentFilter = "tout afficher";
             ShowAllBuildings();
             UpdateButtonVisuals();
         });

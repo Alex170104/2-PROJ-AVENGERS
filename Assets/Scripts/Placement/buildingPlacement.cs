@@ -326,8 +326,6 @@ public class buildingPlacement : MonoBehaviour
             if (buildingData.type == BuildingType.Ladder && !IsLadderPlacementValid(gridPosition, ground, falaise))
                 return;
 
-            grid.SetTile(gridPosition, null);
-
             if (buildingData.type == BuildingType.MarketPlace)
             {
                 if (_ressourceManager.marketPlace.Length != 1)
@@ -346,20 +344,6 @@ public class buildingPlacement : MonoBehaviour
                 }
                 return;
             }
-            if (buildingData.type == BuildingType.Path)
-            {
-                RemoveNaturalElements(gridPosition, buildingData);
-                PlacePath(gridPosition, buildingData, grid);
-                return;
-            }
-            if (buildingData.type == BuildingType.Ladder)
-            {
-                RemoveNaturalElements(gridPosition, buildingData);
-                PlaceLadder(gridPosition, buildingData, grid);
-                return;
-            }
-
-            RemoveNaturalElements(gridPosition, buildingData);
             PlaceOtherBuilding(gridPosition, buildingData, inConstructionData, grid);
         }
         private IEnumerator ClosePopUpAfterDelay()
@@ -452,8 +436,9 @@ public class buildingPlacement : MonoBehaviour
         
         buildingManager.AddBuilding(instance);
         instance.InventoryStorage[ResourceType.Wood] = 5000;
-        instance.InventoryStorage[ResourceType.Stone] = 1000;
+        instance.InventoryStorage[ResourceType.Stone] = 5000;
         instance.InventoryStorage[ResourceType.Berry] = 100;
+        instance.InventoryStorage[ResourceType.Iron] = 5000;
         instance.InventoryStorage[ResourceType.Wheat] = 100;
         instance.InventoryStorage[ResourceType.Milk] = 100;
         instance.InventoryStorage[ResourceType.Egg] = 100;
@@ -492,10 +477,58 @@ public class buildingPlacement : MonoBehaviour
             StartCoroutine(ClosePopUpAfterDelay());
             return;
         }
-        Vector2 worldPosition = grid.CellToWorld(gridPosition);
+
+        if (buildingData.type == BuildingType.Ladder || buildingData.type == BuildingType.Path)
+        {
+            var marketPlace = buildingManager.buildings.FirstOrDefault(b => b.building.type == BuildingType.MarketPlace);
+            if (marketPlace != null)
+            {
+                bool hasResources = true;
+                foreach (var resource in buildingData.ResourcesRequiredForConstruction)
+                {
+                    if (!marketPlace.InventoryStorage.ContainsKey(resource.Key) || marketPlace.InventoryStorage[resource.Key] < resource.Value)
+                    {
+                        hasResources = false;
+                        break;
+                    }
+                }
+                if (!hasResources)
+                {
+                    NotEnoughResources(buildingData);
+                    return;
+                }
+                RemoveNaturalElements(gridPosition, buildingData);
+                foreach (var resource in buildingData.ResourcesRequiredForConstruction)
+                {
+                    marketPlace.InventoryStorage[resource.Key] -= resource.Value;
+                }
+            }
+            else
+            {
+                Debug.LogError("Aucun MarketPlace trouvé pour fournir les ressources.");
+                return;
+            }
+            
+            if (buildingData.type == BuildingType.Ladder)
+            {
+                PlaceLadder(gridPosition, buildingData, grid);    
+            }
+            else
+            {
+                PlacePath(gridPosition, buildingData, grid);    
+            }
+        }
+        else
+        {
+            Vector2 worldPosition = grid.CellToWorld(gridPosition);
         GameObject newBuilding = Instantiate(buildingPrefab, worldPosition, Quaternion.identity);
         newBuilding.name = $"{inConstructionData.name}_{buildingCounter++}";
         BuildingInstance instance = newBuilding.GetComponent<BuildingInstance>();
+        //
+        // if (instance.building.type == BuildingType.WoodCutter)
+        // {
+        //     instance.InventoryStorage[ResourceType.ToolWood] = 1;
+        // }
         
         if (instance != null)
         {
@@ -503,8 +536,10 @@ public class buildingPlacement : MonoBehaviour
             
             instance.isUnderConstruction = true;
 
-            if (AddResourcesToBuilding(buildingData, instance))
+            if (HasEnoughResources(buildingData))
             {
+                AddResourcesToBuilding(buildingData, instance);
+                RemoveNaturalElements(gridPosition, buildingData);
                 buildingManager.AddBuilding(instance);
                 addGameObject(inConstructionData, grid, gridPosition);
                 addTilemap(inConstructionData, grid, gridPosition, instance);
@@ -531,16 +566,37 @@ public class buildingPlacement : MonoBehaviour
                 StartCoroutine(HandleConstruction(instance, buildingData, grid, gridPosition, newBuilding, renderer));
                 
                
+                
+                if (buildingData.type == BuildingType.MarketPlace ||
+                   buildingData.type == BuildingType.Path ||
+                   buildingData.type == BuildingType.Ladder)
+                {
+                    // FinishConstruction(instance, buildingData, grid, gridPosition);
+                    return;
+                }
+
+                GameObject progressGO = new GameObject("ConstructionUI");
+                progressGO.transform.SetParent(newBuilding.transform);
+                progressGO.transform.localPosition = new Vector3(2.5f, 6f, 0);
+                progressGO.transform.localScale = Vector3.one * 35f;
+                SpriteRenderer renderer = progressGO.AddComponent<SpriteRenderer>();
+                renderer.sortingOrder = 100;
+                renderer.sortingLayerName = "ShadowCloud";
+                renderer.color = Color.white;
+                Debug.DrawLine(progressGO.transform.position, progressGO.transform.position + Vector3.up, Color.red, 5f);
+                
+                StartCoroutine(HandleConstruction(instance, buildingData, grid, gridPosition, newBuilding, renderer));
             }
             else
             {
-                Debug.LogError("Pas assez de ressources pour construire le bâtiment.");
+                NotEnoughResources(buildingData);
                 Destroy(newBuilding);
             }
         }
         else
         {
             Debug.LogError("Le prefab n'a pas de composant BuildingInstance !");
+        }
         }
     }
     
@@ -549,17 +605,6 @@ public class buildingPlacement : MonoBehaviour
         var marketPlace = buildingManager.buildings.FirstOrDefault(b => b.building.type == BuildingType.MarketPlace);
         if (marketPlace != null)
         {
-            foreach (var resource in buildingData.ResourcesRequiredForConstruction)
-            {
-                ResourceType resourceType = resource.Key;
-                int requiredAmount = resource.Value;
-    
-                if (!marketPlace.InventoryStorage.ContainsKey(resourceType) || marketPlace.InventoryStorage[resourceType] < requiredAmount)
-                {
-                    return false;
-                }
-            }
-    
             // Transférez les ressources du MarketPlace vers le bâtiment en construction
             foreach (var resource in buildingData.ResourcesRequiredForConstruction)
             {
@@ -577,11 +622,35 @@ public class buildingPlacement : MonoBehaviour
             return false;
         }
     }
+
+    public bool HasEnoughResources(Building buildingData)
+    {
+        var marketPlace = buildingManager.buildings.FirstOrDefault(b => b.building.type == BuildingType.MarketPlace);
+        if (marketPlace != null)
+        {
+            foreach (var resource in buildingData.ResourcesRequiredForConstruction)
+            {
+                ResourceType resourceType = resource.Key;
+                int requiredAmount = resource.Value;
+    
+                if (!marketPlace.InventoryStorage.ContainsKey(resourceType) || marketPlace.InventoryStorage[resourceType] < requiredAmount)
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+        else
+        {
+            Debug.LogError("Aucun MarketPlace trouvé pour fournir les ressources.");
+            return false;
+        }
+    }
     
         
     private IEnumerator HandleConstruction(BuildingInstance instance, Building buildingData, Tilemap grid, Vector3Int gridPosition, GameObject tempBuilding, SpriteRenderer renderer)
 {
-    float duration = 10f;
+    float duration = 1f;
     float interval = duration / (constructionSprites.Length - 1);
     float timer = 0f;
     int spriteIndex = 0;
@@ -663,6 +732,7 @@ public class buildingPlacement : MonoBehaviour
     {
         foreach (var building in buildingManager.buildings)
         {
+            Debug.Log(building.name + workerJob.requiredWorker(building));
             if (building.building.type != BuildingType.House && building.building.type != BuildingType.Inventory && workerJob.requiredWorker(building) > 0)
             {
                 
@@ -707,5 +777,16 @@ public class buildingPlacement : MonoBehaviour
             }
         }
         return 0; // Aucune île
+    }
+    
+    private void NotEnoughResources(Building buildingData)
+    {
+        if (popUp != null)
+        {
+            popUp.OpenPopUp();
+            popUp.setText($"Pas assez de ressources pour construire {buildingData.name} !");
+
+            StartCoroutine(ClosePopUpAfterDelay());
+        }
     }
 }
