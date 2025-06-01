@@ -51,3 +51,4 @@ public class JobCollectorWheatFarm : BaseJobCollectorBehaviour
         return (instance.naturalElement.wheatYield + bonus) * multiplier;
     }
 }
+

@@ -21,5 +21,6 @@ namespace ResourcesManagement
         ToolGold,
         ToolDiamond,
         ToolAdamantium,
+        None
     }
 }

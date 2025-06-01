@@ -251,6 +251,8 @@ public class InfoBuilding : MonoBehaviour
         toolAdamantiumUse.SetActive(false);
 	    
         levelBuilding.text="niv."+buildingAtPosition.level.ToString();
+        float multiplier = Mathf.Pow(2, buildingAtPosition.level - 1);
+        
         switch (buildingAtPosition.building.type)
         {
 	        case BuildingType.House:
@@ -337,11 +339,15 @@ public class InfoBuilding : MonoBehaviour
 			        $"Amélioration du bâtiment\n\n" +
 			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
 			        $"Ressources nécessaires :\n\n";
-
+		        
 		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
 		        {
-			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+			        int cost = Mathf.CeilToInt(kvp.Value * multiplier);
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {cost}\n";
 		        }
+		        
+
+		        
 		        
 		        break;
 	        case BuildingType.Inventory :
@@ -369,6 +375,7 @@ public class InfoBuilding : MonoBehaviour
 		        Water.text=buildingAtPosition.InventoryStorage[ResourceType.Water].ToString();
 		        Wheat.text=buildingAtPosition.InventoryStorage[ResourceType.Wheat].ToString();
 		        Wood.text=buildingAtPosition.InventoryStorage[ResourceType.Wood].ToString();
+		        Bread.text=buildingAtPosition.InventoryStorage[ResourceType.Bread].ToString();
 		        break;
 	        case BuildingType.WoodCutter :
 		        woodCutter.SetActive(true);
@@ -406,9 +413,11 @@ public class InfoBuilding : MonoBehaviour
 			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
 			        $"Ressources nécessaires :\n\n";
 
+		        
 		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
 		        {
-			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+			        int cost = Mathf.CeilToInt(kvp.Value * multiplier);
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {cost}\n";
 		        }
 
 		        break;
@@ -448,9 +457,11 @@ public class InfoBuilding : MonoBehaviour
 			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
 			        $"Ressources nécessaires :\n\n";
 
+		        
 		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
 		        {
-			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+			        int cost = Mathf.CeilToInt(kvp.Value * multiplier);
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {cost}\n";
 		        }
 		        break;
 	        case BuildingType.Well :
@@ -491,7 +502,8 @@ public class InfoBuilding : MonoBehaviour
 
 		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
 		        {
-			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+			        int cost = Mathf.CeilToInt(kvp.Value * multiplier);
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {cost}\n";
 		        }
 		        break;
 	        
@@ -504,7 +516,7 @@ public class InfoBuilding : MonoBehaviour
 		        {
 			        specialInfoBuilding.text += "\n" + buildingAtPosition.assignedWorkers[i].name;
 		        }
-		        specialInfoBuilding.text= "\nOutils stockes : ";
+		        specialInfoBuilding.text+= "\nOutils stockes : ";
 		        toolWoodForgery.text= buildingAtPosition.InventoryStorage[ResourceType.ToolWood].ToString();
 		        toolStoneForgery.text= buildingAtPosition.InventoryStorage[ResourceType.ToolStone].ToString();
 		        toolIronForgery.text= buildingAtPosition.InventoryStorage[ResourceType.ToolIron].ToString();
@@ -519,7 +531,8 @@ public class InfoBuilding : MonoBehaviour
 				
 		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
 		        {
-			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+			        int cost = Mathf.CeilToInt(kvp.Value * multiplier);
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {cost}\n";
 		        }
 		        break;
 	        case BuildingType.MineralQuerry:
@@ -562,7 +575,8 @@ public class InfoBuilding : MonoBehaviour
 
 		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
 		        {
-			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+			        int cost = Mathf.CeilToInt(kvp.Value * multiplier);
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {cost}\n";
 		        }
 		        break;
 	        case BuildingType.WheatFarm:
@@ -603,7 +617,8 @@ public class InfoBuilding : MonoBehaviour
 
 		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
 		        {
-			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+			        int cost = Mathf.CeilToInt(kvp.Value * multiplier);
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {cost}\n";
 		        }
 		        break;
 	        case BuildingType.WindMill:
@@ -645,7 +660,8 @@ public class InfoBuilding : MonoBehaviour
 
 		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
 		        {
-			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+			        int cost = Mathf.CeilToInt(kvp.Value * multiplier);
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {cost}\n";
 		        }
 		        break;
 	        case BuildingType.HenHouse:
@@ -686,12 +702,13 @@ public class InfoBuilding : MonoBehaviour
 
 		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
 		        {
-			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+			        int cost = Mathf.CeilToInt(kvp.Value * multiplier);
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {cost}\n";
 		        }
 		        break;
 	        case BuildingType.CowPen:
 		        cowPen.SetActive(true);
-		        nameBuilding.text = "Etable à vache";
+		        nameBuilding.text = "Etable a vache";
 		        descriptionBuilding.text = "Une etable, c’est comme un hotel cinq etoiles pour les vaches. Elles y trouvent confort, nourriture et soins, tout en produisant du lait frais pour la ville. Les travailleurs s’occupent de ces dames à cornes avec amour, veillant à ce qu’elles soient heureuses et productives. C’est ici que l'on trouve l'un des 3 ingrédients essentiels du gateau aux lardons...";
 		        specialInfoBuilding.text = "Travailleurs (" + buildingAtPosition.assignedWorkers.Count +"/" + buildingAtPosition.workerCowPen + ") : ";
 		        for (int i = 0; i <buildingAtPosition.assignedWorkers.Count; i++)
@@ -727,7 +744,8 @@ public class InfoBuilding : MonoBehaviour
 
 		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
 		        {
-			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+			        int cost = Mathf.CeilToInt(kvp.Value * multiplier);
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {cost}\n";
 		        }
 		        break;
 	        case BuildingType.PigPen:
@@ -768,7 +786,8 @@ public class InfoBuilding : MonoBehaviour
 
 		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
 		        {
-			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+			        int cost = Mathf.CeilToInt(kvp.Value * multiplier);
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {cost}\n";
 		        }
 		        break;
 	        case BuildingType.Path:
