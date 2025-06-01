@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using ScriptableObjects.Natural_Elements;
+using Scripts.GameTime;
 using Scripts.Natural_Element;
 using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
@@ -16,6 +17,7 @@ public class Preview : MonoBehaviour
     private Advancement advancement;
     private buildingPlacement buildingPlacement;
     private RessourceManager ressourceManager;
+    private GameTimeManager gameTimeManager;
 
     private void Awake()
     {
@@ -26,6 +28,7 @@ public class Preview : MonoBehaviour
         advancement = GameObject.Find("Advancement").GetComponent<Advancement>();
         buildingPlacement = GameObject.Find("MapManager").GetComponent<buildingPlacement>();
         ressourceManager = GameObject.Find("ResourceManager").GetComponent<RessourceManager>();
+        gameTimeManager = GameObject.Find("GameTimeManager").GetComponent<GameTimeManager>();
         if (surface == null)
         {
             Debug.LogError("Surface not found in the scene.");
@@ -61,6 +64,10 @@ public class Preview : MonoBehaviour
         if (ressourceManager == null)
         {
             Debug.LogError("RessourceManager not found in the scene.");
+        }
+        if (gameTimeManager == null)
+        {
+            Debug.LogError("GameTimeManager not found in the scene.");
         }
     }
     
@@ -145,17 +152,25 @@ public class Preview : MonoBehaviour
             spriteRenderer.color = color;
         }
         
+        // Si pas assez de ressources
         if (verifRessources && !buildingPlacement.HasEnoughResources(buildingData))
         {
             Color color = new Color(1f, 0f, 0f, 0.5f);
             spriteRenderer.color = color;
         }
         
-        
-        if (buildingData != null &&
+        // Si max batiment atteint
+        if (buildingData != null && listPosNoVerif == null &&
             ((buildingData.type == BuildingType.Forgery && ressourceManager.forgesList.Length >= 1) ||
             (buildingData.type == BuildingType.Inventory && ressourceManager.inventoriesList.Length >= 4) ||
             (buildingData.type == BuildingType.MarketPlace && ressourceManager.marketPlace.Length >= 1)))
+        {
+            Color color = new Color(1f, 0f, 0f, 0.5f);
+            spriteRenderer.color = color;
+        }
+        
+        // Si non deplacement et nuit
+        if (listPosNoVerif == null && (gameTimeManager.hours < gameTimeManager.dayBegin || gameTimeManager.hours >= gameTimeManager.dayEnd))
         {
             Color color = new Color(1f, 0f, 0f, 0.5f);
             spriteRenderer.color = color;
