@@ -85,7 +85,7 @@ namespace Worker
                 
                 if (worker.assignedHouse == null && worker.state != WorkerState.Moving)
                 {
-                    SetRandomTargetPosition(worker, 150);
+                    SetRandomTargetPosition(worker, 50);
                     worker.state = WorkerState.Moving;
                 }
 
