@@ -10,6 +10,9 @@ public class MapManager : MonoBehaviour
     [SerializeField] public Tilemap waterTilemap;
     [SerializeField] public Tilemap groundTilemap;
     [SerializeField] public Tilemap surfaceTilemap;
+    [SerializeField] public Tilemap falaiseTilemap;
+    [SerializeField] public Tilemap interditeTilemap;
+    [SerializeField] public Tilemap interditeHauteur2Tilemap;
 
     private Building building;
     private Building selectedBuildingData;
@@ -34,15 +37,30 @@ public class MapManager : MonoBehaviour
     [SerializeField] private Building farmBerryData;
     [SerializeField] private Building inventoryData;
     [SerializeField] private Building houseData;
-    [SerializeField] private Building campfireData;
     [SerializeField] private Building marketPlaceData;
-    
+    [SerializeField] private Building wellData;
+    [SerializeField] private Building forgeryData;
+    [SerializeField] private Building wheatFarmData;
+    [SerializeField] private Building inConstructionData;
+    [SerializeField] private Building mineralQuerryData;
+    [SerializeField] private Building windMillData;
+    [SerializeField] private Building henHouseData;
+    [SerializeField] private Building cowData;
+    [SerializeField] private Building pigPenData;
+    [SerializeField] private Building pathData;
+    [SerializeField] private Building ladderData;
+    [SerializeField] private Building millData;
+    [SerializeField] private Building chickencoopData;
 
     public GameObject naturalElementPrefab;
     [SerializeField] public NaturalElement treeData;
     [SerializeField] public NaturalElement rockData;
-    [SerializeField] public NaturalElement waterData;
     [SerializeField] public NaturalElement berryData;
+    [SerializeField] public NaturalElement wheatData;
+    [SerializeField] public NaturalElement ironData;
+    [SerializeField] public NaturalElement goldData;
+    [SerializeField] public NaturalElement diamondData;
+    
 
     [SerializeField] private placementNaturalElement _placementNaturalElements;
     [SerializeField] private buildingPlacement buildingsPlacement;
@@ -56,19 +74,26 @@ public class MapManager : MonoBehaviour
     private WorkerManager workerManager;
     
     private Camera mainCamera;
+    private Preview preview;
+    private Vector3 mouseRightDownPosition;
+    private bool rightMousePressed = false;
+    private float deplacementRightMouse = 5f;
     
 
     //Permet de créer le GO qui va contenir les buildings 
     private void Start()
     {
         mainCamera = Camera.main;
-        spawnNaturalElements.SpawnNaturalElement(-4, 0, 20, 40, 5);
-        spawnWorkers.SpawnWorker(-4, 0, 20, 10);
+        spawnNaturalElements.SpawnNaturalElement(-9, 17, 50, 100, 50, 50, 2);
+        spawnNaturalElements.SpawnNaturalElement(100, 17, 30, 20, 50, 100, 2);
+        spawnNaturalElements.SpawnNaturalElement(140, 110, 60, 300, 75, 30, 3);
+        spawnNaturalElements.SpawnNaturalElementMineral();
+        spawnWorkers.SpawnWorker(-9, 17, 50, 10);
         if (buildingManager == null)
         {
             buildingManager = FindObjectOfType<BuildingManager>();
-         
         }
+        preview = FindObjectOfType<Preview>();
     }
 
     public void Initialize(string infoButton)
@@ -78,15 +103,32 @@ public class MapManager : MonoBehaviour
     
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape) || buildingChoose == "souris")
+        // foreach (var building in buildingManager.buildings)
+        // {
+        //     buildingManager.LvlUpCheck(building);
+        // }
+        
+        if (Input.GetKeyDown(KeyCode.Mouse1))
         {
-            buildingChoose="souris";
-            editMod = false;
-            editNaturalElementMode = false;
-            lvlUPMod = false;
-            selectedBuildingData = null;
-            selectedNaturalElementData = null;
-            // Debug.Log("🚫 Mode Information désactivé");
+            mouseRightDownPosition = Input.mousePosition;
+            rightMousePressed = true;
+        }
+        if (Input.GetKeyUp(KeyCode.Mouse1) && rightMousePressed)
+        {
+            float distance = Vector3.Distance(mouseRightDownPosition, Input.mousePosition);
+            if (distance < deplacementRightMouse)
+            {
+                buildingChoose = "souris";
+                editMod = false;
+                editNaturalElementMode = false;
+                lvlUPMod = false;
+                selectedBuildingData = null;
+                selectedNaturalElementData = null;
+                buildingManager.isInDeplacementMode = false;
+                buildingManager.deplacementBuildingData = null;
+                preview.HidePreview();
+            }
+            rightMousePressed = false;
         }
 
         if (Input.GetKeyDown("space") || buildingChoose == "marketplace")
@@ -94,7 +136,8 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = marketPlaceData;
             editMod = true;
-            // Debug.Log("🏪 Mode placement: MarketPlace");
+            preview.SetPreviewSprite(marketPlaceData.screenBuilding);
+            selectedNaturalElementData = null;
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha1) || buildingChoose == "woodcutter")
@@ -102,23 +145,35 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = woodCutterData;
             editMod = true;
-            // Debug.Log("🔨 Mode placement: WoodCutter");
+            preview.SetPreviewSprite(woodCutterData.screenBuilding);
+            selectedNaturalElementData = null;
         }
+        
+        
 
         if (Input.GetKeyDown(KeyCode.Alpha2) || buildingChoose == "stonequarry")
         {
             editNaturalElementMode = false;
             selectedBuildingData = stoneQuarryData;
             editMod = true;
-            // Debug.Log("🪨 Mode placement: StoneQuarry");
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+            selectedNaturalElementData = null;
+        }
+        
+        if (Input.GetKeyDown(KeyCode.Alpha2) || buildingChoose == "wrought")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = forgeryData;
+            editMod = true;
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha3) || buildingChoose == "inventory")
         {
             editNaturalElementMode = false;
             selectedBuildingData = inventoryData;
+            preview.SetPreviewSprite(inventoryData.screenBuilding);
             editMod = true;
-            // Debug.Log("📦 Mode placement: Inventory");
+            selectedNaturalElementData = null;
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha4) || buildingChoose == "house")
@@ -126,13 +181,13 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = houseData;
             editMod = true;
-            // Debug.Log("🏠 Mode placement: House");
+            preview.SetPreviewSprite(houseData.screenBuilding);
+            selectedNaturalElementData = null;
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha5) || buildingChoose == "info")
         {
             editMod = false;
-            // Debug.Log("🚫 Mode Information");
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha6) || buildingChoose == "tree")
@@ -140,23 +195,43 @@ public class MapManager : MonoBehaviour
             editMod = false;
             selectedNaturalElementData = treeData;
             editNaturalElementMode = true;
-            // Debug.Log("🌳 Mode placement: Tree");
+            preview.SetPreviewSprite(selectedNaturalElementData.screenNaturalElement);
+            selectedBuildingData = null;
         }
-
+        if (buildingChoose == "forgery")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = forgeryData;
+            editMod = true;
+            preview.SetPreviewSprite(forgeryData.screenBuilding);
+        }
+        
         if (Input.GetKeyDown(KeyCode.Alpha7) || buildingChoose=="stone")
         {
             editMod = false;
             selectedNaturalElementData = rockData;
             editNaturalElementMode = true;
-            // Debug.Log("🪨 Mode placement: Rock");
+            preview.SetPreviewSprite(selectedNaturalElementData.screenNaturalElement);
+            selectedBuildingData = null;
         }
-
-        if (Input.GetKeyDown(KeyCode.Alpha8) || buildingChoose=="water")
+        
+        if (buildingChoose=="berry")
         {
             editMod = false;
-            selectedNaturalElementData = waterData;
+            selectedNaturalElementData = berryData;
             editNaturalElementMode = true;
-            // Debug.Log("💧 Mode placement: Water");
+            preview.SetPreviewSprite(selectedNaturalElementData.screenNaturalElement);
+            selectedBuildingData = null;
+            // Debug.Log("🍓 Mode placement: Berry");
+        }
+        
+        if (buildingChoose == "wheat")
+        {
+            editMod = false;
+            selectedNaturalElementData = wheatData;
+            editNaturalElementMode = true;
+            preview.SetPreviewSprite(selectedNaturalElementData.screenNaturalElement);
+            selectedBuildingData = null;
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha9) || buildingChoose=="farmberry")
@@ -164,7 +239,98 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = false;
             selectedBuildingData = farmBerryData;
             editMod = true;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+            selectedNaturalElementData = null;
             // Debug.Log("🍓 Mode placement: FarmBerry");
+        }
+
+        if (buildingChoose == "path")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = pathData;
+            editMod = true;
+            selectedNaturalElementData = null;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+        }
+        
+        if (buildingChoose == "ladder")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = ladderData;
+            editMod = true;
+            selectedNaturalElementData = null;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+        }
+        
+        if (buildingChoose == "water")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = wellData;
+            editMod = true;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+        }
+        
+        if (buildingChoose == "forge")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = forgeryData;
+            editMod = true;
+            selectedNaturalElementData = null;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+        }
+        
+        if (buildingChoose == "mineralquarry")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = mineralQuerryData;
+            editMod = true;
+            selectedNaturalElementData = null;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+        }
+        
+        if (buildingChoose == "farm")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = wheatFarmData;
+            editMod = true;
+            selectedNaturalElementData = null;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+        }
+        
+        if (buildingChoose == "mill")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = millData;
+            editMod = true;
+            selectedNaturalElementData = null;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+        }
+        
+        if (buildingChoose == "chickencoop")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = chickencoopData;
+            editMod = true;
+            selectedNaturalElementData = null;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+        }
+        
+        if (buildingChoose == "cowpen")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = cowData;
+            editMod = true;
+            selectedNaturalElementData = null;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
+        }
+        
+        if (buildingChoose == "pigpen")
+        {
+            editNaturalElementMode = false;
+            selectedBuildingData = pigPenData;
+            editMod = true;
+            selectedNaturalElementData = null;
+            preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
         }
         
         if (Input.GetKeyDown(KeyCode.LeftShift))
@@ -175,11 +341,23 @@ public class MapManager : MonoBehaviour
             // Debug.Log("🔍 Mode vérification: Peut-on monter de niveau ?");
         }
 
-        if ((editMod && Input.GetMouseButtonDown(0)) || (editNaturalElementMode && Input.GetMouseButtonDown(0)) || (lvlUPMod && Input.GetMouseButtonDown(0)))
-        {
-            Vector2 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
-            Vector3Int gridPos = surfaceTilemap.WorldToCell(mousePos);
+        Vector2 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
+        Vector3Int gridPos = surfaceTilemap.WorldToCell(mousePos);
 
+        bool needVerifRessources = (selectedBuildingData != null && selectedBuildingData.type != BuildingType.MarketPlace);
+        if (editMod || editNaturalElementMode)
+        {
+            preview.ShowPreview();
+            preview.UpdatePreview(gridPos, selectedBuildingData, selectedNaturalElementData, verifRessources:needVerifRessources);
+        }
+        else if (buildingManager.isInDeplacementMode)
+        {
+            preview.ShowPreview();
+            preview.UpdatePreview(gridPos, buildingManager.deplacementBuildingData.building, selectedNaturalElementData, buildingManager.deplacementBuildingData.positions);
+        }
+        
+        if ((editMod && Input.GetMouseButton(0) && !InputBlocker.IsPointerOverUI()) || (editNaturalElementMode && Input.GetMouseButton(0) && !InputBlocker.IsPointerOverUI()) || (lvlUPMod && Input.GetMouseButton(0)) || (buildingManager.isInDeplacementMode && Input.GetMouseButton(0) && !InputBlocker.IsPointerOverUI()))
+        {
             if (editNaturalElementMode)
             {
                 Debug.Log("Placement d'un élément naturel");
@@ -188,25 +366,24 @@ public class MapManager : MonoBehaviour
             else if (editMod)
             {
                 Debug.Log("Placement d'un bâtiment");
-                buildingsPlacement.PlaceBuilding(gridPos, selectedBuildingData, surfaceTilemap);
+                buildingsPlacement.PlaceBuilding(gridPos, selectedBuildingData, inConstructionData, surfaceTilemap);
             }
             else if (lvlUPMod)
             {
                 Debug.Log("Vérification de la possibilité de monter de niveau");
-                buildingManager.LvlUpCheck(gridPos);
+                // buildingManager.LvlUpCheck(gridPos);
                 infoMod = false;
             }
+            else if (buildingManager.isInDeplacementMode)
+            {
+                buildingManager.ReplaceBuilding(buildingManager.deplacementBuildingData, gridPos);
+            }
         }
-        else if (Input.GetMouseButtonDown(0))
+        else if (Input.GetMouseButtonDown(0) && !InputBlocker.IsPointerOverUI())
         {
-            Vector2 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
-			Vector3Int gridPos = surfaceTilemap.WorldToCell(mousePos);
-
 			BuildingInstance buildingAtPosition = infoTiles.GetBuildingInstanceAtPosition(gridPos);
-			infoBuilding.SetCurrentBuilding(buildingAtPosition);
             
+			infoBuilding.SetCurrentBuilding(buildingAtPosition);
         }
     }
 }
-
-    

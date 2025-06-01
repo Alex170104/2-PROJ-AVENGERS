@@ -3,7 +3,8 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - InvisibilityZone
   layers:
   - Default
   - TransparentFX
@@ -41,11 +42,26 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Walkable
+    uniqueID: 796440031
+    locked: 0
   - name: Water
     uniqueID: 4124347723
     locked: 0
   - name: Ground
     uniqueID: 2802152375
+    locked: 0
+  - name: Grotte
+    uniqueID: 69691073
+    locked: 0
+  - name: Falaise
+    uniqueID: 1707926317
+    locked: 0
+  - name: INTERDITE
+    uniqueID: 891955915
+    locked: 0
+  - name: INTERDITEhauteur2
+    uniqueID: 2352850535
     locked: 0
   - name: Surface Below
     uniqueID: 1130979309
@@ -56,11 +72,29 @@ TagManager:
   - name: Player
     uniqueID: 1225834961
     locked: 0
+  - name: PlayerTop
+    uniqueID: 2737255123
+    locked: 0
   - name: Surface Top
     uniqueID: 1605358315
     locked: 0
   - name: Surface Top 2
     uniqueID: 2929576815
+    locked: 0
+  - name: ShadowCloud
+    uniqueID: 2629711709
+    locked: 0
+  - name: Clouds
+    uniqueID: 4155411441
+    locked: 0
+  - name: Cloud
+    uniqueID: 3804875679
+    locked: 0
+  - name: Cloud2
+    uniqueID: 1031986605
+    locked: 0
+  - name: Cloud3
+    uniqueID: 3154588073
     locked: 0
   m_RenderingLayers:
   - Default

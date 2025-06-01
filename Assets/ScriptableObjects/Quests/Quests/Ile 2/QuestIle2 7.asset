@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32bd0c924528d6f489965177a345ea83, type: 3}
+  m_Name: QuestIle2 7
+  m_EditorClassIdentifier: 
+  questName: "Serais ce une nouvelle \xEEle ?"
+  description: "R\xE9colter 2000 de bois, 2000 de pierres, 500 de fers"
+  objectives:
+  - {fileID: 11400000, guid: 79776bc56b53e6c48b3ca064c29223f1, type: 2}
+  - {fileID: 11400000, guid: ba5100b3aea7666478b28392e9d0cfa9, type: 2}
+  - {fileID: 11400000, guid: 939a3956357a70747b8183234ad63a0e, type: 2}
+  prerequisites:
+  - {fileID: 11400000, guid: 0f901e4f934ee6249a5cf5fa8908e498, type: 2}
+  rewards:
+  - {fileID: 11400000, guid: f20d1eaf6d25dbe4fb7c345adbda483b, type: 2}

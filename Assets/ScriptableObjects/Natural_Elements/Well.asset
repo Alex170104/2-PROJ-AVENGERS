@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15260e9c980d4ac8b9321becd7e26137, type: 3}
+  m_Name: Well
+  m_EditorClassIdentifier: 
+  Type: 2
+  height: 3
+  width: 2
+  maxYield: 11
+  minYield: 5
+  woodYield: 0
+  berryYield: 0
+  stoneYield: 0
+  waterYield: 0
+  treeSprite: []
+  rockSprite: []
+  wellSprite:
+  - {fileID: 11400000, guid: 313f4d16f1e41ad47a18fde14f34fc5a, type: 2}
+  - {fileID: 11400000, guid: b343d3b86c4d27e4dbdbfcae9c127794, type: 2}
+  - {fileID: 11400000, guid: bd3f245fb9c0b9848922950d9b05c3fe, type: 2}
+  - {fileID: 11400000, guid: e64d3d14f7ebc8f4ba010c06bc900401, type: 2}
+  - {fileID: 11400000, guid: e7bab28741d02d9459efe966da7be1ef, type: 2}
+  - {fileID: 11400000, guid: 1a7138b6672b66e40923a06ebe19a386, type: 2}
+  berrySprite: []

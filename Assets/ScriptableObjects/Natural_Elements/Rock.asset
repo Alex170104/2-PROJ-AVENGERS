@@ -13,12 +13,26 @@ MonoBehaviour:
   m_Name: Rock
   m_EditorClassIdentifier: 
   Type: 1
+  height: 1
+  width: 1
+  maxYield: 4
+  minYield: 1
   woodYield: 0
   berryYield: 0
   stoneYield: 0
+  ironYield: 0
+  goldYield: 0
+  diamondYield: 0
+  wheatYield: 0
+  screenNaturalElement: {fileID: 21300000, guid: db760df72eb86124ab1c89f6d3250f04, type: 3}
   treeSprite: []
   rockSprite:
-  - {fileID: 11400000, guid: 6a2055e62fe492b4980f60c50a8edc6c, type: 2}
-  waterSprite: []
+  - {fileID: 11400000, guid: edacc487c9fb57a4aac57ca1ccc5730e, type: 2}
+  - {fileID: 11400000, guid: e469611038dafdf4aae2c4dca22f48a0, type: 2}
+  wellSprite: []
   berrySprite:
   - {fileID: 11400000, guid: 9574c3c9280dce64f8b5cf8b87c090fe, type: 2}
+  ironSprite: []
+  goldSprite: []
+  diamondSprite: []
+  wheatSprite: []

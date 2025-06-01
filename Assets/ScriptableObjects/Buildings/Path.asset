@@ -1,0 +1,163 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9ca87eaf72052f4481a9b3e6a0d1250, type: 3}
+  m_Name: Path
+  m_EditorClassIdentifier: 
+  name: Chemin
+  description: "Permet d'acc\xE9l\xE9rer la vitesse de d\xE9placement"
+  age: 1
+  type: 18
+  height: 1
+  width: 1
+  screenBuilding: {fileID: 21300000, guid: e33a09e59e92fc245b070c036cb91de0, type: 3}
+  constructionSprite: []
+  resourceRequirements:
+  - resourceType: 1
+    amount: 10
+  resourceRequirementForLVLUp: []
+  workerWoodCutter: 0
+  workerWoodCutterRequired: 0
+  woodPerSecond: 0
+  woodStorage: 0
+  maxWoodStorage: 0
+  requiredWoodWoodCutter: 0
+  woodCutterSprite: []
+  workerStoneQuarry: 0
+  workerStoneQuarryRequired: 0
+  stonePerSecond: 0
+  stoneStorage: 0
+  maxStoneStorage: 0
+  stoneQuarrySprite: []
+  workerInventory: 0
+  workerInventoryRequired: 0
+  totalWood: 0
+  totalStone: 0
+  maxStorage: 0
+  productionWorkerArrived: 0
+  inventorySprite: []
+  currentPopulation: 0
+  maxPopulation: 0
+  workerHouseRequired: 0
+  requiredWoodHouse: 0
+  berryStorageHouse: 0
+  houseSprite: []
+  campfireSprite: []
+  marketPlaceSprite: []
+  workerMarketPlace: 0
+  workerMarketPlaceRequired: 0
+  woodStorageMarketPlace: 0
+  stoneStorageMarketPlace: 0
+  berryStorageMarketPlace: 0
+  workerFarmBerry: 0
+  workerFarmBerryRequired: 0
+  berryPerSecond: 0
+  berryStorage: 0
+  maxBerryStorage: 0
+  berryFarmSprite: []
+  workerWell: 0
+  workerWellRequired: 0
+  waterPerSecond: 0
+  waterStorage: 0
+  maxWaterStorage: 0
+  wellSprite: []
+  workerFishingHut: 0
+  workerFishingHutRequired: 0
+  fishPerSecond: 0
+  fishStorage: 0
+  maxFishStorage: 0
+  fishingHutSprite: []
+  workerForging: 0
+  workerForgingRequired: 0
+  toolsPerSecond: 0
+  toolsStorage: 0
+  maxToolsStorage: 0
+  forgingSprite: []
+  workerMineralQuarry: 0
+  workerMineralQuarryRequired: 0
+  mineralsPerSecond: 0
+  mineralStorage: 0
+  maxMineralStorage: 0
+  mineralQuarrySprite: []
+  workerWheatFarm: 0
+  workerWheatFarmRequired: 0
+  wheatPerSecond: 0
+  wheatStorage: 0
+  maxWheatStorage: 0
+  wheatFarmSprite: []
+  wheatGrowthRate: 0
+  maxWheatCapacity: 0
+  wheatFieldSprite:
+  - {fileID: 11400000, guid: e79596c52f910084dba75558962bf332, type: 2}
+  - {fileID: 11400000, guid: f82bb58a2b5e4384da6ee20d8366c4d1, type: 2}
+  - {fileID: 11400000, guid: 1fcdc8c449fe21842ab296310a3b5f0e, type: 2}
+  - {fileID: 11400000, guid: 19214d66bfed7dc47bf057c5b02904b4, type: 2}
+  - {fileID: 11400000, guid: 94f0e5fcd1c32154d9b3fad6e45302cf, type: 2}
+  - {fileID: 11400000, guid: 16e82dc2a1fd6814cb9cfc50079c37cf, type: 2}
+  - {fileID: 11400000, guid: a706eb2742e403240b94991c074a9c0b, type: 2}
+  - {fileID: 11400000, guid: df3817ba3bfd9df4b94d243634d4f12d, type: 2}
+  - {fileID: 11400000, guid: 889bd6b6238a5bb41b46ff463701c919, type: 2}
+  - {fileID: 11400000, guid: 39bd62c3eb9885c4c8e9d0a320b896e0, type: 2}
+  - {fileID: 11400000, guid: f6cfb2825f3b99a4883a38cf68235583, type: 2}
+  - {fileID: 11400000, guid: b57af9afcd8265f4fa999e5319cfa1b7, type: 2}
+  - {fileID: 11400000, guid: 2826e986a1b8c8f45875f711884dd305, type: 2}
+  - {fileID: 11400000, guid: 759c31caec800944fa8880cd49697f9a, type: 2}
+  - {fileID: 11400000, guid: dd8012b71177ac14da10b0425c7f7cd0, type: 2}
+  - {fileID: 11400000, guid: eda5ff1bf4db5584cab1a8c0d8618716, type: 2}
+  workerWindMill: 0
+  workerWindMillRequired: 0
+  flourPerSecond: 0
+  flourStorage: 0
+  maxFlourStorage: 0
+  windMillSprite: []
+  workerCowPen: 0
+  workerCowPenRequired: 0
+  milkPerSecond: 0
+  milkStorage: 0
+  maxMilkStorage: 0
+  cowPenSprite: []
+  workerHenHouse: 0
+  workerHenHouseRequired: 0
+  eggsPerSecond: 0
+  eggStorage: 0
+  maxEggStorage: 0
+  henHouseSprite: []
+  workerPigPen: 0
+  workerPigPenRequired: 0
+  meatPerSecond: 0
+  meatStorage: 0
+  maxMeatStorage: 0
+  pigPenSprite: []
+  inConstructionSprite:
+  - {fileID: 11400000, guid: e79596c52f910084dba75558962bf332, type: 2}
+  - {fileID: 11400000, guid: f82bb58a2b5e4384da6ee20d8366c4d1, type: 2}
+  - {fileID: 11400000, guid: eda5ff1bf4db5584cab1a8c0d8618716, type: 2}
+  - {fileID: 11400000, guid: 1fcdc8c449fe21842ab296310a3b5f0e, type: 2}
+  - {fileID: 11400000, guid: 19214d66bfed7dc47bf057c5b02904b4, type: 2}
+  - {fileID: 11400000, guid: df3817ba3bfd9df4b94d243634d4f12d, type: 2}
+  - {fileID: 11400000, guid: a706eb2742e403240b94991c074a9c0b, type: 2}
+  - {fileID: 11400000, guid: 16e82dc2a1fd6814cb9cfc50079c37cf, type: 2}
+  - {fileID: 11400000, guid: 94f0e5fcd1c32154d9b3fad6e45302cf, type: 2}
+  - {fileID: 11400000, guid: dd8012b71177ac14da10b0425c7f7cd0, type: 2}
+  - {fileID: 11400000, guid: 759c31caec800944fa8880cd49697f9a, type: 2}
+  - {fileID: 11400000, guid: 2826e986a1b8c8f45875f711884dd305, type: 2}
+  - {fileID: 11400000, guid: 889bd6b6238a5bb41b46ff463701c919, type: 2}
+  - {fileID: 11400000, guid: 39bd62c3eb9885c4c8e9d0a320b896e0, type: 2}
+  - {fileID: 11400000, guid: f6cfb2825f3b99a4883a38cf68235583, type: 2}
+  - {fileID: 11400000, guid: b57af9afcd8265f4fa999e5319cfa1b7, type: 2}
+  - {fileID: 11400000, guid: 7040484e7fcf6134895c32af4e3ebfac, type: 2}
+  - {fileID: 11400000, guid: 7b32c91ccfa82dd40af61ff2abd97c11, type: 2}
+  - {fileID: 11400000, guid: 45b44a6e6c98cd64d95d2d4d146b6181, type: 2}
+  - {fileID: 11400000, guid: 2ba8cf995e339b841af7eef9f8f766dd, type: 2}
+  pathSprite:
+  - {fileID: 11400000, guid: c43df75ff1a31434db5e08d5c646cb50, type: 2}
+  ladderSprite:
+  - {fileID: 11400000, guid: c43df75ff1a31434db5e08d5c646cb50, type: 2}

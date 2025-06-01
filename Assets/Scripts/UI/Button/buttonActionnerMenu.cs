@@ -5,11 +5,13 @@ public class buttonActionnerMenu :MonoBehaviour
 {
     public GameObject optionsWindow;
     public GameObject screenBegin;
+    public GameObject panelStartGame;
     
     void Start()
     {
         screenBegin.SetActive(true);
         optionsWindow.SetActive(false);
+        panelStartGame.SetActive(false);
         // Screen.fullScreen = true;
     }
     void Update()
@@ -20,10 +22,29 @@ public class buttonActionnerMenu :MonoBehaviour
             Debug.Log("Clic gauche détecté !");
         }
     }
+    public void openStartGamePanel()
+    {
+        panelStartGame.SetActive(true);
+        Debug.Log("Le panel de démarrage du jeu est ouvert");
+    }
+    public void closeStartGamePanel()
+    {
+        panelStartGame.SetActive(false);
+        Debug.Log("Le panel de démarrage du jeu est fermé");
+    }
     public void startGame()
     {
         Debug.Log("La partie viens de commencer");
+        GameLoader.loadSaveOnStart = false;
         SceneManager.LoadScene("SampleScene");
+        
+    }
+    public void startLoadGame()
+    {
+        Debug.Log("La partie viens de commencer");
+        GameLoader.loadSaveOnStart = true;
+        SceneManager.LoadScene("SampleScene");
+        
     }
     public void optionsMenu()
     {

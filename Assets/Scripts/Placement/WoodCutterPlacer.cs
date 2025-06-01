@@ -61,8 +61,5 @@ public class WoodCutterPlacer
             
             surfaceTop.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 2, sprites[33]);
         }
-        else {
-            Debug.LogError("Le nombre de sprites du SO Woodcutter est différent de 34 !");
-        }
     }
 }

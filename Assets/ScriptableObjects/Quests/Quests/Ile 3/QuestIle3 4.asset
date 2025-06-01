@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32bd0c924528d6f489965177a345ea83, type: 3}
+  m_Name: QuestIle3 4
+  m_EditorClassIdentifier: 
+  questName: Meuuuuuuuuuuuh
+  description: Construire un enclos a vache
+  objectives:
+  - {fileID: 11400000, guid: 8d6b2a28a993e0245a0f25dfdc292f5c, type: 2}
+  prerequisites:
+  - {fileID: 11400000, guid: 0d878fe9dd3ea38479ba6f474b1000b6, type: 2}
+  rewards: []

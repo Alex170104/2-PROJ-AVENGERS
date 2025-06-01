@@ -18,6 +18,9 @@ MonoBehaviour:
   type: 6
   height: 4
   width: 8
+  screenBuilding: {fileID: 21300000, guid: 4520b7ab7a1ea884abff2cca2ccd36d4, type: 3}
+  constructionSprite: []
+  resourceRequirements: []
   workerWoodCutter: 0
   workerWoodCutterRequired: 0
   woodPerSecond: 0
@@ -92,11 +95,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f58faae2508c56e4a86778f03518cac2, type: 2}
   - {fileID: 11400000, guid: e143e1ddcd8c55e48b6d484f72d65fc9, type: 2}
   - {fileID: 11400000, guid: 9e77451d7f1cbdf408c654a4078aad0e, type: 2}
-  - {fileID: 11400000, guid: c557918d81ca97445b88c42196f1ba58, type: 2}
-  - {fileID: 11400000, guid: c557918d81ca97445b88c42196f1ba58, type: 2}
+  - {fileID: 11400000, guid: 3cc0ee21c38faeb4aa71d99a7fb5321a, type: 2}
+  - {fileID: 11400000, guid: 3cc0ee21c38faeb4aa71d99a7fb5321a, type: 2}
   - {fileID: 11400000, guid: 4a2f84d591826834d897b106df62debb, type: 2}
-  - {fileID: 11400000, guid: c557918d81ca97445b88c42196f1ba58, type: 2}
-  - {fileID: 11400000, guid: c557918d81ca97445b88c42196f1ba58, type: 2}
+  - {fileID: 11400000, guid: 3cc0ee21c38faeb4aa71d99a7fb5321a, type: 2}
+  - {fileID: 11400000, guid: 3cc0ee21c38faeb4aa71d99a7fb5321a, type: 2}
   - {fileID: 11400000, guid: aaa3371b721ce544da150a97cf50b8e4, type: 2}
   - {fileID: 11400000, guid: 9b3a920fd01084c48a3916e3ca903dee, type: 2}
   - {fileID: 11400000, guid: 4aa230e4a3963024b91dd6ba707b1752, type: 2}
@@ -114,3 +117,63 @@ MonoBehaviour:
   berryStorage: 0
   maxBerryStorage: 0
   berryFarmSprite: []
+  workerWell: 0
+  workerWellRequired: 0
+  waterPerSecond: 0
+  waterStorage: 0
+  maxWaterStorage: 0
+  wellSprite: []
+  workerFishingHut: 0
+  workerFishingHutRequired: 0
+  fishPerSecond: 0
+  fishStorage: 0
+  maxFishStorage: 0
+  fishingHutSprite: []
+  workerForging: 0
+  workerForgingRequired: 0
+  toolsPerSecond: 0
+  toolsStorage: 0
+  maxToolsStorage: 0
+  forgingSprite: []
+  workerMineralQuarry: 0
+  workerMineralQuarryRequired: 0
+  mineralsPerSecond: 0
+  mineralStorage: 0
+  maxMineralStorage: 0
+  mineralQuarrySprite: []
+  workerWheatFarm: 0
+  workerWheatFarmRequired: 0
+  wheatPerSecond: 0
+  wheatStorage: 0
+  maxWheatStorage: 0
+  wheatFarmSprite: []
+  wheatGrowthRate: 0
+  maxWheatCapacity: 0
+  wheatFieldSprite: []
+  workerWindMill: 0
+  workerWindMillRequired: 0
+  flourPerSecond: 0
+  flourStorage: 0
+  maxFlourStorage: 0
+  windMillSprite: []
+  workerCowPen: 0
+  workerCowPenRequired: 0
+  milkPerSecond: 0
+  milkStorage: 0
+  maxMilkStorage: 0
+  cowPenSprite: []
+  workerHenHouse: 0
+  workerHenHouseRequired: 0
+  eggsPerSecond: 0
+  eggStorage: 0
+  maxEggStorage: 0
+  henHouseSprite: []
+  workerPigPen: 0
+  workerPigPenRequired: 0
+  meatPerSecond: 0
+  meatStorage: 0
+  maxMeatStorage: 0
+  pigPenSprite: []
+  inConstructionSprite: []
+  pathSprite: []
+  ladderSprite: []

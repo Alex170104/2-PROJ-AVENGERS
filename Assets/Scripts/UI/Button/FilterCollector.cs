@@ -7,7 +7,7 @@ using TMPro;
 public class FilterCollector : MonoBehaviour {
     
     public RectTransform contentParent; 
-    public Font font; 
+    public TMP_FontAsset font; 
     private int buttonIndex = 0;
     
     public Sprite defaultSprite;     
@@ -26,7 +26,7 @@ public class FilterCollector : MonoBehaviour {
         allBuildingButtons.AddRange(foundButtons);
 
         // 1. Définir le filtre par défaut
-        currentFilter = "TOUT AFFICHER";
+        currentFilter = "tout afficher";
 
         // 2. Créer d'abord le bouton TOUT AFFICHER
         CreateShowAllButton();
@@ -72,6 +72,7 @@ public class FilterCollector : MonoBehaviour {
         tmp.fontSize = 20;
         tmp.alignment = TextAlignmentOptions.Center;
         tmp.color = Color.black;
+        tmp.font = font; 
 
         RectTransform textRT = textGO.GetComponent<RectTransform>();
         textRT.anchorMin = Vector2.zero;
@@ -94,11 +95,12 @@ public class FilterCollector : MonoBehaviour {
     {
         foreach (var building in allBuildingButtons)
         {
-            if (building.filter.ToLower() == selectedFilter.ToLower())
+             
+            if (building.filter.ToLower() == selectedFilter.ToLower() || building.buildingChoose.ToLower() == "souris" )
             {
                 building.gameObject.SetActive(true); 
             }
-            else
+            else 
             {
                 building.gameObject.SetActive(false); 
             }
@@ -147,10 +149,11 @@ public class FilterCollector : MonoBehaviour {
         textGO.AddComponent<CanvasRenderer>();
 
         TextMeshProUGUI tmp = textGO.AddComponent<TextMeshProUGUI>();
-        tmp.text = "TOUT AFFICHER";
+        tmp.text = "tout afficher";
         tmp.fontSize = 20;
         tmp.alignment = TextAlignmentOptions.Center;
         tmp.color = Color.black;
+        tmp.font = font;
 
         RectTransform textRT = textGO.GetComponent<RectTransform>();
         textRT.anchorMin = Vector2.zero;
@@ -162,7 +165,7 @@ public class FilterCollector : MonoBehaviour {
         btn.onClick.AddListener(() =>
         {
             Debug.Log("Affichage de tous les boutons !");
-            currentFilter = "TOUT AFFICHER";
+            currentFilter = "tout afficher";
             ShowAllBuildings();
             UpdateButtonVisuals();
         });

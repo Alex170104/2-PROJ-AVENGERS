@@ -1,21 +1,20 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 public class PlayerTestMovements : MonoBehaviour
 {
-    [SerializeField] private float moveSpeed = 5f;
-    float speedX;
-    float speedY;
-    Rigidbody2D rigidBody;
+    [SerializeField] private Transform target;
+    NavMeshAgent agent;
     
     void Start()
     {
-        rigidBody = GetComponent<Rigidbody2D>();
+        agent = GetComponent<NavMeshAgent>();
+        agent.updateRotation = false;
+        agent.updateUpAxis = false;
     }
-    
+
     void Update()
     {
-        speedX = Input.GetAxis("Horizontal") * moveSpeed;
-        speedY = Input.GetAxis("Vertical") * moveSpeed;
-        rigidBody.linearVelocity = new Vector3(speedX, speedY);
+        agent.SetDestination(target.position);
     }
 }

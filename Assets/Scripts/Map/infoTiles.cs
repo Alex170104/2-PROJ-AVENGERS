@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Scripts;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -12,14 +13,6 @@ public class infoTiles : MonoBehaviour
     {
         buildingManager = FindObjectOfType<BuildingManager>();
         naturalElementManager = FindObjectOfType<NaturalElementManager>();
-        if (buildingManager == null)
-        {
-            Debug.LogError("BuildingManager not found in the scene.");
-        }
-        if (naturalElementManager == null)
-        {
-            Debug.LogError("NaturalElementManager not found in the scene.");
-        }
     }
     
     private void Awake()
@@ -27,13 +20,6 @@ public class infoTiles : MonoBehaviour
         mapManager = FindObjectOfType<MapManager>();
         buildingManager = FindObjectOfType<BuildingManager>();
         naturalElementManager = FindObjectOfType<NaturalElementManager>();
-
-        if (buildingManager == null)
-            Debug.LogError("BuildingManager not found in the scene.");
-        if (naturalElementManager == null)
-            Debug.LogError("NaturalElementManager not found in the scene.");
-        if (mapManager == null)
-            Debug.LogError("MapManager not found in the scene.");
     }
 
     
@@ -57,29 +43,57 @@ public class infoTiles : MonoBehaviour
         return null;
     }
     
-    public bool zoneAvaible(Vector3Int position)
+    public TileBase GetFalaiseTile(Vector3Int position)
     {
-        if (GetWaterTile(position) != null)
+        TileBase tile = mapManager.falaiseTilemap.GetTile(position);
+        if (tile != null)
         {
-            return false;
+            return tile;
         }
-        if (GetBuildingInstanceAtPosition(position)) 
+        return null;
+    }
+    
+    public TileBase GetInterditeTile(Vector3Int position)
+    {
+        TileBase tile = mapManager.interditeTilemap.GetTile(position);
+        if (tile != null)
         {
-            return false;
+            return tile;
         }
-        if (GetNaturalElementAtPosition(position))
+        return null;
+    }
+    
+    public TileBase GetInterditeHauteur2Tile(Vector3Int position)
+    {
+        TileBase tile = mapManager.interditeHauteur2Tilemap.GetTile(position);
+        if (tile != null)
         {
-            return false;
+            return tile;
         }
+        return null;
+    }
+    
+    public bool AvailableZone(Vector3Int position, bool verifNaturalElement = true, List<Vector3Int> listPosNoVerif = null)
+    {
+        // Doit être sur du sol acceptable
+        if (GetWaterTile(position) != null) return false;
+        if (GetInterditeTile(position) != null) return false;
+        if (GetInterditeHauteur2Tile(position) != null) return false;
+        if (GetBuildingInstanceAtPosition(position, listPosNoVerif)) return false;
+        if (verifNaturalElement && GetNaturalElementAtPosition(position)) return false;
+    
+        // Et doit avoir une tile de sol sous lui
+        if (GetGroundTile(position) == null) return false;
+
         return true;
     }
     
     
-    public BuildingInstance GetBuildingInstanceAtPosition(Vector3Int position)
+    public BuildingInstance GetBuildingInstanceAtPosition(Vector3Int position, List<Vector3Int> listPosNoVerif = null)
     {
         foreach (var building in buildingManager.buildings)
         {
-            if (building.positions.Contains(position))
+            if (building.positions.Contains(position) && (listPosNoVerif == null || !listPosNoVerif.Contains(position)))
             {
                 return building;
             }

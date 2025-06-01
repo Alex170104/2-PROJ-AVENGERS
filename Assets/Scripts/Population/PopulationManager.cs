@@ -81,7 +81,6 @@ namespace Scripts.Population
             
             if (happiness != null && happiness.CurrentHappiness < 40)
             {
-                Debug.Log("Le bonheur est pas assez élevé, aucun worker ne sera ajouté.");
                 return;
             }
             
@@ -104,63 +103,6 @@ namespace Scripts.Population
             if (spawnWorkers != null)
             {
                 spawnWorkers.SpawnWorker((int)house.transform.position.x, (int)house.transform.position.y, 1, 1);
-            }
-        }
-        
-        private void RemoveWorker()
-        {
-            if (workerManager == null || workerManager.workers.Count == 0) return;
-            
-            WorkerInstance workerToRemove = workerManager.workers[workerManager.workers.Count - 1];
-            workerManager.RemoveWorker(workerToRemove);
-        }
-        
-        private string GetWorkerIcon(string workerName)
-        {
-            switch (workerName)
-            {
-                case "Worker":
-                    return "👷 ";
-                default:
-                    return string.Empty;
-            }
-        }
-        
-        private void SendWorkersHomeToEat()
-        {
-            foreach (var worker in workerManager.workers)
-            {
-                if (worker.assignedHouse != null)
-                {
-                    worker.targetPosition = worker.assignedHouse.transform.position;
-                    worker.isOnPurpose = true;
-                    worker.stayDuration = 6f;
-                    Debug.Log($"Worker {worker.name} retourne à la maison pour manger.");
-
-                    if (worker.assignedHouse.berryStorageHouse > 0)
-                    {
-                        int berriesToEat = Mathf.Min(1, worker.assignedHouse.berryStorageHouse);
-                        worker.assignedHouse.berryStorageHouse -= berriesToEat;
-                        worker.hunger = Mathf.Max(0, worker.hunger - berriesToEat);
-                        Debug.Log($"Worker {worker.name} a mangé {berriesToEat} baies. Faim restante : {worker.hunger}");
-                    }
-                    else
-                    {
-                        Debug.Log($"Worker {worker.name} n'a pas trouvé de baies à manger.");
-                    }
-                }
-            }
-        }
-        
-        private void SendWorkersHomeToSleep()
-        {
-            foreach (var worker in workerManager.workers)
-            {
-                if (worker.assignedHouse != null)
-                {
-                    worker.targetPosition = worker.assignedHouse.transform.position;
-                    Debug.Log($"Worker {worker.name} retourne à la maison pour sleep.");
-                }
             }
         }
     }

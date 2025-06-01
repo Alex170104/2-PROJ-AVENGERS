@@ -8,16 +8,21 @@ namespace Scripts
     {
         public override void OnInspectorGUI()
         {
+            
+            DrawDefaultInspector();
+            
             WorkerInstance workerInstance = (WorkerInstance)target;
                 
             // workerInstance.worker.Type = (BuildingType)EditorGUILayout.EnumPopup("Building Type", buildingInstance.building.Type);
             
             EditorGUILayout.LabelField("Worker Settings", EditorStyles.boldLabel);
+            workerInstance.workerName = EditorGUILayout.TextField("Worker Name", workerInstance.workerName);
             EditorGUILayout.IntField("Health", workerInstance.health);
             EditorGUILayout.IntField("Hunger", workerInstance.hunger);
             EditorGUILayout.IntField("Thirst", workerInstance.thirst);
             
             EditorGUILayout.LabelField("BirthDay", EditorStyles.boldLabel);
+            EditorGUILayout.IntField("Hapiness", workerInstance.happiness);
             EditorGUILayout.LabelField("Day", EditorStyles.boldLabel);
             EditorGUILayout.IntField(workerInstance.birthDay);
             EditorGUILayout.LabelField("at Hour", EditorStyles.boldLabel);
@@ -25,15 +30,22 @@ namespace Scripts
             
             EditorGUILayout.IntField("Speed", workerInstance.speed);
             EditorGUILayout.IntField("Resources", workerInstance.capacityResource);
-            EditorGUILayout.IntField("Berry Resource", workerInstance.berryResource);
-            EditorGUILayout.IntField("Wood Resource", workerInstance.woodResource);
+            
+            EditorGUILayout.LabelField("Ressources Stockées", EditorStyles.boldLabel);
+            foreach (var resource in workerInstance.resourceStorage)
+            {
+                EditorGUILayout.LabelField(resource.Key.ToString(), resource.Value.ToString());
+            }
+            
+            EditorGUILayout.IntField(workerInstance.maxCapacityResource);
             
             EditorGUILayout.LabelField("Assigned House", EditorStyles.boldLabel);
             workerInstance.assignedHouse = (BuildingInstance)EditorGUILayout.ObjectField("Assigned House", workerInstance.assignedHouse, typeof(BuildingInstance), true);
             
             EditorGUILayout.LabelField("Assigned Building", EditorStyles.boldLabel);
             workerInstance.assignedBuilding = (BuildingInstance)EditorGUILayout.ObjectField("Assigned Building Job", workerInstance.assignedBuilding, typeof(BuildingInstance), true);
-            workerInstance.targetPosition = EditorGUILayout.Vector3Field("Target Position", workerInstance.targetPosition);
+            
+            workerInstance.target = EditorGUILayout.Vector3Field("Target", workerInstance.target);
             
             EditorGUILayout.LabelField("Job", EditorStyles.boldLabel);
             workerInstance.job = (BuildingInstance)EditorGUILayout.ObjectField("Job", workerInstance.job, typeof(BuildingInstance), true);

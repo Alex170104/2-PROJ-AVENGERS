@@ -4,9 +4,17 @@ using ResourcesManagement;
 using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
 using UnityEngine.Serialization;
+using UnityEngine.Tilemaps;
 
 namespace Scripts
 {
+    [Serializable]
+    public class ResourceAmount
+    {
+        public ResourceType resourceType;
+        public int amount;
+    }
+    
     public class BuildingInstance : MonoBehaviour
     {
         public Building building;
@@ -16,103 +24,96 @@ namespace Scripts
         public bool isUnderConstruction;
         public bool isActive;
         private SpriteRenderer spriteRenderer;
-        
-        
-        [Header("Leveling Settings")]
-        public int level;
+
+        [Header("Leveling Settings")] public int level;
         public int currentXP;
         public int xpToNextLevel;
-        public int requiredWood;
-        public int requiredStone;
+
+        public Dictionary<ResourceType, int> ResourcesRequiredForConstruction = new Dictionary<ResourceType, int>();
+        public Dictionary<ResourceType, int> ResourcesRequiredForUpgrade = new Dictionary<ResourceType, int>();
+        public Dictionary<ResourceType, int> InventoryStorage = new Dictionary<ResourceType, int>();
         
-        public bool workersArrived = false;
-        
+        public int ResourcesPerSecond;
+
         public List<WorkerInstance> assignedWorkers = new List<WorkerInstance>();
-        
-        [Header("Market Place")]
-        public int workerMarketPlace;
-        public int workerMarketPlaceRequired;
-        public int woodStorageMarketPlace;
-        public int stoneStorageMarketPlace;
-        public int berryStorageMarketPlace;
-        
-        [Header("Wood Cutter")]
-        public int workerWoodCutter;
-        public int workerWoodCutterRequired;
-        public int woodStorage;
+
+        [Header("Market Place")] public int workerMarketPlaceRequired;
+
+        [Header("Wood Cutter")] public int workerWoodCutterRequired;
         public int maxWoodStorage;
-        
-        [Header("Stone Quarry")]
-        public int workerStoneQuarry;
-        public int workerStoneQuarryRequired;
+
+        [Header("Stone Quarry")] public int workerStoneQuarryRequired;
         public int stoneStorage;
         public int maxStoneStorage;
-        
-        [Header("Inventory")]
-        public int workerInventory;
-        public int workerInventoryRequired;
-        public bool productionWorkersArrived;
-        public Dictionary<ResourceType, int> inventoryStorage = new Dictionary<ResourceType, int>();
-        public int inventoryStorageWOOD;
-        public int inventoryStorageSTONE;
-        public int inventoryStorageBERRY;
-        public int maxInventoryStorage;
-        
-        [Header("House")]
-        public int currentPopulation;
+
+        [Header("Inventory")] public int maxInventoryStorage;
+
+        [Header("House")] public int currentPopulation;
         public int maxPopulation;
-        public int berryStorageHouse;
-        public int woodStorageHouse;
-        public List<WorkerInstance> houseWorkers;
-        
-        [Header("Farm Berry")]
-        public int workerFarmBerry;
-        public int workerFarmBerryRequired;
+
+        [Header("Farm Berry")] public int workerFarmBerryRequired;
         public int berryStorage;
         public int maxBerryStorage;
 
-        private void Start()
-        {
-            foreach (ResourceType resource in Enum.GetValues(typeof(ResourceType)))
-            {
-                inventoryStorage[resource] = 0;
-            }
-        }
+        [Header("Well")] public int workerWell;
+        public int waterStorage;
+        public int maxWaterStorage;
+        public int waterPerSecond;
+        public int workerWellRequired;
+
+        [Header("Forging")] public int workerForging;
+        public int forgingStorage;
+        public int maxForgingStorage;
+        public int forgingPerSecond;
+        public int maxToolStorage;
+        public int workerForgeRequired;
+
+        [Header("Mineral Quarry")] public int workerMineralQuarry;
+        public int mineralStorage;
+        public int maxMineralStorage;
+        public int workerMineralQuarryRequired;
+
+        [Header("Wheat Farm")] public int workerWheatFarm;
+        public int wheatStorage;
+        public int maxWheatStorage;
+        public int workerWheatFarmRequired;
+
+        [Header("Wheat Field")] public int wheatGrowthRate;
+        public int maxWheatCapacity;
+
+        [Header("Wind Mill")] public int workerWindMill;
+        public int breadStorage;
+        public int maxBreadStorage;
+        public int workerWindMillRequired;
+
+        [Header("Cow Pen")] public int workerCowPen;
+        public int milkStorage;
+        public int maxMilkStorage;
+        public int workerCowPenRequired;
+
+        [Header("Hen House")] public int workerHenHouse;
+        public int eggStorage;
+        public int maxEggStorage;
+        public int workerHenHouseRequired;
+
+        [Header("Pig Pen")] public int workerPigPen;
+        public int meatStorage;
+        public int maxMeatStorage;
+        public int workerPigPenRequired;
+        
+        [Header("In Construction")] private Dictionary<BuildingType, Action> buildingTypeInitializers;
+        
+        
         
         private void Awake()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
-            if (spriteRenderer == null)
-            {
-                Debug.LogError("No SpriteRenderer found on the BuildingInstance!");
-            }
-
-            houseWorkers = new List<WorkerInstance>();
         }
-        
+
         public void Init(Building buildingData, Vector3Int gridPosition)
         {
             // Référencer directement buildingData au lieu de créer une nouvelle instance
             building = buildingData;
-
-            isUnderConstruction = true;
-
-            // Initialisation des propriétés nécessaires
-            if (buildingData.type == BuildingType.House)
-            {
-                buildingData.height = 4;
-                buildingData.width = 4;
-            }
-            else if (buildingData.type == BuildingType.MarketPlace)
-            {
-                buildingData.height = 4;
-                buildingData.width = 8;
-            }
-            else
-            {
-                buildingData.height = 5;
-                buildingData.width = 5;
-            }
 
             for (int i = 0; i < buildingData.height; i++)
             {
@@ -121,73 +122,98 @@ namespace Scripts
                     positions.Add(gridPosition + Vector3Int.up * i + Vector3Int.right * j);
                 }
             }
-            
+
             level = 1;
             currentXP = 0;
-            xpToNextLevel = 10;
-
+            xpToNextLevel = 100;
+            
+            workerMarketPlaceRequired = buildingData.workerMarketPlaceRequired;
+            workerWoodCutterRequired = buildingData.workerWoodCutterRequired;
+            workerStoneQuarryRequired = buildingData.workerStoneQuarryRequired;
+            workerFarmBerryRequired = buildingData.workerFarmBerryRequired;
+            workerWindMillRequired = buildingData.workerWindMillRequired;
+            workerCowPenRequired = buildingData.workerCowPenRequired;
+            workerHenHouseRequired = buildingData.workerHenHouseRequired;
+            workerPigPenRequired = buildingData.workerPigPenRequired;
+            workerMineralQuarryRequired = buildingData.workerMineralQuarryRequired;
+            workerWheatFarmRequired = buildingData.workerWheatFarmRequired;
+            workerForgeRequired = buildingData.workerForgingRequired;
+            workerWellRequired = buildingData.workerWellRequired;
+            ResourcesRequiredForUpgrade = buildingData.ResourcesRequiredForUpgrade;
+            
             currentPopulation = 0;
             maxPopulation = buildingData.maxPopulation;
-            workerMarketPlace = buildingData.workerMarketPlace;
-            workerMarketPlaceRequired = buildingData.workerMarketPlaceRequired;
-            workerWoodCutter = buildingData.workerWoodCutter;
-            workerWoodCutterRequired = buildingData.workerWoodCutterRequired;
-            workerStoneQuarry = buildingData.workerStoneQuarry;
-            workerStoneQuarryRequired = buildingData.workerStoneQuarryRequired;
-            workerInventory = buildingData.workerInventory;
-            workerInventoryRequired = buildingData.workerInventoryRequired;
-            workerFarmBerry = buildingData.workerFarmBerry;
-            workerFarmBerryRequired = buildingData.workerFarmBerryRequired;
+            
+            foreach (ResourceType resource in Enum.GetValues(typeof(ResourceType)))
+            {
+                InventoryStorage[resource] = 0;
+            }
 
             // Initialisation spécifique au type de bâtiment
             switch (buildingData.type)
             {
-                case BuildingType.MarketPlace:
-                    requiredWood = 0;
-                    requiredStone = 0;
-                    break;
-                
                 case BuildingType.WoodCutter:
-                    requiredWood = 10;
-                    requiredStone = 0;
                     maxWoodStorage = buildingData.maxWoodStorage;
-                    woodStorage = buildingData.woodStorage;
+                    ResourcesPerSecond = buildingData.woodPerSecond;
                     break;
 
                 case BuildingType.StoneQuarry:
-                    requiredWood = 0;
-                    requiredStone = 10;
                     maxStoneStorage = buildingData.maxStoneStorage;
-                    stoneStorage = buildingData.stoneStorage;
+                    ResourcesPerSecond = buildingData.stonePerSecond;
+                    
                     break;
 
                 case BuildingType.Inventory:
-                    requiredWood = 10;
-                    requiredStone = 10;
                     maxInventoryStorage = buildingData.maxStorage;
-                    productionWorkersArrived = false;
                     break;
 
                 case BuildingType.House:
-                    requiredWood = 10;
-                    requiredStone = 10;
                     maxPopulation = buildingData.maxPopulation;
-                    houseWorkers = new List<WorkerInstance>();
-                    berryStorageHouse = buildingData.berryStorageHouse;
                     break;
 
                 case BuildingType.FarmBerry:
-                    requiredWood = 10;
-                    requiredStone = 0;
                     maxBerryStorage = buildingData.maxBerryStorage;
+                    ResourcesPerSecond = buildingData.berryPerSecond;
+                    break;
+
+                case BuildingType.Forgery:
+                    maxToolStorage = buildingData.maxToolsStorage;
+                    break;
+                case BuildingType.Well:
+                    ResourcesPerSecond = buildingData.waterPerSecond;
                     break;
             }
         }
-        
-        
-        public void Construct()
+
+        public bool HasResource(ResourceType resourceType, int amount)
         {
-            isUnderConstruction = false;
+            return InventoryStorage.ContainsKey(resourceType) && InventoryStorage[resourceType] >= amount;
+        }
+
+        public void RemoveResource(ResourceType resourceType, int amount)
+        {
+            if (InventoryStorage.ContainsKey(resourceType))
+                InventoryStorage[resourceType] -= amount;
+        }
+
+        public void AddResource(ResourceType resourceType, int amount)
+        {
+            if (!InventoryStorage.ContainsKey(resourceType))
+                InventoryStorage[resourceType] = 0;
+            InventoryStorage[resourceType] += amount;
+        }
+        
+        public void RemoveWorker(WorkerInstance worker)
+        {
+            var toRemove = assignedWorkers.Find(w => w == worker || w.workerName == worker.workerName);
+            if (toRemove != null)
+            {
+                assignedWorkers.Remove(toRemove);
+            }
+            else
+            {
+                Debug.LogWarning($"Le worker {worker.workerName} n'est pas trouvé dans {name}.");
+            }
         }
     }
 }

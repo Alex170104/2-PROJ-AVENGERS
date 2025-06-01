@@ -7,6 +7,7 @@ using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
 using Worker;
 using System.Linq;
+using UnityEngine.AI;
 
 public class SpawnWorkers : MonoBehaviour
 {
@@ -21,6 +22,7 @@ public class SpawnWorkers : MonoBehaviour
 
     private void Update()
     {
+        RandomMove();
         CheckAvailableHouses();
     }
     
@@ -33,9 +35,20 @@ public class SpawnWorkers : MonoBehaviour
         
         if (nameData != null)
         {
-            Debug.Log("TEST");
-            string filePath = Path.Combine(Application.dataPath, "Data/WorkerNames.json");
+            string filePath = Path.Combine(Application.streamingAssetsPath, "WorkerNames.json");
             nameData.LoadNamesFromJson(filePath);
+        }
+    }
+
+    private void RandomMove()
+    {
+        foreach (var worker in workerManager.workers)
+        {
+            if (worker.job == null && worker.assignedBuilding == null && worker.target == null)
+            {
+                workerManager.SetRandomTargetPosition(worker);
+                worker.state = WorkerState.Moving;
+            }
         }
     }
 
@@ -43,21 +56,30 @@ public class SpawnWorkers : MonoBehaviour
     {
         foreach (var worker in workerManager.workers)
         {
-            if (worker.assignedHouse == null)
+            if (worker.assignedHouse == null && worker.isDead != true)
             {
                 BuildingInstance availableHouse = FindAvailableHouse();
                 if (availableHouse != null)
                 {
-                    worker.targetPosition = availableHouse.transform.position;
-                    worker.state = WorkerState.Moving;
-                    worker.assignedHouse = availableHouse;
-                    availableHouse.assignedWorkers.Add(worker);
-                    availableHouse.currentPopulation += 1;
-                    
-                    worker.OnArrivalAction = (w) =>
+                    if (worker.job != null)
                     {
-                        w.state = WorkerState.Idle;
-                    };
+                        worker.assignedHouse = availableHouse;
+                        availableHouse.assignedWorkers.Add(worker);
+                        availableHouse.currentPopulation += 1;
+                    }
+                    else
+                    {
+                        worker.target = availableHouse.positions[0];
+                        worker.assignedHouse = availableHouse;
+                        availableHouse.assignedWorkers.Add(worker);
+                        availableHouse.currentPopulation += 1;
+
+                        worker.OnArrivalAction = (w) =>
+                        {
+                            //w.state = WorkerState.Idle;
+                        };
+                    }
+
                 }
             }
         }
@@ -87,14 +109,13 @@ public class SpawnWorkers : MonoBehaviour
             }
         }
         
-        
         List<Vector3Int> possiblePositions = new List<Vector3Int>();
         for (int x = -rayon; x <= rayon; x++)
         {
             for (int y = -rayon; y <= rayon; y++)
             {
                 Vector3Int position = new Vector3Int(x + xCentre, y + yCentre, 0);
-                if (infoTiles.zoneAvaible(position))
+                if (infoTiles.AvailableZone(position))
                 {
                     possiblePositions.Add(position);
                 }
@@ -117,11 +138,12 @@ public class SpawnWorkers : MonoBehaviour
 
             GameObject newWorker = Instantiate(workerPrefab, spawnPosition, Quaternion.identity, parent);
             WorkerInstance instance = newWorker.GetComponent<WorkerInstance>();
-
+            
             if (nameData != null)
             {
                 string randomName = nameData.GetRandomName();
-                newWorker.name = $"👷 {randomName}";
+                newWorker.name = $"- {randomName}";
+                instance.workerName = randomName;
             }
             
             if (instance != null)

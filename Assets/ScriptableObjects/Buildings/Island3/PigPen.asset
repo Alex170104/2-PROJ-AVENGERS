@@ -1,0 +1,150 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9ca87eaf72052f4481a9b3e6a0d1250, type: 3}
+  m_Name: PigPen
+  m_EditorClassIdentifier: 
+  name: PigPen
+  description: Cooooooooochon
+  age: 1
+  type: 16
+  height: 5
+  width: 5
+  screenBuilding: {fileID: 21300000, guid: 0dc21ae5133e39249b680e5bff960623, type: 3}
+  constructionSprite: []
+  resourceRequirements:
+  - resourceType: 1
+    amount: 2000
+  - resourceType: 2
+    amount: 2500
+  - resourceType: 4
+    amount: 3000
+  resourceRequirementForLVLUp:
+  - resourceType: 1
+    amount: 4000
+  - resourceType: 2
+    amount: 4000
+  - resourceType: 4
+    amount: 4000
+  workerWoodCutter: 0
+  workerWoodCutterRequired: 0
+  woodPerSecond: 0
+  woodStorage: 0
+  maxWoodStorage: 0
+  requiredWoodWoodCutter: 0
+  woodCutterSprite: []
+  workerStoneQuarry: 0
+  workerStoneQuarryRequired: 0
+  stonePerSecond: 0
+  stoneStorage: 0
+  maxStoneStorage: 0
+  stoneQuarrySprite: []
+  workerInventory: 0
+  workerInventoryRequired: 0
+  totalWood: 0
+  totalStone: 0
+  maxStorage: 0
+  productionWorkerArrived: 0
+  inventorySprite: []
+  currentPopulation: 0
+  maxPopulation: 0
+  workerHouseRequired: 0
+  requiredWoodHouse: 0
+  berryStorageHouse: 0
+  houseSprite: []
+  campfireSprite: []
+  marketPlaceSprite: []
+  workerMarketPlace: 0
+  workerMarketPlaceRequired: 0
+  woodStorageMarketPlace: 0
+  stoneStorageMarketPlace: 0
+  berryStorageMarketPlace: 0
+  workerFarmBerry: 0
+  workerFarmBerryRequired: 0
+  berryPerSecond: 0
+  berryStorage: 0
+  maxBerryStorage: 0
+  berryFarmSprite: []
+  workerWell: 0
+  workerWellRequired: 0
+  waterPerSecond: 0
+  waterStorage: 0
+  maxWaterStorage: 0
+  wellSprite: []
+  workerFishingHut: 0
+  workerFishingHutRequired: 0
+  fishPerSecond: 0
+  fishStorage: 0
+  maxFishStorage: 0
+  fishingHutSprite: []
+  workerForging: 0
+  workerForgingRequired: 0
+  toolsPerSecond: 0
+  toolsStorage: 0
+  maxToolsStorage: 0
+  forgingSprite: []
+  workerMineralQuarry: 0
+  workerMineralQuarryRequired: 0
+  mineralsPerSecond: 0
+  mineralStorage: 0
+  maxMineralStorage: 0
+  mineralQuarrySprite: []
+  workerWheatFarm: 0
+  workerWheatFarmRequired: 0
+  wheatPerSecond: 0
+  wheatStorage: 0
+  maxWheatStorage: 0
+  wheatFarmSprite: []
+  wheatGrowthRate: 0
+  maxWheatCapacity: 0
+  wheatFieldSprite: []
+  workerWindMill: 0
+  workerWindMillRequired: 0
+  flourPerSecond: 0
+  flourStorage: 0
+  maxFlourStorage: 0
+  windMillSprite: []
+  workerCowPen: 0
+  workerCowPenRequired: 0
+  milkPerSecond: 0
+  milkStorage: 0
+  maxMilkStorage: 0
+  cowPenSprite: []
+  workerHenHouse: 0
+  workerHenHouseRequired: 0
+  eggsPerSecond: 0
+  eggStorage: 0
+  maxEggStorage: 0
+  henHouseSprite: []
+  workerPigPen: 0
+  workerPigPenRequired: 2
+  meatPerSecond: 0
+  meatStorage: 0
+  maxMeatStorage: 0
+  pigPenSprite:
+  - {fileID: 11400000, guid: 23928a8689063bd4f99d96ef43289ba7, type: 2}
+  - {fileID: 11400000, guid: 43440f08e41374e4ebc0a7bf28bf41cc, type: 2}
+  - {fileID: 11400000, guid: aa0849d059635814d9a29fd83f75363c, type: 2}
+  - {fileID: 11400000, guid: bec3aec999326bd40a9385a51fc22f3d, type: 2}
+  - {fileID: 11400000, guid: 4fd3aad17bd35ed428fcb4447ab3cb93, type: 2}
+  - {fileID: 11400000, guid: 486c9da4a45614f4eae18ca143b6edee, type: 2}
+  - {fileID: 11400000, guid: af165eb2251195248b22f08f7c73e747, type: 2}
+  - {fileID: 11400000, guid: 0f6558d9a45015242a5242d57c21eac2, type: 2}
+  - {fileID: 11400000, guid: 2991257c2d7e7964abed63f68ffed01c, type: 2}
+  - {fileID: 11400000, guid: 471ef23962977a946a6749279407b7c6, type: 2}
+  - {fileID: 11400000, guid: 3d9ad6dc48c94d145b84bbb72403570b, type: 2}
+  - {fileID: 11400000, guid: a18deae9ed22749458c852259f079f59, type: 2}
+  - {fileID: 11400000, guid: 41fb65e1e3a7752479c6a3c98962311d, type: 2}
+  - {fileID: 11400000, guid: 216ce3330fa89914296128c62d96d97e, type: 2}
+  - {fileID: 11400000, guid: 755d03de789ecd14cb280bd3ed11d7f6, type: 2}
+  inConstructionSprite: []
+  pathSprite: []
+  ladderSprite: []
