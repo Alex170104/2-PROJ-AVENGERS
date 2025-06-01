@@ -4,10 +4,10 @@ using UnityEngine.Tilemaps;
 
 public class Bridge : MonoBehaviour
 {
-    [SerializeField] private int bridge1PosX;
-    [SerializeField] private int bridge1PosY;
-    [SerializeField] private int bridge2PosX;
-    [SerializeField] private int bridge2PosY;
+    [SerializeField] public int bridge1PosX;
+    [SerializeField] public int bridge1PosY;
+    [SerializeField] public int bridge2PosX;
+    [SerializeField] public int bridge2PosY;
     
     [SerializeField] private Tilemap walkable;
     [SerializeField] private Tilemap surfaceBelow;

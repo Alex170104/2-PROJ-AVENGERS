@@ -108,6 +108,9 @@ public class ObjectiveInstance : MonoBehaviour
             case BuildingType.Path:
                 progress = ressourceManager.pathsList.Length;
                 break;
+            case BuildingType.WheatFarm:
+                progress = ressourceManager.wheatFarmsList.Length;
+                break;
             default:
                 progress = 0;
                 break;

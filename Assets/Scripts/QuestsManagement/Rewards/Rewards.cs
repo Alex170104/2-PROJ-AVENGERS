@@ -84,7 +84,7 @@ public class Reward : ScriptableObject
             {
                 Vector3 bridgePos = bridge.transform.position;
                 Vector3 camPos = camera.transform.position;
-                Vector3 target = new Vector3(bridgePos.x, bridgePos.y, camPos.z);
+                Vector3 target = new Vector3(111,48, camPos.z);
                 var mover = camera.GetComponent<CameraMover>();
                 if (mover == null) mover = camera.gameObject.AddComponent<CameraMover>();
                 mover.MoveTo(target);
