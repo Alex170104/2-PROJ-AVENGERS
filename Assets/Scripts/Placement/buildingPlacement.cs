@@ -348,7 +348,6 @@ public class buildingPlacement : MonoBehaviour
             
             if (!allowedTypes.Contains(buildingData.type))
             {   
-                Debug.Log(GetAvailableWorkersCount());
                 if (GetAvailableWorkersCount() <= 4)
                 {
                     if (popUp != null)

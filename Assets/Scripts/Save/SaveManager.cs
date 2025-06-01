@@ -14,6 +14,7 @@ public class SaveManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.S))
         {
+            Debug.Log("Saving all data to JSON...");
            SaveAllToJson();
         }
     }
