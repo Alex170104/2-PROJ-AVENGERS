@@ -3,9 +3,9 @@ using UnityEngine.UI;
 
 public class CustomSliderVisual : MonoBehaviour
 {
-    public Slider slider; // Ton slider
-    public Image displayImage; // L'image qui va changer
-    public Sprite[] sliderSprites; // Tes 7 sprites de remplissage
+    public Slider slider;
+    public Image displayImage;
+    public Sprite[] sliderSprites;
     public float minValue = -80f; 
     public float maxValue = 20f; // Valeur maximale du slider
 
