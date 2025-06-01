@@ -16,16 +16,19 @@ public abstract class BaseJobMarketBehaviour : MonoBehaviour, IJobBehaviour
         buildingManager = FindObjectOfType<BuildingManager>();
     }
 
+    // Dans BaseJobMarketBehaviour
+    protected Dictionary<WorkerInstance, Coroutine> runningCoroutines = new();
+
     public void HandleJob(WorkerInstance worker)
     {
         if (worker == null) return;
-
         if (!workerStates.ContainsKey(worker))
             workerStates[worker] = false;
-
         if (workerStates[worker]) return;
+        if (runningCoroutines.ContainsKey(worker) && runningCoroutines[worker] != null)
+            StopCoroutine(runningCoroutines[worker]);
 
-        StartCoroutine(JobCycle(worker));
+        runningCoroutines[worker] = StartCoroutine(JobCycle(worker));
     }
 
     protected abstract IEnumerator JobCycle(WorkerInstance worker);
