@@ -83,6 +83,10 @@ namespace Worker
                     return buildingInstance.workerMineralQuarryRequired;
                 case BuildingType.Well:
                     return buildingInstance.workerWellRequired;
+                case BuildingType.WheatFarm:
+                    return buildingInstance.workerWheatFarmRequired;
+                case BuildingType.HenHouse:
+                    return buildingInstance.workerHenHouseRequired;
                 case BuildingType.House:
                     return 0;
                 default:

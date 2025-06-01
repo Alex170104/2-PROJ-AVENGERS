@@ -56,6 +56,10 @@ public class DiapoManager : MonoBehaviour
         // Désactiver les boutons aux extrémités
         buttonLeft.interactable = currentSlide > 0;
         buttonRight.interactable = currentSlide < slides.Length - 1;
+        if (currentSlide == slides.Length - 1)
+        {
+            PanelDiapo.SetActive(false);
+        }
     }
 
     void NextSlide()
