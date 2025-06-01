@@ -22,7 +22,7 @@ public class Reward : ScriptableObject
             { rewardType.Ressource, ApplyResourceReward },
             { rewardType.Upgrade, ApplyUpgradeReward },
             { rewardType.FirstBridgeConstruction, ApplyBridgeConstructionReward },
-            { rewardType.SecondBridgeConstruction, ApplyBridgeConstructionReward }
+            { rewardType.SecondBridgeConstruction, ApplySecondBridgeConstructionReward }
         };
     }
 

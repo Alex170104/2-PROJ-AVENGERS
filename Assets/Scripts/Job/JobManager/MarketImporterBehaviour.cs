@@ -82,7 +82,7 @@ public class MarketImporterBehaviour : BaseJobMarketBehaviour
                 };
 
                 // Attendre que le worker ait fait l'aller-retour complet
-                while (!inventoryArrived && worker.state == WorkerState.Working && !worker.isDead)
+                while (!inventoryArrived && worker.state == WorkerState.Working && !worker.isDead) 
                     yield return null;
             }
         }
