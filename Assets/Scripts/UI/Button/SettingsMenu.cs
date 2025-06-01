@@ -62,18 +62,30 @@ public class SettingsMenu : MonoBehaviour
 
     public void setVolumeSon(float sliderValue)
     {
-        float curved = Mathf.Pow(sliderValue, 0.5f);    
-        float dB = Mathf.Lerp(-40f, 0f, curved);
+        if (sliderValue <= 0.0001f)
+        {
+            audioMixerSon.SetFloat("MixersSon", -80f);
+            Debug.Log("[Son] Slider=0 → dB=-80 (silence)");
+            return;
+        }
+        float curved = Mathf.Pow(sliderValue, 2f);
+        float dB = Mathf.Lerp(-20f, 0f, curved);
         audioMixerSon.SetFloat("MixersSon", dB);
-        Debug.Log($"[Son] Slider={sliderValue:F2} (courbe={curved:F2}) → dB={dB:F1}");
+        Debug.Log($"[Son] Slider={sliderValue:F2} → courbe={curved:F2} → dB={dB:F1}");
     }
 
     public void setVolumeMusic(float sliderValue)
     {
-        float curved = Mathf.Pow(sliderValue, 0.5f);
-        float dB = Mathf.Lerp(-40f, 0f, curved);
+        if (sliderValue <= 0.0001f)
+        {
+            audioMixerMusique.SetFloat("volumeMuisque", -80f);
+            Debug.Log("[Musique] Slider=0 → dB=-80 (silence)");
+            return;
+        }
+        float curved = Mathf.Pow(sliderValue, 2f);
+        float dB = Mathf.Lerp(-20f, 0f, curved);
         audioMixerMusique.SetFloat("volumeMuisque", dB);
-        Debug.Log($"[Musique] Slider={sliderValue:F2} (courbe={curved:F2}) → dB={dB:F1}");
+        Debug.Log($"[Musique] Slider={sliderValue:F2} → courbe={curved:F2} → dB={dB:F1}");
     }
 
 
