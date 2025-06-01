@@ -717,7 +717,6 @@ public class buildingPlacement : MonoBehaviour
     {
         foreach (var building in buildingManager.buildings)
         {
-            Debug.Log(building.name + workerJob.requiredWorker(building));
             if (building.building.type != BuildingType.House && building.building.type != BuildingType.Inventory && workerJob.requiredWorker(building) > 0)
             {
                 

@@ -49,6 +49,10 @@ public class ObjectiveInstance : MonoBehaviour
 
         if (validationMethods.TryGetValue(objectiveType, out var validationMethod))
         {
+            if (buildingType == BuildingType.FarmBerry)
+            {
+                Debug.Log("Checking FarmBerry progress");
+            }
             isCompleted = validationMethod.Invoke();
         }
 
@@ -57,27 +61,30 @@ public class ObjectiveInstance : MonoBehaviour
 
         private bool CheckBuild()
     {
-        
-        Debug.Log(ressourceManager.berryFarmsList.Length);
         switch (buildingType)
         {
-            
             case BuildingType.MarketPlace:
+                Debug.Log("Checking MarketPlace progress");
                 progress = ressourceManager.marketPlace.Length;
                 break;
             case BuildingType.WoodCutter:
+                Debug.Log("Checking WoodCutter progress");
                 progress = ressourceManager.woodCuttersList.Length;
                 break;
             case BuildingType.StoneQuarry:
+                Debug.Log("Checking StoneQuarry progress");
                 progress = ressourceManager.stoneQuarriesList.Length;
                 break;
             case BuildingType.Inventory:
+                Debug.Log("Checking Inventory progress");
                 progress = ressourceManager.inventoriesList.Length;
                 break;
             case BuildingType.House:
+                Debug.Log("Checking House progress");
                 progress = ressourceManager.housesList.Length;
                 break;
             case BuildingType.FarmBerry:
+                Debug.Log("Checking FarmBerry progress");
                 progress = ressourceManager.berryFarmsList.Length;
                 break;
             case BuildingType.Forgery:
@@ -108,6 +115,7 @@ public class ObjectiveInstance : MonoBehaviour
                 progress = ressourceManager.pathsList.Length;
                 break;
             default:
+                Debug.LogWarning($"Building type {buildingType} not recognized for objective completion check.");
                 progress = 0;
                 break;
         }
