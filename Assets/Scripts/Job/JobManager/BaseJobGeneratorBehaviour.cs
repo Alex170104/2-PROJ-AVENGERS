@@ -6,6 +6,7 @@ using Job.Jobs;
 using Scripts;
 using ResourcesManagement;
 using Scripts.PRODUCTION_Buildings;
+using Worker;
 
 public abstract class BaseJobGeneratorBehaviour : MonoBehaviour, IJobBehaviour
 {
@@ -54,6 +55,18 @@ public abstract class BaseJobGeneratorBehaviour : MonoBehaviour, IJobBehaviour
     {
         while (true)
         {
+            // Vérifie l'heure de travail avant chaque production
+            var gameTime = WorkerManager.Instance?.gameTimeManager;
+            if (gameTime != null)
+            {
+                while (gameTime.hours < gameTime.dayBegin || gameTime.hours >= gameTime.dayEnd)
+                {
+                    // Le worker dort, on attend le début de la journée
+                    yield return new WaitForSeconds(1f);
+                    gameTime = WorkerManager.Instance?.gameTimeManager; // Re-vérifie à chaque tour
+                }
+            }
+            
             yield return new WaitForSeconds(GenerationInterval);
 
             // Vérifie si une marketplace existe
