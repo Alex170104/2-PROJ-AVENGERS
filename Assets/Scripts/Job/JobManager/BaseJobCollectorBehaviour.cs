@@ -104,7 +104,7 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         var resources = naturalElementManager.naturalElements
             .Where(e => IsValidResource(e))
             .Where(e => e.naturalElement.Type == TargetResourceType &&
-                        Vector3.Distance(worker.assignedBuilding.positions[0], e.transform.position) <= 10f &&
+                        Vector3.Distance(worker.assignedBuilding.positions[0], e.transform.position) <= 100f &&
                         (!resourceLocks.ContainsKey(e) || !resourceLocks[e]))
             .ToList();
 
@@ -201,7 +201,7 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         {
             w.OnArrivalAction = null;
             inventory.InventoryStorage[HarvestedResourceType] += w.resourceStorage[HarvestedResourceType];
-            buildingManager.AddXP(worker.assignedBuilding, w.resourceStorage[HarvestedResourceType]);
+            buildingManager.AddXP(worker.assignedBuilding, 100000);
             w.resourceStorage[HarvestedResourceType] = 0;
 
             workerStates[w] = false;
