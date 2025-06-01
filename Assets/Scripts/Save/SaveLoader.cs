@@ -48,6 +48,7 @@ public class SaveLoader : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.L))
         {
+            Debug.Log("Loading all data from JSON...");
             questManager.RemoveAllObjectiveInstances();
             ReloadQuestsFromJson();
             LoadAdvancementFromJson();
@@ -97,10 +98,14 @@ public class SaveLoader : MonoBehaviour
         ressourceManager.henHousesList = new GameObject[0];
         ressourceManager.cowPensList = new GameObject[0];
         ressourceManager.pigPensList = new GameObject[0];
-
+        ressourceManager.laddersList = new GameObject[0];
+        ressourceManager.wellList = new GameObject[0];
+        ressourceManager.pathsList = new GameObject[0];
+        ressourceManager.wheatFarmsList = new GameObject[0];
+        
         foreach (var data in saveWrapper.buildings)
         {
-            BuildingType type = (BuildingType)data.buildingType;
+            BuildingType type = data.buildingType;
             Building buildingData = buildingManager.GetBuildingByType(type);
             if (buildingData == null)
             {
@@ -110,7 +115,6 @@ public class SaveLoader : MonoBehaviour
             Vector3Int gridPos = grid.WorldToCell(data.position);
             buildingPlacement.PlaceBuilding(gridPos, buildingData, inConstructionData, grid);
         }
-
         Debug.Log("Réintégration des bâtiments terminée !");
     }
     

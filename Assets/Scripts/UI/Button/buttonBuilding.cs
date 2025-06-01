@@ -92,7 +92,7 @@ public class buttonBuilding : MonoBehaviour
 			    { "house", houseData },
 			    { "marketplace", marketPlaceData },
 			    { "water", wellData },
-			    { "wrought", forgeryData },
+			    { "forge", forgeryData },
 			    { "farm", wheatFarmData },
 			    { "mineralquarry", mineralQuerryData },
 			    { "mill", windMillData },

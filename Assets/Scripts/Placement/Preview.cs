@@ -15,6 +15,7 @@ public class Preview : MonoBehaviour
     private infoTiles infoTiles;
     private Advancement advancement;
     private buildingPlacement buildingPlacement;
+    private RessourceManager ressourceManager;
 
     private void Awake()
     {
@@ -24,6 +25,7 @@ public class Preview : MonoBehaviour
         infoTiles = GameObject.Find("infoTiles").GetComponent<infoTiles>();
         advancement = GameObject.Find("Advancement").GetComponent<Advancement>();
         buildingPlacement = GameObject.Find("MapManager").GetComponent<buildingPlacement>();
+        ressourceManager = GameObject.Find("ResourceManager").GetComponent<RessourceManager>();
         if (surface == null)
         {
             Debug.LogError("Surface not found in the scene.");
@@ -51,6 +53,14 @@ public class Preview : MonoBehaviour
         if (advancement == null)
         {
             Debug.LogError("Advancement not found in the scene.");
+        }
+        if (buildingPlacement == null)
+        {
+            Debug.LogError("BuildingPlacement not found in the scene.");
+        }
+        if (ressourceManager == null)
+        {
+            Debug.LogError("RessourceManager not found in the scene.");
         }
     }
     
@@ -141,6 +151,15 @@ public class Preview : MonoBehaviour
             spriteRenderer.color = color;
         }
         
+        
+        if (buildingData != null &&
+            ((buildingData.type == BuildingType.Forgery && ressourceManager.forgesList.Length >= 1) ||
+            (buildingData.type == BuildingType.Inventory && ressourceManager.inventoriesList.Length >= 4) ||
+            (buildingData.type == BuildingType.MarketPlace && ressourceManager.marketPlace.Length >= 1)))
+        {
+            Color color = new Color(1f, 0f, 0f, 0.5f);
+            spriteRenderer.color = color;
+        }
     }
 
     public void ShowPreview()

@@ -219,7 +219,6 @@ public class BuildingManager : MonoBehaviour
 
     public Building GetBuildingByType(BuildingType type)
     {
-     
         foreach (var building in allBuildings)
         {
             if (building.type == type)
