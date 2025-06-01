@@ -583,7 +583,7 @@ public class InfoBuilding : MonoBehaviour
 		        wheatFarm.SetActive(true);
 		        nameBuilding.text = "Ferme de ble";
 		        descriptionBuilding.text = "Des champs dores a perte de vue, le ble danse au gre du vent. La ferme de ble est le poumon nourricier de votre cite, fournissant la matiere premiere pour le pain et les gateaux. Les travailleurs s’affairent, plantant, recoltant, et parfois se roulant dans les champs pour celebrer une bonne recolte. C’est ici que commence l’histoire de chaque repas.";
-		        specialInfoBuilding.text = "Travailleurs (" + buildingAtPosition.assignedWorkers.Count +"/" + buildingAtPosition.workerWheatFarm + ") : ";
+		        specialInfoBuilding.text = "Travailleurs (" + buildingAtPosition.assignedWorkers.Count +"/" + buildingAtPosition.workerWheatFarmRequired + ") : ";
 		        for (int i = 0; i <buildingAtPosition.assignedWorkers.Count; i++)
 		        {
 			        specialInfoBuilding.text += "\n" + buildingAtPosition.assignedWorkers[i].name;
