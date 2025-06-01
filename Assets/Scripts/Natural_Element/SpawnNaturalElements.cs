@@ -1,19 +1,45 @@
+using System;
 using System.Collections.Generic;
+using Scripts.GameTime;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class SpawnNaturalElements : MonoBehaviour
 {
     private infoTiles infoTiles;
     private placementNaturalElement placementNaturalElement;
     private MapManager mapManager;
+    private GameTimeManager gameTimeManager;
+    private NaturalElementManager naturalElementManager;
     
     private void Awake()
     {
         placementNaturalElement = FindObjectOfType<placementNaturalElement>();
         mapManager = FindObjectOfType<MapManager>();
         infoTiles = FindObjectOfType<infoTiles>();
+        gameTimeManager = FindObjectOfType<GameTimeManager>();
+        naturalElementManager = FindObjectOfType<NaturalElementManager>();
+    }
+
+    private void Update()
+    {
+        if (gameTimeManager != null && gameTimeManager.hours == 4)
+        {
+            Debug.Log("10h - Regrowing natural elements");
+            RegrowElements();
+        }
     }
     
+    private void RegrowElements()
+    {
+        foreach (var cutElement in naturalElementManager.naturalElementsDestroyed)
+        {
+            naturalElementManager.Regrow(cutElement);
+        }
+        naturalElementManager.naturalElementsDestroyed.Clear();
+    }
+   
+
     public void SpawnNaturalElement(int xCentre, int yCentre, int rayon, int numberOfTrees, int numberOfBerryBush, int numberOfRocks, int numberOfWell)
     {
         List<Vector3Int> possiblePositions = new List<Vector3Int>();

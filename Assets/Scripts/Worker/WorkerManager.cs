@@ -40,7 +40,6 @@ namespace Worker
         public RessourceManager ressourceManager; // Ajouté
 
         private bool isLunchTime = false;
-      
 
         private void Awake()
         {
@@ -83,6 +82,12 @@ namespace Worker
             foreach (var worker in workers)
             {
                 if (worker.isDead) continue;
+                
+                if (worker.assignedHouse == null && worker.state != WorkerState.Moving)
+                {
+                    SetRandomTargetPosition(worker, 50);
+                    worker.state = WorkerState.Moving;
+                }
 
                 if (gameTimeManager.hours >= workStartHour && gameTimeManager.hours < workEndHour)
                 {
@@ -115,7 +120,7 @@ namespace Worker
                     {
                         Debug.Log("Retour à la maison !");
                         worker.target = worker.assignedHouse.transform.position;
-                        worker.state = WorkerState.Returning;
+                        // worker.state = WorkerState.Returning;
                         
                         worker.OnArrivalAction = null;
                         worker.lastJob = worker.job;
@@ -242,16 +247,6 @@ namespace Worker
             }
         }
 
-        public List<WorkerInstance> GetWorkers()
-        {
-            return workers;
-        }
-
-        public WorkerInstance GetAvailableWorker()
-        {
-            return workers.FirstOrDefault(worker => worker.assignedBuilding == null && worker.job == null );
-        }
-
         public int GetTotalWorkers()
         {
             return workers.Count;
@@ -268,13 +263,11 @@ namespace Worker
             workers.Add(worker);
         }
 
-        public void SetRandomTargetPosition(WorkerInstance worker)
+        public void SetRandomTargetPosition(WorkerInstance worker, float radius = 20)
         {
             Vector3 center = worker.assignedHouse != null
                 ? worker.assignedHouse.transform.position
                 : Vector3.zero;
-
-            float radius = 5f;
             Vector2 randomCircle = Random.insideUnitCircle * radius;
             Vector3 randomPos = center + new Vector3(randomCircle.x, randomCircle.y, 0f);
 
@@ -286,18 +279,6 @@ namespace Worker
                 w.target = center + new Vector3(newCircle.x, newCircle.y, 0f);
                 w.isArrived = false;
             };
-        }
-
-        private Vector3 GetRandomPosition()
-        {
-            float x = Random.Range(minX, maxX);
-            float y = Random.Range(minY, maxY);
-            return new Vector3(x, y, 0f);
-        }
-
-        public void StartWait(IEnumerator coroutine)
-        {
-            StartCoroutine(coroutine);
         }
     }
 }
