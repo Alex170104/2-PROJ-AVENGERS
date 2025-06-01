@@ -16,6 +16,7 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
     protected NaturalElementManager naturalElementManager;
     protected BuildingManager buildingManager;
     protected NaturalElementInstance naturalElementInstance;
+    private List<WorkerInstance> assignedWorkers = new List<WorkerInstance>();
     
     private Dictionary<WorkerInstance, bool> workerStates = new Dictionary<WorkerInstance, bool>();
     private Dictionary<NaturalElementInstance, bool> resourceLocks = new Dictionary<NaturalElementInstance, bool>();
@@ -27,6 +28,26 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         naturalElementManager = FindObjectOfType<NaturalElementManager>();
         buildingManager = FindObjectOfType<BuildingManager>();
         naturalElementInstance = FindObjectOfType<NaturalElementInstance>();
+    }
+    
+    private NaturalElementType GetTargetResourceTypeForWorker(BuildingInstance building, int workerIndex)
+    {
+        int level = building.level;
+
+        if (level <= 2)
+            return NaturalElementType.Iron;
+
+        if (level <= 4)
+            return workerIndex == 0 ? NaturalElementType.Gold : NaturalElementType.Iron;
+
+        // Level 5-6
+        switch (workerIndex)
+        {
+            case 0: return NaturalElementType.Iron;
+            case 1: return NaturalElementType.Gold;
+            case 2: return NaturalElementType.Diamond;
+            default: return NaturalElementType.Iron;
+        }
     }
     
     private string GetStrongestToolFromBuilding(BuildingInstance building)
@@ -98,7 +119,7 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         {
             workerStates[worker] = false;
         }
-
+    
         if (workerStates[worker]) return;
         
         var resources = naturalElementManager.naturalElements
@@ -107,18 +128,25 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
                         Vector3.Distance(worker.assignedBuilding.positions[0], e.transform.position) <= 10f &&
                         (!resourceLocks.ContainsKey(e) || !resourceLocks[e]))
             .ToList();
-
+    
         if (resources.Count == 0)
         {
             Debug.LogWarning("No resource found nearby.");
             return;
         }
-
+    
         var target = resources.OrderBy(t => Vector3.Distance(worker.transform.position, t.transform.position)).First();
         
         resourceLocks[target] = true;
         StartCoroutine(JobCycle(worker, target));
     }
+    
+    public int GetWorkerIndex(WorkerInstance worker)
+    {
+        if (!worker.assignedBuilding) return 0;
+        return worker.assignedBuilding.assignedWorkers.IndexOf(worker);
+    }
+
 
     protected virtual IEnumerator JobCycle(WorkerInstance worker, NaturalElementInstance resource)
     {
