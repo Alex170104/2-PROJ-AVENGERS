@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Scripts;
 using Scripts.GameTime;
 using UnityEngine;
 using Random = UnityEngine.Random;
@@ -25,14 +26,14 @@ public class SpawnNaturalElements : MonoBehaviour
     {
         if (gameTimeManager != null && gameTimeManager.hours == 4)
         {
-            Debug.Log("10h - Regrowing natural elements");
             RegrowElements();
         }
     }
     
     private void RegrowElements()
     {
-        foreach (var cutElement in naturalElementManager.naturalElementsDestroyed)
+        var elementsToRegrow = new List<NaturalElementInstance>(naturalElementManager.naturalElementsDestroyed);
+        foreach (var cutElement in elementsToRegrow)
         {
             naturalElementManager.Regrow(cutElement);
         }

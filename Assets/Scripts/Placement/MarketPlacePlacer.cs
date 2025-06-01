@@ -16,7 +16,6 @@ public class MarketPlacePlacer
 
     public void PlaceMarketPlace(Vector3Int gridPosition, TileBase[] sprites)
     {
-        Debug.Log("Placement du marché à la position " + gridPosition);
         if (sprites != null && sprites.Length == 57)
         {
             surfaceBelow.SetTile(gridPosition + Vector3Int.up * 3 + Vector3Int.right * 4, sprites[0]);

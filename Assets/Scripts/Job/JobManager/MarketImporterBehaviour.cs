@@ -11,7 +11,6 @@ public class MarketImporterBehaviour : BaseJobMarketBehaviour
     private BuildingInstance market;
     private HashSet<BuildingInstance> targetedInventories = new HashSet<BuildingInstance>();
     private int priorityWorkersCount = 0;
-    private const int MaxPriorityWorkers = 2;
 
     public override void Start()
     {

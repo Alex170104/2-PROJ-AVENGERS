@@ -187,6 +187,7 @@ public class QuestManager : MonoBehaviour
             {
                 activeQuests.Add(quest);
                 InitializeQuestObjectives(quest);
+                
                 var link = questButtonLinks.Find(qb => qb.quest == quest);
                 if (link != null && link.buttons != null)
                 {

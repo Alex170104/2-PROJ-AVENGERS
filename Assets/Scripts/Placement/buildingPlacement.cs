@@ -70,7 +70,6 @@ public class buildingPlacement : MonoBehaviour
     {
         workerJob = FindObjectOfType<WorkerJob>();
         infoTiles = FindObjectOfType<infoTiles>();
-        buildBuilding = FindObjectOfType<BuildBuilding>();
         naturalElementManager = FindObjectOfType<NaturalElementManager>();
         advancement = FindObjectOfType<Advancement>();
         if (workerJob == null)
@@ -728,7 +727,6 @@ public class buildingPlacement : MonoBehaviour
                 case BuildingType.Inventory: _ressourceManager.inventoriesList = list; break;
                 case BuildingType.FishingHut: _ressourceManager.fisheriesList = list; break;
                 case BuildingType.Forgery: _ressourceManager.forgesList = list; break;
-                case BuildingType.WheatFarm: _ressourceManager.wheatFarmsList = list; break;
                 case BuildingType.MineralQuerry: _ressourceManager.MineralQuarry = list; break;
                 case BuildingType.WindMill: _ressourceManager.windMillsList = list; break;
                 case BuildingType.HenHouse: _ressourceManager.henHousesList = list; break;

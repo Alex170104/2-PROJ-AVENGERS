@@ -113,6 +113,16 @@ public class InfoBuilding : MonoBehaviour
     public GameObject popUpDestroyBuilding;
     public GameObject popUpUpdateBuilding;
     public TextMeshProUGUI popUpUpdateBuildingText;
+    
+    [Header("tool")]
+    public GameObject tool;
+    public GameObject toolWoodUse;
+    public GameObject toolGoldUse;
+    public GameObject toolStoneUse;	
+    public GameObject toolIronUse;
+    public GameObject toolDiamondUse;
+    public GameObject toolAdamantiumUse;
+    // public TextMeshProUGUI toolUsetext;
     public void ButtonDestroyBuilding()
     {
         BuildingManager manager = FindObjectOfType<BuildingManager>();
@@ -231,6 +241,14 @@ public class InfoBuilding : MonoBehaviour
         henHouse.SetActive(false);
         cowPen.SetActive(false);
         pigPen.SetActive(false);
+        
+        tool.SetActive(false);
+        toolWoodUse.SetActive(false);
+        toolStoneUse.SetActive(false);
+        toolIronUse.SetActive(false);
+        toolGoldUse.SetActive(false);
+        toolDiamondUse.SetActive(false);
+        toolAdamantiumUse.SetActive(false);
 	    
         levelBuilding.text="niv."+buildingAtPosition.level.ToString();
         switch (buildingAtPosition.building.type)
@@ -293,6 +311,38 @@ public class InfoBuilding : MonoBehaviour
 		        }
 		        specialInfoBuilding.text += "\nBaies stockées : ";
 		        berryFarmStock.text = buildingAtPosition.InventoryStorage[ResourceType.Berry].ToString();
+		        
+		        if( buildingAtPosition.InventoryStorage[ResourceType.ToolWood] > 0 ||
+			        buildingAtPosition.InventoryStorage[ResourceType.ToolStone] > 0 ||
+			        buildingAtPosition.InventoryStorage[ResourceType.ToolIron] > 0 ||
+			        buildingAtPosition.InventoryStorage[ResourceType.ToolGold] > 0 ||
+			        buildingAtPosition.InventoryStorage[ResourceType.ToolDiamond] > 0 ||
+			        buildingAtPosition.InventoryStorage[ResourceType.ToolAdamantium] > 0)
+		        {
+			        tool.SetActive(true);
+			        toolWoodUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolWood] > 0);
+			        toolStoneUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolStone] > 0);
+			        toolIronUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolIron] > 0);
+			        toolGoldUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolGold] > 0);
+			        toolDiamondUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolDiamond] > 0);
+			        toolAdamantiumUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolAdamantium] > 0);
+
+		        }
+		        else
+		        {
+			        tool.SetActive(false);
+		        }
+		        
+		        popUpUpdateBuildingText.text = 
+			        $"Amélioration du bâtiment\n\n" +
+			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
+			        $"Ressources nécessaires :\n\n";
+
+		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
+		        {
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+		        }
+		        
 		        break;
 	        case BuildingType.Inventory :
 		        marketPlace.SetActive(true);
@@ -331,6 +381,26 @@ public class InfoBuilding : MonoBehaviour
 		        }
 		        specialInfoBuilding.text += "\nBois stockes : ";
 		        woodCutterStock.text = buildingAtPosition.InventoryStorage[ResourceType.Wood].ToString();
+		        if( buildingAtPosition.InventoryStorage[ResourceType.ToolWood] > 0 ||
+			        buildingAtPosition.InventoryStorage[ResourceType.ToolStone] > 0 ||
+			        buildingAtPosition.InventoryStorage[ResourceType.ToolIron] > 0 ||
+			        buildingAtPosition.InventoryStorage[ResourceType.ToolGold] > 0 ||
+			        buildingAtPosition.InventoryStorage[ResourceType.ToolDiamond] > 0 ||
+			        buildingAtPosition.InventoryStorage[ResourceType.ToolAdamantium] > 0)
+		        {
+			        tool.SetActive(true);
+			        toolWoodUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolWood] > 0);
+			        toolStoneUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolStone] > 0);
+			        toolIronUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolIron] > 0);
+			        toolGoldUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolGold] > 0);
+			        toolDiamondUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolDiamond] > 0);
+			        toolAdamantiumUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolAdamantium] > 0);
+
+		        }
+		        else
+		        {
+			        tool.SetActive(false);
+		        }
 		        popUpUpdateBuildingText.text = 
 			        $"Amélioration du bâtiment\n\n" +
 			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
@@ -353,6 +423,26 @@ public class InfoBuilding : MonoBehaviour
 		        }
 		        specialInfoBuilding.text += "\nPierres stockees : ";
 		        stoneQuarryStock.text = buildingAtPosition.InventoryStorage[ResourceType.Stone].ToString();
+		        if( buildingAtPosition.InventoryStorage[ResourceType.ToolWood] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolStone] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolIron] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolGold] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolDiamond] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolAdamantium] > 0)
+		        {
+			        tool.SetActive(true);
+			        toolWoodUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolWood] > 0);
+			        toolStoneUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolStone] > 0);
+			        toolIronUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolIron] > 0);
+			        toolGoldUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolGold] > 0);
+			        toolDiamondUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolDiamond] > 0);
+			        toolAdamantiumUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolAdamantium] > 0);
+
+		        }
+		        else
+		        {
+			        tool.SetActive(false);
+		        }
 		        popUpUpdateBuildingText.text = 
 			        $"Amélioration du bâtiment\n\n" +
 			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
@@ -374,6 +464,26 @@ public class InfoBuilding : MonoBehaviour
 		        }
 		        specialInfoBuilding.text += "\nLitres d'eau stockes : ";
 		        wellStock.text = buildingAtPosition.InventoryStorage[ResourceType.Water].ToString();
+		        if( buildingAtPosition.InventoryStorage[ResourceType.ToolWood] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolStone] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolIron] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolGold] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolDiamond] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolAdamantium] > 0)
+		        {
+			        tool.SetActive(true);
+			        toolWoodUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolWood] > 0);
+			        toolStoneUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolStone] > 0);
+			        toolIronUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolIron] > 0);
+			        toolGoldUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolGold] > 0);
+			        toolDiamondUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolDiamond] > 0);
+			        toolAdamantiumUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolAdamantium] > 0);
+
+		        }
+		        else
+		        {
+			        tool.SetActive(false);
+		        }
 		        popUpUpdateBuildingText.text = 
 			        $"Amélioration du bâtiment\n\n" +
 			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
@@ -425,6 +535,26 @@ public class InfoBuilding : MonoBehaviour
 		        ironStock.text = buildingAtPosition.InventoryStorage[ResourceType.Iron].ToString();
 		        goldStock.text = buildingAtPosition.InventoryStorage[ResourceType.Gold].ToString();
 		        diamondStock.text = buildingAtPosition.InventoryStorage[ResourceType.Diamond].ToString();
+		        if( buildingAtPosition.InventoryStorage[ResourceType.ToolWood] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolStone] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolIron] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolGold] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolDiamond] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolAdamantium] > 0)
+		        {
+			        tool.SetActive(true);
+			        toolWoodUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolWood] > 0);
+			        toolStoneUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolStone] > 0);
+			        toolIronUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolIron] > 0);
+			        toolGoldUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolGold] > 0);
+			        toolDiamondUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolDiamond] > 0);
+			        toolAdamantiumUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolAdamantium] > 0);
+
+		        }
+		        else
+		        {
+			        tool.SetActive(false);
+		        }
 		        popUpUpdateBuildingText.text = 
 			        $"Amélioration du bâtiment\n\n" +
 			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
@@ -446,6 +576,26 @@ public class InfoBuilding : MonoBehaviour
 		        }
 		        specialInfoBuilding.text += "\nBles stockes : ";
 		        wheatFarmStock.text = buildingAtPosition.InventoryStorage[ResourceType.Wheat].ToString();
+		        if( buildingAtPosition.InventoryStorage[ResourceType.ToolWood] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolStone] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolIron] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolGold] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolDiamond] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolAdamantium] > 0)
+		        {
+			        tool.SetActive(true);
+			        toolWoodUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolWood] > 0);
+			        toolStoneUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolStone] > 0);
+			        toolIronUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolIron] > 0);
+			        toolGoldUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolGold] > 0);
+			        toolDiamondUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolDiamond] > 0);
+			        toolAdamantiumUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolAdamantium] > 0);
+
+		        }
+		        else
+		        {
+			        tool.SetActive(false);
+		        }
 		        popUpUpdateBuildingText.text = 
 			        $"Amélioration du bâtiment\n\n" +
 			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
@@ -468,6 +618,26 @@ public class InfoBuilding : MonoBehaviour
 		        specialInfoBuilding.text += "\nRessources stockees : ";
 		        breadStock.text = buildingAtPosition.InventoryStorage[ResourceType.Bread].ToString();
 		        baconCakeStock.text = buildingAtPosition.InventoryStorage[ResourceType.BaconCake].ToString();
+		        if( buildingAtPosition.InventoryStorage[ResourceType.ToolWood] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolStone] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolIron] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolGold] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolDiamond] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolAdamantium] > 0)
+		        {
+			        tool.SetActive(true);
+			        toolWoodUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolWood] > 0);
+			        toolStoneUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolStone] > 0);
+			        toolIronUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolIron] > 0);
+			        toolGoldUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolGold] > 0);
+			        toolDiamondUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolDiamond] > 0);
+			        toolAdamantiumUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolAdamantium] > 0);
+
+		        }
+		        else
+		        {
+			        tool.SetActive(false);
+		        }
 		        popUpUpdateBuildingText.text = 
 			        $"Amélioration du bâtiment\n\n" +
 			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
@@ -489,6 +659,26 @@ public class InfoBuilding : MonoBehaviour
 		        }
 		        specialInfoBuilding.text+= "\nOeufs stockes : ";
 		        eggStock.text = buildingAtPosition.InventoryStorage[ResourceType.Egg].ToString();
+		        if( buildingAtPosition.InventoryStorage[ResourceType.ToolWood] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolStone] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolIron] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolGold] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolDiamond] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolAdamantium] > 0)
+		        {
+			        tool.SetActive(true);
+			        toolWoodUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolWood] > 0);
+			        toolStoneUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolStone] > 0);
+			        toolIronUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolIron] > 0);
+			        toolGoldUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolGold] > 0);
+			        toolDiamondUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolDiamond] > 0);
+			        toolAdamantiumUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolAdamantium] > 0);
+
+		        }
+		        else
+		        {
+			        tool.SetActive(false);
+		        }
 		        popUpUpdateBuildingText.text = 
 			        $"Amélioration du bâtiment\n\n" +
 			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
@@ -510,6 +700,26 @@ public class InfoBuilding : MonoBehaviour
 		        }
 		        specialInfoBuilding.text+= "\nLitres de lait stockes : ";
 		        milkStock.text = buildingAtPosition.InventoryStorage[ResourceType.Milk].ToString();
+		        if( buildingAtPosition.InventoryStorage[ResourceType.ToolWood] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolStone] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolIron] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolGold] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolDiamond] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolAdamantium] > 0)
+		        {
+			        tool.SetActive(true);
+			        toolWoodUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolWood] > 0);
+			        toolStoneUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolStone] > 0);
+			        toolIronUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolIron] > 0);
+			        toolGoldUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolGold] > 0);
+			        toolDiamondUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolDiamond] > 0);
+			        toolAdamantiumUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolAdamantium] > 0);
+
+		        }
+		        else
+		        {
+			        tool.SetActive(false);
+		        }
 		        popUpUpdateBuildingText.text = 
 			        $"Amélioration du bâtiment\n\n" +
 			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
@@ -531,6 +741,26 @@ public class InfoBuilding : MonoBehaviour
 		        }
 		        specialInfoBuilding.text+= "\nLardons stockes : ";
 		        baconStock.text = buildingAtPosition.InventoryStorage[ResourceType.Baccon].ToString();
+		        if( buildingAtPosition.InventoryStorage[ResourceType.ToolWood] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolStone] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolIron] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolGold] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolDiamond] > 0 ||
+		            buildingAtPosition.InventoryStorage[ResourceType.ToolAdamantium] > 0)
+		        {
+			        tool.SetActive(true);
+			        toolWoodUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolWood] > 0);
+			        toolStoneUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolStone] > 0);
+			        toolIronUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolIron] > 0);
+			        toolGoldUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolGold] > 0);
+			        toolDiamondUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolDiamond] > 0);
+			        toolAdamantiumUse.SetActive(buildingAtPosition.InventoryStorage[ResourceType.ToolAdamantium] > 0);
+
+		        }
+		        else
+		        {
+			        tool.SetActive(false);
+		        }
 		        popUpUpdateBuildingText.text = 
 			        $"Amélioration du bâtiment\n\n" +
 			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +

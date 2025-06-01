@@ -17,7 +17,7 @@ public class MineralQuerryPlacer
     public void PlaceMineralQuerry(Vector3Int gridPosition, TileBase[] sprites)
     {   
         Matrix4x4 rotation90 = Matrix4x4.Rotate(Quaternion.Euler(0, 0, 90));
-        if (sprites != null )
+        if (sprites != null)
         {
             
             // Rail 
@@ -34,7 +34,7 @@ public class MineralQuerryPlacer
             surfaceTop.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 4, sprites[4]);
             
             // Wall Left
-            surface.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 0, sprites[5]);
+            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 0, sprites[5]);
             surface.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * 0, sprites[5]);
             surface.SetTile(gridPosition + Vector3Int.up * 3 + Vector3Int.right * 0, sprites[6]);
             surface.SetTile(gridPosition + Vector3Int.up * 4 + Vector3Int.right * 0, sprites[7]);
@@ -62,7 +62,7 @@ public class MineralQuerryPlacer
             
             // Wall mid
             
-            surface.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 1, sprites[15]);
+            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 1, sprites[15]);
             surface.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * 1, sprites[15]);
             surface.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * 2, sprites[15]);
             surface.SetTile(gridPosition + Vector3Int.up * 2 + Vector3Int.right * 3, sprites[15]);
@@ -77,10 +77,13 @@ public class MineralQuerryPlacer
             
             surface.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 2, sprites[16]);
             
-  
+            surface.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 0, sprites[17]);
+            surface.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 1, sprites[18]);
+            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 0, sprites[19]);
+            surfaceBelow.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 1, sprites[20]);
         }
         else {
-            Debug.LogError("Le nombre de sprites du SO House est différent de 19 !");
+            Debug.LogError("Pas de sprites fournis pour le placement du Mineral Querry !");
         }
     }
 }

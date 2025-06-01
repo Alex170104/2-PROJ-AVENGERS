@@ -15,13 +15,14 @@ public class JobGeneratorWindMill : BaseJobGeneratorBehaviour
     protected override Dictionary<int, ExtraProductionRule> ExtraProductions => new()
     {
         {
-            2, new ExtraProductionRule
+            6, new ExtraProductionRule
             {
                 ResourceToGenerate = ResourceType.BaconCake,
                 Amount = 1,
                 InputCosts = new Dictionary<ResourceType, int>
                 {
-                    { ResourceType.Milk, 1 },
+                    { ResourceType.Milk, 3 },
+                    { ResourceType.Baccon, 2 },
                     { ResourceType.Egg, 2 }
                 }
             }
