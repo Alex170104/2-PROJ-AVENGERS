@@ -135,7 +135,7 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
             return;
         }
     
-        var target = resources.OrderBy(t => Vector3.Distance(worker.transform.position, t.transform.position)).First();
+        var target = resources.OrderBy(t => Vector3.Distance(worker.assignedBuilding.positions[0], t.transform.position)).First();
         
         resourceLocks[target] = true;
         StartCoroutine(JobCycle(worker, target));
