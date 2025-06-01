@@ -94,10 +94,6 @@ public class MapManager : MonoBehaviour
             buildingManager = FindObjectOfType<BuildingManager>();
         }
         preview = FindObjectOfType<Preview>();
-        if (preview == null)
-        {
-            Debug.LogError("Preview not found in the scene.");
-        }
     }
 
     public void Initialize(string infoButton)

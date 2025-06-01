@@ -42,7 +42,6 @@ public class ObjectiveInstance : MonoBehaviour
         this.ressourceManager = ressourceManager;
         if (ressourceManager == null)
         {
-            Debug.LogError("RessourceManager non initialisé. Impossible de vérifier l'achèvement de l'objectif.");
             return false;
         }
 

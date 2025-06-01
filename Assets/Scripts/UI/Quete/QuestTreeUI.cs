@@ -43,7 +43,6 @@ public class QuestTreeUI : MonoBehaviour
     {
         if (questNodePrefab == null || contentParent == null || questDetailsUI == null)
         {
-            Debug.LogError("QuestTreeUI: Un ou plusieurs objets de setup ne sont pas assignés.");
             return;
         }
 

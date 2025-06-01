@@ -71,9 +71,6 @@ public class NaturalElementManager : MonoBehaviour
                 surface.SetTile(instance.positions[0], instance.naturalElement.treeSprite[1]);
                 surfaceTop.SetTile(instance.positions[0] + Vector3Int.up, instance.naturalElement.treeSprite[2]);
                 break;
-            default:
-                Debug.LogError($"Type d'élément naturel '{instance.naturalElement.Type}' non pris en charge pour la destruction !");
-                break;
         }
     }
     

@@ -113,11 +113,6 @@ namespace Scripts
         private void Awake()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
-            if (spriteRenderer == null)
-            {
-                Debug.LogError("No SpriteRenderer found on the BuildingInstance!");
-            }
-            
         }
 
         public void Init(Building buildingData, Vector3Int gridPosition)

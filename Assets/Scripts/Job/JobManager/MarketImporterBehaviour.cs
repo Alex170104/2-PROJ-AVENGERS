@@ -17,149 +17,123 @@ public class MarketImporterBehaviour : BaseJobMarketBehaviour
     {
         base.Start();
         market = GetComponent<BuildingInstance>();
+        StartCoroutine(DistributeToolsCoroutine());
     }
-
     
-
-
-protected override IEnumerator JobCycle(WorkerInstance worker)
-{
-    workerStates[worker] = true;
-    try
+    protected override IEnumerator JobCycle(WorkerInstance worker)
     {
-        var toolTypesByLevel = new Dictionary<int, ResourceType[]>
+        workerStates[worker] = true;
+        try
         {
-            { 1, new[] { ResourceType.ToolWood } },
-            { 2, new[] { ResourceType.ToolStone } },
-            { 3, new[] { ResourceType.ToolIron } },
-            { 4, new[] { ResourceType.ToolGold } },
-            { 5, new[] { ResourceType.ToolDiamond } },
-            { 6, new[] { ResourceType.ToolAdamantium } }
+            while (true)
+            {
+                if (worker.isDead || worker.state != WorkerState.Working)
+                    yield break;
+
+                // --- Gestion des transferts Inventory -> MarketPlace ---
+                var inventories = buildingManager.buildings
+                    .Where(b => b.building.type == BuildingType.Inventory && !targetedInventories.Contains(b))
+                    .OrderBy(b => Vector3.Distance(worker.transform.position, b.transform.position))
+                    .ToList();
+
+                if (inventories.Count == 0)
+                {
+                    yield return new WaitForSeconds(5f);
+                    continue;
+                }
+
+                var targetInventory = inventories.First();
+                targetedInventories.Add(targetInventory);
+
+                worker.target = targetInventory.positions[0];
+                worker.isArrived = false;
+
+                bool inventoryArrived = false;
+                worker.OnArrivalAction = (w) =>
+                {
+                    w.OnArrivalAction = null;
+
+                    foreach (var kvp in targetInventory.InventoryStorage.ToList())
+                    {
+                        int amount = kvp.Value;
+                        if (amount <= 0) continue;
+
+                        w.resourceStorage[kvp.Key] += amount;
+                        targetInventory.InventoryStorage[kvp.Key] = 0;
+                    }
+
+                    targetedInventories.Remove(targetInventory);
+
+                    w.target = market.positions[0];
+                    w.isArrived = false;
+
+                    w.OnArrivalAction = (w2) =>
+                    {
+                        w2.OnArrivalAction = null;
+
+                        foreach (var kvp in w2.resourceStorage.ToList())
+                        {
+                            market.InventoryStorage[kvp.Key] += kvp.Value;
+                            w2.resourceStorage[kvp.Key] = 0;
+                        }
+
+                        inventoryArrived = true;
+                    };
+                };
+
+                // Attendre que le worker ait fait l'aller-retour complet
+                while (!inventoryArrived && worker.state == WorkerState.Working && !worker.isDead)
+                    yield return null;
+            }
+        }
+        finally
+        {
+            workerStates[worker] = false;
+        }
+    }
+    
+    private IEnumerator DistributeToolsCoroutine()
+    {
+        ResourceType[] toolTypes = {
+            ResourceType.ToolWood,
+            ResourceType.ToolStone,
+            ResourceType.ToolGold,
+            ResourceType.ToolDiamond,
+            ResourceType.ToolAdamantium
         };
 
         while (true)
         {
-            if (worker.isDead || worker.state != WorkerState.Working)
-                yield break;
-
-            // --- Gestion des outils prioritaires (inchangé) ---
-            if (priorityWorkersCount < MaxPriorityWorkers)
+            foreach (var inventory in buildingManager.buildings
+                         .Where(b => b.building.type == BuildingType.Inventory))
             {
-                var productionBuildings = buildingManager.buildings
-                    .Where(b => b != market &&
-                                b.building.type != BuildingType.House &&
-                                b.building.type != BuildingType.MarketPlace &&
-                                b.building.type != BuildingType.Inventory &&
-                                b.building.type != BuildingType.Forgery &&
-                                b.InventoryStorage
-                                    .Where(kvp =>
-                                        toolTypesByLevel.ContainsKey(b.level) &&
-                                        toolTypesByLevel[b.level].Contains(kvp.Key))
-                                    .Sum(kvp => kvp.Value) < b.assignedWorkers.Count)
-                    .OrderBy(b => Vector3.Distance(worker.transform.position, b.transform.position))
-                    .ToList();
-
-                foreach (var targetBuilding in productionBuildings)
+                foreach (var tool in toolTypes)
                 {
-                    int buildingLevel = targetBuilding.level;
-                    if (toolTypesByLevel.TryGetValue(buildingLevel, out var validToolTypes))
-                    {
-                        var toolsInStock = market.InventoryStorage
-                            .Where(kvp => validToolTypes.Contains(kvp.Key) && kvp.Value > 0)
-                            .ToList();
+                    if (!inventory.InventoryStorage.ContainsKey(tool) || inventory.InventoryStorage[tool] <= 0)
+                        continue;
 
-                        if (toolsInStock.Count > 0)
-                        {
-                            var selectedTool = toolsInStock.First();
+                    var targetBuilding = buildingManager.buildings
+                        .Where(b =>
+                            b.building.type != BuildingType.Inventory &&
+                            b.building.type != BuildingType.MarketPlace &&
+                            b.building.type != BuildingType.Forgery &&
+                            (!b.InventoryStorage.ContainsKey(tool) || b.InventoryStorage[tool] == 0))
+                        .OrderBy(b => Vector3.Distance(inventory.transform.position, b.transform.position))
+                        .FirstOrDefault();
 
-                            market.InventoryStorage[selectedTool.Key]--;
-                            worker.resourceStorage[selectedTool.Key] = 1;
+                    if (targetBuilding == null)
+                        continue;
 
-                            worker.target = targetBuilding.positions[0];
-                            worker.isArrived = false;
+                    // Transfert instantané
+                    inventory.InventoryStorage[tool] -= 1;
+                    if (!targetBuilding.InventoryStorage.ContainsKey(tool))
+                        targetBuilding.InventoryStorage[tool] = 0;
 
-                            priorityWorkersCount++;
-
-                            bool finished = false;
-                            worker.OnArrivalAction = (w) =>
-                            {
-                                w.OnArrivalAction = null;
-                                targetBuilding.InventoryStorage[selectedTool.Key] += w.resourceStorage[selectedTool.Key];
-                                w.resourceStorage[selectedTool.Key] = 0;
-
-                                priorityWorkersCount--;
-                                finished = true;
-                            };
-
-                            // Attendre l'arrivée et le dépôt
-                            while (!finished && worker.state == WorkerState.Working && !worker.isDead)
-                                yield return null;
-
-                            continue;
-                        }
-                    }
+                    targetBuilding.InventoryStorage[tool] += 1;
                 }
             }
 
-            // --- Gestion des transferts Inventory -> MarketPlace ---
-            var inventories = buildingManager.buildings
-                .Where(b => b.building.type == BuildingType.Inventory && !targetedInventories.Contains(b))
-                .OrderBy(b => Vector3.Distance(worker.transform.position, b.transform.position))
-                .ToList();
-
-            if (inventories.Count == 0)
-            {
-                yield return new WaitForSeconds(5f);
-                continue;
-            }
-
-            var targetInventory = inventories.First();
-            targetedInventories.Add(targetInventory);
-
-            worker.target = targetInventory.positions[0];
-            worker.isArrived = false;
-
-            bool inventoryArrived = false;
-            worker.OnArrivalAction = (w) =>
-            {
-                w.OnArrivalAction = null;
-
-                foreach (var kvp in targetInventory.InventoryStorage.ToList())
-                {
-                    int amount = kvp.Value;
-                    if (amount <= 0) continue;
-
-                    w.resourceStorage[kvp.Key] += amount;
-                    targetInventory.InventoryStorage[kvp.Key] = 0;
-                }
-
-                targetedInventories.Remove(targetInventory);
-
-                w.target = market.positions[0];
-                w.isArrived = false;
-
-                w.OnArrivalAction = (w2) =>
-                {
-                    w2.OnArrivalAction = null;
-
-                    foreach (var kvp in w2.resourceStorage.ToList())
-                    {
-                        market.InventoryStorage[kvp.Key] += kvp.Value;
-                        w2.resourceStorage[kvp.Key] = 0;
-                    }
-
-                    inventoryArrived = true;
-                };
-            };
-
-            // Attendre que le worker ait fait l'aller-retour complet
-            while (!inventoryArrived && worker.state == WorkerState.Working && !worker.isDead)
-                yield return null;
+            yield return new WaitForSeconds(2f);
         }
     }
-    finally
-    {
-        workerStates[worker] = false;
-    }
-}
 }

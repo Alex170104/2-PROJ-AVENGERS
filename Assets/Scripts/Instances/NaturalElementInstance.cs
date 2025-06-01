@@ -25,30 +25,6 @@ namespace Scripts
             surfaceTop = GameObject.Find("SurfaceTop")?.GetComponent<Tilemap>();
             surfaceTop2 = GameObject.Find("SurfaceTop2")?.GetComponent<Tilemap>();
             naturalElementManager = GameObject.Find("NaturalElementManager").GetComponent<NaturalElementManager>();
-            if (spriteRenderer == null)
-            {
-                Debug.LogError("No SpriteRenderer found on the NaturalElementInstance!");
-            }
-            if (surfaceBelow == null)
-            {
-                Debug.LogError("La Tilemap 'SurfaceBelow' est introuvable !");
-            }
-            if (surface == null)
-            {
-                Debug.LogError("La Tilemap 'Surface' est introuvable !");
-            }
-            if (surfaceTop == null)
-            {
-                Debug.LogError("La Tilemap 'SurfaceTop' est introuvable !");
-            }
-            if (surfaceTop2 == null)
-            {
-                Debug.LogError("La Tilemap 'SurfaceTop2' est introuvable !");
-            }
-            if (naturalElementManager == null)
-            {
-                Debug.LogError("NaturalElementManager not found in the scene.");
-            }
         }
 
         public void Init(NaturalElement elementData, Vector3Int gridPosition)
