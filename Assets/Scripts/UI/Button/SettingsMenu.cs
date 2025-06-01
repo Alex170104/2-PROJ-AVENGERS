@@ -60,17 +60,22 @@ public class SettingsMenu : MonoBehaviour
         wasDropdownOpen = isNowOpen;
     }
 
-    public void setVolumeSon(float volume)
+    public void setVolumeSon(float sliderValue)
     {
-        audioMixerSon.SetFloat("MixersSon", volume);
-        Debug.Log("Volume réglé à : " + volume);
+        float curved = Mathf.Pow(sliderValue, 0.5f);    
+        float dB = Mathf.Lerp(-40f, 0f, curved);
+        audioMixerSon.SetFloat("MixersSon", dB);
+        Debug.Log($"[Son] Slider={sliderValue:F2} (courbe={curved:F2}) → dB={dB:F1}");
     }
 
-    public void setVolumeMusic(float volume)
+    public void setVolumeMusic(float sliderValue)
     {
-        audioMixerMusique.SetFloat("volumeMuisque", volume);
-        Debug.Log("Volume réglé à : " + volume);
+        float curved = Mathf.Pow(sliderValue, 0.5f);
+        float dB = Mathf.Lerp(-40f, 0f, curved);
+        audioMixerMusique.SetFloat("volumeMuisque", dB);
+        Debug.Log($"[Musique] Slider={sliderValue:F2} (courbe={curved:F2}) → dB={dB:F1}");
     }
+
 
     public void setFullScreen(bool isFullScreen)
     {
