@@ -194,7 +194,6 @@ namespace Scripts
                 case BuildingType.Well:
                     ResourcesPerSecond = buildingData.waterPerSecond;
                     break;
-
             }
         }
 
