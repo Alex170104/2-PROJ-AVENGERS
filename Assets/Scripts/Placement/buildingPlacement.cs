@@ -23,7 +23,6 @@ public class buildingPlacement : MonoBehaviour
     [SerializeField] private WorkerJob workerJob;
     [SerializeField] private gestionPopUpLevelUP popUp;
     [SerializeField] private WorkerManager workerManager;
-    private BuildBuilding buildBuilding;
     [SerializeField] private Tilemap surfaceBelow;
     [SerializeField] private Tilemap surface;
     [SerializeField] private Tilemap surfaceTop;
