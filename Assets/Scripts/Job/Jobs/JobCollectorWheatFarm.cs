@@ -1,8 +1,8 @@
+using System.Collections.Generic;
 using ResourcesManagement;
 using Scripts;
 using Scripts.Natural_Element;
 using Scripts.PRODUCTION_Buildings;
-using UnityEngine;
 
 public class JobCollectorWheatFarm : BaseJobCollectorBehaviour
 {
@@ -13,8 +13,41 @@ public class JobCollectorWheatFarm : BaseJobCollectorBehaviour
     {
         var building = worker?.assignedBuilding;
         int bonus = 0;
+        int multiplier = 1;
+
+        var toolOrder = new List<ResourceType>
+        {
+            ResourceType.ToolWood,
+            ResourceType.ToolStone,
+            ResourceType.ToolIron,
+            ResourceType.ToolGold,
+            ResourceType.ToolDiamond,
+            ResourceType.ToolAdamantium
+        };
+
+        var toolMultipliers = new Dictionary<ResourceType, int>
+        {
+            { ResourceType.ToolWood, 2 },
+            { ResourceType.ToolStone, 3 },
+            { ResourceType.ToolIron, 4 },
+            { ResourceType.ToolGold, 5 },
+            { ResourceType.ToolDiamond, 6 },
+            { ResourceType.ToolAdamantium, 10 }
+        };
+
         if (building != null && building.building.type == BuildingType.WheatFarm)
+        {
             bonus = building.ResourcesPerSecond;
-        return instance.naturalElement.wheatYield + bonus ;
+            for (int i = toolOrder.Count - 1; i >= 0; i--)
+            {
+                var tool = toolOrder[i];
+                if (building.InventoryStorage.ContainsKey(tool) && building.InventoryStorage[tool] > 0)
+                {
+                    multiplier = toolMultipliers[tool];
+                    break;
+                }
+            }
+        }
+        return (instance.naturalElement.wheatYield + bonus) * multiplier;
     }
 }

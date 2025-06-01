@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -154,6 +155,7 @@ public class QuestManager : MonoBehaviour
             if (!completedQuests.Contains(quest))
             {
                 completedQuests.Add(quest);
+                
                 _sfxManager.PlayQuestCompletedSFX();
                 
                 quest.ApplyRewards(ressourceManager, bridgeGameObject, mainCamera, advancement);
@@ -166,7 +168,13 @@ public class QuestManager : MonoBehaviour
     private ObjectiveInstance FindObjectiveInstance(Objective objective)
     {
         return FindObjectsOfType<ObjectiveInstance>()
-            .FirstOrDefault(instance => instance.objectiveType == objective.objectiveType);
+            .FirstOrDefault(instance =>
+                instance.objectiveType == objective.objectiveType &&
+                instance.buildingType == objective.buildingType &&
+                instance.ressource == objective.ressourceType &&
+                instance.lvlToGo == objective.lvlToGo&&
+                instance.target == objective.target
+            );
     }
 
     private void UpdateActiveQuests()

@@ -476,6 +476,14 @@ public class buildingPlacement : MonoBehaviour
             return;
         }
 
+        if (buildingData.type == BuildingType.Inventory && _ressourceManager.inventoriesList.Length >= 4)
+        {
+            popUp.OpenPopUp();
+            popUp.setText("Il ne peut y avoir que 4 entrepôts !");
+            StartCoroutine(ClosePopUpAfterDelay());
+            return;
+        }
+
         if (buildingData.type == BuildingType.Ladder || buildingData.type == BuildingType.Path)
         {
             var marketPlace = buildingManager.buildings.FirstOrDefault(b => b.building.type == BuildingType.MarketPlace);
@@ -702,7 +710,6 @@ public class buildingPlacement : MonoBehaviour
     {
         foreach (var building in buildingManager.buildings)
         {
-            Debug.Log(building.name + workerJob.requiredWorker(building));
             if (building.building.type != BuildingType.House && building.building.type != BuildingType.Inventory && workerJob.requiredWorker(building) > 0)
             {
                 

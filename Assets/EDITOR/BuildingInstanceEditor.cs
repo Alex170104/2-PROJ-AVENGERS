@@ -184,6 +184,15 @@ namespace Scripts
                         EditorGUILayout.LabelField("🐄 Cow Pen Settings", EditorStyles.boldLabel);
                         buildingInstance.milkStorage = EditorGUILayout.IntField("Milk Storage", buildingInstance.milkStorage);
                         buildingInstance.maxMilkStorage = EditorGUILayout.IntField("Max Milk Storage", buildingInstance.maxMilkStorage);
+                        buildingInstance.ResourcesPerSecond = EditorGUILayout.IntField("Resources Per Second", buildingInstance.ResourcesPerSecond);
+                        buildingInstance.workerCowPenRequired = EditorGUILayout.IntField("Workers Required", buildingInstance.workerCowPenRequired);
+                        // Ajout des outils
+                        buildingInstance.InventoryStorage[ResourceType.ToolWood] = EditorGUILayout.IntField("Tool Wood", buildingInstance.InventoryStorage[ResourceType.ToolWood]);
+                        buildingInstance.InventoryStorage[ResourceType.ToolStone] = EditorGUILayout.IntField("Tool Stone", buildingInstance.InventoryStorage[ResourceType.ToolStone]);
+                        buildingInstance.InventoryStorage[ResourceType.ToolIron] = EditorGUILayout.IntField("Tool Iron", buildingInstance.InventoryStorage[ResourceType.ToolIron]);
+                        buildingInstance.InventoryStorage[ResourceType.ToolGold] = EditorGUILayout.IntField("Tool Gold", buildingInstance.InventoryStorage[ResourceType.ToolGold]);
+                        buildingInstance.InventoryStorage[ResourceType.ToolDiamond] = EditorGUILayout.IntField("Tool Diamond", buildingInstance.InventoryStorage[ResourceType.ToolDiamond]);
+                        buildingInstance.InventoryStorage[ResourceType.ToolAdamantium] = EditorGUILayout.IntField("Tool Adamantium", buildingInstance.InventoryStorage[ResourceType.ToolAdamantium]);
                     }
                 },
                 {
