@@ -179,7 +179,7 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         int yieldAmount = GetResourceYield(resource, worker);
         int yieldAmountWithTool = Mathf.RoundToInt(yieldAmount * GetMultiplicatorByTool(worker.assignedBuilding));
         worker.resourceStorage[HarvestedResourceType] += yieldAmountWithTool;
-
+        
         if (resourceLocks.ContainsKey(resource))
         {
             resourceLocks.Remove(resource);
@@ -196,12 +196,15 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
             resource.naturalElement.Type != NaturalElementType.Diamond)
         {
             resource.DestroyNaturalElement(gridPos, elementData);
-            Destroy(resourceGO);
+            resource.PlaceDeadTree(gridPos, elementData);
+            // Destroy(resourceGO);
         }
+        
+        yield return new WaitForSeconds(worker.stayDuration);
 
         // Trouver le bâtiment d'inventaire
         var inventory = buildingManager.buildings
-            .FirstOrDefault(b => b.building.type == BuildingType.Inventory);
+            .FirstOrDefault(b => b.building.type == BuildingType.Inventory) ?? worker.assignedBuilding;
 
         worker.target = inventory.positions[0];
         // worker.state = WorkerState.Moving;

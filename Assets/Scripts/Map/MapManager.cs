@@ -2,6 +2,7 @@ using Scripts;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using ScriptableObjects.Natural_Elements;
+using Scripts.PRODUCTION_Buildings;
 using Worker;
 
 public class MapManager : MonoBehaviour
@@ -355,11 +356,12 @@ public class MapManager : MonoBehaviour
 
         Vector2 mousePos = mainCamera.ScreenToWorldPoint(Input.mousePosition);
         Vector3Int gridPos = surfaceTilemap.WorldToCell(mousePos);
-        
+
+        bool needVerifRessources = (selectedBuildingData != null && selectedBuildingData.type != BuildingType.MarketPlace);
         if (editMod || editNaturalElementMode)
         {
             preview.ShowPreview();
-            preview.UpdatePreview(gridPos, selectedBuildingData, selectedNaturalElementData);
+            preview.UpdatePreview(gridPos, selectedBuildingData, selectedNaturalElementData, verifRessources:needVerifRessources);
         }
         else if (buildingManager.isInDeplacementMode)
         {

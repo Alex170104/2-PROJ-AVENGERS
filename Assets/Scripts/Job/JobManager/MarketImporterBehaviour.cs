@@ -18,8 +18,6 @@ public class MarketImporterBehaviour : BaseJobMarketBehaviour
         base.Start();
         market = GetComponent<BuildingInstance>();
     }
-    
-    
 
     protected override IEnumerator JobCycle(WorkerInstance worker)
     {
@@ -97,7 +95,7 @@ public class MarketImporterBehaviour : BaseJobMarketBehaviour
 
         // Cherche un inventaire qui a des ressources
         var inventories = buildingManager.buildings
-            .Where(b => b.building.type == BuildingType.Inventory)
+            .Where(b => b.building.type == BuildingType.Inventory && !targetedInventories.Contains(b))
             .OrderBy(b => Vector3.Distance(worker.transform.position, b.transform.position))
             .ToList();
 

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ScriptableObjects.Natural_Elements;
 using Scripts;
+using Scripts.GameTime;
 using Scripts.Natural_Element;
 using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
@@ -11,11 +12,15 @@ using UnityEngine.Tilemaps;
 public class NaturalElementManager : MonoBehaviour
 {
     public List<NaturalElementInstance> naturalElements = new List<NaturalElementInstance>();
+    public Dictionary<Vector3Int, NaturalElement> naturalElementsDestroyed = new Dictionary<Vector3Int, NaturalElement>();
     private Tilemap surfaceBelow;
     private Tilemap surface;
     private Tilemap surfaceTop;
     private Tilemap surfaceTop2;
+    
     private NaturalElementInstance naturalElementInstance;
+    [SerializeField] private GameTimeManager gameTimeManager;
+    private placementNaturalElement placementNaturalElement;
 
     public void Start()
     {
@@ -25,6 +30,16 @@ public class NaturalElementManager : MonoBehaviour
         surfaceTop2 = GameObject.Find("SurfaceTop2")?.GetComponent<Tilemap>();
         
         naturalElementInstance = FindObjectOfType<NaturalElementInstance>();
+        placementNaturalElement = FindObjectOfType<placementNaturalElement>();
+    }
+
+    private void Update()
+    {
+        if (gameTimeManager != null && gameTimeManager.hours == 4)
+        {
+            Debug.Log("10h - Regrowing natural elements");
+            RegrowElements();
+        }
     }
 
     public void AddNaturalElement(NaturalElementInstance element)
@@ -40,43 +55,12 @@ public class NaturalElementManager : MonoBehaviour
         return listElements;
     }
     
-    public void DestroyNaturalElement(Vector3Int gridPosition, NaturalElement elementData)
+    private void RegrowElements()
     {
-        if (elementData == null)
+        foreach (var cutElement in naturalElementsDestroyed)
         {
-            Debug.LogError("Aucun élément naturel fourni pour la destruction !");
-            return;
+            placementNaturalElement.PlaceNaturalElement(cutElement.Key, cutElement.Value, surface);
         }
-
-        switch (elementData.Type)
-        {
-            case NaturalElementType.Tree:
-                surface.SetTile(gridPosition, null);
-                surfaceTop.SetTile(gridPosition + Vector3Int.up, null);
-                surfaceTop2.SetTile(gridPosition + Vector3Int.up * 2, null);
-                break;
-            case NaturalElementType.Rock:
-                surface.SetTile(gridPosition, null);
-                break;
-            case NaturalElementType.BerryBush:
-                surfaceBelow.SetTile(gridPosition, null);
-                surface.SetTile(gridPosition + Vector3Int.up, null);
-                break;
-            case NaturalElementType.Well:
-                foreach (Vector3Int position in naturalElementInstance.positions)
-                {
-                    surface.SetTile(position, null);
-                }
-                break;
-            case NaturalElementType.Wheat:
-                surface.SetTile(gridPosition, null);
-                surfaceBelow.SetTile(gridPosition + Vector3Int.up, null);
-                break;
-            default:
-                Debug.LogError($"Type d'élément naturel '{elementData.Type}' non pris en charge pour la destruction !");
-                break;
-        }
-        naturalElements.Remove(naturalElementInstance);
-        Destroy(gameObject);
+        naturalElementsDestroyed.Clear();
     }
 }

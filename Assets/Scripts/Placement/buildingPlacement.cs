@@ -326,8 +326,6 @@ public class buildingPlacement : MonoBehaviour
             if (buildingData.type == BuildingType.Ladder && !IsLadderPlacementValid(gridPosition, ground, falaise))
                 return;
 
-            grid.SetTile(gridPosition, null);
-
             if (buildingData.type == BuildingType.MarketPlace)
             {
                 if (_ressourceManager.marketPlace.Length != 1)
@@ -346,8 +344,6 @@ public class buildingPlacement : MonoBehaviour
                 }
                 return;
             }
-            
-            RemoveNaturalElements(gridPosition, buildingData);
             PlaceOtherBuilding(gridPosition, buildingData, inConstructionData, grid);
         }
         private IEnumerator ClosePopUpAfterDelay()
@@ -439,9 +435,10 @@ public class buildingPlacement : MonoBehaviour
         IJobBehaviour job = JobFactory.AttachJobBehaviourToBuilding(instance);
         
         buildingManager.AddBuilding(instance);
-        instance.InventoryStorage[ResourceType.Wood] = 1000;
-        instance.InventoryStorage[ResourceType.Stone] = 100;
+        instance.InventoryStorage[ResourceType.Wood] = 5000;
+        instance.InventoryStorage[ResourceType.Stone] = 5000;
         instance.InventoryStorage[ResourceType.Berry] = 100;
+        instance.InventoryStorage[ResourceType.Iron] = 5000;
         instance.InventoryStorage[ResourceType.Wheat] = 100;
         instance.InventoryStorage[ResourceType.Milk] = 100;
         instance.InventoryStorage[ResourceType.Egg] = 100;
@@ -500,6 +497,7 @@ public class buildingPlacement : MonoBehaviour
                     NotEnoughResources(buildingData);
                     return;
                 }
+                RemoveNaturalElements(gridPosition, buildingData);
                 foreach (var resource in buildingData.ResourcesRequiredForConstruction)
                 {
                     marketPlace.InventoryStorage[resource.Key] -= resource.Value;
@@ -533,8 +531,10 @@ public class buildingPlacement : MonoBehaviour
             
             instance.isUnderConstruction = true;
 
-            if (AddResourcesToBuilding(buildingData, instance))
+            if (HasEnoughResources(buildingData))
             {
+                AddResourcesToBuilding(buildingData, instance);
+                RemoveNaturalElements(gridPosition, buildingData);
                 buildingManager.AddBuilding(instance);
                 addGameObject(inConstructionData, grid, gridPosition);
                 addTilemap(inConstructionData, grid, gridPosition, instance);
@@ -577,17 +577,6 @@ public class buildingPlacement : MonoBehaviour
         var marketPlace = buildingManager.buildings.FirstOrDefault(b => b.building.type == BuildingType.MarketPlace);
         if (marketPlace != null)
         {
-            foreach (var resource in buildingData.ResourcesRequiredForConstruction)
-            {
-                ResourceType resourceType = resource.Key;
-                int requiredAmount = resource.Value;
-    
-                if (!marketPlace.InventoryStorage.ContainsKey(resourceType) || marketPlace.InventoryStorage[resourceType] < requiredAmount)
-                {
-                    return false;
-                }
-            }
-    
             // Transférez les ressources du MarketPlace vers le bâtiment en construction
             foreach (var resource in buildingData.ResourcesRequiredForConstruction)
             {
@@ -605,11 +594,35 @@ public class buildingPlacement : MonoBehaviour
             return false;
         }
     }
+
+    public bool HasEnoughResources(Building buildingData)
+    {
+        var marketPlace = buildingManager.buildings.FirstOrDefault(b => b.building.type == BuildingType.MarketPlace);
+        if (marketPlace != null)
+        {
+            foreach (var resource in buildingData.ResourcesRequiredForConstruction)
+            {
+                ResourceType resourceType = resource.Key;
+                int requiredAmount = resource.Value;
+    
+                if (!marketPlace.InventoryStorage.ContainsKey(resourceType) || marketPlace.InventoryStorage[resourceType] < requiredAmount)
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+        else
+        {
+            Debug.LogError("Aucun MarketPlace trouvé pour fournir les ressources.");
+            return false;
+        }
+    }
     
         
     private IEnumerator HandleConstruction(BuildingInstance instance, Building buildingData, Tilemap grid, Vector3Int gridPosition, GameObject tempBuilding, SpriteRenderer renderer)
 {
-    float duration = 10f;
+    float duration = 1f;
     float interval = duration / (constructionSprites.Length - 1);
     float timer = 0f;
     int spriteIndex = 0;
@@ -740,7 +753,6 @@ public class buildingPlacement : MonoBehaviour
     
     private void NotEnoughResources(Building buildingData)
     {
-        Debug.LogError("Pas assez de ressources pour construire ce bâtiment !");
         if (popUp != null)
         {
             popUp.OpenPopUp();

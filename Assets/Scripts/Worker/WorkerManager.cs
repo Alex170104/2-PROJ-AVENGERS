@@ -125,7 +125,6 @@ namespace Worker
             }
         }
         
-
         public void ReassignJobsFromRessourceManager(RessourceManager ressourceManager)
         {
             foreach (var worker in workers)
@@ -140,7 +139,6 @@ namespace Worker
                              ressourceManager.fisheriesList, ressourceManager.forgesList, ressourceManager.MineralQuarry,
                              ressourceManager.windMillsList, ressourceManager.henHousesList, ressourceManager.cowPensList,
                              ressourceManager.pigPensList, ressourceManager.laddersList, ressourceManager.wellList, ressourceManager.pathsList,
-                             
                          })
                 {
                     if (list == null) continue;

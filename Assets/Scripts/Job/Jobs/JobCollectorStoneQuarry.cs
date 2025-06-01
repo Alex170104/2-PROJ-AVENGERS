@@ -1,6 +1,8 @@
 using Scripts.Natural_Element;
 using ResourcesManagement;
 using Scripts;
+using Scripts.PRODUCTION_Buildings;
+using UnityEngine;
 
 public class JobCollectorStoneQuarry : BaseJobCollectorBehaviour
 {
@@ -9,6 +11,11 @@ public class JobCollectorStoneQuarry : BaseJobCollectorBehaviour
 
     protected override int GetResourceYield(NaturalElementInstance instance, WorkerInstance worker)
     {
-        return instance.naturalElement.stoneYield;
+        var building = worker?.assignedBuilding;
+        int bonus = 0;
+        if (building != null && building.building.type == BuildingType.StoneQuarry)
+            bonus = building.ResourcesPerSecond;
+        Debug.Log(instance.naturalElement.stoneYield + " + " + bonus);
+        return instance.naturalElement.stoneYield + bonus ;
     }
 }

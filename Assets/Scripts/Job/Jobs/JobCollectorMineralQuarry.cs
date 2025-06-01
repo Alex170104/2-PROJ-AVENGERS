@@ -19,7 +19,7 @@ namespace Job.Jobs
             
             var building = worker?.assignedBuilding;
             int bonus = 0;
-            if (building != null && building.building.type == BuildingType.WoodCutter)
+            if (building != null && building.building.type == BuildingType.MineralQuerry)
                 bonus = building.ResourcesPerSecond;
             var level = workerBuilding.level;
             switch (level)
