@@ -151,7 +151,7 @@ public class buttonBuilding : MonoBehaviour
 			}
 			
 
-			string displayText = $"<b>Coût de construction {building.name} :</b>\n";
+			string displayText = $"<b>Coût de construction :</b>\n";
 					
 			foreach (var kvp in resourceDict)
 			{
