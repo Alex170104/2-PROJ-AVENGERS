@@ -1,4 +1,6 @@
-![Screenshot](Image1.png)
+<p align="center">
+  <img src="Image1.png" width="500" alt="Nemoria" />
+</p>
 
 # 🌿 Nemoria - Jeu de City Builder en Unity
 
@@ -95,9 +97,10 @@ Si vous rencontrez un bug, avez une idée d'amélioration ou souhaitez simplemen
 - Ou nous contacter directement par email
 
 ---
-
-Merci de soutenir notre projet ! 🌱  
-*Votre aventure dans Nemoria ne fait que commencer...*
-
-
-![Screenshot](bohnome.png)
+<p align="center">
+   Merci de soutenir notre projet ! 🌱  <br>
+   <strong>Votre aventure dans Nemoria ne fait que commencer...</strong>
+</p>
+<p align="center">
+  <img src="bohnome.png" width="50" alt="Worker" />
+</p>
