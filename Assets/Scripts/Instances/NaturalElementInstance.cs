@@ -105,10 +105,10 @@ namespace Scripts
             switch (elementData.Type)
             {
                 case NaturalElementType.Tree:
-                    surfaceBelow.SetTile(gridPosition, elementData.treeSprite[0]);
+                    surface.SetTile(gridPosition, elementData.treeSprite[0]);
                     break;
                 case NaturalElementType.Rock:
-                    surfaceBelow.SetTile(gridPosition, elementData.rockSprite[0]);
+                    surface.SetTile(gridPosition, elementData.rockSprite[0]);
                     break;
                 case NaturalElementType.BerryBush:
                     surfaceBelow.SetTile(gridPosition, elementData.berrySprite[0]);

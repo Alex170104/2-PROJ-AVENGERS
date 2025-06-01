@@ -68,11 +68,6 @@ namespace Scripts
         public int maxToolStorage;
         public int workerForgeRequired;
 
-        [Header("Fishing Hut")] public int workerFishingHut;
-        public int fishStorage;
-        public int maxFishStorage;
-        public int fishPerSecond;
-
         [Header("Mineral Quarry")] public int workerMineralQuarry;
         public int mineralStorage;
         public int maxMineralStorage;
@@ -132,7 +127,6 @@ namespace Scripts
             currentXP = 0;
             xpToNextLevel = 100;
             
-            
             workerMarketPlaceRequired = buildingData.workerMarketPlaceRequired;
             workerWoodCutterRequired = buildingData.workerWoodCutterRequired;
             workerStoneQuarryRequired = buildingData.workerStoneQuarryRequired;
@@ -142,7 +136,6 @@ namespace Scripts
             workerHenHouseRequired = buildingData.workerHenHouseRequired;
             workerPigPenRequired = buildingData.workerPigPenRequired;
             workerMineralQuarryRequired = buildingData.workerMineralQuarryRequired;
-            workerFishingHut = buildingData.workerFishingHutRequired;
             workerWheatFarmRequired = buildingData.workerWheatFarmRequired;
             workerForgeRequired = buildingData.workerForgingRequired;
             workerWellRequired = buildingData.workerWellRequired;

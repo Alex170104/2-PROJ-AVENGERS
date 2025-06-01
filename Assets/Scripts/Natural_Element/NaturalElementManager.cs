@@ -55,7 +55,6 @@ public class NaturalElementManager : MonoBehaviour
         switch (instance.naturalElement.Type)
         {
             case NaturalElementType.Tree:
-                surfaceBelow.SetTile(instance.positions[0], null);
                 surface.SetTile(instance.positions[0], instance.naturalElement.treeSprite[1]);
                 surfaceTop.SetTile(instance.positions[0] + Vector3Int.up, instance.naturalElement.treeSprite[2]);
                 surfaceTop2.SetTile(instance.positions[0] + Vector3Int.up * 2, instance.naturalElement.treeSprite[3]);
