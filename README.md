@@ -2,7 +2,7 @@
 
 Bienvenue dans **Nemoria**, un jeu de type *idle city builder* développé avec Unity. Incarnez le bâtisseur d’un nouveau monde et développez votre propre civilisation, brique après brique.
 
-![Screenshot](screenshot.png) <!-- à remplacer par une vraie image si dispo -->
+![Screenshot]() <!-- à remplacer par une vraie image si dispo -->
 
 ## 🎮 Présentation
 
@@ -63,7 +63,7 @@ C:\Users\NomUtilisateur\AppData\LocalLow\DefaultCompany\2-Proj
 ```
 
 
-> 📝 Pensez à sauvegarder manuellement via le menu pause (`Échap`).  
+> 📝 Pensez à sauvegarder manuellement via le menu pause.
 > ⚠️ Ne modifiez pas les fichiers JSON à la main, cela pourrait corrompre votre partie.
 
 ---
@@ -93,15 +93,6 @@ C:\Users\NomUtilisateur\AppData\LocalLow\DefaultCompany\2-Proj
 Si vous rencontrez un bug, avez une idée d'amélioration ou souhaitez simplement nous faire un retour, vous pouvez :
 - Ouvrir une *issue* sur ce dépôt
 - Ou nous contacter directement par email
-
----
-
-## 📌 À venir
-
-- Système de **commerce** entre villages
-- **Optimisation mobile** pour Android/iOS
-- **Événements dynamiques** dans la ville
-- Nouvelles **ressources**, **quêtes** et **bâtiments**
 
 ---
 
