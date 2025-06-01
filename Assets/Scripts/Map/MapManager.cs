@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.Generic;
 using Scripts;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -81,6 +83,8 @@ public class MapManager : MonoBehaviour
     
 
     //Permet de créer le GO qui va contenir les buildings 
+
+
     private void Start()
     {
         mainCamera = Camera.main;
@@ -88,12 +92,18 @@ public class MapManager : MonoBehaviour
         spawnNaturalElements.SpawnNaturalElement(100, 17, 30, 20, 50, 100, 2);
         spawnNaturalElements.SpawnNaturalElement(140, 110, 60, 300, 75, 30, 3);
         spawnNaturalElements.SpawnNaturalElementMineral();
-        spawnWorkers.SpawnWorker(-9, 17, 50, 10);
+        StartCoroutine(SpawnWorkersWithDelay()); // Remplace l'appel direct par la coroutine
         if (buildingManager == null)
         {
             buildingManager = FindObjectOfType<BuildingManager>();
         }
         preview = FindObjectOfType<Preview>();
+    }
+
+    private IEnumerator SpawnWorkersWithDelay()
+    {
+        yield return new WaitForSeconds(5f);
+        spawnWorkers.SpawnWorker(-9, 17, 50, 10);
     }
 
     public void Initialize(string infoButton)

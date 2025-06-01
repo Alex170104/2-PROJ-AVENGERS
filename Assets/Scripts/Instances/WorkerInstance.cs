@@ -34,7 +34,7 @@ namespace Scripts
         private GameTimeManager gameTimeManager;
         
         [SerializeField] private Animator bodyAnimator;
-        [SerializeField] private SpriteRenderer spriteRendererBody;
+        [SerializeField] public SpriteRenderer spriteRendererBody;
         [SerializeField] private Animator axeAnimator;
         [SerializeField] private SpriteRenderer spriteRendererAxe;
         [SerializeField] private Animator pickaxeAnimator;
@@ -95,7 +95,7 @@ namespace Scripts
             }
             else
             {
-                spriteRenderer.sortingOrder = 0;
+                spriteRenderer.sortingOrder = 1000;
             }
         }
 
@@ -121,10 +121,7 @@ namespace Scripts
             
             // spriteRenderer.sprite = worker.workerSprite[0];
             spriteRenderer.sortingLayerName = "Player";
-            // Dans WorkerInstance.cs, méthode Init
-            if (worker.workerSprite != null && worker.workerSprite.Length > 0 && spriteRendererBody != null)
-                spriteRendererBody.sprite = worker.workerSprite[0];
-
+            
         }
         
         public BuildingInstance GetAssignedHouse()

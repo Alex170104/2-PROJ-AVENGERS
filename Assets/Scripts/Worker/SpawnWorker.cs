@@ -149,15 +149,12 @@ public class SpawnWorkers : MonoBehaviour
             if (instance != null)
             {
                 instance.Init(workerData, Vector3Int.zero, null);
-
-                // Récupère le SpriteRendererBody même s’il est privé
                 var spriteRendererBodyField = typeof(WorkerInstance).GetField("spriteRendererBody", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
                 var spriteRendererBody = spriteRendererBodyField?.GetValue(instance) as SpriteRenderer;
                 if (instance.worker != null && instance.worker.workerSprite != null && instance.worker.workerSprite.Length > 0 && spriteRendererBody != null)
                 {
                     spriteRendererBody.sprite = instance.worker.workerSprite[0];
                 }
-
                 workerManager.AddWorker(instance);
             }
         }
