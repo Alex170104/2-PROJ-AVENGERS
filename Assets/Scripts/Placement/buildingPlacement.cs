@@ -435,10 +435,10 @@ public class buildingPlacement : MonoBehaviour
         IJobBehaviour job = JobFactory.AttachJobBehaviourToBuilding(instance);
         
         buildingManager.AddBuilding(instance);
-        instance.InventoryStorage[ResourceType.Wood] = 1000;
-        instance.InventoryStorage[ResourceType.Stone] = 0;
+        instance.InventoryStorage[ResourceType.Wood] = 5000;
+        instance.InventoryStorage[ResourceType.Stone] = 5000;
         instance.InventoryStorage[ResourceType.Berry] = 0;
-        instance.InventoryStorage[ResourceType.Iron] = 0;
+        instance.InventoryStorage[ResourceType.Iron] = 5000;
         instance.InventoryStorage[ResourceType.Wheat] = 0;
         instance.InventoryStorage[ResourceType.Milk] = 0;
         instance.InventoryStorage[ResourceType.Egg] = 0;
