@@ -251,6 +251,8 @@ public class InfoBuilding : MonoBehaviour
         toolAdamantiumUse.SetActive(false);
 	    
         levelBuilding.text="niv."+buildingAtPosition.level.ToString();
+        float multiplier = Mathf.Pow(2, buildingAtPosition.level - 1);
+        
         switch (buildingAtPosition.building.type)
         {
 	        case BuildingType.House:
@@ -337,11 +339,15 @@ public class InfoBuilding : MonoBehaviour
 			        $"Amélioration du bâtiment\n\n" +
 			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
 			        $"Ressources nécessaires :\n\n";
-
+		        
 		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
 		        {
-			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+			        int cost = Mathf.CeilToInt(kvp.Value * multiplier);
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {cost}\n";
 		        }
+		        
+
+		        
 		        
 		        break;
 	        case BuildingType.Inventory :
@@ -407,9 +413,11 @@ public class InfoBuilding : MonoBehaviour
 			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
 			        $"Ressources nécessaires :\n\n";
 
+		        
 		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
 		        {
-			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+			        int cost = Mathf.CeilToInt(kvp.Value * multiplier);
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {cost}\n";
 		        }
 
 		        break;
@@ -449,9 +457,11 @@ public class InfoBuilding : MonoBehaviour
 			        $"XP actuelle : {buildingAtPosition.currentXP}/{buildingAtPosition.xpToNextLevel}\n\n" +
 			        $"Ressources nécessaires :\n\n";
 
+		        
 		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
 		        {
-			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+			        int cost = Mathf.CeilToInt(kvp.Value * multiplier);
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {cost}\n";
 		        }
 		        break;
 	        case BuildingType.Well :
@@ -492,7 +502,8 @@ public class InfoBuilding : MonoBehaviour
 
 		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
 		        {
-			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+			        int cost = Mathf.CeilToInt(kvp.Value * multiplier);
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {cost}\n";
 		        }
 		        break;
 	        
@@ -520,7 +531,8 @@ public class InfoBuilding : MonoBehaviour
 				
 		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
 		        {
-			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+			        int cost = Mathf.CeilToInt(kvp.Value * multiplier);
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {cost}\n";
 		        }
 		        break;
 	        case BuildingType.MineralQuerry:
@@ -563,7 +575,8 @@ public class InfoBuilding : MonoBehaviour
 
 		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
 		        {
-			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+			        int cost = Mathf.CeilToInt(kvp.Value * multiplier);
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {cost}\n";
 		        }
 		        break;
 	        case BuildingType.WheatFarm:
@@ -604,7 +617,8 @@ public class InfoBuilding : MonoBehaviour
 
 		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
 		        {
-			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+			        int cost = Mathf.CeilToInt(kvp.Value * multiplier);
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {cost}\n";
 		        }
 		        break;
 	        case BuildingType.WindMill:
@@ -646,7 +660,8 @@ public class InfoBuilding : MonoBehaviour
 
 		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
 		        {
-			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+			        int cost = Mathf.CeilToInt(kvp.Value * multiplier);
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {cost}\n";
 		        }
 		        break;
 	        case BuildingType.HenHouse:
@@ -687,7 +702,8 @@ public class InfoBuilding : MonoBehaviour
 
 		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
 		        {
-			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+			        int cost = Mathf.CeilToInt(kvp.Value * multiplier);
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {cost}\n";
 		        }
 		        break;
 	        case BuildingType.CowPen:
@@ -728,7 +744,8 @@ public class InfoBuilding : MonoBehaviour
 
 		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
 		        {
-			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+			        int cost = Mathf.CeilToInt(kvp.Value * multiplier);
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {cost}\n";
 		        }
 		        break;
 	        case BuildingType.PigPen:
@@ -769,7 +786,8 @@ public class InfoBuilding : MonoBehaviour
 
 		        foreach (var kvp in buildingAtPosition.ResourcesRequiredForUpgrade)
 		        {
-			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {kvp.Value}\n";
+			        int cost = Mathf.CeilToInt(kvp.Value * multiplier);
+			        popUpUpdateBuildingText.text += $"- {kvp.Key} : {cost}\n";
 		        }
 		        break;
 	        case BuildingType.Path:
