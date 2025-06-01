@@ -13,6 +13,8 @@ public abstract class BaseJobGeneratorBehaviour : MonoBehaviour, IJobBehaviour
     protected abstract float GenerationInterval { get; } // ex: 1f pour 1 ressource/sec
     protected abstract int GenerationAmount { get; } // ex: 1
     protected virtual Dictionary<ResourceType, int> resourceCosts => new();
+    protected virtual Dictionary<int, ExtraProductionRule> ExtraProductions => new();
+
 
     protected BuildingManager buildingManager;
     private List<WorkerInstance> activeWorkers = new();
@@ -43,10 +45,10 @@ public abstract class BaseJobGeneratorBehaviour : MonoBehaviour, IJobBehaviour
         StartCoroutine(WorkerMonitor(worker));
     }
     
-    protected virtual void TryExtraProduction(BuildingInstance building, BuildingInstance marketplace)
-    {
-        // Par défaut : rien
-    }
+    // protected virtual void TryExtraProduction(BuildingInstance building, BuildingInstance marketplace)
+    // {
+    //     // Par défaut : rien
+    // }
 
     private IEnumerator ProductionLoop(WorkerInstance worker)
     {
@@ -94,7 +96,31 @@ public abstract class BaseJobGeneratorBehaviour : MonoBehaviour, IJobBehaviour
             worker.assignedBuilding.InventoryStorage[GeneratedResourceType] += GenerationAmount;
             buildingManager.AddXP(worker.assignedBuilding,1);
             
-            TryExtraProduction(worker.assignedBuilding, marketplace);
+            // TryExtraProduction(worker.assignedBuilding, marketplace);
+            
+            // Production supplémentaire en fonction du niveau
+            int level = worker.assignedBuilding.level;
+            if (ExtraProductions.TryGetValue(level, out var extraProd))
+            {
+                bool canProduceExtra = extraProd.InputCosts.All(entry =>
+                    marketplace.InventoryStorage.TryGetValue(entry.Key, out var amount) && amount >= entry.Value);
+
+                if (canProduceExtra)
+                {
+                    foreach (var entry in extraProd.InputCosts)
+                    {
+                        marketplace.InventoryStorage[entry.Key] -= entry.Value;
+                    }
+
+                    if (!worker.assignedBuilding.InventoryStorage.ContainsKey(extraProd.ResourceToGenerate))
+                        worker.assignedBuilding.InventoryStorage[extraProd.ResourceToGenerate] = 0;
+
+                    worker.assignedBuilding.InventoryStorage[extraProd.ResourceToGenerate] += extraProd.Amount;
+
+                    Debug.Log($"🎉 Ressource bonus produite : {extraProd.ResourceToGenerate}");
+                }
+            }
+
         }
     }
     private bool IsTool(ResourceType type)

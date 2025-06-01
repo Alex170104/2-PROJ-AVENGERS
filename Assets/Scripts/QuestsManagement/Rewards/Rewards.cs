@@ -32,10 +32,6 @@ public class Reward : ScriptableObject
         {
             action.Invoke(ressourceManager, bridge, camera, advancement);
         }
-        else
-        {
-            Debug.LogError($"Aucune action définie pour le type de récompense : {rewardType}");
-        }
     }
 
     private void ApplyResourceReward(RessourceManager ressourceManager, GameObject bridge, Camera camera,Advancement advancement)

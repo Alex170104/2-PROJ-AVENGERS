@@ -204,7 +204,6 @@ public class BuildingManager : MonoBehaviour
         buildingInstance.currentXP -= buildingInstance.xpToNextLevel;
 
         buildingInstance.xpToNextLevel = Mathf.RoundToInt(buildingInstance.xpToNextLevel * 5);
-
         
         float multiplier = Mathf.Pow(2, buildingInstance.level - 1);
 
@@ -217,8 +216,7 @@ public class BuildingManager : MonoBehaviour
                 marketPlace.InventoryStorage[req.Key] -= cost;
             }
         }
-        buildingInstance.ResourcesPerSecond *= 3;
-        buildingInstance.maxPopulation += 1;
+        buildingInstance.ResourcesPerSecond *= 2;
     }
 
     

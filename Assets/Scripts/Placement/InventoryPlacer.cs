@@ -72,14 +72,6 @@ public class InventoryPlacer
         // Ladder
         surfaceTop.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 1, sprites[25]);
         surfaceTop.SetTile(gridPosition + Vector3Int.up * 1 + Vector3Int.right * 1, sprites[25]);
-        
-        
-        
-        
-    }
-    else
-    {
-        Debug.LogError("Le nombre de sprites du Forgery est insuffisant !");
     }
 }
 }

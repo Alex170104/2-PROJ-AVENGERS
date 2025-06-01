@@ -25,12 +25,7 @@ public class BuildBuilding : MonoBehaviour
         {
             if (HasEnoughResources(instance, marketPlace) && HasFreeWorkers(marketPlace)) // Vérifie si les ressources sont suffisantes && qu'il y a un worker disponible 
             {
-                Debug.Log("test2" + instance.isUnderConstruction);
                 instance.isUnderConstruction = true;
-            }
-            else
-            {
-                Debug.LogError("Pas assez de ressources pour construire ce bâtiment !");
             }
         }
     }

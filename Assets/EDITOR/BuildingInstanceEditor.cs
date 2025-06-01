@@ -38,7 +38,7 @@ namespace Scripts
                         buildingInstance.InventoryStorage[ResourceType.ToolIron] = EditorGUILayout.IntField("ToolIron", buildingInstance.InventoryStorage[ResourceType.ToolIron]);
                         buildingInstance.InventoryStorage[ResourceType.ToolGold] = EditorGUILayout.IntField("ToolGold", buildingInstance.InventoryStorage[ResourceType.ToolGold]);
                         buildingInstance.InventoryStorage[ResourceType.ToolDiamond] = EditorGUILayout.IntField("ToolDiamond", buildingInstance.InventoryStorage[ResourceType.ToolDiamond]);
-                        buildingInstance.InventoryStorage[ResourceType.ToolAdamantium] = EditorGUILayout.IntField("ToolAvengers", buildingInstance.InventoryStorage[ResourceType.ToolAdamantium]);
+                        buildingInstance.InventoryStorage[ResourceType.ToolAdamantium] = EditorGUILayout.IntField("ToolAdamantium", buildingInstance.InventoryStorage[ResourceType.ToolAdamantium]);
                         buildingInstance.InventoryStorage[ResourceType.Wheat] = EditorGUILayout.IntField("Wheat Storage", buildingInstance.InventoryStorage[ResourceType.Wheat]);
                         buildingInstance.InventoryStorage[ResourceType.Milk] = EditorGUILayout.IntField("Milk Storage", buildingInstance.InventoryStorage[ResourceType.Milk]);
                         buildingInstance.InventoryStorage[ResourceType.Egg] = EditorGUILayout.IntField("Egg Storage", buildingInstance.InventoryStorage[ResourceType.Egg]);
@@ -48,8 +48,6 @@ namespace Scripts
                         buildingInstance.InventoryStorage[ResourceType.Iron] = EditorGUILayout.IntField("Iron Storage", buildingInstance.InventoryStorage[ResourceType.Iron]);
                         buildingInstance.InventoryStorage[ResourceType.Gold] = EditorGUILayout.IntField("Gold Storage", buildingInstance.InventoryStorage[ResourceType.Gold]);
                         buildingInstance.InventoryStorage[ResourceType.Diamond] = EditorGUILayout.IntField("Diamond Storage", buildingInstance.InventoryStorage[ResourceType.Diamond]);
-                        
-                        buildingInstance.maxInventoryStorage = EditorGUILayout.IntField("Max Inventory Storage", buildingInstance.maxInventoryStorage);
                     }
                 },
                 
@@ -79,10 +77,24 @@ namespace Scripts
                     BuildingType.Inventory, buildingInstance =>
                     {
                         EditorGUILayout.LabelField("Inventory Storage", EditorStyles.boldLabel);
-                        buildingInstance.InventoryStorage[ResourceType.Wood] = EditorGUILayout.IntField("Inventory Wood", buildingInstance.InventoryStorage[ResourceType.Wood]);
-                        buildingInstance.InventoryStorage[ResourceType.Stone] = EditorGUILayout.IntField("Inventory Stone", buildingInstance.InventoryStorage[ResourceType.Stone]);
-                        buildingInstance.InventoryStorage[ResourceType.Berry] = EditorGUILayout.IntField("Inventory Berry", buildingInstance.InventoryStorage[ResourceType.Berry]);
-                        buildingInstance.maxInventoryStorage = EditorGUILayout.IntField("Max Inventory Storage", buildingInstance.maxInventoryStorage);
+                        buildingInstance.InventoryStorage[ResourceType.Wood] = EditorGUILayout.IntField("Wood Storage", buildingInstance.InventoryStorage[ResourceType.Wood]);
+                        buildingInstance.InventoryStorage[ResourceType.Stone] = EditorGUILayout.IntField("Stone Storage", buildingInstance.InventoryStorage[ResourceType.Stone]);
+                        buildingInstance.InventoryStorage[ResourceType.Berry] = EditorGUILayout.IntField("Berry Storage", buildingInstance.InventoryStorage[ResourceType.Berry]);
+                        buildingInstance.InventoryStorage[ResourceType.ToolWood] = EditorGUILayout.IntField("ToowWood", buildingInstance.InventoryStorage[ResourceType.ToolWood]);
+                        buildingInstance.InventoryStorage[ResourceType.ToolStone] = EditorGUILayout.IntField("ToolStone", buildingInstance.InventoryStorage[ResourceType.ToolStone]);
+                        buildingInstance.InventoryStorage[ResourceType.ToolIron] = EditorGUILayout.IntField("ToolIron", buildingInstance.InventoryStorage[ResourceType.ToolIron]);
+                        buildingInstance.InventoryStorage[ResourceType.ToolGold] = EditorGUILayout.IntField("ToolGold", buildingInstance.InventoryStorage[ResourceType.ToolGold]);
+                        buildingInstance.InventoryStorage[ResourceType.ToolDiamond] = EditorGUILayout.IntField("ToolDiamond", buildingInstance.InventoryStorage[ResourceType.ToolDiamond]);
+                        buildingInstance.InventoryStorage[ResourceType.ToolAdamantium] = EditorGUILayout.IntField("ToolAdamantium", buildingInstance.InventoryStorage[ResourceType.ToolAdamantium]);
+                        buildingInstance.InventoryStorage[ResourceType.Wheat] = EditorGUILayout.IntField("Wheat Storage", buildingInstance.InventoryStorage[ResourceType.Wheat]);
+                        buildingInstance.InventoryStorage[ResourceType.Milk] = EditorGUILayout.IntField("Milk Storage", buildingInstance.InventoryStorage[ResourceType.Milk]);
+                        buildingInstance.InventoryStorage[ResourceType.Egg] = EditorGUILayout.IntField("Egg Storage", buildingInstance.InventoryStorage[ResourceType.Egg]);
+                        buildingInstance.InventoryStorage[ResourceType.Baccon] = EditorGUILayout.IntField("Egg Storage", buildingInstance.InventoryStorage[ResourceType.Baccon]);
+                        buildingInstance.InventoryStorage[ResourceType.Bread] = EditorGUILayout.IntField("Bread Storage", buildingInstance.InventoryStorage[ResourceType.Bread]);
+                        buildingInstance.InventoryStorage[ResourceType.BaconCake] = EditorGUILayout.IntField("Bacon Cake Storage", buildingInstance.InventoryStorage[ResourceType.BaconCake]);
+                        buildingInstance.InventoryStorage[ResourceType.Iron] = EditorGUILayout.IntField("Iron Storage", buildingInstance.InventoryStorage[ResourceType.Iron]);
+                        buildingInstance.InventoryStorage[ResourceType.Gold] = EditorGUILayout.IntField("Gold Storage", buildingInstance.InventoryStorage[ResourceType.Gold]);
+                        buildingInstance.InventoryStorage[ResourceType.Diamond] = EditorGUILayout.IntField("Diamond Storage", buildingInstance.InventoryStorage[ResourceType.Diamond]);
                     }
                 },
                 {
@@ -240,7 +252,6 @@ namespace Scripts
             {
                 EditorGUILayout.LabelField("⚠️ Select a Building Type to see resource settings.", EditorStyles.helpBox);
             }
-
             if (GUI.changed)
             {
                 EditorUtility.SetDirty(buildingInstance);
