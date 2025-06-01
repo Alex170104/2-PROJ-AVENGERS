@@ -562,29 +562,6 @@ public class buildingPlacement : MonoBehaviour
                 renderer.color = Color.white;
                 Debug.DrawLine(progressGO.transform.position, progressGO.transform.position + Vector3.up, Color.red, 5f);
                 
-                
-                StartCoroutine(HandleConstruction(instance, buildingData, grid, gridPosition, newBuilding, renderer));
-                
-               
-                
-                if (buildingData.type == BuildingType.MarketPlace ||
-                   buildingData.type == BuildingType.Path ||
-                   buildingData.type == BuildingType.Ladder)
-                {
-                    // FinishConstruction(instance, buildingData, grid, gridPosition);
-                    return;
-                }
-
-                GameObject progressGO = new GameObject("ConstructionUI");
-                progressGO.transform.SetParent(newBuilding.transform);
-                progressGO.transform.localPosition = new Vector3(2.5f, 6f, 0);
-                progressGO.transform.localScale = Vector3.one * 35f;
-                SpriteRenderer renderer = progressGO.AddComponent<SpriteRenderer>();
-                renderer.sortingOrder = 100;
-                renderer.sortingLayerName = "ShadowCloud";
-                renderer.color = Color.white;
-                Debug.DrawLine(progressGO.transform.position, progressGO.transform.position + Vector3.up, Color.red, 5f);
-                
                 StartCoroutine(HandleConstruction(instance, buildingData, grid, gridPosition, newBuilding, renderer));
             }
             else
