@@ -57,8 +57,6 @@ public class ObjectiveInstance : MonoBehaviour
 
         private bool CheckBuild()
     {
-        
-        Debug.Log(ressourceManager.berryFarmsList.Length);
         switch (buildingType)
         {
             

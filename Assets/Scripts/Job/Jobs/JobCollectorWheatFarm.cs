@@ -15,7 +15,6 @@ public class JobCollectorWheatFarm : BaseJobCollectorBehaviour
         int bonus = 0;
         if (building != null && building.building.type == BuildingType.WheatFarm)
             bonus = building.ResourcesPerSecond;
-        Debug.Log(instance.naturalElement.wheatYield + " + " + bonus);
         return instance.naturalElement.wheatYield + bonus ;
     }
 }

@@ -62,7 +62,6 @@ namespace Scripts.Population
             float unemploymentScore = (100 - unemploymentRate) * (unemploymentImpact / 100);
 
             CurrentHappiness = Mathf.Clamp(hungerScore + unemploymentScore, 0, 100);
-            Debug.Log($"Bonheur mis à jour : {CurrentHappiness}");
         }
     }
 }

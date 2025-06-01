@@ -25,7 +25,6 @@ public class SpawnNaturalElements : MonoBehaviour
     {
         if (gameTimeManager != null && gameTimeManager.hours == 4)
         {
-            Debug.Log("10h - Regrowing natural elements");
             RegrowElements();
         }
     }

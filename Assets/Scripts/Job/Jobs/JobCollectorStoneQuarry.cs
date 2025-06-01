@@ -15,7 +15,6 @@ public class JobCollectorStoneQuarry : BaseJobCollectorBehaviour
         int bonus = 0;
         if (building != null && building.building.type == BuildingType.StoneQuarry)
             bonus = building.ResourcesPerSecond;
-        Debug.Log(instance.naturalElement.stoneYield + " + " + bonus);
         return instance.naturalElement.stoneYield + bonus ;
     }
 }

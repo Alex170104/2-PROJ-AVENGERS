@@ -154,7 +154,6 @@ public class QuestManager : MonoBehaviour
             if (!completedQuests.Contains(quest))
             {
                 completedQuests.Add(quest);
-                Debug.Log($"Quête '{quest.questName}' complétée !");
                 _sfxManager.PlayQuestCompletedSFX();
                 
                 quest.ApplyRewards(ressourceManager, bridgeGameObject, mainCamera, advancement);
@@ -180,7 +179,6 @@ public class QuestManager : MonoBehaviour
             {
                 activeQuests.Add(quest);
                 InitializeQuestObjectives(quest);
-                Debug.Log($"Quête '{quest.questName}' ajoutée aux quêtes actives.");
                 
                 var link = questButtonLinks.Find(qb => qb.quest == quest);
                 if (link != null && link.buttons != null)

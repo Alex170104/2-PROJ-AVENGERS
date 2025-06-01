@@ -17,7 +17,6 @@ public class buttonActionner : MonoBehaviour
         {
             isWindowOpen = !isWindowOpen; 
             window.SetActive(isWindowOpen); 
-            //Debug.Log("Le bouton 1 a été cliqué !");
             
             foreach (Transform child in window.transform)
             {
