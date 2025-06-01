@@ -4,7 +4,7 @@ using ResourcesManagement;
 public class JobGeneratorForge : BaseJobGeneratorBehaviour
 {
     protected override ResourceType GeneratedResourceType => ResourceType.ToolWood;
-    protected override float GenerationInterval => 1f;
+    protected override float GenerationInterval => 300f;
     protected override int GenerationAmount => 1;
 
     protected override Dictionary<ResourceType, int> resourceCosts => new()

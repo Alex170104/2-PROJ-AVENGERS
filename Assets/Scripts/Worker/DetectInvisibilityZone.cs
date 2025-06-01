@@ -2,18 +2,23 @@
 
 public class DetectInvisibilityZone : MonoBehaviour
 {
-    private SpriteRenderer spriteRenderer;
+    private SpriteRenderer[] spriteRenderers;
+    private Animator[] animators;
 
     void Start()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        spriteRenderers = GetComponentsInChildren<SpriteRenderer>();
+        animators = GetComponentsInChildren<Animator>();
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("InvisibilityZone"))
         {
-            spriteRenderer.enabled = false;
+            foreach (var sr in spriteRenderers)
+                sr.enabled = false;
+            foreach (var animator in animators)
+                animator.enabled = false;
         }
     }
 
@@ -21,7 +26,10 @@ public class DetectInvisibilityZone : MonoBehaviour
     {
         if (other.CompareTag("InvisibilityZone"))
         {
-            spriteRenderer.enabled = true;
+            foreach (var sr in spriteRenderers)
+                sr.enabled = true;
+            foreach (var animator in animators)
+                animator.enabled = true;
         }
     }
 }
