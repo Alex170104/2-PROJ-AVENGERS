@@ -229,7 +229,7 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         {
             w.OnArrivalAction = null;
             inventory.InventoryStorage[HarvestedResourceType] += w.resourceStorage[HarvestedResourceType];
-            buildingManager.AddXP(worker.assignedBuilding, 10000);
+            buildingManager.AddXP(worker.assignedBuilding, w.resourceStorage[HarvestedResourceType]);
             
             // w.resourceStorage[HarvestedResourceType]
             w.resourceStorage[HarvestedResourceType] = 0;
