@@ -149,8 +149,8 @@ public class ressourceUi : MonoBehaviour
       
       berry.text = "Baies : "+ ressourceManager.GetResourceCount(ResourceType.Berry);
       water.text = "Eau : "+ ressourceManager.GetResourceCount(ResourceType.Water);
-      bread.text = "Pain : ";
-      baconCakes.text = "Gâteau aux lardons : ";
+      bread.text = "Pain : "+ ressourceManager.GetResourceCount(ResourceType.Bread);
+      baconCakes.text = "Gâteau aux lardons : "+ressourceManager.GetResourceCount(ResourceType.BaconCake);
    }
 
    public void buttonRessource()
