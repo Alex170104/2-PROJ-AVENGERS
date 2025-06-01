@@ -101,7 +101,7 @@ namespace Scripts
 
         public void Init(ScriptableObjects.Workers.Worker workerdata, Vector3Int gridPosition, BuildingInstance house)
         {
-            worker = ScriptableObject.CreateInstance<ScriptableObjects.Workers.Worker>();
+            worker = workerdata;
             gameTimeManager = FindObjectOfType<GameTimeManager>();
             worker.workerSprite = workerdata.workerSprite;
             health = workerdata.health;
@@ -121,6 +121,10 @@ namespace Scripts
             
             // spriteRenderer.sprite = worker.workerSprite[0];
             spriteRenderer.sortingLayerName = "Player";
+            // Dans WorkerInstance.cs, méthode Init
+            if (worker.workerSprite != null && worker.workerSprite.Length > 0 && spriteRendererBody != null)
+                spriteRendererBody.sprite = worker.workerSprite[0];
+
         }
         
         public BuildingInstance GetAssignedHouse()

@@ -135,4 +135,9 @@ public class MarketImporterBehaviour : BaseJobMarketBehaviour
             yield return new WaitForSeconds(2f);
         }
     }
+    
+    public void OnNewDay()
+    {
+        targetedInventories.Clear();
+    }
 }

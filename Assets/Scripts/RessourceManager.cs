@@ -31,12 +31,37 @@ public class RessourceManager : MonoBehaviour
     private int lastHenHouseCount = 0;
     private int lastPigPenCount = 0;
     
+    
     void Update()
     {
         EventManager.TriggerResourceChanged();
-
         summonAnimals();
-        
+
+        // Transfert automatique de tous les inventaires vers le MarketPlace
+        if (marketPlace != null && marketPlace.Length > 0 && marketPlace[0] != null)
+        {
+            var marketInstance = marketPlace[0].GetComponent<BuildingInstance>();
+            if (inventoriesList != null)
+            {
+                foreach (var inventoryGO in inventoriesList)
+                {
+                    if (inventoryGO == null) continue;
+                    var inventoryInstance = inventoryGO.GetComponent<BuildingInstance>();
+                    if (inventoryInstance == null) continue;
+
+                    foreach (var kvp in inventoryInstance.InventoryStorage.ToList())
+                    {
+                        if (kvp.Value > 0)
+                        {
+                            if (!marketInstance.InventoryStorage.ContainsKey(kvp.Key))
+                                marketInstance.InventoryStorage[kvp.Key] = 0;
+                            marketInstance.InventoryStorage[kvp.Key] += kvp.Value;
+                            inventoryInstance.InventoryStorage[kvp.Key] = 0;
+                        }
+                    }
+                }
+            }
+        }
     }
 
     public void summonAnimals()
