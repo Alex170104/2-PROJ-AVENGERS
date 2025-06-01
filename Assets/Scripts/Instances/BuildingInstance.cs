@@ -209,8 +209,6 @@ namespace Scripts
             if (toRemove != null)
             {
                 assignedWorkers.Remove(toRemove);
-                Debug.Log($"Worker {worker.workerName} retiré du bâtiment {name}.");
-                Debug.Log($"Liste des workers après suppression : {string.Join(", ", assignedWorkers.ConvertAll(w => w.workerName))}");
             }
             else
             {

@@ -138,7 +138,6 @@ public class MapManager : MonoBehaviour
             editMod = true;
             preview.SetPreviewSprite(marketPlaceData.screenBuilding);
             selectedNaturalElementData = null;
-            // Debug.Log("🏪 Mode placement: MarketPlace");
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha1) || buildingChoose == "woodcutter")
@@ -148,7 +147,6 @@ public class MapManager : MonoBehaviour
             editMod = true;
             preview.SetPreviewSprite(woodCutterData.screenBuilding);
             selectedNaturalElementData = null;
-            // Debug.Log("🔨 Mode placement: WoodCutter");
         }
         
         
@@ -160,7 +158,6 @@ public class MapManager : MonoBehaviour
             editMod = true;
             preview.SetPreviewSprite(selectedBuildingData.screenBuilding);
             selectedNaturalElementData = null;
-            // Debug.Log("🪨 Mode placement: StoneQuarry");
         }
         
         if (Input.GetKeyDown(KeyCode.Alpha2) || buildingChoose == "wrought")
@@ -177,7 +174,6 @@ public class MapManager : MonoBehaviour
             preview.SetPreviewSprite(inventoryData.screenBuilding);
             editMod = true;
             selectedNaturalElementData = null;
-            // Debug.Log("📦 Mode placement: Inventory");
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha4) || buildingChoose == "house")
@@ -187,13 +183,11 @@ public class MapManager : MonoBehaviour
             editMod = true;
             preview.SetPreviewSprite(houseData.screenBuilding);
             selectedNaturalElementData = null;
-            // Debug.Log("🏠 Mode placement: House");
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha5) || buildingChoose == "info")
         {
             editMod = false;
-            // Debug.Log("🚫 Mode Information");
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha6) || buildingChoose == "tree")
@@ -203,7 +197,6 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = true;
             preview.SetPreviewSprite(selectedNaturalElementData.screenNaturalElement);
             selectedBuildingData = null;
-            // Debug.Log("🌳 Mode placement: Tree");
         }
         if (buildingChoose == "forgery")
         {
@@ -211,7 +204,6 @@ public class MapManager : MonoBehaviour
             selectedBuildingData = forgeryData;
             editMod = true;
             preview.SetPreviewSprite(forgeryData.screenBuilding);
-            // Debug.Log("⚒️ Mode placement: Forgery");
         }
         
         if (Input.GetKeyDown(KeyCode.Alpha7) || buildingChoose=="stone")
@@ -221,7 +213,6 @@ public class MapManager : MonoBehaviour
             editNaturalElementMode = true;
             preview.SetPreviewSprite(selectedNaturalElementData.screenNaturalElement);
             selectedBuildingData = null;
-            // Debug.Log("🪨 Mode placement: Rock");
         }
         
         if (buildingChoose=="berry")

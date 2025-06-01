@@ -213,7 +213,6 @@ namespace Scripts
         {
             if (happiness == 0)
             {
-                Debug.Log("Worker is dead");
                 isDead = true;
                 SFXManager.Instance?.PlayDeathSFX();
                 if (assignedHouse != null)

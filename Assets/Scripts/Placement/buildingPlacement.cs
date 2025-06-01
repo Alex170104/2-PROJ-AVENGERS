@@ -22,7 +22,6 @@ public class buildingPlacement : MonoBehaviour
     [SerializeField] private GameTimeManager _gameTimeManager;
     [SerializeField] private WorkerJob workerJob;
     [SerializeField] private gestionPopUpLevelUP popUp;
-    private BuildBuilding buildBuilding;
     [SerializeField] private Tilemap surfaceBelow;
     [SerializeField] private Tilemap surface;
     [SerializeField] private Tilemap surfaceTop;
@@ -69,7 +68,6 @@ public class buildingPlacement : MonoBehaviour
     {
         workerJob = FindObjectOfType<WorkerJob>();
         infoTiles = FindObjectOfType<infoTiles>();
-        buildBuilding = FindObjectOfType<BuildBuilding>();
         naturalElementManager = FindObjectOfType<NaturalElementManager>();
         advancement = FindObjectOfType<Advancement>();
         if (workerJob == null)
@@ -711,7 +709,6 @@ public class buildingPlacement : MonoBehaviour
     {
         foreach (var building in buildingManager.buildings)
         {
-            Debug.Log(building.name + workerJob.requiredWorker(building));
             if (building.building.type != BuildingType.House && building.building.type != BuildingType.Inventory && workerJob.requiredWorker(building) > 0)
             {
                 

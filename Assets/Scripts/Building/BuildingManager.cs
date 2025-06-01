@@ -174,7 +174,6 @@ public class BuildingManager : MonoBehaviour
     {
         if (popUpLevelUpManager != null)
         {
-			Debug.Log("Fermeture de la fenêtre de niveau supérieur");
             popUpLevelUpManager.ClosePopUp();
         }
 		if (popUpBatimentDoublons != null)
@@ -189,8 +188,6 @@ public class BuildingManager : MonoBehaviour
     
     public bool CanLevelUp(BuildingInstance buildingInstance, BuildingInstance marketPlace)
     {
-        Debug.Log("Vérification de niveau supérieur");
-        
         bool hasRequiredResources = buildingInstance.ResourcesRequiredForUpgrade.All(req =>
             marketPlace.InventoryStorage.ContainsKey(req.Key) && marketPlace.InventoryStorage[req.Key] >= req.Value);
         
@@ -199,7 +196,6 @@ public class BuildingManager : MonoBehaviour
     
     private void LevelUp(BuildingInstance buildingInstance, BuildingInstance marketPlace)
     {
-        Debug.Log("Niveau supérieur !");
         buildingInstance.level++;
         buildingInstance.currentXP -= buildingInstance.xpToNextLevel;
 
