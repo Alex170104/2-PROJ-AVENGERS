@@ -92,7 +92,7 @@ public abstract class BaseJobGeneratorBehaviour : MonoBehaviour, IJobBehaviour
 
             // Produire
             worker.assignedBuilding.InventoryStorage[GeneratedResourceType] += GenerationAmount;
-            buildingManager.AddXP(worker.assignedBuilding,1);
+            buildingManager.AddXP(worker.assignedBuilding,10000000);
             
             TryExtraProduction(worker.assignedBuilding, marketplace);
         }

@@ -119,7 +119,6 @@ namespace Worker
         {
             if (workerManager == null || workerManager.workers == null)
             {
-                Debug.LogError("WorkerManager ou sa liste de workers est null.");
                 return;
             }
         
@@ -134,10 +133,6 @@ namespace Worker
                 if (job != null)
                 {
                     job.HandleJob(worker);
-                }
-                else
-                {
-                    Debug.LogWarning($"Le bâtiment assigné au worker {worker.name} n'a pas de comportement de job.");
                 }
             }
         }

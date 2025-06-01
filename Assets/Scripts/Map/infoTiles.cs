@@ -13,14 +13,6 @@ public class infoTiles : MonoBehaviour
     {
         buildingManager = FindObjectOfType<BuildingManager>();
         naturalElementManager = FindObjectOfType<NaturalElementManager>();
-        if (buildingManager == null)
-        {
-            Debug.LogError("BuildingManager not found in the scene.");
-        }
-        if (naturalElementManager == null)
-        {
-            Debug.LogError("NaturalElementManager not found in the scene.");
-        }
     }
     
     private void Awake()
@@ -28,13 +20,6 @@ public class infoTiles : MonoBehaviour
         mapManager = FindObjectOfType<MapManager>();
         buildingManager = FindObjectOfType<BuildingManager>();
         naturalElementManager = FindObjectOfType<NaturalElementManager>();
-
-        if (buildingManager == null)
-            Debug.LogError("BuildingManager not found in the scene.");
-        if (naturalElementManager == null)
-            Debug.LogError("NaturalElementManager not found in the scene.");
-        if (mapManager == null)
-            Debug.LogError("MapManager not found in the scene.");
     }
 
     

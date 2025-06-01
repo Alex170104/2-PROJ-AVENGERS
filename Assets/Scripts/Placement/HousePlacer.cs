@@ -27,9 +27,7 @@ public class HousePlacer
     
              surfaceTop.SetTile(gridPosition + Vector3Int.up * 4 + Vector3Int.right * 3, sprites[5]);
              surfaceTop.SetTile(gridPosition + Vector3Int.up * 4 + Vector3Int.right * 4, sprites[6]);
-
-
-            
+             
             surfaceTop.SetTile(gridPosition + Vector3Int.up * 3 + Vector3Int.right * 1, sprites[7]);
             surfaceTop.SetTile(gridPosition + Vector3Int.up * 3 + Vector3Int.right * 2, sprites[8]);
             surfaceTop.SetTile(gridPosition + Vector3Int.up * 3 + Vector3Int.right * 3, sprites[9]);
@@ -52,16 +50,6 @@ public class HousePlacer
             surfaceBelow.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 4, sprites[25]);
             
             surface.SetTile(gridPosition + Vector3Int.up * 0 + Vector3Int.right * 0, sprites[26]);
-            
-            
-         
-            
-            
-            
-            
-        }
-        else {
-            Debug.LogError("Le nombre de sprites du SO House est différent de 19 !");
         }
     }
 }

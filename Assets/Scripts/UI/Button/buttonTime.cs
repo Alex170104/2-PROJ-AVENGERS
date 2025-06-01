@@ -19,8 +19,6 @@ public class buttonTime : MonoBehaviour
     void Start()
     {
         gameTimeManager = FindObjectOfType<GameTimeManager>();
-        if (gameTimeManager == null)
-            Debug.LogError("GameTimeManager non trouvé dans la scène !");
         
         // Met par défaut la couleur normale au démarrage
         ResetButtonColors();

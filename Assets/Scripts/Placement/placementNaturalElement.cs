@@ -29,38 +29,6 @@ public class placementNaturalElement : MonoBehaviour
         Tilemap surface = GameObject.Find("Surface")?.GetComponent<Tilemap>();
         Tilemap surfaceTop = GameObject.Find("SurfaceTop")?.GetComponent<Tilemap>();
         Tilemap surfaceTop2 = GameObject.Find("SurfaceTop2")?.GetComponent<Tilemap>();
-        if (naturalElementManager == null)
-        {
-            Debug.LogError("NaturalElementManager non trouvé dans la scène !");
-            return;
-        }
-        if (surfaceBelow == null)
-        {
-            Debug.LogError("La Tilemap 'SurfaceBelow' est introuvable !");
-            return;
-        }
-        if (surface == null)
-        {
-            Debug.LogError("La Tilemap 'Surface' est introuvable !");
-            return;
-        }
-        if (surfaceTop == null)
-        {
-            Debug.LogError("La Tilemap 'SurfaceTop' est introuvable !");
-            return;
-        }
-        if (surfaceTop2 == null)
-        {
-            Debug.LogError("La Tilemap 'SurfaceTop2' est introuvable !");
-            return;
-        }
-        
-        // elementTypeActionsYield = new Dictionary<NaturalElementType, Action<NaturalElementInstance, int>>
-        // {
-        //     { NaturalElementType.Tree, (instance, yield) => instance.naturalElement.woodYield = yield },
-        //     { NaturalElementType.Rock, (instance, yield) => instance.naturalElement.stoneYield = yield },
-        //     { NaturalElementType.BerryBush, (instance, yield) => instance.naturalElement.berryYield = yield }
-        // };
 
         // Initialisation du dictionnaire
         elementTypeActions = new Dictionary<NaturalElementType, Action<Vector3Int, Tilemap, NaturalElement, NaturalElementInstance, int>>
@@ -73,10 +41,6 @@ public class placementNaturalElement : MonoBehaviour
                         grid.SetTile(gridPosition, elementData.treeSprite[1]);
                         surfaceTop.SetTile(gridPosition + Vector3Int.up, elementData.treeSprite[2]);
                         surfaceTop2.SetTile(gridPosition + Vector3Int.up * 2, elementData.treeSprite[3]);
-                    }
-                    else
-                    {
-                        Debug.LogError("Les sprites pour l'arbre sont incomplets !");
                     }
                 }
             },
@@ -110,10 +74,6 @@ public class placementNaturalElement : MonoBehaviour
                         surface.SetTile(gridPosition + Vector3Int.up, elementData.ironSprite[0]);
                         surface.SetTile(gridPosition + Vector3Int.right + Vector3Int.up, elementData.ironSprite[1]);
                     }
-                    else
-                    {
-                        Debug.LogError("Les sprites pour le minerai de fer sont incomplets !");
-                    }
                 }
             },
             { NaturalElementType.Gold, (gridPosition, grid, elementData, instance, yield) =>
@@ -126,10 +86,6 @@ public class placementNaturalElement : MonoBehaviour
                         surface.SetTile(gridPosition + Vector3Int.right, elementData.goldSprite[3]);
                         surface.SetTile(gridPosition + Vector3Int.up, elementData.goldSprite[0]);
                         surface.SetTile(gridPosition + Vector3Int.right + Vector3Int.up, elementData.goldSprite[1]);
-                    }
-                    else
-                    {
-                        Debug.LogError("Les sprites pour le minerai de fer sont incomplets !");
                     }
                 }
             },
@@ -144,10 +100,6 @@ public class placementNaturalElement : MonoBehaviour
                         surface.SetTile(gridPosition + Vector3Int.up, elementData.diamondSprite[0]);
                         surface.SetTile(gridPosition + Vector3Int.right + Vector3Int.up, elementData.diamondSprite[1]);
                     }
-                    else
-                    {
-                        Debug.LogError("Les sprites pour le minerai de fer sont incomplets !");
-                    }
                 }
             },
             {
@@ -159,10 +111,6 @@ public class placementNaturalElement : MonoBehaviour
                         surfaceBelow.SetTile(gridPosition, elementData.wheatSprite[0]);
                         surface.SetTile(gridPosition, elementData.wheatSprite[1]);
                         surfaceTop.SetTile(gridPosition + Vector3Int.up * 1, elementData.wheatSprite[2]);
-                    }
-                    else
-                    {
-                        Debug.LogError("Les sprites pour le blé sont incomplets !");
                     }
                 }
             }
@@ -179,7 +127,6 @@ public class placementNaturalElement : MonoBehaviour
                 parent = GameObject.Find("Trees")?.transform;
                 if (parent == null)
                 {
-                    Debug.LogError("Le GameObject 'Trees' est introuvable dans la scène !");
                     return;
                 }
             }
@@ -188,7 +135,6 @@ public class placementNaturalElement : MonoBehaviour
                 parent = GameObject.Find("BerryBushes")?.transform;
                 if (parent == null)
                 {
-                    Debug.LogError("Le GameObject 'BerryBushTree' est introuvable dans la scène !");
                     return;
                 }
             }
@@ -197,24 +143,20 @@ public class placementNaturalElement : MonoBehaviour
                 parent = GameObject.Find("Rocks")?.transform;
                 if (parent == null)
                 {
-                    Debug.LogError("Le GameObject 'Rocks' est introuvable dans la scène !");
                     return;
                 }
             }
             else if (elementData.name == "Wheat")
             {
-                Debug.LogError("ATTEINT");
                 parent = GameObject.Find("Wheat")?.transform;
                 if (parent == null)
                 {
-                    Debug.LogError("Le GameObject 'Wheat' est introuvable dans la scène !");
                     return;
                 }
             }
 
             if (naturalElementPrefab == null)
             {
-                Debug.LogError("Aucun prefab assigné à 'naturalElementPrefab' !");
                 return;
             }
 
@@ -239,14 +181,6 @@ public class placementNaturalElement : MonoBehaviour
                 {
                     action.Invoke(gridPosition, grid, elementData, instance, randomYield);
                 }
-                else
-                {
-                    Debug.LogError($"Type d'élément naturel '{elementData.Type}' non pris en charge !");
-                }
-            }
-            else
-            {
-                Debug.LogError("Le prefab n'a pas de composant NaturalElementInstance !");
             }
         }
     }
@@ -266,9 +200,6 @@ public class placementNaturalElement : MonoBehaviour
         case "Diamond":
             yield = elementData.diamondYield;
             break;
-        default:
-            Debug.LogError($"Aucun parent trouvé pour l'élément {elementData.name} !");
-            return;
     }
 
     
@@ -279,7 +210,6 @@ public class placementNaturalElement : MonoBehaviour
     NaturalElementInstance instance = newElement.GetComponent<NaturalElementInstance>();
     if (instance == null)
     {
-        Debug.LogError("Le prefab n'a pas de composant NaturalElementInstance !");
         return;
     }
     instance.Init(elementData, gridPosition);
@@ -289,10 +219,6 @@ public class placementNaturalElement : MonoBehaviour
     if (elementTypeActions.TryGetValue(elementData.Type, out var action))
     {
         action.Invoke(gridPosition, grid, elementData, instance, yield);
-    }
-    else
-    {
-        Debug.LogError($"Type d'élément naturel '{elementData.Type}' non pris en charge !");
     }
 }
     

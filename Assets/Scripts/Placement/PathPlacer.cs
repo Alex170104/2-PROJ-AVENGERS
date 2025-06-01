@@ -19,8 +19,5 @@ public class PathPlacer
             surfaceBelow.SetTile(gridPosition, null);
             surface.SetTile(gridPosition, sprites[0]);
         }
-        else {
-            Debug.LogError("Le nombre de sprites du GO Path est différent de 1 !");
-        }
     }
 }

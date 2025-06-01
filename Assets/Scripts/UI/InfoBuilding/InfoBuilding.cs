@@ -122,10 +122,6 @@ public class InfoBuilding : MonoBehaviour
             isPanelOpen = false;
             infoBuildingPrefab.SetActive(isPanelOpen);
         }
-        else
-        {
-            Debug.LogError("BuildingManager introuvable dans la scène.");
-        }
     }
     
     public void openPopUpDestroyBuilding()
@@ -157,10 +153,6 @@ public class InfoBuilding : MonoBehaviour
 			manager.DetectReplaceBuilding(buildingAtPosition);
 			isPanelOpen = false;
 			infoBuildingPrefab.SetActive(isPanelOpen);
-		}
-		else
-		{
-			Debug.LogError("BuildingManager introuvable dans la scène.");
 		}
 	}
 	

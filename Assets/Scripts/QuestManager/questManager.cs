@@ -52,7 +52,6 @@ public class QuestManager : MonoBehaviour
         ressourceManager = FindObjectOfType<RessourceManager>();
         if (ressourceManager == null)
         {
-            Debug.LogError("RessourceManager introuvable ! Assurez-vous qu'il est présent dans la scène.");
             return;
         }
 
@@ -74,7 +73,6 @@ public class QuestManager : MonoBehaviour
     {
         if (ressourceManager == null)
         {
-            Debug.LogError("RessourceManager non initialisé. Impossible d'initialiser les objectifs.");
             return;
         }
 
@@ -106,10 +104,6 @@ public class QuestManager : MonoBehaviour
                     objectiveComponent.lvlToGo = objectiveData.lvlToGo;
                     objectiveComponent.Initialize(ressourceManager);
                 }
-                else
-                {
-                    Debug.LogError("ObjectiveInstance prefab est manquant ou mal configuré !");
-                }
             }
         }
     }
@@ -118,7 +112,6 @@ public class QuestManager : MonoBehaviour
     {
         if (ressourceManager == null)
         {
-            Debug.LogError("RessourceManager non initialisé. Impossible de vérifier les objectifs.");
             return;
         }
 
@@ -145,7 +138,6 @@ public class QuestManager : MonoBehaviour
                 else
                 {
                     allObjectivesCompleted = false;
-                    Debug.LogWarning($"ObjectiveInstance introuvable pour l'objectif {objective.objectiveType}.");
                 }
             }
 
@@ -202,7 +194,6 @@ public class QuestManager : MonoBehaviour
                 if (popUpQuest != null)
                 {
                     popUpQuest.SetActive(true);
-                    Debug.Log("Popup quête affichée !");
                     StartCoroutine(HideQuestPopupAfterDelay(5f)); // 3 secondes
 
                 }
@@ -222,7 +213,6 @@ public class QuestManager : MonoBehaviour
         if (popUpQuest != null)
         {
             popUpQuest.SetActive(false);
-            Debug.Log("Popup quête cachée !");
         }
     }
 
@@ -244,7 +234,6 @@ public class QuestManager : MonoBehaviour
     {
         if (quest == null)
         {
-            Debug.LogError("Aucune quête fournie !");
             return;
         }
 
@@ -258,10 +247,6 @@ public class QuestManager : MonoBehaviour
                 objectiveComponent.isCompleted = false;
                 objectiveComponent.progress = 0;
                 objectiveComponent.Initialize(ressourceManager);
-            }
-            else
-            {
-                Debug.LogError("ObjectiveInstance prefab est manquant ou mal configuré !");
             }
         }
     }
