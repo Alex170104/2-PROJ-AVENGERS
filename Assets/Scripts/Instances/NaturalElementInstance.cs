@@ -124,7 +124,7 @@ namespace Scripts
                 return;
             }
             
-            naturalElementManager.naturalElementsDestroyed.Add(gridPosition, elementData);
+            naturalElementManager.naturalElementsDestroyed.Add(this);
 
             switch (elementData.Type)
             {

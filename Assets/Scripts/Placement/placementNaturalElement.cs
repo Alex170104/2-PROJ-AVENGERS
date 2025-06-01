@@ -295,6 +295,7 @@ public class placementNaturalElement : MonoBehaviour
         Debug.LogError($"Type d'élément naturel '{elementData.Type}' non pris en charge !");
     }
 }
+    
 
 }
 

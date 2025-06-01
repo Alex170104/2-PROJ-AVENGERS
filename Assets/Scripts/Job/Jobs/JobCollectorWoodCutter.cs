@@ -16,7 +16,6 @@ public class JobCollectorWoodCutter : BaseJobCollectorBehaviour
         int bonus = 0;
         if (building != null && building.building.type == BuildingType.WoodCutter)
             bonus = building.ResourcesPerSecond;
-        Debug.Log(instance.naturalElement.woodYield + " + " + bonus);
         return instance.naturalElement.woodYield + bonus ;
     }
 }
