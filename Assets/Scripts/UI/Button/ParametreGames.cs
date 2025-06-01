@@ -93,9 +93,4 @@ public class ParametreGames : MonoBehaviour
         string filePath = Path.Combine(Application.streamingAssetsPath, fileName);
         Application.OpenURL(filePath);
     }
-    
-    
-    
-
-
 }

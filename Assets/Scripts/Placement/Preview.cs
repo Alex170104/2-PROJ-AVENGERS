@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using ScriptableObjects.Natural_Elements;
+using Scripts.GameTime;
 using Scripts.Natural_Element;
 using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
@@ -16,6 +17,7 @@ public class Preview : MonoBehaviour
     private Advancement advancement;
     private buildingPlacement buildingPlacement;
     private RessourceManager ressourceManager;
+    private GameTimeManager gameTimeManager;
 
     private void Awake()
     {
@@ -26,6 +28,7 @@ public class Preview : MonoBehaviour
         advancement = GameObject.Find("Advancement").GetComponent<Advancement>();
         buildingPlacement = GameObject.Find("MapManager").GetComponent<buildingPlacement>();
         ressourceManager = GameObject.Find("ResourceManager").GetComponent<RessourceManager>();
+        gameTimeManager = GameObject.Find("GameTimeManager").GetComponent<GameTimeManager>();
         if (surface == null)
         {
             Debug.LogError("Surface not found in the scene.");
@@ -62,6 +65,10 @@ public class Preview : MonoBehaviour
         {
             Debug.LogError("RessourceManager not found in the scene.");
         }
+        if (gameTimeManager == null)
+        {
+            Debug.LogError("GameTimeManager not found in the scene.");
+        }
     }
     
     public void SetPreviewSprite(Sprite sprite)
@@ -74,6 +81,9 @@ public class Preview : MonoBehaviour
 
     public void UpdatePreview(Vector3Int gridPosition, Building buildingData, NaturalElement naturalElementData = null, List<Vector3Int> listPosNoVerif = null, bool verifRessources = false)
     {
+        Color whiteColor = new Color(1f, 1f, 1f, 0.5f);
+        Color redColor = new Color(1f, 0f, 0f, 0.5f);
+        
         Vector3 worldPosition = surface.CellToWorld(gridPosition);
         // Partie Building
         if (buildingData != null && naturalElementData == null)
@@ -83,7 +93,7 @@ public class Preview : MonoBehaviour
             transform.position = new Vector3(worldPosition.x + offsetX, worldPosition.y + offsetY, worldPosition.z);
             if (buildingData.type != BuildingType.Ladder)
             {
-                Color color = new Color(1f, 1f, 1f, 0.5f);
+                spriteRenderer.color = whiteColor;
                 for (int i = 0; i < buildingData.height; i++)
                 {
                     for (int j = 0; j < buildingData.width; j++)
@@ -91,21 +101,20 @@ public class Preview : MonoBehaviour
                         Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
                         if (!infoTiles.AvailableZone(positionTest, false, listPosNoVerif))
                         {
-                            color = new Color(1f, 0f, 0f, 0.5f);
+                            spriteRenderer.color = redColor;
                         }
                     }
                 }
-                spriteRenderer.color = color;
             }
             else
             {
                 if (buildingPlacement.IsLadderPlacementValid(gridPosition, ground, falaise))
                 {
-                    spriteRenderer.color = new Color(1f, 1f, 1f, 0.5f);
+                    spriteRenderer.color = whiteColor;
                 }
                 else
                 {
-                    spriteRenderer.color = new Color(1f, 0f, 0f, 0.5f);
+                    spriteRenderer.color = redColor;
                 }
             }
         }
@@ -120,7 +129,7 @@ public class Preview : MonoBehaviour
             } else if (naturalElementData.Type == NaturalElementType.Wheat) {
                 transform.position = new Vector3(worldPosition.x + offsetX, worldPosition.y + 0.5f + offsetY, worldPosition.z);
             }
-            Color color = new Color(1f, 1f, 1f, 0.5f);
+            spriteRenderer.color = whiteColor;
             for (int i = 0; i < naturalElementData.height; i++)
             {
                 for (int j = 0; j < naturalElementData.width; j++)
@@ -128,11 +137,10 @@ public class Preview : MonoBehaviour
                     Vector3Int positionTest = new Vector3Int(gridPosition.x + j, gridPosition.y + i, gridPosition.z);
                     if (!infoTiles.AvailableZone(positionTest, true))
                     {
-                        color = new Color(1f, 0f, 0f, 0.5f);
+                        spriteRenderer.color = redColor;
                     }
                 }
             }
-            spriteRenderer.color = color;
         }
         else
         {
@@ -141,24 +149,28 @@ public class Preview : MonoBehaviour
         if (!advancement.isFirstBridgeBuildCompleted() && buildingPlacement.GetNumberIsland(gridPosition) == 2 ||
             !advancement.isSecondBridgeBuildCompleted() && buildingPlacement.GetNumberIsland(gridPosition) == 3)
         {
-            Color color = new Color(1f, 0f, 0f, 0.5f);
-            spriteRenderer.color = color;
+            spriteRenderer.color = redColor;
         }
         
+        // Si pas assez de ressources
         if (verifRessources && !buildingPlacement.HasEnoughResources(buildingData))
         {
-            Color color = new Color(1f, 0f, 0f, 0.5f);
-            spriteRenderer.color = color;
+            spriteRenderer.color = redColor;
         }
         
-        
-        if (buildingData != null &&
+        // Si max batiment atteint
+        if (buildingData != null && listPosNoVerif == null &&
             ((buildingData.type == BuildingType.Forgery && ressourceManager.forgesList.Length >= 1) ||
             (buildingData.type == BuildingType.Inventory && ressourceManager.inventoriesList.Length >= 4) ||
             (buildingData.type == BuildingType.MarketPlace && ressourceManager.marketPlace.Length >= 1)))
         {
-            Color color = new Color(1f, 0f, 0f, 0.5f);
-            spriteRenderer.color = color;
+            spriteRenderer.color = redColor;
+        }
+        
+        // Si non deplacement et nuit
+        if (listPosNoVerif == null && (gameTimeManager.hours < gameTimeManager.dayBegin || gameTimeManager.hours >= gameTimeManager.dayEnd))
+        {
+            spriteRenderer.color = redColor;
         }
     }
 

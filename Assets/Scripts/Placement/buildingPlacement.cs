@@ -669,7 +669,7 @@ public class buildingPlacement : MonoBehaviour
         
     private IEnumerator HandleConstruction(BuildingInstance instance, Building buildingData, Tilemap grid, Vector3Int gridPosition, GameObject tempBuilding, SpriteRenderer renderer)
 {
-    float duration = 1f;
+    float duration = 5f;
     float interval = duration / (constructionSprites.Length - 1);
     float timer = 0f;
     int spriteIndex = 0;

@@ -2286,8 +2286,8 @@ MonoBehaviour:
   - {fileID: 7212326624354187980, guid: 59c2081c8217f844f968aa19d6cc575d, type: 3}
   - {fileID: 2428097569047844805, guid: b9b7fedfe2607c241ba140df937f50d9, type: 3}
   - {fileID: 4779600326561919983, guid: 3ca2c7b7cfb31504892d23dc106d80d7, type: 3}
-  minValue: -80
-  maxValue: 20
+  minValue: -40
+  maxValue: 0
 --- !u!114 &148261621
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2332,8 +2332,8 @@ MonoBehaviour:
   m_FillRect: {fileID: 725198064}
   m_HandleRect: {fileID: 516105152}
   m_Direction: 0
-  m_MinValue: -80
-  m_MaxValue: 20
+  m_MinValue: 0
+  m_MaxValue: 1
   m_WholeNumbers: 0
   m_Value: 0
   m_OnValueChanged:
@@ -10410,9 +10410,9 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1504776147}
   - {fileID: 1222757956}
   - {fileID: 171827801}
-  - {fileID: 1504776147}
   m_Father: {fileID: 1533162585}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -22004,8 +22004,8 @@ MonoBehaviour:
   m_FillRect: {fileID: 2012251982}
   m_HandleRect: {fileID: 2128388293}
   m_Direction: 0
-  m_MinValue: -80
-  m_MaxValue: 20
+  m_MinValue: 0
+  m_MaxValue: 1
   m_WholeNumbers: 0
   m_Value: 0
   m_OnValueChanged:
@@ -22045,8 +22045,8 @@ MonoBehaviour:
   - {fileID: 7212326624354187980, guid: 59c2081c8217f844f968aa19d6cc575d, type: 3}
   - {fileID: 2428097569047844805, guid: b9b7fedfe2607c241ba140df937f50d9, type: 3}
   - {fileID: 4779600326561919983, guid: 3ca2c7b7cfb31504892d23dc106d80d7, type: 3}
-  minValue: -80
-  maxValue: 20
+  minValue: -40
+  maxValue: 0
 --- !u!1 &1689987033
 GameObject:
   m_ObjectHideFlags: 0

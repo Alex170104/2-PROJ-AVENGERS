@@ -135,7 +135,7 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
             return;
         }
     
-        var target = resources.OrderBy(t => Vector3.Distance(worker.transform.position, t.transform.position)).First();
+        var target = resources.OrderBy(t => Vector3.Distance(worker.assignedBuilding.positions[0], t.transform.position)).First();
         
         resourceLocks[target] = true;
         StartCoroutine(JobCycle(worker, target));
@@ -229,7 +229,9 @@ public abstract class BaseJobCollectorBehaviour : MonoBehaviour, IJobBehaviour
         {
             w.OnArrivalAction = null;
             inventory.InventoryStorage[HarvestedResourceType] += w.resourceStorage[HarvestedResourceType];
-            buildingManager.AddXP(worker.assignedBuilding, 100000);
+            buildingManager.AddXP(worker.assignedBuilding, 10000);
+            
+            // w.resourceStorage[HarvestedResourceType]
             w.resourceStorage[HarvestedResourceType] = 0;
 
             workerStates[w] = false;
