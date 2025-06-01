@@ -2234,7 +2234,6 @@ GameObject:
   m_Component:
   - component: {fileID: 148261619}
   - component: {fileID: 148261621}
-  - component: {fileID: 148261620}
   m_Layer: 5
   m_Name: SliderMusique
   m_TagString: Untagged
@@ -2264,30 +2263,6 @@ RectTransform:
   m_AnchoredPosition: {x: 236.12996, y: -261}
   m_SizeDelta: {x: 209.1696, y: 67.4741}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &148261620
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 148261618}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 22582ce78f3148f2bfe6b5a16a26cb9d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  slider: {fileID: 148261621}
-  displayImage: {fileID: 453817082}
-  sliderSprites:
-  - {fileID: 4159953882363428156, guid: 6408564bb64e75f4595cf722d84ec6c2, type: 3}
-  - {fileID: 8610959537395836245, guid: 31f097f80c333814788bdfb413cb763d, type: 3}
-  - {fileID: 2036148513223929746, guid: c89347582f0e7664fbe2df20b23660cf, type: 3}
-  - {fileID: -1654995343963389134, guid: 6301d8f1a08a37549a36336c66384e12, type: 3}
-  - {fileID: 7212326624354187980, guid: 59c2081c8217f844f968aa19d6cc575d, type: 3}
-  - {fileID: 2428097569047844805, guid: b9b7fedfe2607c241ba140df937f50d9, type: 3}
-  - {fileID: 4779600326561919983, guid: 3ca2c7b7cfb31504892d23dc106d80d7, type: 3}
-  minValue: -40
-  maxValue: 0
 --- !u!114 &148261621
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15050,6 +15025,24 @@ MonoBehaviour:
   audioMixerSon: {fileID: 24100000, guid: a78aaf839777a444db20807377ae6793, type: 2}
   resolutionDropdown: {fileID: 821072320}
   ScrollResolution: {fileID: 1846172412}
+  imageVolumeSon: {fileID: 555604323}
+  spriteVolumeSon:
+  - {fileID: 4159953882363428156, guid: 6408564bb64e75f4595cf722d84ec6c2, type: 3}
+  - {fileID: 8610959537395836245, guid: 31f097f80c333814788bdfb413cb763d, type: 3}
+  - {fileID: 2036148513223929746, guid: c89347582f0e7664fbe2df20b23660cf, type: 3}
+  - {fileID: -1654995343963389134, guid: 6301d8f1a08a37549a36336c66384e12, type: 3}
+  - {fileID: 7212326624354187980, guid: 59c2081c8217f844f968aa19d6cc575d, type: 3}
+  - {fileID: 2428097569047844805, guid: b9b7fedfe2607c241ba140df937f50d9, type: 3}
+  - {fileID: 4779600326561919983, guid: 3ca2c7b7cfb31504892d23dc106d80d7, type: 3}
+  imageVolumeMusique: {fileID: 453817082}
+  spriteVolumeMusique:
+  - {fileID: 4159953882363428156, guid: 6408564bb64e75f4595cf722d84ec6c2, type: 3}
+  - {fileID: 8610959537395836245, guid: 31f097f80c333814788bdfb413cb763d, type: 3}
+  - {fileID: 2036148513223929746, guid: c89347582f0e7664fbe2df20b23660cf, type: 3}
+  - {fileID: -1654995343963389134, guid: 6301d8f1a08a37549a36336c66384e12, type: 3}
+  - {fileID: 7212326624354187980, guid: 59c2081c8217f844f968aa19d6cc575d, type: 3}
+  - {fileID: 2428097569047844805, guid: b9b7fedfe2607c241ba140df937f50d9, type: 3}
+  - {fileID: 4779600326561919983, guid: 3ca2c7b7cfb31504892d23dc106d80d7, type: 3}
 --- !u!1 &1142962390
 GameObject:
   m_ObjectHideFlags: 0
@@ -21930,7 +21923,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1685608642}
   - component: {fileID: 1685608643}
-  - component: {fileID: 1685608644}
   m_Layer: 5
   m_Name: SliderSon
   m_TagString: Untagged
@@ -22023,30 +22015,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &1685608644
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1685608641}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 22582ce78f3148f2bfe6b5a16a26cb9d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  slider: {fileID: 1685608643}
-  displayImage: {fileID: 555604323}
-  sliderSprites:
-  - {fileID: 4159953882363428156, guid: 6408564bb64e75f4595cf722d84ec6c2, type: 3}
-  - {fileID: 8610959537395836245, guid: 31f097f80c333814788bdfb413cb763d, type: 3}
-  - {fileID: 2036148513223929746, guid: c89347582f0e7664fbe2df20b23660cf, type: 3}
-  - {fileID: -1654995343963389134, guid: 6301d8f1a08a37549a36336c66384e12, type: 3}
-  - {fileID: 7212326624354187980, guid: 59c2081c8217f844f968aa19d6cc575d, type: 3}
-  - {fileID: 2428097569047844805, guid: b9b7fedfe2607c241ba140df937f50d9, type: 3}
-  - {fileID: 4779600326561919983, guid: 3ca2c7b7cfb31504892d23dc106d80d7, type: 3}
-  minValue: -40
-  maxValue: 0
 --- !u!1 &1689987033
 GameObject:
   m_ObjectHideFlags: 0

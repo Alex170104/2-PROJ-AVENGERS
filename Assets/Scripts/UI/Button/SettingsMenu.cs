@@ -10,8 +10,14 @@ public class SettingsMenu : MonoBehaviour
     public AudioMixer audioMixerMusique;
     public AudioMixer audioMixerSon;
     public TMP_Dropdown resolutionDropdown;
-
     public GameObject ScrollResolution;
+
+    // 🎵 Visuel des sliders
+    public Image imageVolumeSon;
+    public Sprite[] spriteVolumeSon;
+
+    public Image imageVolumeMusique;
+    public Sprite[] spriteVolumeMusique;
 
     Resolution[] resolutions;
     private bool wasDropdownOpen = false;
@@ -38,13 +44,12 @@ public class SettingsMenu : MonoBehaviour
         resolutionDropdown.RefreshShownValue();
 
         ScrollResolution.SetActive(false);
-
         Screen.fullScreen = true;
     }
 
     void Update()
     {
-        bool isNowOpen = resolutionDropdown.IsExpanded;  // ✅ LA BONNE MÉTHODE
+        bool isNowOpen = resolutionDropdown.IsExpanded;
 
         if (isNowOpen && !wasDropdownOpen)
         {
@@ -66,12 +71,16 @@ public class SettingsMenu : MonoBehaviour
         {
             audioMixerSon.SetFloat("MixersSon", -80f);
             Debug.Log("[Son] Slider=0 → dB=-80 (silence)");
+            UpdateSliderImage(imageVolumeSon, spriteVolumeSon, 0f);
             return;
         }
+
         float curved = Mathf.Pow(sliderValue, 2f);
         float dB = Mathf.Lerp(-20f, 0f, curved);
         audioMixerSon.SetFloat("MixersSon", dB);
         Debug.Log($"[Son] Slider={sliderValue:F2} → courbe={curved:F2} → dB={dB:F1}");
+
+        UpdateSliderImage(imageVolumeSon, spriteVolumeSon, sliderValue);
     }
 
     public void setVolumeMusic(float sliderValue)
@@ -80,14 +89,27 @@ public class SettingsMenu : MonoBehaviour
         {
             audioMixerMusique.SetFloat("volumeMuisque", -80f);
             Debug.Log("[Musique] Slider=0 → dB=-80 (silence)");
+            UpdateSliderImage(imageVolumeMusique, spriteVolumeMusique, 0f);
             return;
         }
+
         float curved = Mathf.Pow(sliderValue, 2f);
         float dB = Mathf.Lerp(-20f, 0f, curved);
         audioMixerMusique.SetFloat("volumeMuisque", dB);
         Debug.Log($"[Musique] Slider={sliderValue:F2} → courbe={curved:F2} → dB={dB:F1}");
+
+        UpdateSliderImage(imageVolumeMusique, spriteVolumeMusique, sliderValue);
     }
 
+    private void UpdateSliderImage(Image targetImage, Sprite[] spriteArray, float value)
+    {
+        if (targetImage == null || spriteArray == null || spriteArray.Length == 0)
+            return;
+
+        int index = Mathf.FloorToInt(value * (spriteArray.Length - 1));
+        index = Mathf.Clamp(index, 0, spriteArray.Length - 1);
+        targetImage.sprite = spriteArray[index];
+    }
 
     public void setFullScreen(bool isFullScreen)
     {
