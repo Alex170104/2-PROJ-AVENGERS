@@ -6,7 +6,6 @@ using UnityEngine.SceneManagement;
 public class ParametreGames : MonoBehaviour
 {
     public GameObject panelOptions;
-    public GameObject panelParametres;
     public GameObject panelButtonsOptions;
     public TextMeshProUGUI titreOptions;
     public GameObject popUpSaveGame;
@@ -17,7 +16,6 @@ public class ParametreGames : MonoBehaviour
     {
         titreOptions.text = "Options";
         CloseOptions();
-        CloseParametres();
         ClosePopUpSaveGame();
     }
 
@@ -47,28 +45,7 @@ public class ParametreGames : MonoBehaviour
     {
         popUpSaveGame.SetActive(false);
     }
-    public void OpenParametres()
-    {
-        panelParametres.gameObject.SetActive(true);
-
-        foreach (Transform child in panelParametres.transform)
-        {
-            child.gameObject.SetActive(true);
-        }
-        CloseButtonsOptions();
-        titreOptions.text = "Paramètres";
-    }
-    public void CloseParametres()
-    {
-        panelParametres.gameObject.SetActive(false);
-
-        foreach (Transform child in panelParametres.transform)
-        {
-            child.gameObject.SetActive(false);
-        }
-        OpenButtonsOptions();
-        titreOptions.text = "Options";
-    }
+    
     public void OpenButtonsOptions()
     {
         panelButtonsOptions.gameObject.SetActive(true);
@@ -90,7 +67,7 @@ public class ParametreGames : MonoBehaviour
     public void returnToMainMenuWithSave()
     {
         CloseOptions();
-        CloseParametres();
+        
         CloseButtonsOptions();
         CloseButtonsOptions();
         ClosePopUpSaveGame();
@@ -105,7 +82,6 @@ public class ParametreGames : MonoBehaviour
     public void returnToMainMenu()
     {
         CloseOptions();
-        CloseParametres();
         CloseButtonsOptions();
         CloseButtonsOptions();
         ClosePopUpSaveGame();
