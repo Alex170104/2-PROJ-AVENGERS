@@ -92,7 +92,7 @@ public class MapManager : MonoBehaviour
         spawnNaturalElements.SpawnNaturalElement(100, 17, 30, 20, 50, 100, 2);
         spawnNaturalElements.SpawnNaturalElement(140, 110, 60, 300, 75, 30, 3);
         spawnNaturalElements.SpawnNaturalElementMineral();
-        StartCoroutine(SpawnWorkersWithDelay()); // Remplace l'appel direct par la coroutine
+        StartCoroutine(SpawnWorkersWithDelay());
         if (buildingManager == null)
         {
             buildingManager = FindObjectOfType<BuildingManager>();
@@ -102,7 +102,7 @@ public class MapManager : MonoBehaviour
 
     private IEnumerator SpawnWorkersWithDelay()
     {
-        yield return new WaitForSeconds(5f);
+        yield return new WaitForSeconds(1f);
         spawnWorkers.SpawnWorker(-9, 17, 50, 10);
     }
 
