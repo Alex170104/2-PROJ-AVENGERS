@@ -25,10 +25,10 @@ public class BuildingManager : MonoBehaviour
     
     private Worker.WorkerManager workerManager;
     [SerializeField] private buildingPlacement buildingsPlacement;
-    public List<Building> allBuildings; // À remplir dans l'inspecteur ou dynamiquement
+    public List<Building> allBuildings; 
     
     public gestionPopUpLevelUP popUpLevelUpManager; 
-	public gestionPopUpLevelUP popUpBatimentDoublons; // à assigner dans l’inspecteur
+	public gestionPopUpLevelUP popUpBatimentDoublons; 
     private void Start()
     {
         populationManager = GetComponent<PopulationManager>();

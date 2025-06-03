@@ -28,7 +28,7 @@ public class SaveLoader : MonoBehaviour
             buildingPlacement = FindObjectOfType<buildingPlacement>();
         if (buildingManager == null)
             buildingManager = FindObjectOfType<BuildingManager>();
-        // Correction ici : référence la bonne Tilemap
+        // Correction ici : référence la bonne Tilemap
         if (grid == null)
         {
             var mapManager = FindObjectOfType<MapManager>();
@@ -100,7 +100,27 @@ public class SaveLoader : MonoBehaviour
                 continue;
             }
             Vector3Int gridPos = grid.WorldToCell(data.position);
-            buildingPlacement.PlaceBuilding(gridPos, buildingData, inConstructionData, grid);
+            buildingPlacement.PlaceBuilding(gridPos, buildingData, inConstructionData, grid, true);
+        }
+        
+        buildingManager.buildings.Clear();
+        foreach (var instance in FindObjectsOfType<BuildingInstance>())
+        {
+            buildingManager.AddBuilding(instance);
+        }
+        
+        // À la fin de ReloadBuildingsFromJson
+        var allMarketPlaces = FindObjectsOfType<BuildingInstance>()
+            .Where(b => b.building.type == BuildingType.MarketPlace)
+            .Select(b => b.gameObject)
+            .ToArray();
+        ressourceManager.marketPlace = allMarketPlaces;
+
+// Mets à jour la liste buildings du BuildingManager
+        buildingManager.buildings.Clear();
+        foreach (var instance in FindObjectsOfType<BuildingInstance>())
+        {
+            buildingManager.AddBuilding(instance);
         }
         Debug.Log("Réintégration des bâtiments terminée !");
     }
