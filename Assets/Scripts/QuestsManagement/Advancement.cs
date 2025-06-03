@@ -18,6 +18,8 @@ public class Advancement : MonoBehaviour
         spotLightManager = FindObjectOfType<SpotLightManager>();
     }
 
+
+
     public void buildFirstBridge()
     {
         if (sfxManager != null)
@@ -67,6 +69,7 @@ public class Advancement : MonoBehaviour
             {
                 bridgeComponent.ConstructBridge1();
                 animationCloud.DestroyCloudIsle2();
+                spotLightManager.UnlockNextSpotLight();
             }
         }
     }
@@ -78,6 +81,8 @@ public class Advancement : MonoBehaviour
             if (bridge.TryGetComponent<Bridge>(out var bridgeComponent))
             {
                 bridgeComponent.ConstructBridge2();
+                animationCloud.DestroyCloudIsle3();
+                spotLightManager.UnlockNextSpotLight();
             }
         }
     }
@@ -85,5 +90,6 @@ public class Advancement : MonoBehaviour
     public void reloadAllAdvancement()
     {
         buildFirstBridgeExecution();
+        buildSecondBridgeExecution();
     }
 }

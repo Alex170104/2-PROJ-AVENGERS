@@ -32,11 +32,7 @@ namespace Scripts.GameTime
                 UpdateTime();
             }
         }
-
-        public void Update()
-        {
-            
-        }
+        
         public string GetFormattedTime()
         {
             return $"{days} jours, {hours} heures, {minutes} minutes";
@@ -72,7 +68,7 @@ namespace Scripts.GameTime
         }
         public void SetTimeToTripleSpeed()
         {
-            Time.timeScale = 20;
+            Time.timeScale = 3;
         }
         public void SetTimeToDoubleSpeed()
         {
