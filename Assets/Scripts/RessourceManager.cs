@@ -270,7 +270,6 @@ public void DistributeToolsToBuildings()
                         if (!building.InventoryStorage.ContainsKey(tool))
                             building.InventoryStorage[tool] = 0;
                         building.InventoryStorage[tool] += 1;
-                        Debug.Log($"Outil {tool} distribué du MarketPlace à {building.name}");
                         distributed = true;
                         break;
                     }
