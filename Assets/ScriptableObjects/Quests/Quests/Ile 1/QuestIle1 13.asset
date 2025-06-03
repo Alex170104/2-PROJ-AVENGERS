@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: QuestIle1 13
   m_EditorClassIdentifier: 
   questName: "Un pont cass\xE9 ? "
-  description: "R\xE9colter 800 de bois et de 800 de pierres "
+  description: "R\xE9colter 800 de bois "
   objectives:
-  - {fileID: 11400000, guid: bce5fb172a8fb824db937122540206d9, type: 2}
   - {fileID: 11400000, guid: 21b4fbd7adb69ce41a22f26ec7854a15, type: 2}
   prerequisites:
   - {fileID: 11400000, guid: ab36794845355094eb6edf63101a4c50, type: 2}

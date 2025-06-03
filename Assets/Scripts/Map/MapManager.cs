@@ -102,7 +102,7 @@ public class MapManager : MonoBehaviour
 
     private IEnumerator SpawnWorkersWithDelay()
     {
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(5f);
         spawnWorkers.SpawnWorker(-9, 17, 50, 10);
     }
 

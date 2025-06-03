@@ -72,7 +72,7 @@ namespace Scripts.GameTime
         }
         public void SetTimeToTripleSpeed()
         {
-            Time.timeScale = 3;
+            Time.timeScale = 20;
         }
         public void SetTimeToDoubleSpeed()
         {
