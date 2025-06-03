@@ -34,6 +34,11 @@ public class RessourceManager : MonoBehaviour
     
     void Update()
     {
+        if (Input.GetKeyDown(KeyCode.G))
+        {
+            giveRessource();
+        }
+        
         EventManager.TriggerResourceChanged();
         summonAnimals();
         InventoryToMP();
@@ -213,5 +218,20 @@ public class RessourceManager : MonoBehaviour
             }
         }
         return false;
+    }
+    
+    public void giveRessource()
+    {
+        if (marketPlace == null || marketPlace.Length == 0 || marketPlace[0] == null)
+            return;
+
+        var marketInstance = marketPlace[0].GetComponent<BuildingInstance>();
+        if (marketInstance == null)
+            return;
+
+        foreach (ResourceType type in Enum.GetValues(typeof(ResourceType)))
+        {
+            marketInstance.InventoryStorage[type] = 1000;
+        }
     }
 }

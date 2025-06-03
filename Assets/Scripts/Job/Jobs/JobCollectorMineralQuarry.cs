@@ -142,7 +142,6 @@ namespace Job.Jobs
                     inventory.InventoryStorage[resType] += w.resourceStorage.ContainsKey(resType) ? w.resourceStorage[resType] : 0;
                     w.resourceStorage[resType] = 0;
                 }
-                buildingManager.AddXP(worker.assignedBuilding, 10000);
 
                 // Relance le job si c’est encore l’heure de travail
                 var gameTime = Worker.WorkerManager.Instance?.gameTimeManager;
