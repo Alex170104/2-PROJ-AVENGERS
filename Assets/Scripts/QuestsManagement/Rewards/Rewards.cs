@@ -49,6 +49,7 @@ public class Reward : ScriptableObject
     private void ApplyBridgeConstructionReward(RessourceManager ressourceManager, GameObject bridge, Camera camera, Advancement advancement)
     {
         advancement.buildFirstBridge();
+        advancement.discoverFirstIsland();
         if (bridge.TryGetComponent<Bridge>(out var bridgeComponent))
         {
             Debug.Log("Construction du pont 1 terminée !");
@@ -76,6 +77,7 @@ public class Reward : ScriptableObject
     private void ApplySecondBridgeConstructionReward(RessourceManager ressourceManager, GameObject bridge, Camera camera, Advancement advancement)
     {
         advancement.buildSecondBridge();
+        advancement.discoverSecondIsland();
         if (bridge.TryGetComponent<Bridge>(out var bridgeComponent))
         {
             Debug.Log("Construction du pont 2 terminée !");
