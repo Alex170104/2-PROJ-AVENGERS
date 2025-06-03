@@ -733,6 +733,8 @@ public class buildingPlacement : MonoBehaviour
                 case BuildingType.Well: _ressourceManager.wellList = list; break;
                 case BuildingType.Path: _ressourceManager.pathsList = list; break;
                 case BuildingType.Ladder: _ressourceManager.laddersList = list; break;
+                case BuildingType.WheatFarm: _ressourceManager.wheatFarmsList = list; break;
+                
             }
         }
 

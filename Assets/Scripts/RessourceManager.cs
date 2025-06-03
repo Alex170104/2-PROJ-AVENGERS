@@ -42,6 +42,7 @@ public class RessourceManager : MonoBehaviour
         EventManager.TriggerResourceChanged();
         summonAnimals();
         InventoryToMP();
+        DistributeToolsToBuildings();
         if (Input.GetKeyDown(KeyCode.G))
         {
             giveRessource();
@@ -220,18 +221,66 @@ public class RessourceManager : MonoBehaviour
         return false;
     }
     
-    public void giveRessource()
+    public void DistributeToolsToBuildings()
+{
+    if (inventoriesList == null || marketPlace == null || marketPlace.Length == 0 || marketPlace[0] == null)
+        return;
+
+    ResourceType[] toolTypes = {
+        ResourceType.ToolWood,
+        ResourceType.ToolStone,
+        ResourceType.ToolGold,
+        ResourceType.ToolDiamond,
+        ResourceType.ToolAdamantium
+    };
+
+    List<GameObject[]> allBuildingLists = new List<GameObject[]>
     {
-        if (marketPlace == null || marketPlace.Length == 0 || marketPlace[0] == null)
-            return;
+        woodCuttersList, stoneQuarriesList, berryFarmsList, MineralQuarry,
+        windMillsList, henHousesList, cowPensList, pigPensList, wellList, wheatFarmsList
+    };
 
-        var marketInstance = marketPlace[0].GetComponent<BuildingInstance>();
-        if (marketInstance == null)
-            return;
+    foreach (var inventoryGO in inventoriesList)
+    {
+        if (inventoryGO == null) continue;
+        var inventory = inventoryGO.GetComponent<BuildingInstance>();
+        if (inventory == null) continue;
 
-        foreach (ResourceType type in Enum.GetValues(typeof(ResourceType)))
+        foreach (var tool in toolTypes)
         {
-            marketInstance.InventoryStorage[type] = 1000;
+            while (inventory.InventoryStorage.ContainsKey(tool) && inventory.InventoryStorage[tool] > 0)
+            {
+                bool distributed = false;
+                foreach (var buildingArray in allBuildingLists)
+                {
+                    if (buildingArray == null) continue;
+                    foreach (var buildingGO in buildingArray)
+                    {
+                        if (buildingGO == null) continue;
+                        var building = buildingGO.GetComponent<BuildingInstance>();
+                        if (building == null) continue;
+                        if (building.building.type == BuildingType.Inventory ||
+                            building.building.type == BuildingType.MarketPlace ||
+                            building.building.type == BuildingType.Forgery)
+                            continue;
+
+                        if (!building.InventoryStorage.ContainsKey(tool) || building.InventoryStorage[tool] == 0)
+                        {
+                            inventory.InventoryStorage[tool] -= 1;
+                            if (!building.InventoryStorage.ContainsKey(tool))
+                                building.InventoryStorage[tool] = 0;
+                            building.InventoryStorage[tool] += 1;
+                            Debug.Log($"Outil {tool} distribué de {inventory.name} à {building.name}");
+                            distributed = true;
+                            break;
+                        }
+                    }
+                    if (distributed) break;
+                }
+                if (!distributed) break;
+            }
         }
     }
+}
+    
 }
