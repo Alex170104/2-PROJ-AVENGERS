@@ -196,7 +196,6 @@ public class BuildingManager : MonoBehaviour
     
     private void LevelUp(BuildingInstance buildingInstance, BuildingInstance marketPlace)
     {
-        buildingInstance.level++;
         buildingInstance.currentXP -= buildingInstance.xpToNextLevel;
 
         buildingInstance.xpToNextLevel = Mathf.RoundToInt(buildingInstance.xpToNextLevel * 5);
@@ -213,6 +212,7 @@ public class BuildingManager : MonoBehaviour
             }
         }
         buildingInstance.ResourcesPerSecond *= 2;
+        buildingInstance.level++;
     }
 
     
