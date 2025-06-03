@@ -15,6 +15,7 @@ public class BuildingManager : MonoBehaviour
     public List<BuildingInstance> buildings = new List<BuildingInstance>();
     private BuildingInstance inventoryBuildingInstance;
     private Building building;
+    public RessourceManager resourceManager;
     private PopulationManager populationManager;
     private infoTiles infoTiles;
     private Preview preview;
@@ -74,16 +75,96 @@ public class BuildingManager : MonoBehaviour
         preview.SetPreviewSprite(buildingInstance.building.screenBuilding);
     }
     
-    public void DestroyBuilding(BuildingInstance buildingInstance)
+    // À placer dans BuildingManager.cs
+
+    
+    
+public void DestroyBuilding(BuildingInstance buildingInstance)
+{
+    if (buildingInstance == null)
     {
-        if (buildingInstance == null)
-        {
-            Debug.LogError("Aucun batiment fourni pour la destruction !");
-            return;
-        }
-        buildings.Remove(buildingInstance);
-        ResetTile(buildingInstance);
+        Debug.LogError("Aucun batiment fourni pour la destruction !");
+        return;
     }
+    buildings.Remove(buildingInstance);
+    ResetTile(buildingInstance);
+
+    if (resourceManager != null)
+    {
+        var go = buildingInstance.gameObject;
+        var allLists = new List<GameObject[]>
+        {
+            resourceManager.marketPlace,
+            resourceManager.woodCuttersList,
+            resourceManager.stoneQuarriesList,
+            resourceManager.inventoriesList,
+            resourceManager.housesList,
+            resourceManager.berryFarmsList,
+            resourceManager.fisheriesList,
+            resourceManager.forgesList,
+            resourceManager.MineralQuarry,
+            resourceManager.windMillsList,
+            resourceManager.henHousesList,
+            resourceManager.cowPensList,
+            resourceManager.pigPensList,
+            resourceManager.laddersList,
+            resourceManager.wellList,
+            resourceManager.pathsList,
+            resourceManager.wheatFarmsList
+        };
+
+        // Mets à null puis filtre les nulls pour chaque liste
+        foreach (var list in allLists)
+        {
+            if (list == null) continue;
+            for (int i = 0; i < list.Length; i++)
+            {
+                if (list[i] == go)
+                {
+                    list[i] = null;
+                }
+            }
+        }
+
+        // Nettoie toutes les listes pour enlever les nulls
+        if (resourceManager.marketPlace != null)
+            resourceManager.marketPlace = resourceManager.marketPlace.Where(x => x != null).ToArray();
+        if (resourceManager.woodCuttersList != null)
+            resourceManager.woodCuttersList = resourceManager.woodCuttersList.Where(x => x != null).ToArray();
+        if (resourceManager.stoneQuarriesList != null)
+            resourceManager.stoneQuarriesList = resourceManager.stoneQuarriesList.Where(x => x != null).ToArray();
+        if (resourceManager.inventoriesList != null)
+            resourceManager.inventoriesList = resourceManager.inventoriesList.Where(x => x != null).ToArray();
+        if (resourceManager.housesList != null)
+            resourceManager.housesList = resourceManager.housesList.Where(x => x != null).ToArray();
+        if (resourceManager.berryFarmsList != null)
+            resourceManager.berryFarmsList = resourceManager.berryFarmsList.Where(x => x != null).ToArray();
+        if (resourceManager.fisheriesList != null)
+            resourceManager.fisheriesList = resourceManager.fisheriesList.Where(x => x != null).ToArray();
+        if (resourceManager.forgesList != null)
+            resourceManager.forgesList = resourceManager.forgesList.Where(x => x != null).ToArray();
+        if (resourceManager.MineralQuarry != null)
+            resourceManager.MineralQuarry = resourceManager.MineralQuarry.Where(x => x != null).ToArray();
+        if (resourceManager.windMillsList != null)
+            resourceManager.windMillsList = resourceManager.windMillsList.Where(x => x != null).ToArray();
+        if (resourceManager.henHousesList != null)
+            resourceManager.henHousesList = resourceManager.henHousesList.Where(x => x != null).ToArray();
+        if (resourceManager.cowPensList != null)
+            resourceManager.cowPensList = resourceManager.cowPensList.Where(x => x != null).ToArray();
+        if (resourceManager.pigPensList != null)
+            resourceManager.pigPensList = resourceManager.pigPensList.Where(x => x != null).ToArray();
+        if (resourceManager.laddersList != null)
+            resourceManager.laddersList = resourceManager.laddersList.Where(x => x != null).ToArray();
+        if (resourceManager.wellList != null)
+            resourceManager.wellList = resourceManager.wellList.Where(x => x != null).ToArray();
+        if (resourceManager.pathsList != null)
+            resourceManager.pathsList = resourceManager.pathsList.Where(x => x != null).ToArray();
+        if (resourceManager.wheatFarmsList != null)
+            resourceManager.wheatFarmsList = resourceManager.wheatFarmsList.Where(x => x != null).ToArray();
+    }
+
+    Destroy(buildingInstance.gameObject);
+}
 
     public void ReplaceBuilding(BuildingInstance buildingInstance, Vector3Int newGridPos)
     {

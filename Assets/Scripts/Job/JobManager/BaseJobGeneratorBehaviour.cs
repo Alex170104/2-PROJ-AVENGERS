@@ -74,7 +74,6 @@ public abstract class BaseJobGeneratorBehaviour : MonoBehaviour, IJobBehaviour
 
         if (!productionStarted)
         {
-            productionStarted = true;
             Debug.Log("[JobGenerator] Lancement de ProductionLoop pour " + worker.name);
             StartCoroutine(ProductionLoop(worker));
         }
@@ -218,14 +217,7 @@ public abstract class BaseJobGeneratorBehaviour : MonoBehaviour, IJobBehaviour
         }
 
         yield return new WaitForSeconds(worker.stayDuration);
-
-        if (worker.assignedBuilding.InventoryStorage.Any(kv => kv.Value > 0))
-        {
-            Debug.Log("[JobGenerator] Le bâtiment de " + worker.name + " contient encore des ressources, arrêt du cycle");
-            workerStates[worker] = false;
-            yield break;
-        }
-
+        
         bool isForge = worker.assignedBuilding.building.type == BuildingType.Forgery;
 
         foreach (var kvp in worker.assignedBuilding.InventoryStorage.ToList())
@@ -238,11 +230,12 @@ public abstract class BaseJobGeneratorBehaviour : MonoBehaviour, IJobBehaviour
 
             if (kvp.Value > 0)
             {
-                Debug.Log("[JobGenerator] Transfert de " + kvp.Value + " " + kvp.Key + " du bâtiment vers le worker " + worker.name);
-                worker.assignedBuilding.InventoryStorage[kvp.Key] -= kvp.Value;
+                int toTransfer = Mathf.Min(10, kvp.Value);
+                Debug.Log("[JobGenerator] Transfert de " + toTransfer + " " + kvp.Key + " du bâtiment vers le worker " + worker.name);
+                worker.assignedBuilding.InventoryStorage[kvp.Key] -= toTransfer;
                 if (!worker.resourceStorage.ContainsKey(kvp.Key))
                     worker.resourceStorage[kvp.Key] = 0;
-                worker.resourceStorage[kvp.Key] += kvp.Value;
+                worker.resourceStorage[kvp.Key] += toTransfer;
             }
         }
 
@@ -283,6 +276,11 @@ public abstract class BaseJobGeneratorBehaviour : MonoBehaviour, IJobBehaviour
             {
                 Debug.Log("[JobGenerator] Worker " + w2.name + " revenu à son bâtiment, relance du job");
                 workerStates[w] = false;
+                if (activeWorkers.Contains(w))
+                {
+                    activeWorkers.Remove(w);
+                    Debug.Log("[JobGenerator] Worker retiré de activeWorkers : " + w.name);
+                }
 
                 var gameTime = WorkerManager.Instance?.gameTimeManager;
                 if (gameTime != null && gameTime.hours >= gameTime.dayBegin && gameTime.hours < gameTime.dayEnd)

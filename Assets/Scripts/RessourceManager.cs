@@ -42,6 +42,7 @@ public class RessourceManager : MonoBehaviour
         EventManager.TriggerResourceChanged();
         summonAnimals();
         InventoryToMP();
+        TeleportAllResourcesToMarketPlace();
         DistributeToolsToBuildings();
         if (Input.GetKeyDown(KeyCode.G))
         {
@@ -219,6 +220,49 @@ public class RessourceManager : MonoBehaviour
             }
         }
         return false;
+    }
+    
+    
+    public void TeleportAllResourcesToMarketPlace()
+    {
+        if (marketPlace == null || marketPlace.Length == 0 || marketPlace[0] == null)
+            return;
+
+        var marketInstance = marketPlace[0].GetComponent<BuildingInstance>();
+        if (marketInstance == null)
+            return;
+
+        // Toutes les listes de bâtiments à traiter
+        List<GameObject[]> allBuildingLists = new List<GameObject[]>
+        {
+            forgesList,
+            windMillsList, henHousesList, cowPensList, pigPensList, wellList
+        };
+
+        foreach (var buildingArray in allBuildingLists)
+        {
+            if (buildingArray == null) continue;
+            foreach (var buildingGO in buildingArray)
+            {
+                if (buildingGO == null) continue;
+                var building = buildingGO.GetComponent<BuildingInstance>();
+                if (building == null) continue;
+                // Ignore MarketPlace et Inventaire
+                if (building.building.type == BuildingType.MarketPlace || building.building.type == BuildingType.Inventory)
+                    continue;
+
+                foreach (var kvp in building.InventoryStorage.ToList())
+                {
+                    if (kvp.Value > 0)
+                    {
+                        if (!marketInstance.InventoryStorage.ContainsKey(kvp.Key))
+                            marketInstance.InventoryStorage[kvp.Key] = 0;
+                        marketInstance.InventoryStorage[kvp.Key] += kvp.Value;
+                        building.InventoryStorage[kvp.Key] = 0;
+                    }
+                }
+            }
+        }
     }
     
 
