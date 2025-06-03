@@ -322,10 +322,10 @@ public class buildingPlacement : MonoBehaviour
         }
 
         // Modifie la fonction principale :
-        public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Building inConstructionData, Tilemap grid)
+        public void PlaceBuilding(Vector3Int gridPosition, Building buildingData, Building inConstructionData, Tilemap grid, bool forLoad = false)
         {
             // Dans PlaceBuilding, juste au début de la méthode
-            if (_gameTimeManager.hours < _gameTimeManager.dayBegin || _gameTimeManager.hours >= _gameTimeManager.dayEnd)
+            if (!forLoad && _gameTimeManager.hours < _gameTimeManager.dayBegin || _gameTimeManager.hours >= _gameTimeManager.dayEnd)
             {
                 if (popUp != null)
                 {
@@ -344,7 +344,7 @@ public class buildingPlacement : MonoBehaviour
                 BuildingType.House
             };
             
-            if (!allowedTypes.Contains(buildingData.type))
+            if (!forLoad && !allowedTypes.Contains(buildingData.type))
             {   
                 if (GetAvailableWorkersCount() <= 4)
                 {
@@ -384,7 +384,7 @@ public class buildingPlacement : MonoBehaviour
                 }
                 return;
             }
-            PlaceOtherBuilding(gridPosition, buildingData, inConstructionData, grid);
+            PlaceOtherBuilding(gridPosition, buildingData, inConstructionData, grid, forLoad);
         }
         private IEnumerator ClosePopUpAfterDelay()
         {
@@ -507,7 +507,7 @@ public class buildingPlacement : MonoBehaviour
     }
     
     // Placement des autres bâtiments (hors MarketPlace)
-    private void PlaceOtherBuilding(Vector3Int gridPosition, Building buildingData, Building inConstructionData, Tilemap grid)
+    private void PlaceOtherBuilding(Vector3Int gridPosition, Building buildingData, Building inConstructionData, Tilemap grid, bool forLoad = true)
     {
         if (buildingData.type == BuildingType.Forgery && _ressourceManager.forgesList.Length >= 1)
         {
@@ -539,7 +539,7 @@ public class buildingPlacement : MonoBehaviour
                         break;
                     }
                 }
-                if (!hasResources)
+                if (!forLoad && !hasResources)
                 {
                     NotEnoughResources(buildingData);
                     return;
@@ -578,39 +578,37 @@ public class buildingPlacement : MonoBehaviour
             
             instance.isUnderConstruction = true;
 
-            if (HasEnoughResources(buildingData))
-            {
-                AddResourcesToBuilding(buildingData, instance);
-                RemoveNaturalElements(gridPosition, buildingData);
-                buildingManager.AddBuilding(instance);
-                addGameObject(inConstructionData, grid, gridPosition);
-                addTilemap(inConstructionData, grid, gridPosition, instance);
-                
-                if (buildingData.type == BuildingType.MarketPlace ||
-                   buildingData.type == BuildingType.Path ||
-                   buildingData.type == BuildingType.Ladder)
-                {
-                    // FinishConstruction(instance, buildingData, grid, gridPosition);
-                    return;
-                }
-
-                GameObject progressGO = new GameObject("ConstructionUI");
-                progressGO.transform.SetParent(newBuilding.transform);
-                progressGO.transform.localPosition = new Vector3(2.5f, 6f, 0);
-                progressGO.transform.localScale = Vector3.one * 35f;
-                SpriteRenderer renderer = progressGO.AddComponent<SpriteRenderer>();
-                renderer.sortingOrder = 100;
-                renderer.sortingLayerName = "ShadowCloud";
-                renderer.color = Color.white;
-                Debug.DrawLine(progressGO.transform.position, progressGO.transform.position + Vector3.up, Color.red, 5f);
-                
-                StartCoroutine(HandleConstruction(instance, buildingData, grid, gridPosition, newBuilding, renderer));
-            }
-            else
+            if (!forLoad && !HasEnoughResources(buildingData))
             {
                 NotEnoughResources(buildingData);
                 Destroy(newBuilding);
+                return;
             }
+            
+            AddResourcesToBuilding(buildingData, instance);
+            RemoveNaturalElements(gridPosition, buildingData);
+            buildingManager.AddBuilding(instance);
+            addGameObject(inConstructionData, grid, gridPosition);
+            addTilemap(inConstructionData, grid, gridPosition, instance);
+            
+            if (buildingData.type == BuildingType.MarketPlace ||
+               buildingData.type == BuildingType.Path ||
+               buildingData.type == BuildingType.Ladder)
+            {
+                // FinishConstruction(instance, buildingData, grid, gridPosition);
+                return;
+            }
+            GameObject progressGO = new GameObject("ConstructionUI");
+            progressGO.transform.SetParent(newBuilding.transform);
+            progressGO.transform.localPosition = new Vector3(2.5f, 6f, 0);
+            progressGO.transform.localScale = Vector3.one * 35f;
+            SpriteRenderer renderer = progressGO.AddComponent<SpriteRenderer>();
+            renderer.sortingOrder = 100;
+            renderer.sortingLayerName = "ShadowCloud";
+            renderer.color = Color.white;
+            Debug.DrawLine(progressGO.transform.position, progressGO.transform.position + Vector3.up, Color.red, 5f);
+               
+            StartCoroutine(HandleConstruction(instance, buildingData, grid, gridPosition, newBuilding, renderer));
         }
         else
         {
@@ -733,6 +731,8 @@ public class buildingPlacement : MonoBehaviour
                 case BuildingType.Well: _ressourceManager.wellList = list; break;
                 case BuildingType.Path: _ressourceManager.pathsList = list; break;
                 case BuildingType.Ladder: _ressourceManager.laddersList = list; break;
+                case BuildingType.WheatFarm: _ressourceManager.wheatFarmsList = list; break;
+                
             }
         }
 

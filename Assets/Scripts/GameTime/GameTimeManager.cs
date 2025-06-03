@@ -32,11 +32,7 @@ namespace Scripts.GameTime
                 UpdateTime();
             }
         }
-
-        public void Update()
-        {
-            
-        }
+        
         public string GetFormattedTime()
         {
             return $"{days} jours, {hours} heures, {minutes} minutes";

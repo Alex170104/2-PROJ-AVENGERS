@@ -9,6 +9,7 @@ public class ParametreGames : MonoBehaviour
     public GameObject panelButtonsOptions;
     public TextMeshProUGUI titreOptions;
     public GameObject popUpSaveGame;
+    public buttonTime buttonTime;
     
     private string fileName = "docUtilisateur.pdf";
 
@@ -18,6 +19,8 @@ public class ParametreGames : MonoBehaviour
         CloseOptions();
         ClosePopUpSaveGame();
     }
+    
+    
 
     public void OpenOptions()
     {
@@ -27,6 +30,9 @@ public class ParametreGames : MonoBehaviour
         {
             child.gameObject.SetActive(true);
         }
+
+        buttonTime.NormalSpeed();
+
     }
     public void CloseOptions()
     {

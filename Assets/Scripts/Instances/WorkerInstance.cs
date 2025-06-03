@@ -34,7 +34,7 @@ namespace Scripts
         private GameTimeManager gameTimeManager;
         
         [SerializeField] private Animator bodyAnimator;
-        [SerializeField] private SpriteRenderer spriteRendererBody;
+        [SerializeField] public SpriteRenderer spriteRendererBody;
         [SerializeField] private Animator axeAnimator;
         [SerializeField] private SpriteRenderer spriteRendererAxe;
         [SerializeField] private Animator pickaxeAnimator;
@@ -95,13 +95,13 @@ namespace Scripts
             }
             else
             {
-                spriteRenderer.sortingOrder = 0;
+                spriteRenderer.sortingOrder = 1000;
             }
         }
 
         public void Init(ScriptableObjects.Workers.Worker workerdata, Vector3Int gridPosition, BuildingInstance house)
         {
-            worker = ScriptableObject.CreateInstance<ScriptableObjects.Workers.Worker>();
+            worker = workerdata;
             gameTimeManager = FindObjectOfType<GameTimeManager>();
             worker.workerSprite = workerdata.workerSprite;
             health = workerdata.health;
@@ -121,6 +121,7 @@ namespace Scripts
             
             // spriteRenderer.sprite = worker.workerSprite[0];
             spriteRenderer.sortingLayerName = "Player";
+            
         }
         
         public BuildingInstance GetAssignedHouse()

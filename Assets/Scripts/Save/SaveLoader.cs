@@ -7,7 +7,6 @@ using Scripts.PRODUCTION_Buildings;
 using UnityEngine;
 using Worker;
 
-
 public class SaveLoader : MonoBehaviour
 {
     public RessourceManager ressourceManager;
@@ -28,7 +27,7 @@ public class SaveLoader : MonoBehaviour
             buildingPlacement = FindObjectOfType<buildingPlacement>();
         if (buildingManager == null)
             buildingManager = FindObjectOfType<BuildingManager>();
-        // Correction ici : référence la bonne Tilemap
+        // Correction ici : référence la bonne Tilemap
         if (grid == null)
         {
             var mapManager = FindObjectOfType<MapManager>();
@@ -51,61 +50,99 @@ public class SaveLoader : MonoBehaviour
         ReloadQuestsFromJson();
         LoadAdvancementFromJson();
         advancement.reloadAllAdvancement();
+        
+        
+        
         questManager.updateAllButtons();
         ReloadBuildingsFromJson();
         ReloadWorkersFromJson();
     }
 
     public void ReloadBuildingsFromJson()
+{
+    string path = Application.persistentDataPath + "/buildings_save.json";
+    if (!File.Exists(path))
     {
-        string path = Application.persistentDataPath + "/buildings_save.json";
-        if (!File.Exists(path))
-        {
-            Debug.LogWarning("Aucune sauvegarde trouvée !");
-            return;
-        }
-
-        string json = File.ReadAllText(path);
-        BuildingsSaveWrapper saveWrapper = JsonUtility.FromJson<BuildingsSaveWrapper>(json);
-
-        foreach (var go in FindObjectsOfType<BuildingInstance>())
-        {
-            Destroy(go.gameObject);
-        }
-        ressourceManager.marketPlace = new GameObject[0];
-        ressourceManager.woodCuttersList = new GameObject[0];
-        ressourceManager.stoneQuarriesList = new GameObject[0];
-        ressourceManager.inventoriesList = new GameObject[0];
-        ressourceManager.housesList = new GameObject[0];
-        ressourceManager.berryFarmsList = new GameObject[0];
-        ressourceManager.fisheriesList = new GameObject[0];
-        ressourceManager.forgesList = new GameObject[0];
-        ressourceManager.MineralQuarry = new GameObject[0];
-        ressourceManager.windMillsList = new GameObject[0];
-        ressourceManager.henHousesList = new GameObject[0];
-        ressourceManager.cowPensList = new GameObject[0];
-        ressourceManager.pigPensList = new GameObject[0];
-        ressourceManager.laddersList = new GameObject[0];
-        ressourceManager.wellList = new GameObject[0];
-        ressourceManager.pathsList = new GameObject[0];
-        ressourceManager.wheatFarmsList = new GameObject[0];
-        
-        foreach (var data in saveWrapper.buildings)
-        {
-            BuildingType type = data.buildingType;
-            Building buildingData = buildingManager.GetBuildingByType(type);
-            if (buildingData == null)
-            {
-                Debug.Log($"Aucun Building trouvé pour le type {type}");
-                continue;
-            }
-            Vector3Int gridPos = grid.WorldToCell(data.position);
-            buildingPlacement.PlaceBuilding(gridPos, buildingData, inConstructionData, grid);
-        }
-        Debug.Log("Réintégration des bâtiments terminée !");
+        Debug.LogWarning("Aucune sauvegarde trouvée !");
+        return;
     }
-    
-    
+
+    string json = File.ReadAllText(path);
+    BuildingsSaveWrapper saveWrapper = JsonUtility.FromJson<BuildingsSaveWrapper>(json);
+
+    foreach (var go in FindObjectsOfType<BuildingInstance>())
+    {
+        Destroy(go.gameObject);
+    }
+    ressourceManager.marketPlace = new GameObject[0];
+    ressourceManager.woodCuttersList = new GameObject[0];
+    ressourceManager.stoneQuarriesList = new GameObject[0];
+    ressourceManager.inventoriesList = new GameObject[0];
+    ressourceManager.housesList = new GameObject[0];
+    ressourceManager.berryFarmsList = new GameObject[0];
+    ressourceManager.fisheriesList = new GameObject[0];
+    ressourceManager.forgesList = new GameObject[0];
+    ressourceManager.MineralQuarry = new GameObject[0];
+    ressourceManager.windMillsList = new GameObject[0];
+    ressourceManager.henHousesList = new GameObject[0];
+    ressourceManager.cowPensList = new GameObject[0];
+    ressourceManager.pigPensList = new GameObject[0];
+    ressourceManager.laddersList = new GameObject[0];
+    ressourceManager.wellList = new GameObject[0];
+    ressourceManager.pathsList = new GameObject[0];
+    ressourceManager.wheatFarmsList = new GameObject[0];
+
+    // On garde une liste temporaire pour faire correspondre les instances aux données sauvegardées
+    List<BuildingInstance> newInstances = new List<BuildingInstance>();
+
+    foreach (var data in saveWrapper.buildings)
+    {
+        BuildingType type = data.buildingType;
+        Building buildingData = buildingManager.GetBuildingByType(type);
+        if (buildingData == null)
+        {
+            Debug.Log($"Aucun Building trouvé pour le type {type}");
+            continue;
+        }
+        Vector3Int gridPos = grid.WorldToCell(data.position);
+        buildingPlacement.PlaceBuilding(gridPos, buildingData, inConstructionData, grid, true);
+    }
+
+    buildingManager.buildings.Clear();
+    foreach (var instance in FindObjectsOfType<BuildingInstance>())
+    {
+        buildingManager.AddBuilding(instance);
+        newInstances.Add(instance);
+    }
+
+    // Restauration des inventaires
+    for (int i = 0; i < saveWrapper.buildings.Count && i < newInstances.Count; i++)
+    {
+        var data = saveWrapper.buildings[i];
+        var instance = newInstances[i];
+
+        // Recharge l'inventaire de ressources
+        instance.InventoryStorage.Clear();
+        foreach (var entry in data.inventoryStorage)
+        {
+            if (System.Enum.TryParse(entry.resourceType, out ResourcesManagement.ResourceType type))
+                instance.InventoryStorage[type] = entry.amount;
+        }
+        
+
+        // Restaure d'autres champs si besoin (niveau, XP, etc.)
+        instance.level = data.level;
+        instance.currentXP = data.currentXP;
+        instance.xpToNextLevel = data.xpToNextLevel;
+        instance.currentPopulation = data.currentPopulation;
+        instance.maxPopulation = data.maxPopulation;
+        instance.isUnderConstruction = data.isUnderConstruction;
+        instance.isActive = data.isActive;
+    }
+
+    Debug.Log("Réintégration des bâtiments terminée !");
+}
+
     
     public void ReloadQuestsFromJson()
     {
@@ -180,6 +217,7 @@ public class SaveLoader : MonoBehaviour
         advancement.isFirstIlsandDiscoverd = data.isFirstIlsandDiscoverd;
         advancement.isSecondIslandDiscovered = data.isSecondIslandDiscovered;
 
+       
         Debug.Log("Chargement des advancements terminé !");
     }
     

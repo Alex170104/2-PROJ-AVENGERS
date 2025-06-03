@@ -30,13 +30,16 @@ public class SaveManager : MonoBehaviour
             ressourceManager.inventoriesList,
             ressourceManager.housesList,
             ressourceManager.berryFarmsList,
-            ressourceManager.fisheriesList,
             ressourceManager.forgesList,
             ressourceManager.MineralQuarry,
             ressourceManager.windMillsList,
+            ressourceManager.wheatFarmsList,
             ressourceManager.henHousesList,
             ressourceManager.cowPensList,
-            ressourceManager.pigPensList
+            ressourceManager.pigPensList,
+            ressourceManager.laddersList,
+            ressourceManager.pathsList,
+            
         };
 
         foreach (var buildingArray in allBuildingLists)
