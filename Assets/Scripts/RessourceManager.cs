@@ -221,14 +221,20 @@ public class RessourceManager : MonoBehaviour
         return false;
     }
     
-    public void DistributeToolsToBuildings()
+
+public void DistributeToolsToBuildings()
 {
-    if (inventoriesList == null || marketPlace == null || marketPlace.Length == 0 || marketPlace[0] == null)
+    if (marketPlace == null || marketPlace.Length == 0 || marketPlace[0] == null)
+        return;
+
+    var marketInstance = marketPlace[0].GetComponent<BuildingInstance>();
+    if (marketInstance == null)
         return;
 
     ResourceType[] toolTypes = {
         ResourceType.ToolWood,
         ResourceType.ToolStone,
+        ResourceType.ToolIron,
         ResourceType.ToolGold,
         ResourceType.ToolDiamond,
         ResourceType.ToolAdamantium
@@ -240,45 +246,38 @@ public class RessourceManager : MonoBehaviour
         windMillsList, henHousesList, cowPensList, pigPensList, wellList, wheatFarmsList
     };
 
-    foreach (var inventoryGO in inventoriesList)
+    foreach (var tool in toolTypes)
     {
-        if (inventoryGO == null) continue;
-        var inventory = inventoryGO.GetComponent<BuildingInstance>();
-        if (inventory == null) continue;
-
-        foreach (var tool in toolTypes)
+        while (marketInstance.InventoryStorage.ContainsKey(tool) && marketInstance.InventoryStorage[tool] > 0)
         {
-            while (inventory.InventoryStorage.ContainsKey(tool) && inventory.InventoryStorage[tool] > 0)
+            bool distributed = false;
+            foreach (var buildingArray in allBuildingLists)
             {
-                bool distributed = false;
-                foreach (var buildingArray in allBuildingLists)
+                if (buildingArray == null) continue;
+                foreach (var buildingGO in buildingArray)
                 {
-                    if (buildingArray == null) continue;
-                    foreach (var buildingGO in buildingArray)
-                    {
-                        if (buildingGO == null) continue;
-                        var building = buildingGO.GetComponent<BuildingInstance>();
-                        if (building == null) continue;
-                        if (building.building.type == BuildingType.Inventory ||
-                            building.building.type == BuildingType.MarketPlace ||
-                            building.building.type == BuildingType.Forgery)
-                            continue;
+                    if (buildingGO == null) continue;
+                    var building = buildingGO.GetComponent<BuildingInstance>();
+                    if (building == null) continue;
+                    if (building.building.type == BuildingType.Inventory ||
+                        building.building.type == BuildingType.MarketPlace ||
+                        building.building.type == BuildingType.Forgery)
+                        continue;
 
-                        if (!building.InventoryStorage.ContainsKey(tool) || building.InventoryStorage[tool] == 0)
-                        {
-                            inventory.InventoryStorage[tool] -= 1;
-                            if (!building.InventoryStorage.ContainsKey(tool))
-                                building.InventoryStorage[tool] = 0;
-                            building.InventoryStorage[tool] += 1;
-                            Debug.Log($"Outil {tool} distribué de {inventory.name} à {building.name}");
-                            distributed = true;
-                            break;
-                        }
+                    if (!building.InventoryStorage.ContainsKey(tool) || building.InventoryStorage[tool] == 0)
+                    {
+                        marketInstance.InventoryStorage[tool] -= 1;
+                        if (!building.InventoryStorage.ContainsKey(tool))
+                            building.InventoryStorage[tool] = 0;
+                        building.InventoryStorage[tool] += 1;
+                        Debug.Log($"Outil {tool} distribué du MarketPlace à {building.name}");
+                        distributed = true;
+                        break;
                     }
-                    if (distributed) break;
                 }
-                if (!distributed) break;
+                if (distributed) break;
             }
+            if (!distributed) break;
         }
     }
 }

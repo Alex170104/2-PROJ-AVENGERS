@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -15,7 +16,7 @@ public abstract class BaseJobGeneratorBehaviour : MonoBehaviour, IJobBehaviour
     protected abstract int GenerationAmount { get; } // ex: 1
     protected virtual Dictionary<ResourceType, int> resourceCosts => new();
     protected virtual Dictionary<int, ExtraProductionRule> ExtraProductions => new();
-
+    private Dictionary<WorkerInstance, bool> workerStates = new Dictionary<WorkerInstance, bool>();
 
     protected BuildingManager buildingManager;
     private List<WorkerInstance> activeWorkers = new();
@@ -34,6 +35,20 @@ public abstract class BaseJobGeneratorBehaviour : MonoBehaviour, IJobBehaviour
         if (worker == null || activeWorkers.Contains(worker)) return;
 
         activeWorkers.Add(worker);
+        
+        var gameTime = WorkerManager.Instance?.gameTimeManager;
+        if (gameTime == null || gameTime.hours < gameTime.dayBegin || gameTime.hours >= gameTime.dayEnd)
+        {
+            workerStates[worker] = false;
+            return;
+        }
+        
+        if (!workerStates.ContainsKey(worker))
+        {
+            workerStates[worker] = false;
+        }
+        
+        if (workerStates[worker]) return;
 
         // Démarrer la production passive si ce n'est pas encore fait
         if (!productionStarted)
@@ -43,7 +58,7 @@ public abstract class BaseJobGeneratorBehaviour : MonoBehaviour, IJobBehaviour
         }
 
         // Lancer la coroutine de surveillance/dépôt
-        StartCoroutine(WorkerMonitor(worker));
+        StartCoroutine(JobCycle(worker));
     }
     
     // protected virtual void TryExtraProduction(BuildingInstance building, BuildingInstance marketplace)
@@ -145,66 +160,124 @@ public abstract class BaseJobGeneratorBehaviour : MonoBehaviour, IJobBehaviour
                type == ResourceType.ToolDiamond ||
                type == ResourceType.ToolAdamantium;
     }
+    
+    protected virtual IEnumerator JobCycle(WorkerInstance worker)
+    {
+        
+        Debug.Log("JobCycle démarrée pour " + worker.name);
+        
+        workerStates[worker] = true;
+        yield return new WaitForSeconds(worker.stayDuration);
+
+        // Aller au resource
+        worker.target = worker.assignedBuilding.positions[0];
+        worker.isArrived = false;
+
+        worker.OnArrivalAction = (w) =>
+        {
+            w.OnArrivalAction = null;
+            StartCoroutine(WorkerMonitor(w));
+        };
+        yield return null;
+    }
 
     private IEnumerator WorkerMonitor(WorkerInstance worker)
-{
-    // 1. Attente de nouvelles ressources disponibles
-    yield return new WaitUntil(() =>
-        worker.assignedBuilding.InventoryStorage.Any(kv => kv.Value > 0)
-    );
-
-    // Vérifie si le bâtiment est une forge
-    bool isForge = worker.assignedBuilding.building.type == BuildingType.Forgery;
-
-    // 2. Transfert des ressources vers le worker
-    foreach (var kvp in worker.assignedBuilding.InventoryStorage.ToList())
     {
-        // Si ce n'est pas une forge, on saute les outils
-        if (!isForge && IsTool(kvp.Key))
-            continue;
-
-        if (kvp.Value > 0)
+        if (WorkerManager.Instance != null && WorkerManager.Instance.gameTimeManager != null)
         {
-            worker.assignedBuilding.InventoryStorage[kvp.Key] -= kvp.Value;
-            if (!worker.resourceStorage.ContainsKey(kvp.Key))
-                worker.resourceStorage[kvp.Key] = 0;
-            worker.resourceStorage[kvp.Key] += kvp.Value;
+            int hour = WorkerManager.Instance.gameTimeManager.hours;
+            int workStart = WorkerManager.Instance.gameTimeManager.dayBegin;
+            int workEnd = WorkerManager.Instance.gameTimeManager.dayEnd;
+            if (hour < workStart || hour >= workEnd)
+            {
+                workerStates[worker] = false;
+                yield break;
+            }
         }
-    }
+        
+        yield return new WaitForSeconds(worker.stayDuration);
+        
+        if (worker.assignedBuilding.InventoryStorage.Any(kv => kv.Value > 0))
+        {
+            workerStates[worker] = false;
+            yield break;
+        }
 
-    BuildingInstance inventory = buildingManager.buildings
+        // Vérifie si le bâtiment est une forge
+        bool isForge = worker.assignedBuilding.building.type == BuildingType.Forgery;
+
+        // 2. Transfert des ressources vers le worker
+        foreach (var kvp in worker.assignedBuilding.InventoryStorage.ToList())
+        {
+            // Si ce n'est pas une forge, on saute les outils
+            if (!isForge && IsTool(kvp.Key))
+                continue;
+
+            if (kvp.Value > 0)
+            {
+                worker.assignedBuilding.InventoryStorage[kvp.Key] -= kvp.Value;
+                if (!worker.resourceStorage.ContainsKey(kvp.Key))
+                    worker.resourceStorage[kvp.Key] = 0;
+                worker.resourceStorage[kvp.Key] += kvp.Value;
+            }
+        }
+
+        BuildingInstance inventory = buildingManager.buildings
         .Where(b => b.building.type == BuildingType.Inventory)
         .OrderBy(b => Vector3.Distance(worker.transform.position, b.transform.position))
-        .FirstOrDefault();
-
-    if (inventory == null)
-    {
-        Debug.LogWarning("Aucun inventaire trouvé pour déposer les ressources.");
-        yield break;
-    }
-
-    worker.target = inventory.positions[0];
-    worker.isArrived = false;
-    worker.OnArrivalAction = (w) =>
-    {
-        w.isArrived = true;
-        foreach (var res in w.resourceStorage.Keys.ToList())
+        .FirstOrDefault() ?? worker.assignedBuilding;
+        
+        worker.target = inventory.positions[0];
+        worker.isArrived = false;
+        worker.OnArrivalAction = (w) =>
         {
-            if (!inventory.InventoryStorage.ContainsKey(res))
-                inventory.InventoryStorage[res] = 0;
-            inventory.InventoryStorage[res] += w.resourceStorage[res];
-            w.resourceStorage[res] = 0;
-        }
-
-        // Retourne au bâtiment d'origine puis relance la surveillance
-        w.target = w.assignedBuilding.transform.position;
-        w.isArrived = false;
-        w.OnArrivalAction = (w2) =>
-        {
-            w2.isArrived = true;
-            // Relance la surveillance pour recommencer le cycle
-            StartCoroutine(WorkerMonitor(w2));
+            w.OnArrivalAction = null;
+            foreach (var res in w.resourceStorage.Keys.ToList())
+            {
+                if (!inventory.InventoryStorage.ContainsKey(res))
+                    inventory.InventoryStorage[res] = 0;
+                inventory.InventoryStorage[res] += w.resourceStorage[res];
+                w.resourceStorage[res] = 0;
+            }
+        
+            // Retourne au bâtiment d'origine puis relance la surveillance
+            w.target = w.assignedBuilding.transform.position;
+            w.isArrived = false;
+            w.OnArrivalAction = (w2) =>
+            {
+                workerStates[w] = false;
+                
+                var gameTime = WorkerManager.Instance?.gameTimeManager;
+                if (gameTime != null && gameTime.hours >= gameTime.dayBegin && gameTime.hours < gameTime.dayEnd)
+                {
+                    HandleJob(w2);
+                }
+            };
         };
-    };
-}
+        
+        // var inventory = buildingManager.buildings
+        //     .FirstOrDefault(b => b.building.type == BuildingType.Inventory) ?? worker.assignedBuilding;
+
+        // worker.target = inventory.positions[0];
+        // worker.isArrived = false;
+        //
+        // worker.OnArrivalAction = (w) =>
+        // {
+        //     w.OnArrivalAction = null;
+        //     inventory.InventoryStorage[HarvestedResourceType] += w.resourceStorage[HarvestedResourceType];
+        //     buildingManager.AddXP(worker.assignedBuilding, w.resourceStorage[HarvestedResourceType]);
+        //     
+        //     // w.resourceStorage[HarvestedResourceType]
+        //     w.resourceStorage[HarvestedResourceType] = 0;
+        //
+        //     workerStates[w] = false;
+        //
+        //     // Vérifie si c'est encore l'heure de travail avant de relancer le job
+        //     var gameTime = Worker.WorkerManager.Instance?.gameTimeManager;
+        //     if (gameTime != null && gameTime.hours >= gameTime.dayBegin && gameTime.hours < gameTime.dayEnd)
+        //     {
+        //         HandleJob(w);
+        //     }
+        // };
+    }
 }
