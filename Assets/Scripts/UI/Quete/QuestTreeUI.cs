@@ -218,7 +218,7 @@ public class QuestTreeUI : MonoBehaviour
 
         // Remettre le scroll en haut
         if (scrollRect != null)
-            scrollRect.verticalNormalizedPosition = 1f;
+            scrollRect.verticalNormalizedPosition = 0.5f;
 
         Debug.Log($"Viewport height: {viewportHeight}, Content height: {finalHeight}");
     }
